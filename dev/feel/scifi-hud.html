@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Task Control by Lighthouse</title>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('play')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600&family=Share+Tech+Mono&display=block" rel="stylesheet">
+<link data-zh href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500" rel="stylesheet">
+<style>
+:root{--bg:#02070B;--c:#5BE7FF;--c2:#2A8FA6;--c3:#103844;--c4:#0A2129;--amb:#FFB547;--red:#FF5A5A;--grn:#6DFFB0;--w:#E6FBFF}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#010406;overflow:hidden}
+body{font-family:"Rajdhani","Noto Sans SC",sans-serif;color:var(--c);-webkit-font-smoothing:antialiased}
+.mono{font-family:"Share Tech Mono","Noto Sans SC",monospace}
+.zh{font-family:"Noto Sans SC",sans-serif;font-weight:400}
+#stage{position:absolute;left:50%;top:50%;width:1200px;height:750px;overflow:hidden;transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse 70% 60% at 50% 40%,#06202B 0%,#030C12 55%,#010406 100%)}
+.bg{position:absolute;inset:0;width:100%;height:100%}
+.scan{position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(transparent,rgba(91,231,255,.10) 85%,rgba(91,231,255,.5) 99%,transparent);opacity:0;pointer-events:none;z-index:9}
+
+.dev{position:absolute}
+.dev>.body{position:absolute;left:0;top:0;transform-origin:0 0}
+.frame{background:linear-gradient(145deg,#16232A,#070D11 45%,#111C22);
+  clip-path:polygon(var(--k) 0,calc(100% - var(--k)) 0,100% var(--k),100% calc(100% - var(--k)),calc(100% - var(--k)) 100%,var(--k) 100%,0 calc(100% - var(--k)),0 var(--k))}
+.frame::after{content:"";position:absolute;inset:6px;border:1.5px solid rgba(91,231,255,.32);pointer-events:none;clip-path:polygon(var(--k) 0,calc(100% - var(--k)) 0,100% var(--k),100% calc(100% - var(--k)),calc(100% - var(--k)) 100%,var(--k) 100%,0 calc(100% - var(--k)),0 var(--k))}
+.scr{position:relative;overflow:hidden;background:#03090D;
+  background-image:linear-gradient(rgba(91,231,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(91,231,255,.045) 1px,transparent 1px);background-size:32px 32px}
+.desk{left:298px;top:150px;width:603px;height:382px}
+.desk .body{width:1310px;height:830px;padding:15px;--k:26px;transform:scale(.46)}
+.desk .scr{width:1280px;height:800px}
+.tab{left:24px;top:196px;width:257px;height:364px}
+.tab .body{width:856px;height:1214px;padding:18px 18px;--k:40px;transform:scale(.3)}
+.tab .scr{width:820px;height:1178px}
+.pho{left:928px;top:168px;width:160px;height:318px}
+.pho .body{width:380px;height:756px;padding:10px 10px;--k:34px;transform:scale(.42)}
+.pho .scr{width:360px;height:736px}
+.wat{left:960px;top:520px;width:120px;height:200px}
+.wat .lug{position:absolute;left:28px;width:64px;background:repeating-linear-gradient(#141D22 0 6px,#0B1216 6px 9px);border:1px solid #1E3A44}
+.wat .lug.t{top:0;height:40px;clip-path:polygon(10% 0,90% 0,100% 100%,0 100%)}
+.wat .lug.b{top:166px;height:34px;clip-path:polygon(0 0,100% 0,90% 100%,10% 100%)}
+.wat .body{top:36px;width:226px;height:270px;padding:14px;--k:30px;transform:scale(.53)}
+.wat .scr{width:198px;height:242px;background:#02070A}
+
+.lab{font-size:11px;letter-spacing:.18em;color:var(--c2);text-transform:uppercase}
+.panel{position:relative;border:1px solid var(--c3);background:rgba(4,20,27,.55)}
+.panel::before,.panel::after{content:"";position:absolute;width:10px;height:10px;border:solid var(--c);border-width:2px 0 0 2px;left:-1px;top:-1px}
+.panel::after{left:auto;top:auto;right:-1px;bottom:-1px;border-width:0 2px 2px 0}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--c3);font-size:14px;color:var(--w)}
+.ph .zh{font-size:13px;letter-spacing:.1em}
+.ph .mono{font-size:11px;color:var(--c2)}
+.ok{color:var(--grn)}.warn{color:var(--amb)}.bad{color:var(--red)}
+.big{font-weight:500;color:var(--w);font-variant-numeric:tabular-nums}
+
+.d-top{height:50px;display:flex;align-items:center;padding:0 18px;border-bottom:1px solid var(--c3);gap:18px;background:rgba(3,14,19,.9)}
+.d-top .mk{display:flex;align-items:center;gap:10px;color:var(--w);font-size:15px}
+.d-top .sep{width:1px;height:22px;background:var(--c3)}
+.d-top .met{margin:0 auto;display:flex;align-items:baseline;gap:10px}
+.d-top .met b{font-size:30px;font-weight:500;color:var(--w);letter-spacing:.06em}
+.chip{font-size:12px;border:1px solid currentColor;padding:2px 8px;display:inline-flex;gap:6px;align-items:center}
+.chip i{width:6px;height:6px;background:currentColor}
+.d-grid{display:grid;grid-template-columns:286px 1fr 296px;grid-template-rows:520px 1fr;gap:12px;padding:12px;height:750px}
+.tele{padding:0}
+.tl{padding:11px 14px;border-bottom:1px solid rgba(16,56,68,.6)}
+.tl .r{display:flex;justify-content:space-between;align-items:baseline}
+.tl .zh{font-size:12px;color:var(--c2)}
+.tl .big{font-size:34px;line-height:1.05}
+.tl small{font-size:13px;color:var(--c2);margin-left:4px}
+.bar{height:4px;background:var(--c4);margin-top:6px;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--c)}
+.bar.seg{background:repeating-linear-gradient(90deg,var(--c4) 0 6px,transparent 6px 8px)}
+.bar.seg i{background:repeating-linear-gradient(90deg,var(--c) 0 6px,transparent 6px 8px)}
+.orb{padding:0;overflow:hidden}
+.orb svg{position:absolute;inset:0;width:100%;height:100%}
+.sub{font-size:13px}
+.sub .rw{display:flex;justify-content:space-between;padding:8px 14px;border-bottom:1px solid rgba(16,56,68,.5);align-items:center}
+.sub .rw .zh{color:var(--w);font-size:13px}
+.sub .rw span:last-child{font-size:13px;letter-spacing:.06em}
+.log{padding:8px 14px;font-size:12px;line-height:1.85;color:#8FCFDD}
+.log b{color:var(--c2);font-weight:400;margin-right:8px}
+.chart svg,.tline svg{position:absolute;left:0;top:34px;width:100%;height:calc(100% - 34px)}
+
+.t-top{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid var(--c3)}
+.t-top .zh{font-size:20px;color:var(--w);letter-spacing:.12em}
+.t-sch{position:relative;height:560px;margin:18px 22px 0}
+.t-sch svg{position:absolute;inset:0;width:100%;height:100%}
+.att{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 22px 0}
+.att .panel{height:200px;text-align:center;padding-top:10px}
+.att svg{width:130px;height:130px}
+.att .v{font-size:26px;color:var(--w);margin-top:-6px}
+.chk{margin:18px 22px 0;height:250px}
+.chk .rw{display:flex;justify-content:space-between;padding:10px 16px;font-size:15px;border-bottom:1px solid rgba(16,56,68,.5)}
+.chk .rw .zh{color:var(--w)}
+
+.p-top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 10px}
+.p-top .zh{font-size:16px;color:var(--w);letter-spacing:.1em}
+.seg2{display:flex;border:1px solid var(--c3);font-size:12px}
+.seg2 span{padding:3px 10px}.seg2 .on{background:var(--c);color:#02070B}
+.cam{position:relative;height:410px;margin:0 10px;border:1px solid var(--c3);overflow:hidden;
+  background:radial-gradient(circle at 54% 46%,#0E2B36,#03090D 70%)}
+.cam svg{position:absolute;inset:0;width:100%;height:100%}
+.rd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 10px 0}
+.rd .panel{padding:8px 10px}
+.rd .zh{font-size:11px;color:var(--c2)}
+.rd .big{font-size:26px;line-height:1.1}
+.rd small{font-size:12px;color:var(--c2);margin-left:3px}
+.corr{margin:10px 10px 0;height:34px;border:1px solid var(--grn);color:var(--grn);display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;background:rgba(109,255,176,.08)}
+.p-btns{display:flex;gap:8px;margin:10px 10px 0}
+.p-btns span{flex:1;height:42px;display:grid;place-items:center;border:1px solid var(--amb);color:var(--amb);font-size:14px}
+.p-btns span+span{border-color:var(--red);color:var(--red)}
+
+.w-in{position:relative;height:100%}
+.w-in svg{position:absolute;inset:0;width:100%;height:100%}
+.w-in .t{position:absolute;left:0;right:0;top:64px;text-align:center;font-size:13px;color:var(--amb);letter-spacing:.14em}
+.w-in .n{position:absolute;left:0;right:0;top:86px;text-align:center;font-size:38px;color:var(--w);font-weight:500;letter-spacing:.02em}
+.w-in .s{position:absolute;left:0;right:0;top:142px;text-align:center;font-size:13px;color:var(--c2)}
+
+#replay{position:absolute;right:16px;bottom:14px;width:30px;height:30px;border:1px solid rgba(91,231,255,.35);background:rgba(2,10,14,.6);color:rgba(91,231,255,.6);cursor:pointer;display:grid;place-items:center;z-index:20;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+#replay:hover{color:var(--c);border-color:var(--c)}
+
+.play .scan{animation:scan 1.3s .1s both cubic-bezier(.5,0,.5,1)}
+@keyframes scan{0%{opacity:1;transform:translateY(-130px)}90%{opacity:1}100%{opacity:0;transform:translateY(760px)}}
+.play .bgfade{animation:fade 1.2s both ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.play .dev .scr{animation:crt .7s both cubic-bezier(.6,0,.2,1)}
+.play .desk .scr{animation-delay:.45s}.play .tab .scr{animation-delay:.7s}.play .pho .scr{animation-delay:.85s}.play .wat .scr{animation-delay:1s}
+@keyframes crt{0%{clip-path:inset(50% 50% 50% 50%);filter:brightness(3)}40%{clip-path:inset(49.6% 0 49.6% 0);filter:brightness(3)}100%{clip-path:inset(0 0 0 0);filter:none}}
+.play .dev .frame{animation:fade .5s both ease-out}
+.play .desk .frame{animation-delay:.25s}.play .tab .frame{animation-delay:.5s}.play .pho .frame{animation-delay:.65s}.play .wat .frame,.play .wat .lug{animation-delay:.8s}
+.play .wat .lug{animation:fade .5s .8s both}
+.dr{stroke-dasharray:1;stroke-dashoffset:0}
+.play .dr{animation:draw 1.4s both cubic-bezier(.5,0,.2,1);animation-delay:var(--d,1.2s)}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.play .rot{animation:rot 1.8s both cubic-bezier(.2,.7,.2,1);animation-delay:var(--d,1.2s)}
+@keyframes rot{from{transform:rotate(-120deg);opacity:0}30%{opacity:1}to{transform:none;opacity:1}}
+.play .blip{animation:blip .9s both steps(2);animation-delay:var(--d,1.6s)}
+@keyframes blip{0%{opacity:0}20%{opacity:1}40%{opacity:.2}60%{opacity:1}80%{opacity:.3}100%{opacity:1}}
+.play .sweep{animation:sweep 2.2s 1.4s both cubic-bezier(.4,0,.4,1)}
+@keyframes sweep{0%{transform:rotate(0);opacity:0}10%{opacity:1}85%{opacity:1}100%{transform:rotate(360deg);opacity:0}}
+.sweep{opacity:0}
+.play .wipe{animation:wipe 1.2s both cubic-bezier(.5,0,.3,1);animation-delay:var(--d,1.4s)}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.play .ui{animation:fade .4s both steps(3);animation-delay:var(--d,1.1s)}
+.play .barg{animation:barg 1.1s both cubic-bezier(.3,0,.2,1);animation-delay:var(--d,1.5s)}
+@keyframes barg{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.arcw{stroke-dasharray:.72 1;stroke-dashoffset:0}
+.play .arcw{animation:arcw 1.6s 1.5s both cubic-bezier(.3,0,.2,1)}
+@keyframes arcw{from{stroke-dashoffset:.72}to{stroke-dashoffset:0}}
+.play .lock{animation:lock 1.2s 2.6s both cubic-bezier(.2,.8,.2,1)}
+@keyframes lock{0%{transform:translate(26px,-30px) scale(1.3);opacity:.3}100%{transform:none;opacity:1}}
+.play .corr{animation:fade .3s 3.1s both steps(2)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<div id="stage">
+
+  <svg class="bg" viewBox="0 0 1200 750">
+    <defs>
+      <radialGradient id="atm" cx="600" cy="1560" r="1080" gradientUnits="userSpaceOnUse">
+        <stop offset=".9" stop-color="#03141B"/><stop offset=".97" stop-color="#0B3A48"/><stop offset=".985" stop-color="#3FBFD9"/><stop offset="1" stop-color="#5BE7FF" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="gl"><feGaussianBlur stdDeviation="6"/></filter>
+      <pattern id="hex" width="28" height="48.5" patternUnits="userSpaceOnUse" patternTransform="scale(1)">
+        <path d="M14 0 L28 8 L28 24.2 L14 32.3 L0 24.2 L0 8Z M14 32.3 L14 48.5" fill="none" stroke="#5BE7FF" stroke-width=".5" opacity=".08"/>
+      </pattern>
+    </defs>
+    <g class="bgfade">
+      <g fill="#BFF4FF"><circle cx="778" cy="393" r="0.6" opacity="0.3"/><circle cx="305" cy="302" r="0.8" opacity="0.37"/><circle cx="1092" cy="275" r="1.6" opacity="0.85"/><circle cx="688" cy="44" r="0.8" opacity="0.73"/><circle cx="789" cy="556" r="1.6" opacity="0.88"/><circle cx="771" cy="142" r="0.7" opacity="0.65"/><circle cx="273" cy="456" r="0.8" opacity="0.74"/><circle cx="1094" cy="446" r="1.6" opacity="0.69"/><circle cx="102" cy="257" r="1" opacity="0.9"/><circle cx="207" cy="542" r="1.6" opacity="0.76"/><circle cx="416" cy="321" r="0.7" opacity="0.9"/><circle cx="1047" cy="262" r="1.6" opacity="0.35"/><circle cx="318" cy="270" r="0.5" opacity="0.59"/><circle cx="204" cy="428" r="0.5" opacity="0.47"/><circle cx="916" cy="220" r="0.7" opacity="0.42"/><circle cx="667" cy="386" r="0.8" opacity="0.44"/><circle cx="141" cy="13" r="0.8" opacity="0.61"/><circle cx="1073" cy="384" r="1.6" opacity="0.29"/><circle cx="957" cy="166" r="0.5" opacity="0.27"/><circle cx="507" cy="418" r="0.6" opacity="0.83"/><circle cx="1013" cy="416" r="0.6" opacity="0.5"/><circle cx="1188" cy="418" r="0.5" opacity="0.47"/><circle cx="1192" cy="103" r="0.7" opacity="0.4"/><circle cx="1140" cy="339" r="0.6" opacity="0.64"/><circle cx="1027" cy="17" r="0.7" opacity="0.6"/><circle cx="257" cy="550" r="1.2" opacity="0.38"/><circle cx="980" cy="84" r="1" opacity="0.7"/><circle cx="1081" cy="70" r="1" opacity="0.7"/><circle cx="293" cy="178" r="1.6" opacity="0.32"/><circle cx="1067" cy="210" r="1" opacity="0.73"/><circle cx="1148" cy="105" r="0.5" opacity="0.63"/><circle cx="625" cy="476" r="0.6" opacity="0.43"/><circle cx="648" cy="53" r="0.8" opacity="0.49"/><circle cx="762" cy="117" r="0.6" opacity="0.26"/><circle cx="289" cy="112" r="0.8" opacity="0.56"/><circle cx="79" cy="333" r="1.2" opacity="0.82"/><circle cx="836" cy="354" r="1.6" opacity="0.64"/><circle cx="588" cy="52" r="1.2" opacity="0.34"/><circle cx="790" cy="476" r="1.2" opacity="0.47"/><circle cx="635" cy="303" r="1" opacity="0.89"/><circle cx="76" cy="194" r="0.7" opacity="0.77"/><circle cx="226" cy="447" r="1" opacity="0.73"/><circle cx="667" cy="134" r="0.5" opacity="0.45"/><circle cx="354" cy="92" r="0.7" opacity="0.52"/><circle cx="34" cy="101" r="1" opacity="0.28"/><circle cx="68" cy="475" r="0.5" opacity="0.32"/><circle cx="933" cy="167" r="1" opacity="0.78"/><circle cx="1194" cy="521" r="0.5" opacity="0.8"/><circle cx="774" cy="423" r="0.5" opacity="0.31"/><circle cx="293" cy="444" r="1.2" opacity="0.66"/><circle cx="132" cy="424" r="0.5" opacity="0.78"/><circle cx="308" cy="190" r="1.6" opacity="0.66"/><circle cx="641" cy="209" r="0.5" opacity="0.37"/><circle cx="734" cy="496" r="1" opacity="0.44"/><circle cx="996" cy="416" r="1.6" opacity="0.7"/><circle cx="148" cy="362" r="0.7" opacity="0.88"/><circle cx="886" cy="112" r="0.6" opacity="0.75"/><circle cx="602" cy="300" r="1.6" opacity="0.67"/><circle cx="522" cy="476" r="1" opacity="0.5"/><circle cx="409" cy="244" r="0.5" opacity="0.33"/><circle cx="1096" cy="241" r="1.2" opacity="0.34"/><circle cx="339" cy="510" r="0.8" opacity="0.47"/><circle cx="215" cy="187" r="0.5" opacity="0.57"/><circle cx="503" cy="513" r="0.5" opacity="0.67"/><circle cx="221" cy="283" r="0.5" opacity="0.45"/><circle cx="957" cy="444" r="0.8" opacity="0.61"/><circle cx="489" cy="220" r="0.7" opacity="0.61"/><circle cx="2" cy="141" r="1.2" opacity="0.8"/><circle cx="26" cy="92" r="0.8" opacity="0.29"/><circle cx="866" cy="544" r="1" opacity="0.28"/><circle cx="674" cy="105" r="0.6" opacity="0.33"/><circle cx="849" cy="273" r="1.6" opacity="0.57"/><circle cx="660" cy="524" r="1" opacity="0.84"/><circle cx="192" cy="419" r="0.7" opacity="0.4"/><circle cx="368" cy="262" r="0.5" opacity="0.57"/><circle cx="530" cy="370" r="0.5" opacity="0.44"/><circle cx="885" cy="439" r="0.5" opacity="0.85"/><circle cx="1002" cy="205" r="1" opacity="0.56"/><circle cx="482" cy="230" r="0.5" opacity="0.71"/><circle cx="763" cy="245" r="1.2" opacity="0.71"/><circle cx="1002" cy="479" r="1" opacity="0.75"/><circle cx="592" cy="515" r="0.5" opacity="0.57"/><circle cx="925" cy="142" r="1" opacity="0.72"/><circle cx="1155" cy="471" r="0.8" opacity="0.69"/><circle cx="820" cy="238" r="1.2" opacity="0.78"/><circle cx="648" cy="391" r="1.2" opacity="0.41"/><circle cx="1027" cy="534" r="1" opacity="0.28"/><circle cx="1000" cy="211" r="0.5" opacity="0.77"/><circle cx="314" cy="399" r="1" opacity="0.57"/><circle cx="1136" cy="205" r="1.2" opacity="0.83"/><circle cx="1026" cy="117" r="0.6" opacity="0.29"/><circle cx="578" cy="130" r="1.6" opacity="0.47"/><circle cx="944" cy="32" r="0.6" opacity="0.33"/><circle cx="507" cy="429" r="0.7" opacity="0.5"/><circle cx="569" cy="375" r="1.2" opacity="0.25"/><circle cx="846" cy="222" r="1.2" opacity="0.82"/><circle cx="767" cy="531" r="0.8" opacity="0.44"/><circle cx="909" cy="110" r="0.7" opacity="0.32"/><circle cx="590" cy="59" r="1.6" opacity="0.52"/><circle cx="556" cy="109" r="0.5" opacity="0.69"/><circle cx="955" cy="317" r="0.6" opacity="0.25"/><circle cx="720" cy="430" r="1.2" opacity="0.65"/><circle cx="635" cy="519" r="0.5" opacity="0.31"/><circle cx="307" cy="43" r="1.2" opacity="0.89"/><circle cx="600" cy="167" r="1.6" opacity="0.3"/><circle cx="872" cy="9" r="0.6" opacity="0.89"/><circle cx="45" cy="16" r="0.5" opacity="0.46"/><circle cx="351" cy="448" r="0.8" opacity="0.75"/><circle cx="503" cy="150" r="0.8" opacity="0.87"/><circle cx="487" cy="555" r="0.5" opacity="0.54"/><circle cx="288" cy="480" r="1" opacity="0.33"/><circle cx="838" cy="369" r="1.2" opacity="0.29"/><circle cx="429" cy="377" r="0.8" opacity="0.87"/><circle cx="993" cy="296" r="0.6" opacity="0.58"/><circle cx="529" cy="363" r="1.2" opacity="0.45"/><circle cx="1146" cy="139" r="1" opacity="0.87"/><circle cx="291" cy="288" r="1.2" opacity="0.67"/><circle cx="975" cy="91" r="0.5" opacity="0.84"/><circle cx="732" cy="140" r="0.7" opacity="0.57"/><circle cx="630" cy="485" r="1.6" opacity="0.27"/><circle cx="366" cy="88" r="0.6" opacity="0.44"/><circle cx="622" cy="171" r="0.7" opacity="0.32"/><circle cx="380" cy="500" r="1" opacity="0.81"/><circle cx="245" cy="259" r="0.5" opacity="0.68"/><circle cx="1092" cy="213" r="0.8" opacity="0.25"/><circle cx="56" cy="270" r="1.2" opacity="0.58"/><circle cx="1190" cy="3" r="1.6" opacity="0.6"/><circle cx="523" cy="114" r="1" opacity="0.39"/><circle cx="743" cy="99" r="0.6" opacity="0.63"/><circle cx="1126" cy="396" r="1" opacity="0.33"/><circle cx="554" cy="502" r="1.2" opacity="0.64"/><circle cx="289" cy="85" r="1.2" opacity="0.28"/><circle cx="1102" cy="380" r="0.8" opacity="0.74"/><circle cx="660" cy="117" r="0.6" opacity="0.63"/><circle cx="653" cy="71" r="0.6" opacity="0.68"/><circle cx="840" cy="350" r="1.2" opacity="0.3"/><circle cx="246" cy="532" r="1.2" opacity="0.5"/><circle cx="942" cy="178" r="0.8" opacity="0.62"/><circle cx="719" cy="242" r="0.6" opacity="0.65"/><circle cx="646" cy="214" r="0.6" opacity="0.39"/></g>
+      <circle cx="600" cy="1560" r="1080" fill="url(#atm)"/>
+      <circle cx="600" cy="1560" r="1062" fill="none" stroke="#5BE7FF" stroke-width="2" opacity=".5" filter="url(#gl)"/>
+      <g fill="none" stroke="#5BE7FF" opacity=".12">
+        <ellipse cx="600" cy="1560" rx="1062" ry="1062"/>
+        <ellipse cx="600" cy="1560" rx="700" ry="1062"/><ellipse cx="600" cy="1560" rx="360" ry="1062"/><line x1="600" y1="480" x2="600" y2="750"/>
+        <ellipse cx="600" cy="1560" rx="1062" ry="1000"/><ellipse cx="600" cy="1560" rx="1062" ry="920"/>
+      </g>
+      <rect width="1200" height="750" fill="url(#hex)"/>
+    </g>
+
+    <g transform="translate(600 340)" fill="none" stroke="#5BE7FF">
+      <g class="rot" style="--d:.3s">
+        <circle r="330" opacity=".12"/>
+        <circle r="346" opacity=".22" stroke-dasharray="2 10"/>
+        <path d="M-330 0 A330 330 0 0 1 -233 -233" stroke-width="3" opacity=".5"/>
+        <path d="M330 0 A330 330 0 0 1 233 233" stroke-width="3" opacity=".5"/>
+      </g>
+    </g>
+
+    <g fill="none" stroke="#5BE7FF" stroke-width="2" opacity=".7" class="ui" style="--d:.2s">
+      <path d="M16 46 V16 H46"/><path d="M1154 16 H1184 V46"/><path d="M16 704 V734 H46"/><path d="M1184 704 V734 H1154"/>
+    </g>
+    <g class="ui mono" style="--d:.4s" font-family="Share Tech Mono" font-size="11" fill="#2A8FA6" letter-spacing="1.5">
+      <text x="58" y="30">LAT 31.22 · LON 121.47</text>
+      <text x="1142" y="30" text-anchor="end">LINK 4/4 · 12.4 MS</text>
+      <text x="58" y="728">GS-07 · S-BAND 2.21 GHZ</text>
+    </g>
+
+    <g class="ui" style="--d:.35s" stroke="#5BE7FF" opacity=".35"><path d="M360 22 H840" /><path d="M360 22 v8"/><path d="M370 22 v4"/><path d="M380 22 v4"/><path d="M390 22 v4"/><path d="M400 22 v4"/><path d="M410 22 v4"/><path d="M420 22 v8"/><path d="M430 22 v4"/><path d="M440 22 v4"/><path d="M450 22 v4"/><path d="M460 22 v4"/><path d="M470 22 v4"/><path d="M480 22 v8"/><path d="M490 22 v4"/><path d="M500 22 v4"/><path d="M510 22 v4"/><path d="M520 22 v4"/><path d="M530 22 v4"/><path d="M540 22 v8"/><path d="M550 22 v4"/><path d="M560 22 v4"/><path d="M570 22 v4"/><path d="M580 22 v4"/><path d="M590 22 v4"/><path d="M600 22 v8"/><path d="M610 22 v4"/><path d="M620 22 v4"/><path d="M630 22 v4"/><path d="M640 22 v4"/><path d="M650 22 v4"/><path d="M660 22 v8"/><path d="M670 22 v4"/><path d="M680 22 v4"/><path d="M690 22 v4"/><path d="M700 22 v4"/><path d="M710 22 v4"/><path d="M720 22 v8"/><path d="M730 22 v4"/><path d="M740 22 v4"/><path d="M750 22 v4"/><path d="M760 22 v4"/><path d="M770 22 v4"/><path d="M780 22 v8"/><path d="M790 22 v4"/><path d="M800 22 v4"/><path d="M810 22 v4"/><path d="M820 22 v4"/><path d="M830 22 v4"/><path d="M840 22 v8"/></g>
+
+    <g fill="none" stroke="#5BE7FF" stroke-width="1" opacity=".55">
+      <path class="dr" pathLength="1" style="--d:1.3s" d="M281 380 H292 L298 372"/>
+      <path class="dr" pathLength="1" style="--d:1.35s" d="M901 300 H912 L928 290"/>
+      <path class="dr" pathLength="1" style="--d:1.5s" d="M1008 486 V500 L1020 512 V520"/>
+      <path class="dr" pathLength="1" style="--d:1.4s" d="M150 560 V600 H300 L320 620 H880 L900 600 H960"/>
+    </g>
+    <g fill="#5BE7FF" class="blip" style="--d:2s"><rect x="146" y="596" width="8" height="8"/><rect x="596" y="616" width="8" height="8" transform="rotate(45 600 620)"/><rect x="956" y="596" width="8" height="8"/></g>
+  </svg>
+  <div class="scan"></div>
+
+  <div class="dev tab"><div class="body frame">
+    <div class="scr">
+      <div class="t-top"><span class="zh">White heron-3 · System Overview</span><span class="mono" style="font-size:14px;color:var(--c2)">CRG-03 · Telemetry 1 HZ</span></div>
+      <div class="t-sch panel">
+        <svg viewBox="0 0 776 560" fill="none" stroke="#5BE7FF" stroke-width="1.5">
+          <g class="dr-g">
+            <path class="dr" pathLength="1" style="--d:1.3s" d="M210 230 H520 V330 H210Z"/>
+            <path class="dr" pathLength="1" style="--d:1.35s" d="M520 240 H600 L640 262 V298 L600 320 H520"/>
+            <path class="dr" pathLength="1" style="--d:1.4s" d="M640 266 H668 V294 H640"/>
+            <path class="dr" pathLength="1" style="--d:1.45s" d="M210 246 L160 256 V304 L210 314"/>
+            <path class="dr" pathLength="1" style="--d:1.45s" d="M160 262 L132 270 V290 L160 298"/>
+            <path class="dr" pathLength="1" style="--d:1.5s" d="M300 230 V120 M300 330 V440"/>
+            <path class="dr" pathLength="1" style="--d:1.55s" d="M250 40 H350 V120 H250Z M250 440 H350 V520 H250Z"/>
+            <path class="dr" pathLength="1" style="--d:1.6s" d="M420 230 V120 M420 330 V440 M370 40 H470 V120 H370Z M370 440 H470 V520 H370Z"/>
+          </g>
+          <g stroke-width=".7" opacity=".45" class="ui" style="--d:2s">
+            <path d="M275 40 V120 M300 40 V120 M325 40 V120 M250 66 H350 M250 93 H350 M395 40 V120 M420 40 V120 M445 40 V120 M370 66 H470 M370 93 H470"/>
+            <path d="M275 440 V520 M300 440 V520 M325 440 V520 M250 466 H350 M250 493 H350 M395 440 V520 M420 440 V520 M445 440 V520 M370 466 H470 M370 493 H470"/>
+            <path d="M260 230 V330 M310 230 V330 M360 230 V330 M410 230 V330 M460 230 V330 M210 280 H520"/>
+          </g>
+
+          <g stroke-width="1" class="ui" style="--d:2.2s">
+            <path d="M654 266 L700 200 H760"/><circle cx="654" cy="266" r="4" fill="#5BE7FF"/>
+            <path d="M470 80 L540 60 H600"/><circle cx="470" cy="80" r="4" fill="#5BE7FF"/>
+            <path d="M146 280 L90 200 H20"/><circle cx="146" cy="280" r="4" fill="#5BE7FF"/>
+            <path d="M360 300 L330 400 L180 470 H20"/><circle cx="360" cy="300" r="4" fill="#FFB547" stroke="#FFB547"/>
+          </g>
+        </svg>
+        <div class="ui" style="--d:2.3s;position:absolute;left:600px;top:150px;width:170px"><div class="zh" style="font-size:12px;color:var(--c2)">Reconciliator</div><div class="big" style="font-size:22px;color:var(--grn)">Prepare</div></div>
+        <div class="ui" style="--d:2.3s;position:absolute;left:544px;top:12px"><div class="zh" style="font-size:12px;color:var(--c2)">Solar panels · Output</div><div class="big" style="font-size:22px">4.82 <small style="font-size:14px;color:var(--c2)">kW</small></div></div>
+        <div class="ui" style="--d:2.3s;position:absolute;left:20px;top:150px"><div class="zh" style="font-size:12px;color:var(--c2)">Main engine</div><div class="big" style="font-size:22px;color:var(--amb)">Ready</div></div>
+        <div class="ui" style="--d:2.3s;position:absolute;left:20px;top:420px"><div class="zh" style="font-size:12px;color:var(--c2)">Cargo temperature</div><div class="big" style="font-size:22px">21.4 <small style="font-size:14px;color:var(--c2)">°C</small></div></div>
+      </div>
+      <div class="att">
+        <div class="panel"><svg viewBox="0 0 130 130" fill="none" stroke="#5BE7FF"><circle cx="65" cy="65" r="52" stroke="#103844" stroke-width="6"/><path class="dr" pathLength="1" style="--d:1.8s" d="M65 13 A52 52 0 0 1 82 16" stroke-width="6"/><g class="rot" style="--d:1.6s;transform-origin:65px 65px"><path d="M30 65 H100 M65 52 V78" stroke-width="1.5"/></g></svg><div class="v mono">+0.4°</div><div class="zh" style="font-size:13px;color:var(--c2)">Pitch</div></div>
+        <div class="panel"><svg viewBox="0 0 130 130" fill="none" stroke="#5BE7FF"><circle cx="65" cy="65" r="52" stroke="#103844" stroke-width="6"/><path class="dr" pathLength="1" style="--d:1.9s" d="M65 13 A52 52 0 0 0 60 13.2" stroke-width="6"/><g class="rot" style="--d:1.7s;transform-origin:65px 65px"><path d="M65 30 V100 M52 65 H78" stroke-width="1.5"/></g></svg><div class="v mono">−0.1°</div><div class="zh" style="font-size:13px;color:var(--c2)">Swing</div></div>
+        <div class="panel"><svg viewBox="0 0 130 130" fill="none" stroke="#5BE7FF"><circle cx="65" cy="65" r="52" stroke="#103844" stroke-width="6"/><circle cx="65" cy="13" r="4" fill="#5BE7FF"/><g class="rot" style="--d:1.8s;transform-origin:65px 65px"><path d="M25 65 H105 M65 65 m-14 0 a14 14 0 0 1 28 0" stroke-width="1.5"/></g></svg><div class="v mono">0.0°</div><div class="zh" style="font-size:13px;color:var(--c2)">Rotate</div></div>
+      </div>
+      <div class="chk panel">
+        <div class="ph"><span class="zh">Check before docking</span><span class="mono">7 / 9</span></div>
+        <div class="rw ui" style="--d:2.2s"><span class="zh">Relative navigation lock</span><span class="ok">✓ Done</span></div>
+        <div class="rw ui" style="--d:2.3s"><span class="zh">Interfaces B Enable</span><span class="ok">✓ Done</span></div>
+        <div class="rw ui" style="--d:2.4s"><span class="zh">Click to ignite 2 Upload parameters</span><span class="ok">✓ Done</span></div>
+        <div class="rw ui" style="--d:2.5s"><span class="zh">Final Authorization</span><span class="warn">… Please wait</span></div>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="dev desk"><div class="body frame">
+    <div class="scr">
+      <div class="d-top">
+        <div class="mk"><svg width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="#5BE7FF" stroke-width="1.6"><path d="M11 1 L21 6.5 V17.5 L11 23 L1 17.5 V6.5Z"/><path d="M11 7 V17 M6 12 H16"/></svg><span class="zh" style="letter-spacing:.14em">Lighthouse · Task Control</span></div>
+        <span class="sep"></span><span class="zh" style="font-size:13px;color:var(--c2)">M-27 Supply mission</span>
+        <div class="met"><span class="lab">Task Time</span><b class="mono dc">T+ 02:14:51:09</b></div>
+        <span class="chip ok"><i></i><span class="zh">Communication</span></span><span class="chip ok"><i></i><span class="zh">Posture</span></span><span class="chip warn"><i></i><span class="zh">Prepare for launch</span></span>
+        <span class="mono" style="font-size:13px;color:var(--c2)">UTC 14:32:07</span>
+      </div>
+      <div class="d-grid">
+        <div class="panel tele">
+          <div class="ph"><span class="zh">White heron-3 Telemetry</span><span class="mono">CRG-03</span></div>
+          <div class="tl"><div class="r"><span class="zh">altitude of orbit</span><span class="mono" style="font-size:11px;color:var(--c2)">ALT</span></div><span class="big dc">412.6</span><small>km</small><div class="bar"><i class="barg" style="width:62%"></i></div></div>
+          <div class="tl"><div class="r"><span class="zh">Speed on track</span><span class="mono" style="font-size:11px;color:var(--c2)">VEL</span></div><span class="big dc">7.662</span><small>km/s</small><div class="bar"><i class="barg" style="width:78%;--d:1.6s"></i></div></div>
+          <div class="tl"><div class="r"><span class="zh">Relative distance</span><span class="mono" style="font-size:11px;color:var(--c2)">RNG</span></div><span class="big dc">3.84</span><small>km</small><div class="bar"><i class="barg" style="width:24%;--d:1.7s"></i></div></div>
+          <div class="tl"><div class="r"><span class="zh">Speed adjustment</span><span class="mono" style="font-size:11px;color:var(--c2)">RR</span></div><span class="big dc">−0.62</span><small>m/s</small><div class="bar"><i class="barg" style="width:40%;--d:1.8s"></i></div></div>
+          <div class="tl" style="border:none"><div class="r"><span class="zh">Fuel</span><span class="mono" style="font-size:11px;color:var(--amb)">64%</span></div><div class="bar seg" style="height:10px;margin-top:10px"><i class="barg" style="width:64%;--d:1.9s"></i></div></div>
+        </div>
+        <div class="panel orb">
+          <svg viewBox="0 0 640 520" fill="none" stroke="#5BE7FF">
+            <g opacity=".2" stroke-width="1"><path d="M320 20 V500 M40 270 H600"/></g>
+            <g class="rot" style="--d:1.1s;transform-origin:320px 270px">
+              <circle cx="320" cy="270" r="250" stroke-dasharray="1 7" opacity=".5"/>
+              <path d="M320 14 V26 M320 514 V526 M64 270 H76 M564 270 H576" stroke-width="2"/>
+            </g>
+
+            <g stroke-width="1" opacity=".75">
+              <circle class="dr" pathLength="1" style="--d:1.2s" cx="320" cy="270" r="112"/>
+              <g opacity=".55">
+                <ellipse class="dr" pathLength="1" style="--d:1.35s" cx="320" cy="270" rx="80" ry="112"/>
+                <ellipse class="dr" pathLength="1" style="--d:1.45s" cx="320" cy="270" rx="38" ry="112"/>
+                <ellipse class="dr" pathLength="1" style="--d:1.4s" cx="320" cy="270" rx="112" ry="34"/>
+                <path class="dr" pathLength="1" style="--d:1.5s" d="M222 216 H418 M222 324 H418"/>
+              </g>
+            </g>
+
+            <g transform="rotate(-14 320 270)">
+              <ellipse class="dr" pathLength="1" style="--d:1.6s" cx="320" cy="270" rx="246" ry="96" stroke-width="1.6"/>
+              <ellipse class="ui" style="--d:1.9s" cx="320" cy="270" rx="214" ry="80" stroke-width="1" stroke-dasharray="6 5" opacity=".8"/>
+            </g>
+            <path class="wipe" style="--d:2.1s" d="M136 340 C160 380 260 400 340 382" stroke="#FFB547" stroke-width="2" stroke-dasharray="6 4"/>
+
+            <g class="blip" style="--d:2.2s">
+              <rect x="470" y="160" width="12" height="12" fill="#5BE7FF"/>
+              <path d="M462 152 h6 M462 152 v6 M490 152 h-6 M490 152 v6 M462 180 h6 M462 180 v-6 M490 180 h-6 M490 180 v-6" stroke-width="1.5"/>
+              <path d="M490 166 L520 136 H600" stroke-width="1"/>
+            </g>
+
+            <g class="blip" style="--d:2.4s">
+              <path d="M128 330 L142 336 L130 346Z" fill="#5BE7FF"/>
+              <path d="M126 342 L96 400 H20" stroke-width="1"/>
+            </g>
+
+            <g class="blip" style="--d:2.6s">
+              <rect x="334" y="376" width="12" height="12" transform="rotate(45 340 382)" fill="#FFB547" stroke="none"/>
+              <circle cx="340" cy="382" r="16" stroke="#FFB547" stroke-dasharray="3 3"/>
+              <path d="M352 392 L380 440 H470" stroke="#FFB547" stroke-width="1"/>
+            </g>
+            <g class="sweep" style="transform-origin:320px 270px"><path d="M320 270 L320 20 A250 250 0 0 1 440 50Z" fill="url(#sw)" stroke="none"/></g>
+            <defs><linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5BE7FF" stop-opacity=".35"/><stop offset="1" stop-color="#5BE7FF" stop-opacity="0"/></linearGradient></defs>
+          </svg>
+          <div class="ui" style="--d:2.3s;position:absolute;left:520px;top:116px;font-size:13px;color:var(--w)"><span class="zh">Lighthouse Station</span> <span class="mono" style="color:var(--c2);font-size:11px">418 KM</span></div>
+          <div class="ui" style="--d:2.5s;position:absolute;left:22px;top:380px;font-size:13px;color:var(--w)"><span class="zh">White heron-3</span> <span class="mono" style="color:var(--c2);font-size:11px">412 KM</span></div>
+          <div class="ui" style="--d:2.7s;position:absolute;left:386px;top:420px;font-size:13px;color:var(--amb)"><span class="zh">Click to ignite 2</span> <span class="mono dc">T−00:42</span></div>
+          <div class="ph" style="position:absolute;left:0;right:0;top:0;border:none;background:none"><span class="zh">Track view</span><span class="mono">LEO · Angle 41.5°</span></div>
+        </div>
+        <div class="panel">
+          <div class="ph"><span class="zh">System subsystem</span><span class="mono">6 / 6</span></div>
+          <div class="sub">
+            <div class="rw ui" style="--d:1.5s"><span class="zh">Power</span><span class="ok">OK <span class="mono">92%</span></span></div>
+            <div class="rw ui" style="--d:1.58s"><span class="zh">Temperature Control</span><span class="ok">OK</span></div>
+            <div class="rw ui" style="--d:1.66s"><span class="zh">Communication · S Frequency Band</span><span class="ok">OK</span></div>
+            <div class="rw ui" style="--d:1.74s"><span class="zh">Relative Navigation</span><span class="ok">Lock</span></div>
+            <div class="rw ui" style="--d:1.82s"><span class="zh">Progress</span><span class="warn">Ready</span></div>
+            <div class="rw ui" style="--d:1.9s"><span class="zh">Reconciliator</span><span class="ok">Prepare</span></div>
+          </div>
+          <div class="ph" style="border-top:1px solid var(--c3);margin-top:6px"><span class="zh">Communication Log</span><span class="mono">LIVE</span></div>
+          <div class="log zh">
+            <div class="ui" style="--d:2.0s"><b class="mono">14:31:52</b>Ground: Confirm ignition 2 Parameters</div>
+            <div class="ui" style="--d:2.1s"><b class="mono">14:31:40</b>White heron-3: Hold your pose ±0.1°</div>
+            <div class="ui" style="--d:2.2s"><b class="mono">14:31:12</b>Lighthouse Station: Interfaces B Enable</div>
+            <div class="ui" style="--d:2.3s"><b class="mono">14:30:58</b>Ground: Enter corridor</div>
+          </div>
+        </div>
+        <div class="panel chart" style="grid-column:1 / 3">
+          <div class="ph"><span class="zh">Relative distance · Recently 30 min</span><span class="mono">KM</span></div>
+          <svg viewBox="0 0 900 160" preserveAspectRatio="none" fill="none">
+            <g stroke="#103844" stroke-width="1"><path d="M0 40 H900 M0 80 H900 M0 120 H900"/><path d="M150 0 V160 M300 0 V160 M450 0 V160 M600 0 V160 M750 0 V160"/></g>
+            <path class="wipe" style="--d:1.6s" d="M0 14 C80 18 140 26 220 40 C300 54 360 60 440 76 C520 92 600 98 680 112 C740 122 800 128 860 134 L860 160 L0 160Z" fill="rgba(91,231,255,.08)"/>
+            <path class="dr" pathLength="1" style="--d:1.6s" d="M0 14 C80 18 140 26 220 40 C300 54 360 60 440 76 C520 92 600 98 680 112 C740 122 800 128 860 134" stroke="#5BE7FF" stroke-width="2"/>
+            <circle class="blip" style="--d:2.9s" cx="860" cy="134" r="5" fill="#5BE7FF"/>
+            <path d="M860 0 V160" stroke="#FFB547" stroke-dasharray="4 4" class="ui" style="--d:2.9s"/>
+          </svg>
+        </div>
+        <div class="panel tline">
+          <div class="ph"><span class="zh">Task Node</span><span class="mono">5 / 7</span></div>
+          <svg viewBox="0 0 296 160" fill="none" class="ui" style="--d:2s">
+            <path d="M20 80 H276" stroke="#103844" stroke-width="2"/>
+            <path d="M20 80 H190" stroke="#5BE7FF" stroke-width="2"/>
+            <g fill="#5BE7FF"><circle cx="20" cy="80" r="5"/><circle cx="70" cy="80" r="5"/><circle cx="120" cy="80" r="5"/><circle cx="160" cy="80" r="5"/></g>
+            <circle cx="190" cy="80" r="7" fill="#FFB547"/><circle cx="190" cy="80" r="13" stroke="#FFB547"/>
+            <circle cx="276" cy="80" r="5" stroke="#5BE7FF"/>
+          </svg>
+          <div class="zh ui" style="--d:2.2s;position:absolute;left:0;right:0;top:128px;display:flex;justify-content:space-between;padding:0 6px;font-size:12px;color:var(--c2)"><span>orbit</span><span>intersection</span><span style="color:var(--amb);margin-left:30px">Click to ignite 2</span><span>Connect</span></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="dev pho"><div class="body frame">
+    <div class="scr">
+      <div class="p-top"><span class="zh">Connect · Mouth B</span><div class="seg2 zh"><span>manual</span><span class="on">Auto</span></div></div>
+      <div class="cam">
+        <svg viewBox="0 0 340 410" fill="none" stroke="#5BE7FF">
+
+          <g class="lock" style="transform-origin:180px 196px">
+            <circle cx="180" cy="196" r="74" stroke="#2A8FA6" stroke-width="10" opacity=".55"/>
+            <circle cx="180" cy="196" r="52" stroke-width="1.5"/>
+            <circle cx="180" cy="196" r="26" stroke-width="1"/>
+            <path d="M180 110 V130 M180 262 V282 M94 196 H114 M246 196 H266" stroke-width="3"/>
+            <path d="M154 196 H206 M180 170 V222" stroke="#6DFFB0" stroke-width="1.2"/>
+          </g>
+
+          <g stroke-width="1.6">
+            <path d="M170 205 H150 M190 205 H210 M180 195 V175 M180 215 V235"/>
+            <path d="M120 145 h-12 v12 M240 145 h12 v12 M120 265 h-12 v-12 M240 265 h12 v-12"/>
+          </g>
+
+          <g font-family="Share Tech Mono" font-size="11" fill="#2A8FA6" stroke="none" class="ui" style="--d:1.6s">
+            <text x="10" y="94">50</text><text x="10" y="154">45</text><text x="10" y="214">40</text><text x="10" y="274">35</text><text x="10" y="334">30</text>
+          </g>
+          <g stroke="#2A8FA6" class="ui" style="--d:1.6s"><path d="M30 60 V360 M30 90 h8 M30 120 h4 M30 150 h8 M30 180 h4 M30 210 h8 M30 240 h4 M30 270 h8 M30 300 h4 M30 330 h8"/></g>
+          <path d="M34 229 L46 222 V236Z" fill="#5BE7FF" stroke="none"/>
+          <g stroke="#2A8FA6" class="ui" style="--d:1.6s"><path d="M318 60 V360 M318 90 h-8 M318 150 h-8 M318 210 h-8 M318 270 h-8 M318 330 h-8"/></g>
+          <path d="M314 214 L302 207 V221Z" fill="#FFB547" stroke="none"/>
+          <g class="sweep" style="transform-origin:180px 205px"><path d="M180 205 L180 40 A165 165 0 0 1 262 62Z" fill="url(#sw2)" stroke="none"/></g>
+          <defs><linearGradient id="sw2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5BE7FF" stop-opacity=".3"/><stop offset="1" stop-color="#5BE7FF" stop-opacity="0"/></linearGradient></defs>
+          <text x="54" y="392" font-family="Share Tech Mono" font-size="11" fill="#2A8FA6" stroke="none">CAM-F1 · 30 FPS · IR</text>
+        </svg>
+      </div>
+      <div class="rd">
+        <div class="panel"><div class="zh">Distance</div><span class="big dc">38.4</span><small>m</small></div>
+        <div class="panel"><div class="zh">Speed adjustment</div><span class="big dc">−0.12</span><small>m/s</small></div>
+        <div class="panel"><div class="zh">Horizontal deviation</div><span class="big dc">+0.08</span><small>m</small></div>
+        <div class="panel"><div class="zh">Pitch</div><span class="big dc">+0.4</span><small>°</small></div>
+      </div>
+      <div class="corr zh"><span class="mono">&gt;&gt;</span>In the hallway<span class="mono">&lt;&lt;</span></div>
+      <div class="p-btns zh"><span>Pause proximity</span><span>Cancel</span></div>
+    </div>
+  </div></div>
+
+  <div class="dev wat">
+    <i class="lug t"></i>
+    <div class="body frame"><div class="scr"><div class="w-in">
+      <svg viewBox="0 0 198 242" fill="none">
+        <g transform="translate(99 121)">
+          <circle r="84" stroke="#103844" stroke-width="10" stroke-dasharray="4 2.6"/>
+          <circle class="arcw" pathLength="1" r="84" stroke="#FFB547" stroke-width="10" transform="rotate(-90) scale(1 -1)" opacity=".95"/>
+          <circle r="70" stroke="#5BE7FF" stroke-width="1" opacity=".4"/>
+          <path d="M0 -98 V-90" stroke="#FFB547" stroke-width="3"/>
+        </g>
+      </svg>
+      <div class="t zh">Click to ignite 2</div>
+      <div class="n mono dc">−00:42</div>
+      <div class="s mono">Δv 1.8 m/s</div>
+    </div></div></div>
+    <i class="lug b"></i>
+  </div>
+
+  <button id="replay" aria-label="Replay"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button>
+</div>
+
+<script>
+const st=document.getElementById('stage'),root=document.documentElement;
+function fit(){const s=Math.min(innerWidth/1200,innerHeight/750);st.style.transform='translate(-50%,-50%) scale('+s+')'}
+fit();addEventListener('resize',fit);
+
+const dcs=[...document.querySelectorAll('.dc')].map(el=>({el,txt:el.textContent}));
+let timers=[];
+function decode(){
+  timers.forEach(clearTimeout);timers=[];
+  dcs.forEach((o,i)=>{
+    const start=1400+i*90,frames=14;
+    for(let f=0;f<=frames;f++){
+      timers.push(setTimeout(()=>{
+        if(f===frames){o.el.textContent=o.txt;return}
+        const keep=Math.floor(o.txt.length*f/frames);
+        o.el.textContent=o.txt.split('').map((c,j)=>j<keep||!/[0-9]/.test(c)?c:String(Math.floor(Math.random()*10))).join('');
+      },start+f*45));
+    }
+  });
+}
+let tm;
+function done(){tm=setTimeout(()=>{root.classList.remove('play');dcs.forEach(o=>o.el.textContent=o.txt)},4500)}
+if(root.classList.contains('play')){decode();done()}
+document.getElementById('replay').onclick=()=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  clearTimeout(tm);root.classList.remove('play');void st.offsetWidth;root.classList.add('play');decode();done();
+};
+</script>
+</body>
+</html>

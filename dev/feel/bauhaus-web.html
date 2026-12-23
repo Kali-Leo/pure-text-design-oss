@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Circle Corner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link id="zhfont" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900" rel="stylesheet">
+<style>
+:root{
+  --paper:#f1eadc;--paper2:#e6dcc8;--ink:#161514;--red:#d6311e;--blue:#1d4ea2;--yellow:#f2b50a;--mute:#8d8576;
+  --beat:.25s;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--paper);overflow:hidden;font-family:"Jost","Noto Sans SC",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#scene.wait{visibility:hidden}
+#scene{position:absolute;left:50%;top:50%;width:1200px;height:750px;transform:translate(-50%,-50%) scale(var(--k,1));overflow:hidden;background:var(--paper)}
+
+.bg{position:absolute;pointer-events:none}
+.band{left:0;top:0;width:178px;height:750px;background:var(--blue)}
+.band-dots{left:30px;top:668px;width:118px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.band-dots i{display:block;aspect-ratio:1;border-radius:50%;background:var(--paper);opacity:.9}
+.sun{left:842px;top:-178px;width:470px;height:470px;border-radius:50%;background:var(--yellow)}
+.ring{left:1012px;top:-12px;width:150px;height:150px;border-radius:50%;border:14px solid var(--ink)}
+.ground{left:178px;top:566px;width:1022px;height:12px;background:var(--ink)}
+.quarter{left:960px;top:578px;width:240px;height:240px;border-radius:240px 0 0 0;background:var(--red)}
+.tri{left:200px;top:28px;width:74px;height:64px;background:var(--red);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.half{left:178px;top:578px;width:150px;height:75px;border-radius:0 0 150px 150px;background:var(--yellow)}
+.wave{left:356px;top:578px;width:560px;height:150px;display:flex;gap:16px;align-items:flex-start}
+.wave i{flex:1;background:var(--ink);transform-origin:top}
+.wave i.r{background:var(--red)}.wave i.b{background:var(--blue)}
+.hair{left:178px;top:96px;width:1022px;height:2px;background:var(--ink);opacity:.14}
+.hair2{left:930px;top:0;width:2px;height:566px;background:var(--ink);opacity:.14}
+
+.dev{position:absolute}
+.dev .body{position:absolute;left:0;top:0;transform-origin:0 0}
+.screen{position:relative;overflow:hidden;background:var(--paper)}
+
+.laptop{left:262px;top:118px;width:664px;height:424px}
+.laptop .body{width:1328px;height:848px;padding:24px;background:var(--ink);border-radius:30px;transform:scale(.5)}
+.laptop .screen{width:1280px;height:800px;border-radius:6px}
+.laptop-base{position:absolute;left:214px;top:542px;width:760px;height:24px;background:var(--ink);border-radius:0 0 14px 14px}
+.laptop-base::before{content:"";position:absolute;left:330px;top:0;width:100px;height:7px;background:#3a3836;border-radius:0 0 8px 8px}
+
+.tablet{left:888px;top:188px;width:290px;height:417px}
+.tablet .body{width:868px;height:1228px;padding:24px;background:var(--ink);border-radius:56px;transform:scale(.334)}
+.tablet .screen{width:820px;height:1180px;border-radius:34px}
+
+.phone{left:70px;top:266px;width:186px;height:378px}
+.phone .body{width:384px;height:780px;padding:20px 12px;background:var(--ink);border-radius:60px;transform:scale(.484)}
+.phone .screen{width:360px;height:740px;border-radius:46px}
+
+.watch{left:21px;top:42px;width:136px;height:166px}
+.watch .strap{position:absolute;left:30px;width:76px;height:60px;background:var(--ink)}
+.watch .strap.top{top:-70px;height:80px}
+.watch .strap.bot{top:150px;height:44px;border-radius:0 0 10px 10px}
+.watch .body{width:226px;height:274px;padding:16px 14px;background:#2a2826;border-radius:56px;transform:scale(.6)}
+.watch .screen{width:198px;height:242px;border-radius:44px;background:var(--ink);color:var(--paper)}
+.watch .crown{position:absolute;left:134px;top:40px;width:9px;height:26px;background:#2a2826;border-radius:3px}
+
+.sh{display:block;flex:none}
+.sh.c{border-radius:50%}
+.sh.t{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.sh.h{border-radius:999px 999px 0 0}
+.b{background:var(--blue)}.r{background:var(--red)}.y{background:var(--yellow)}.k{background:var(--ink)}.p{background:var(--paper)}
+
+.d{display:grid;grid-template-columns:220px 1fr 236px;grid-template-rows:80px 1fr 122px;height:100%;font-size:15px}
+.d-top{grid-column:1/-1;display:flex;align-items:stretch;border-bottom:4px solid var(--ink)}
+.d-logo{width:220px;display:flex;align-items:center;gap:12px;padding:0 20px;white-space:nowrap;border-right:4px solid var(--ink)}
+.logo{display:flex;align-items:flex-end;gap:3px}
+.d-logo b{font:900 24px "Noto Sans SC";letter-spacing:.02em}
+.d-trans{display:flex;align-items:center;gap:16px;padding:0 26px;border-right:4px solid var(--ink)}
+.btn-play{width:52px;height:52px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.btn-play::after{content:"";width:18px;height:20px;margin-left:5px;background:var(--paper);clip-path:polygon(0 0,100% 50%,0 100%)}
+.btn-stop{width:40px;height:40px;border:4px solid var(--ink)}
+.btn-rec{width:40px;height:40px;border-radius:50%;background:var(--red)}
+.d-tempo{display:flex;align-items:baseline;gap:8px;padding:0 26px;border-right:4px solid var(--ink);align-self:stretch;align-items:center}
+.d-tempo strong{font:700 46px/1 Jost;letter-spacing:-.02em}
+.d-tempo span{font:600 14px Jost;letter-spacing:.14em}
+.d-meta{display:flex;align-items:center;gap:26px;padding:0 26px;font-size:15px;color:#4a4640}
+.d-meta em{font-style:normal;font:600 20px Jost;color:var(--ink);margin-left:6px}
+.d-right{margin-left:auto;display:flex;align-items:center;gap:14px;padding:0 22px}
+.btn-k{background:var(--ink);color:var(--paper);font:700 15px "Noto Sans SC";padding:11px 22px;letter-spacing:.1em}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--yellow);position:relative;overflow:hidden}
+.avatar::after{content:"";position:absolute;left:0;bottom:0;width:40px;height:20px;background:var(--red)}
+
+.d-side{border-right:4px solid var(--ink);padding:22px 0;display:flex;flex-direction:column}
+.cap{font:700 13px "Noto Sans SC";letter-spacing:.3em;color:var(--mute);padding:0 22px 12px}
+.pat{display:flex;align-items:center;gap:14px;height:46px;padding:0 22px;font:500 16px "Noto Sans SC"}
+.pat i{font:600 15px Jost;margin-left:auto;color:var(--mute);font-style:normal}
+.pat.on{background:var(--yellow);font-weight:900}
+.pat.on i{color:var(--ink)}
+.kit{margin:22px 22px 0;border:4px solid var(--ink);height:150px;position:relative;overflow:hidden;background:var(--paper)}
+.kit .k1{position:absolute;left:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:var(--blue)}
+.kit .k2{position:absolute;left:62px;top:40px;width:66px;height:66px;background:var(--red)}
+.kit .k3{position:absolute;right:16px;top:16px;width:34px;height:30px;background:var(--ink);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.kit b{position:absolute;left:12px;bottom:10px;font:900 18px "Noto Sans SC";background:var(--paper);padding:2px 6px}
+.kit span{position:absolute;right:12px;bottom:14px;font:600 13px Jost}
+
+.d-main{padding:22px 30px 0;position:relative}
+.d-head{display:flex;align-items:flex-end;gap:20px;margin-bottom:22px}
+.d-head .num{font:800 112px/.78 Jost;letter-spacing:-.04em}
+.d-head .ttl{font:900 34px/1 "Noto Sans SC";margin-bottom:2px}
+.d-head .sub{font:500 14px "Noto Sans SC";color:#4a4640;margin-top:8px;letter-spacing:.06em}
+.d-head .chips{margin-left:auto;display:flex;gap:8px;margin-bottom:4px}
+.chip{border:3px solid var(--ink);font:700 13px "Noto Sans SC";padding:6px 12px}
+.chip.on{background:var(--ink);color:var(--paper)}
+
+.seq{position:relative;border-top:4px solid var(--ink)}
+.row{display:grid;grid-template-columns:118px repeat(16,1fr);height:68px;border-bottom:2px solid var(--ink);position:relative;z-index:1}
+.row .lab{display:flex;align-items:center;gap:10px;font:700 16px "Noto Sans SC";border-right:4px solid var(--ink)}
+.step{display:grid;place-items:center;border-right:1px solid rgba(22,21,20,.18)}
+.step:nth-child(4n+1){border-right:3px solid var(--ink)}
+.step:last-child{border-right:0}
+.step .dot{width:6px;height:6px;border-radius:50%;background:rgba(22,21,20,.28)}
+.step .sh{width:26px;height:26px}
+.step .sh.h{height:13px}
+.playhead{position:absolute;top:0;left:118px;width:calc((100% - 118px)/16);height:calc(100% - 2px);background:var(--yellow);z-index:0}
+.vel{display:grid;grid-template-columns:118px repeat(16,1fr);height:92px;align-items:end;margin-top:14px}
+.vel .lab{font:700 13px "Noto Sans SC";color:var(--mute);align-self:start;letter-spacing:.2em}
+.vel i{display:block;margin:0 7px;background:var(--ink);transform-origin:bottom}
+.vel i.off{background:transparent;border-top:3px solid rgba(22,21,20,.25)}
+
+.d-mix{border-left:4px solid var(--ink);padding:22px 22px 0}
+.knobs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:22px}
+.knob{width:38px;height:38px;border-radius:50%;border:3px solid var(--ink);position:relative;margin:auto}
+.knob::after{content:"";position:absolute;left:50%;top:3px;width:3px;height:13px;margin-left:-1.5px;background:var(--ink);transform-origin:50% 13px;transform:rotate(var(--a))}
+.faders{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;height:250px}
+.fader{position:relative;border:3px solid var(--ink);width:30px;margin:auto;height:100%}
+.fader i{position:absolute;left:0;right:0;bottom:0;transform-origin:bottom}
+.fader b{position:absolute;left:-8px;width:40px;height:12px;background:var(--ink)}
+.flab{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;justify-items:center}
+.flab .sh{width:16px;height:16px}
+.flab .sh.h{height:8px}
+.master{margin-top:24px;border-top:4px solid var(--ink);padding-top:16px}
+.master .cap{padding:0 0 10px}
+.meter{height:16px;display:flex;gap:3px}
+.meter i{flex:1;background:var(--ink)}
+.meter i.y{background:var(--yellow)}.meter i.r{background:var(--red)}.meter i.o{background:rgba(22,21,20,.15)}
+
+.d-arr{grid-column:1/-1;border-top:4px solid var(--ink);display:grid;grid-template-columns:220px 1fr}
+.d-arr .lab{border-right:4px solid var(--ink);padding:20px 22px;font:900 22px "Noto Sans SC";display:flex;flex-direction:column;justify-content:space-between}
+.d-arr .lab span{font:600 14px Jost;color:var(--mute);letter-spacing:.1em}
+.arr{position:relative;padding:14px 26px 0}
+.bars{display:flex;font:600 12px Jost;color:var(--mute);margin-bottom:8px}
+.bars span{flex:1}
+.lane{display:flex;gap:6px;height:62px}
+.blk{display:flex;align-items:flex-end;padding:8px 10px;font:800 22px/1 Jost;color:var(--paper)}
+.blk.y,.blk.p{color:var(--ink)}
+.blk.p{border:3px solid var(--ink)}
+.pos{position:absolute;top:8px;bottom:0;left:calc(26px + 0%);width:4px;background:var(--red)}
+
+.tb{height:100%;padding:0 30px;display:flex;flex-direction:column}
+.sbar{display:flex;justify-content:space-between;align-items:center;height:44px;font:600 16px Jost;padding:0 6px}
+.sbar .ic{display:flex;gap:6px;align-items:center}
+.sbar .ic i{display:block;background:var(--ink)}
+.t-head{display:flex;align-items:center;gap:20px;height:100px;border-bottom:5px solid var(--ink)}
+.t-head h1{font:900 52px/1 "Noto Sans SC";letter-spacing:.02em}
+.t-head .tempo{margin-left:auto;text-align:right}
+.t-head .tempo b{font:700 54px/.9 Jost;display:block}
+.t-head .tempo span{font:600 14px Jost;letter-spacing:.2em}
+.t-head .btn-play{width:76px;height:76px}
+.t-head .btn-play::after{width:26px;height:30px;margin-left:7px}
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:20px 0;border:4px solid var(--ink)}
+.chain div{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font:800 26px Jost;border-right:4px solid var(--ink)}
+.chain div:last-child{border-right:0}
+.chain div span{font:500 14px "Noto Sans SC"}
+.chain .on{background:var(--yellow)}
+.xy{position:relative;height:236px;border:4px solid var(--ink);background:
+  linear-gradient(var(--ink),var(--ink)) 0 0/100% 0,
+  repeating-linear-gradient(90deg,rgba(22,21,20,.12) 0 1px,transparent 1px 47.5px),
+  repeating-linear-gradient(0deg,rgba(22,21,20,.12) 0 1px,transparent 1px 47px);}
+.xy .vx{position:absolute;top:0;bottom:0;left:61%;width:3px;background:var(--ink)}
+.xy .hz{position:absolute;left:0;right:0;top:38%;height:3px;background:var(--ink)}
+.xy .puck{position:absolute;left:61%;top:38%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--red)}
+.xy .ax{position:absolute;font:700 15px "Noto Sans SC";background:var(--paper);padding:2px 8px}
+.pads{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px;flex:1;margin-bottom:30px}
+.pad{position:relative;overflow:hidden;border:4px solid var(--ink)}
+.pad .n{position:absolute;right:10px;top:8px;font:700 15px Jost;z-index:2}
+.pad .l{position:absolute;left:10px;bottom:8px;font:700 15px "Noto Sans SC";z-index:2}
+.pad .g{position:absolute}
+.pad .flash{position:absolute;inset:0;background:var(--paper);opacity:0;z-index:3}
+
+.m{height:100%;display:flex;flex-direction:column;padding:0 22px}
+.m .sbar{height:46px;font-size:15px;padding:0 10px}
+.m-head{display:flex;align-items:flex-end;justify-content:space-between;padding-top:10px}
+.m-head h1{font:900 30px/1 "Noto Sans SC"}
+.m-head p{font:500 13px "Noto Sans SC";color:#4a4640;margin-top:8px;letter-spacing:.06em}
+.menu{width:40px;height:40px;border:3px solid var(--ink);display:grid;align-content:center;gap:5px;padding:0 8px}
+.menu i{display:block;height:3px;background:var(--ink)}
+.dial{position:relative;width:316px;height:316px;margin:18px auto 6px}
+.dial svg{position:absolute;inset:0;overflow:visible}
+.hand{position:absolute;left:157px;top:0;width:3px;height:158px;background:var(--ink);transform-origin:50% 158px}
+.core{position:absolute;left:108px;top:108px;width:100px;height:100px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;text-align:center}
+.core b{font:700 38px/1 Jost;display:block}
+.core span{font:600 11px Jost;letter-spacing:.24em}
+.tracks{display:grid;grid-template-columns:repeat(3,1fr);border:3px solid var(--ink);margin-top:14px}
+.tracks div{height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:700 13px "Noto Sans SC";border-right:3px solid var(--ink)}
+.tracks div:last-child{border-right:0}
+.tracks .sh{width:18px;height:18px}
+.tracks .on{background:var(--ink);color:var(--paper)}
+.slider{margin-top:20px;display:flex;align-items:center;gap:12px;font:700 13px "Noto Sans SC"}
+.slider .tr{flex:1;height:3px;background:var(--ink);position:relative}
+.slider .tr b{position:absolute;top:-9px;width:20px;height:20px;border-radius:50%;background:var(--red)}
+.slider em{font:600 14px Jost;font-style:normal;width:36px;text-align:right}
+.tabbar{margin-top:auto;margin-left:-22px;margin-right:-22px;display:grid;grid-template-columns:repeat(4,1fr);height:82px;border-top:4px solid var(--ink)}
+.tabbar div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:700 12px "Noto Sans SC";padding-bottom:12px}
+.tabbar .sh{width:20px;height:20px}
+.tabbar .on{background:var(--yellow)}
+
+.w{height:100%;padding:14px 18px;display:flex;flex-direction:column}
+.w-top{display:flex;justify-content:space-between;font:600 13px "Noto Sans SC"}
+.w-top span{font:600 13px Jost;color:var(--yellow)}
+.w-num{font:700 76px/.9 Jost;letter-spacing:-.03em;margin-top:10px}
+.w-num small{font:600 13px Jost;letter-spacing:.2em;margin-left:4px}
+.beats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.beats i{height:22px;border:2px solid var(--paper)}
+.beats i.on{background:var(--red);border-color:var(--red)}
+.w-bot{margin-top:auto;display:flex;align-items:center;justify-content:space-between}
+.w-play{width:52px;height:52px;border-radius:50%;background:var(--yellow);display:grid;place-items:center}
+.w-play::after{content:"";width:18px;height:20px;margin-left:4px;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
+.w-bot .mini{display:flex;gap:5px;align-items:flex-end}
+
+#replay{position:absolute;right:14px;bottom:12px;z-index:50;width:30px;height:30px;border-radius:50%;border:2px solid rgba(241,234,220,.55);background:transparent;cursor:pointer;display:grid;place-items:center;opacity:.55;transition:opacity .2s}
+#replay:hover{opacity:1}
+#replay svg{width:14px;height:14px}
+
+.run .bg,.run .anim{animation-fill-mode:both;animation-timing-function:cubic-bezier(.2,.9,.25,1.15)}
+.run .band{animation:dropY .45s 0s both cubic-bezier(.7,0,.3,1);transform-origin:top}
+.run .band-dots i{animation:pop .25s calc(.25s + var(--i)*.0625s) both cubic-bezier(.3,1.6,.5,1)}
+.run .sun{animation:pop .5s .25s both cubic-bezier(.25,1.5,.45,1)}
+.run .ring{animation:spinIn .5s .5s both cubic-bezier(.25,1.4,.45,1)}
+.run .ground{animation:growX .5s .25s both cubic-bezier(.7,0,.3,1);transform-origin:left}
+.run .quarter{animation:swing .5s .5s both cubic-bezier(.25,1.3,.45,1);transform-origin:100% 100%}
+.run .tri{animation:spinIn .5s .75s both cubic-bezier(.25,1.4,.45,1)}
+.run .half{animation:dropY .25s .75s both cubic-bezier(.7,0,.3,1);transform-origin:top}
+.run .wave i{animation:growY .25s calc(.75s + var(--i)*.03125s) both cubic-bezier(.7,0,.3,1),thump .25s calc(2.5s + var(--i)*.125s) none ease-out}
+.run .hair,.run .hair2{animation:fade .25s 1s both}
+
+.run .laptop,.run .laptop-base{animation:fromTop .5s .5s both cubic-bezier(.2,1,.3,1)}
+.run .tablet{animation:fromRight .5s .75s both cubic-bezier(.2,1,.3,1)}
+.run .phone{animation:fromBottom .5s 1s both cubic-bezier(.2,1,.3,1)}
+.run .watch{animation:pop .4s 1.25s both cubic-bezier(.3,1.5,.5,1)}
+
+.run .step .sh{animation:pop .22s calc(1s + var(--c)*.0625s) both cubic-bezier(.3,1.7,.5,1),hit .3s calc(2.5s + var(--c)*.125s) none ease-out}
+.run .vel i{animation:growY .25s calc(1.25s + var(--c)*.0625s) both cubic-bezier(.3,1.4,.5,1)}
+.run .playhead{animation:sweep 2s 2.5s backwards steps(16,jump-none)}
+.run .playhead{animation-timing-function:steps(16,end)}
+.run .blk{animation:growX .25s calc(1.5s + var(--i)*.125s) both cubic-bezier(.7,0,.3,1);transform-origin:left}
+.run .pos{animation:slide 2s 2.5s backwards linear}
+.run .fader i{animation:growY .5s calc(1.5s + var(--i)*.125s) both cubic-bezier(.3,1.3,.5,1)}
+.run .knob::after{animation:turn .5s calc(1.5s + var(--i)*.125s) both cubic-bezier(.3,1.3,.5,1)}
+.run .meter i{animation:fade .05s calc(2.5s + var(--i)*.03s) both}
+
+.run .pad .g{animation:pop .3s calc(1.25s + var(--i)*.0625s) both cubic-bezier(.3,1.6,.5,1)}
+.run .pad .flash{animation:flash .3s calc(2.5s + var(--i)*.125s) none ease-out}
+.run .xy .puck{animation:puck 2s 2.5s both cubic-bezier(.45,0,.55,1)}
+.run .xy .vx{animation:puckx 2s 2.5s both cubic-bezier(.45,0,.55,1)}
+.run .xy .hz{animation:pucky 2s 2.5s both cubic-bezier(.45,0,.55,1)}
+.run .chain div{animation:fade .05s calc(1.25s + var(--i)*.125s) both}
+
+.run .dial .ds{animation:pop .22s calc(1.25s + var(--s)*.0625s) both cubic-bezier(.3,1.7,.5,1),hit .3s calc(2.5s + var(--s)*.125s) none ease-out}
+.run .hand{animation:rot 2s 2.5s backwards steps(16,end)}
+.run .core{animation:pop .4s 1.25s both cubic-bezier(.3,1.5,.5,1)}
+
+.run .beats i{animation:beat .5s calc(2.5s + var(--i)*.5s) none steps(1,end)}
+.run .w-num{animation:pop .3s 1.5s both cubic-bezier(.3,1.5,.5,1)}
+
+@keyframes pop{from{transform:scale(0)}}
+@keyframes thump{0%{transform:scaleY(1.25)}100%{transform:scaleY(1)}}
+@keyframes hit{0%{transform:scale(1.45)}100%{transform:scale(1)}}
+@keyframes dropY{from{transform:scaleY(0)}}
+@keyframes growY{from{transform:scaleY(0)}}
+@keyframes growX{from{transform:scaleX(0)}}
+@keyframes spinIn{from{transform:rotate(-180deg) scale(0)}}
+@keyframes swing{from{transform:rotate(-90deg)}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes fade{from{opacity:0}}
+@keyframes fromTop{from{transform:translateY(-60px);opacity:0}40%{opacity:1}}
+@keyframes fromRight{from{transform:translateX(120px);opacity:0}40%{opacity:1}}
+@keyframes fromBottom{from{transform:translateY(120px);opacity:0}40%{opacity:1}}
+@keyframes sweep{from{transform:translateX(0)}to{transform:translateX(1600%)}}
+@keyframes slide{from{left:26px}to{left:calc(26px + 25%)}}
+@keyframes rot{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes turn{from{transform:rotate(-140deg)}}
+@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+@keyframes beat{0%,100%{background:var(--yellow);border-color:var(--yellow)}}
+@keyframes puck{0%{left:20%;top:78%}50%{left:82%;top:22%}100%{left:61%;top:38%}}
+@keyframes puckx{0%{left:20%}50%{left:82%}100%{left:61%}}
+@keyframes pucky{0%{top:78%}50%{top:22%}100%{top:38%}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  #replay{display:none}
+}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<div id="scene" class="wait">
+
+  <div class="bg band"></div>
+  <div class="bg band-dots" id="bandDots"></div>
+  <div class="bg sun"></div>
+  <div class="bg ring"></div>
+  <div class="bg hair"></div>
+  <div class="bg hair2"></div>
+  <div class="bg tri"></div>
+  <div class="bg ground"></div>
+  <div class="bg half"></div>
+  <div class="bg wave" id="wave"></div>
+  <div class="bg quarter"></div>
+
+  <div class="laptop-base anim"></div>
+  <div class="dev laptop anim">
+    <div class="body"><div class="screen">
+      <div class="d">
+        <div class="d-top">
+          <div class="d-logo">
+            <div class="logo"><i class="sh c b" style="width:20px;height:20px"></i><i class="sh r" style="width:18px;height:18px"></i><i class="sh t y" style="width:20px;height:18px"></i></div>
+            <b>Circle Corner</b>
+          </div>
+          <div class="d-trans"><div class="btn-play"></div><div class="btn-stop"></div><div class="btn-rec"></div></div>
+          <div class="d-tempo"><strong>120</strong><span>BPM</span></div>
+          <div class="d-meta"><div>Beat notation<em>4/4</em></div><div>Swing<em>12%</em></div><div>Summary<em>01.1</em></div></div>
+          <div class="d-right"><div class="btn-k">Export</div><div class="avatar"></div></div>
+        </div>
+
+        <div class="d-side">
+          <div class="cap">Style</div>
+          <div class="pat"><i class="sh c b" style="width:22px;height:22px"></i>Dance to the rhythm<i>01</i></div>
+          <div class="pat"><i class="sh r" style="width:20px;height:20px"></i>Snap Auction<i>02</i></div>
+          <div class="pat on"><i class="sh t k" style="width:22px;height:20px"></i>Dance to the rhythm<i>03</i></div>
+          <div class="pat"><i class="sh h y" style="width:24px;height:12px"></i>Slow dance<i>04</i></div>
+          <div class="pat"><i class="sh c k" style="width:22px;height:22px"></i>Pass the door<i>05</i></div>
+          <div class="pat"><i class="sh r" style="width:20px;height:20px;border-radius:20px 0 0 0"></i>End of story<i>06</i></div>
+          <div class="cap" style="margin-top:22px">Sound</div>
+          <div class="kit"><div class="k1"></div><div class="k2"></div><div class="k3"></div><b>Wooden Drum Kit</b><span>12</span></div>
+        </div>
+
+        <div class="d-main">
+          <div class="d-head">
+            <div class="num">03</div>
+            <div><div class="ttl">Dance to the rhythm</div><div class="sub">16 Step · Wooden Drum Kit</div></div>
+            <div class="chips"><div class="chip on">Step by step</div><div class="chip">Piano Sliding Blind</div></div>
+          </div>
+          <div class="seq" id="seq"><div class="playhead anim"></div></div>
+          <div class="vel" id="vel"><div class="lab">Strength</div></div>
+        </div>
+
+        <div class="d-mix">
+          <div class="cap" style="padding:0 0 14px">Mixing</div>
+          <div class="knobs">
+            <div class="knob" style="--a:-40deg;--i:0"></div><div class="knob" style="--a:30deg;--i:1"></div><div class="knob" style="--a:80deg;--i:2"></div><div class="knob" style="--a:-10deg;--i:3"></div>
+          </div>
+          <div class="faders">
+            <div class="fader"><i class="b" style="height:78%;--i:0"></i><b style="bottom:calc(78% - 6px)"></b></div>
+            <div class="fader"><i class="r" style="height:62%;--i:1"></i><b style="bottom:calc(62% - 6px)"></b></div>
+            <div class="fader"><i class="y" style="height:48%;--i:2"></i><b style="bottom:calc(48% - 6px)"></b></div>
+            <div class="fader"><i class="k" style="height:55%;--i:3"></i><b style="bottom:calc(55% - 6px)"></b></div>
+          </div>
+          <div class="flab"><i class="sh c b"></i><i class="sh r"></i><i class="sh t y"></i><i class="sh h k"></i></div>
+          <div class="master">
+            <div class="cap">Main output</div>
+            <div class="meter" id="meter"></div>
+          </div>
+        </div>
+
+        <div class="d-arr">
+          <div class="lab">Arrange<span>8 Summary</span></div>
+          <div class="arr">
+            <div class="bars"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+            <div class="lane">
+              <div class="blk b" style="flex:2;--i:0">01</div>
+              <div class="blk y" style="flex:1;--i:1">03</div>
+              <div class="blk b" style="flex:1;--i:2">01</div>
+              <div class="blk r" style="flex:2;--i:3">02</div>
+              <div class="blk k" style="flex:1;--i:4">05</div>
+              <div class="blk p" style="flex:1;--i:5">06</div>
+            </div>
+            <div class="pos"></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="dev tablet anim">
+    <div class="body"><div class="screen">
+      <div class="tb">
+        <div class="sbar"><span>9:41</span><span class="ic"><i style="width:18px;height:10px"></i><i style="width:26px;height:12px;border-radius:3px"></i></span></div>
+        <div class="t-head">
+          <h1>On-site</h1>
+          <div class="tempo"><b>120</b><span>BPM</span></div>
+          <div class="btn-play"></div>
+        </div>
+        <div class="chain">
+          <div style="--i:0">01<span>Dance to the rhythm</span></div>
+          <div class="on" style="--i:1">03<span>Dance to the rhythm</span></div>
+          <div style="--i:2">02<span>Snap Auction</span></div>
+          <div style="--i:3">05<span>Pass the door</span></div>
+        </div>
+        <div class="xy">
+          <div class="vx anim"></div><div class="hz anim"></div><div class="puck anim"></div>
+          <div class="ax" style="left:10px;bottom:10px">Filter</div>
+          <div class="ax" style="right:10px;top:10px">Echo</div>
+        </div>
+        <div class="pads" id="pads"></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="dev phone anim">
+    <div class="body"><div class="screen">
+      <div class="m">
+        <div class="sbar"><span>9:41</span><span class="ic"><i style="width:16px;height:9px"></i><i style="width:22px;height:11px;border-radius:3px"></i></span></div>
+        <div class="m-head">
+          <div><h1>Dance to the rhythm 03</h1><p>Wooden Drum Kit · 4/4</p></div>
+          <div class="menu"><i></i><i></i><i></i></div>
+        </div>
+        <div class="dial">
+          <svg viewBox="0 0 316 316" id="dial"></svg>
+          <div class="hand"></div>
+          <div class="core"><div><b>120</b><span>BPM</span></div></div>
+        </div>
+        <div class="tracks">
+          <div class="on"><i class="sh c b"></i>Bass Drum</div>
+          <div><i class="sh r"></i>Drum</div>
+          <div><i class="sh t y"></i>Snare drum</div>
+        </div>
+        <div class="slider">Swing<div class="tr"><b style="left:20%"></b></div><em>12%</em></div>
+        <div class="slider" style="margin-top:16px">Volume<div class="tr"><b style="left:72%;background:var(--blue)"></b></div><em>72</em></div>
+        <div class="tabbar">
+          <div class="on"><i class="sh c k"></i>Beat</div>
+          <div><i class="sh k"></i>Belly pad</div>
+          <div><i class="sh h k" style="height:10px"></i>Arrange</div>
+          <div><i class="sh t k"></i>Profile</div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="dev watch anim">
+    <div class="strap top"></div><div class="strap bot"></div>
+    <div class="body"><div class="screen">
+      <div class="w">
+        <div class="w-top">Dance to the rhythm 03<span>4/4</span></div>
+        <div class="w-num">120<small>BPM</small></div>
+        <div class="beats"><i class="on" style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></div>
+        <div class="w-bot">
+          <div class="mini"><i class="sh c b" style="width:16px;height:16px"></i><i class="sh r" style="width:14px;height:14px"></i><i class="sh t y" style="width:16px;height:14px"></i></div>
+          <div class="w-play"></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="crown" style="transform:scale(.6);transform-origin:0 0"></div>
+  </div>
+
+  <button id="replay" aria-label="Replay" title="Replay"><svg viewBox="0 0 16 16" fill="none" stroke="#f1eadc" stroke-width="2"><path d="M13 8a5 5 0 1 1-1.6-3.7"/><path d="M13 2v3.2H9.8" stroke-linejoin="round"/></svg></button>
+</div>
+
+<script>
+(function(){
+  const scene=document.getElementById('scene');
+  function fit(){const k=Math.min(innerWidth/1200,innerHeight/750);scene.style.setProperty('--k',k)}
+  addEventListener('resize',fit);fit();
+
+  const bd=document.getElementById('bandDots');
+  for(let i=0;i<8;i++){const e=document.createElement('i');e.style.setProperty('--i',i);if(i===2||i===5)e.style.background='var(--yellow)';bd.appendChild(e)}
+
+  const wv=document.getElementById('wave');
+  [96,18,40,22,82,16,38,60,90,20,70,30,86,18,42,26].forEach((h,i)=>{const e=document.createElement('i');e.style.height=h+'%';e.style.setProperty('--i',i);if(i===4||i===12)e.className='r';if(i===0||i===8)e.className='b';wv.appendChild(e)});
+
+  const tracks=[
+    {n:'Bass Drum',k:'c b',s:[1,0,0,0,1,0,0,1,1,0,1,0,1,0,0,0]},
+    {n:'Drum',k:'r',  s:[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1]},
+    {n:'Snare drum',k:'t y',s:[1,0,1,0,1,0,1,0,1,0,1,1,1,0,1,0]},
+    {n:'Tap',k:'h k',s:[0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0]},
+  ];
+  const seq=document.getElementById('seq');
+  tracks.forEach(t=>{
+    const row=document.createElement('div');row.className='row';
+    row.innerHTML=`<div class="lab"><i class="sh ${t.k}" style="width:18px;height:${t.k.startsWith('h')?9:18}px"></i>${t.n}</div>`+
+      t.s.map((v,c)=>`<div class="step">${v?`<i class="sh ${t.k}" style="--c:${c}"></i>`:'<i class="dot"></i>'}</div>`).join('');
+    seq.appendChild(row);
+  });
+  const vel=document.getElementById('vel');
+  const vv=[92,0,0,0,80,0,0,46,88,0,60,0,84,0,0,0];
+  vv.forEach((h,c)=>{const i=document.createElement('i');if(!h){i.className='off';i.style.height='0'}else i.style.height=h+'%';i.style.setProperty('--c',c);vel.appendChild(i)});
+
+  const meter=document.getElementById('meter');
+  for(let i=0;i<20;i++){const e=document.createElement('i');e.className=i<11?'':i<14?'y':i<15?'r':'o';e.style.setProperty('--i',i);meter.appendChild(e)}
+
+  const P=[
+    ['Bass Drum','var(--paper)','<i class="g" style="left:22%;top:12%;width:56%;aspect-ratio:1;border-radius:50%;background:var(--blue)"></i>'],
+    ['Drum','var(--paper)','<i class="g" style="left:28%;top:20%;width:44%;aspect-ratio:1;background:var(--red)"></i>'],
+    ['Snare drum','var(--ink)','<i class="g" style="left:24%;top:16%;width:52%;height:58%;background:var(--yellow);clip-path:polygon(50% 0,100% 100%,0 100%)"></i>'],
+    ['Tap','var(--yellow)','<i class="g" style="left:16%;top:28%;width:68%;height:40%;border-radius:999px 999px 0 0;background:var(--ink)"></i>'],
+    ['The drums','var(--blue)','<i class="g" style="left:0;bottom:0;width:70%;aspect-ratio:1;border-radius:0 100% 0 0;background:var(--paper)"></i>'],
+    ['Battle Edge','var(--paper)','<i class="g" style="left:14%;top:30%;width:32%;aspect-ratio:1;border-radius:50%;background:var(--ink)"></i><i class="g" style="left:52%;top:30%;width:32%;aspect-ratio:1;border-radius:50%;background:var(--red)"></i>'],
+    ['Snare drum','var(--paper)','<i class="g" style="left:10%;top:18%;width:80%;height:16%;background:var(--yellow)"></i><i class="g" style="left:10%;top:46%;width:80%;height:16%;background:var(--ink)"></i>'],
+    ['Maracas','var(--red)','<i class="g" style="right:0;top:0;width:66%;aspect-ratio:1;border-radius:0 0 0 100%;background:var(--yellow)"></i>'],
+    ['Low pitch','var(--yellow)','<i class="g" style="left:20%;top:12%;width:60%;aspect-ratio:1;border-radius:50%;border:14px solid var(--blue)"></i>'],
+    ['Bull bell','var(--paper)','<i class="g" style="left:22%;top:14%;width:56%;height:56%;background:var(--blue);clip-path:polygon(50% 0,100% 100%,0 100%)"></i>'],
+    ['Cymbal','var(--ink)','<i class="g" style="left:18%;top:22%;width:64%;height:34%;border-radius:0 0 999px 999px;background:var(--red)"></i>'],
+    ['Ring Stick','var(--paper)','<i class="g" style="left:46%;top:8%;width:12%;height:68%;background:var(--ink)"></i><i class="g" style="left:22%;top:34%;width:24%;aspect-ratio:1;border-radius:50%;background:var(--yellow)"></i>'],
+    ['Voice chat','var(--paper)','<i class="g" style="left:16%;top:14%;width:44%;aspect-ratio:1;border-radius:50%;background:var(--red)"></i><i class="g" style="left:42%;top:30%;width:42%;aspect-ratio:1;background:var(--blue);mix-blend-mode:multiply"></i>'],
+    ['Synthesize','var(--blue)','<i class="g" style="left:14%;top:20%;width:72%;height:50%;background:repeating-linear-gradient(90deg,var(--paper) 0 10px,transparent 10px 22px)"></i>'],
+    ['Noise','var(--paper)','<i class="g" style="left:12%;top:14%;width:76%;height:58%;background:radial-gradient(circle,var(--ink) 3.5px,transparent 4px) 0 0/18px 18px"></i>'],
+    ['Effect','var(--red)','<i class="g" style="left:20%;top:12%;width:60%;aspect-ratio:1;border-radius:50%;background:var(--paper)"></i><i class="g" style="left:38%;top:30%;width:24%;aspect-ratio:1;background:var(--ink)"></i>'],
+  ];
+  const pads=document.getElementById('pads');
+  P.forEach((p,i)=>{
+    const d=document.createElement('div');d.className='pad';d.style.background=p[1];
+    const dark=p[1]==='var(--ink)'||p[1]==='var(--blue)'||p[1]==='var(--red)';
+    d.innerHTML=p[2]+`<span class="n" style="color:${dark?'var(--paper)':'var(--ink)'}">${String(i+1).padStart(2,'0')}</span><span class="l" style="color:${dark?'var(--paper)':'var(--ink)'}">${p[0]}</span><i class="flash" style="--i:${i}"></i>`;
+    d.querySelectorAll('.g').forEach(g=>g.style.setProperty('--i',i));
+    pads.appendChild(d);
+  });
+
+  const svg=document.getElementById('dial');const NS='http://www.w3.org/2000/svg';
+  const C=158;
+  [[146,'var(--yellow)','t',2],[110,'var(--red)','s',1],[74,'var(--blue)','c',0]].forEach(([R,col,kind,ti])=>{
+    const g=document.createElementNS(NS,'circle');g.setAttribute('cx',C);g.setAttribute('cy',C);g.setAttribute('r',R);g.setAttribute('fill','none');g.setAttribute('stroke','rgba(22,21,20,.16)');g.setAttribute('stroke-width','2');svg.appendChild(g);
+    const steps=tracks[ti].s;
+    for(let s=0;s<16;s++){
+      const a=(s/16)*Math.PI*2-Math.PI/2;const x=C+R*Math.cos(a),y=C+R*Math.sin(a);
+      let el;
+      if(!steps[s]){el=document.createElementNS(NS,'circle');el.setAttribute('cx',x);el.setAttribute('cy',y);el.setAttribute('r',2.6);el.setAttribute('fill','rgba(22,21,20,.3)');svg.appendChild(el);continue}
+      const z=kind==='c'?11:kind==='s'?10:12;
+      const g2=document.createElementNS(NS,'g');g2.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${s*22.5})`);
+      if(kind==='c'){el=document.createElementNS(NS,'circle');el.setAttribute('r',z)}
+      else if(kind==='s'){el=document.createElementNS(NS,'rect');el.setAttribute('x',-z);el.setAttribute('y',-z);el.setAttribute('width',z*2);el.setAttribute('height',z*2)}
+      else{el=document.createElementNS(NS,'polygon');el.setAttribute('points',`0,${-z} ${z*.95},${z*.75} ${-z*.95},${z*.75}`)}
+      el.setAttribute('fill',col);el.setAttribute('class','ds');el.style.setProperty('--s',s);el.style.transformBox='fill-box';el.style.transformOrigin='center';
+      g2.appendChild(el);el=g2;
+      svg.appendChild(el);
+    }
+  });
+
+  let endT;const frozen=new URLSearchParams(location.search).has('t');
+  function play(){clearTimeout(endT);scene.classList.remove('run');void scene.offsetWidth;scene.classList.add('run');if(!frozen)endT=setTimeout(()=>scene.classList.remove('run'),5200)}
+  document.getElementById('replay').addEventListener('click',play);
+
+  let started=false;
+  function start(){if(started)return;started=true;scene.classList.remove('wait');play();
+    const t=new URLSearchParams(location.search).get('t');
+    if(t!==null)document.getAnimations().forEach(a=>{a.pause();a.currentTime=parseFloat(t)*1000});}
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start);
+  setTimeout(start,2500);
+})();
+</script>
+</body>
+</html>

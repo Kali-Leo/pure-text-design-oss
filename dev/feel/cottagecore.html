@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Garden Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Long+Cang&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f7f0df; --paper:#fdf8ec; --card:#fffcf4; --linen:#efe4cc;
+  --ink:#4e3d2f; --ink2:#7d6a58; --ink3:#a8977f; --line:#e5d9bf;
+  --sage:#8ea37b; --sage2:#6c8460; --moss:#4f6a45; --sage-l:#e6ecd9;
+  --rose:#d69c95; --rose2:#c07a73; --rose-l:#f6e1dc; --terra:#c9785b; --butter:#f1d88a; --lav:#a597c6;
+  --serif:'Noto Serif SC',serif;
+  --hand:'Long Cang','Noto Serif SC',cursive;
+  --lat:'Cormorant Garamond','Noto Serif SC',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#e9dfc8}
+body{font-family:var(--serif);color:var(--ink);-webkit-font-smoothing:antialiased}
+i{font-style:normal}
+
+.stage{position:fixed;left:50%;top:50%;width:1200px;height:750px;overflow:hidden;
+  transform:translate(-50%,-50%) scale(var(--fit,1));background:#f3ead6}
+.abs{position:absolute;pointer-events:none}
+svg.full{position:absolute;left:0;top:0;width:1200px;height:750px;pointer-events:none}
+
+.wall{left:0;top:0;width:1200px;height:610px}
+.sun{left:0;top:0;width:1200px;height:610px;mix-blend-mode:soft-light;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,236,190,.9) 42%,rgba(255,240,205,.6) 52%,transparent 62%),
+             radial-gradient(ellipse 60% 70% at 78% 18%,rgba(255,232,180,.85),transparent 70%)}
+.dusk{left:0;top:0;width:1200px;height:750px;background:#5a4a6a;mix-blend-mode:multiply;opacity:0}
+.leafshade{left:640px;top:-40px;width:620px;height:520px;opacity:.13;transform-origin:80% 0;filter:blur(5px)}
+.cloth{left:0;top:600px;width:1200px;height:150px;
+  background:
+    repeating-linear-gradient(90deg,rgba(142,163,123,.38) 0 18px,transparent 18px 36px),
+    repeating-linear-gradient(0deg,rgba(142,163,123,.38) 0 14px,transparent 14px 28px),
+    #f6efe0}
+.cloth::before{content:"";position:absolute;left:0;right:0;top:0;height:30px;background:linear-gradient(rgba(90,70,50,.18),transparent)}
+.lace{left:0;top:712px;width:1200px;height:40px}
+
+.slot{position:absolute}
+.tilt{transform-origin:50% 100%}
+.dev{transform-origin:0 0;position:relative}
+.scr{position:relative;overflow:hidden;background:var(--paper)}
+.phone{width:384px;height:764px;padding:12px;border-radius:56px;background:linear-gradient(150deg,#a5b893,#8ea37b 40%,#7a9068);
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.25),inset 0 -6px 10px rgba(60,80,50,.25),0 24px 40px rgba(90,70,40,.28)}
+.phone>.scr{width:360px;height:740px;border-radius:45px}
+.tablet{width:864px;height:1224px;padding:22px;border-radius:52px;background:linear-gradient(150deg,#fbf6ea,#efe5cf);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.8),inset 0 -6px 12px rgba(140,110,70,.18),0 30px 50px rgba(90,70,40,.28)}
+.tablet>.scr{width:820px;height:1180px;border-radius:32px}
+.monitor{width:1316px}
+.monitor .body{padding:18px;border-radius:26px;background:linear-gradient(160deg,#fbf6ea,#eee3cb);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),inset 0 -8px 14px rgba(140,110,70,.16),0 34px 60px rgba(90,70,40,.3)}
+.monitor .scr{width:1280px;height:800px;border-radius:10px}
+.monitor .neck{width:120px;height:120px;margin:0 auto;background:linear-gradient(90deg,#b58a5c,#d4a978 45%,#a87b4e);border-radius:0 0 6px 6px;
+  box-shadow:inset 0 0 0 1px rgba(90,60,30,.25)}
+.monitor .neck::before{content:"";display:block;height:100%;background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(120,80,40,.12) 9px 10px)}
+.monitor .foot{width:440px;height:26px;margin:0 auto;border-radius:13px;background:linear-gradient(#d4a978,#a87b4e)}
+.watch{width:226px}
+.watch .strap{width:126px;height:74px;margin:0 auto;background:linear-gradient(90deg,#a8704a,#c48a5f 50%,#a06844)}
+.watch .strap.t{border-radius:14px 14px 0 0}
+.watch .strap.b{border-radius:0 0 14px 14px;position:relative}
+.watch .strap.b::after{content:"";position:absolute;left:50%;top:26px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#7d4e30}
+.watch .case{width:226px;height:270px;padding:14px;border-radius:64px;background:linear-gradient(150deg,#f6dcc4,#d9b08e 50%,#c99a76);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.6),0 14px 24px rgba(90,70,40,.3);position:relative}
+.watch .case::after{content:"";position:absolute;right:-10px;top:116px;width:12px;height:40px;border-radius:5px;background:linear-gradient(90deg,#c99a76,#f6dcc4,#c99a76)}
+.watch .scr{width:198px;height:242px;border-radius:52px}
+
+.hand{font-family:var(--hand);font-weight:400}
+.num{font-family:var(--lat)}
+.sb{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;font:600 15px/1 var(--lat);color:var(--ink)}
+.sb .r{display:flex;align-items:center;gap:6px;font-size:13px}
+.sb .bat{width:22px;height:11px;border:1.4px solid var(--ink);border-radius:4px;padding:1px}
+.sb .bat i{display:block;width:72%;height:100%;background:var(--ink);border-radius:2px}
+.stitch{position:relative;background:var(--card);border-radius:16px;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 4px 14px rgba(120,90,50,.1)}
+.stitch::before{content:"";position:absolute;inset:6px;border:1.5px dashed rgba(192,122,115,.45);border-radius:11px;pointer-events:none}
+.chk{width:22px;height:22px;flex:none}
+.brand{display:flex;align-items:center;gap:8px;font:700 17px/1 var(--serif);letter-spacing:2px}
+
+.p .hd{display:flex;align-items:center;justify-content:space-between;padding:4px 22px 0}
+.p .av{width:34px;height:34px;border-radius:50%;background:var(--rose-l);box-shadow:inset 0 0 0 2px var(--rose)}
+.p .date{display:flex;align-items:center;gap:14px;padding:18px 24px 0}
+.p .date .dn{font:600 82px/.8 var(--lat);color:var(--ink)}
+.p .date .m{font:600 16px/1.5 var(--serif);letter-spacing:2px}
+.p .date .m .hand{display:block;font-size:21px;color:var(--rose2);letter-spacing:1px}
+.p .date .w{margin-left:auto;text-align:center;font:400 13px/1.3 var(--serif);color:var(--ink2)}
+.p .date .w b{display:block;font:600 22px/1 var(--lat);color:var(--ink)}
+.p .tasks{margin:20px 16px 0;padding:16px 18px 8px}
+.p .tasks h3,.p .harvest h3{display:flex;align-items:baseline;gap:8px;font:700 16px/1 var(--serif);letter-spacing:2px}
+.p .tasks h3 .hand,.p .harvest h3 .hand{font-size:17px;color:var(--sage2);letter-spacing:0}
+.p .tk{display:flex;align-items:center;gap:12px;height:50px;border-bottom:1px dashed var(--line);font:400 14.5px/1.3 var(--serif)}
+.p .tk:last-child{border:0}
+.p .tk.done span{color:var(--ink3);text-decoration:line-through;text-decoration-color:rgba(192,122,115,.7);text-decoration-thickness:1.5px}
+.p .tk svg.pl{margin-left:auto;width:34px;height:34px;flex:none}
+.p .harvest{margin:12px 16px 0;padding:16px 18px;display:flex;gap:14px;align-items:center;background:var(--sage-l)}
+.p .harvest::before{border-color:rgba(108,132,96,.5)}
+.p .harvest svg{width:112px;height:92px;flex:none}
+.p .harvest .tx{font:400 13px/1.7 var(--serif);color:var(--ink2)}
+.p .harvest .tx b{font:600 17px/1 var(--lat);color:var(--ink)}
+.p .note{display:flex;align-items:center;gap:10px;margin:18px 26px 0;font-size:19px;color:var(--ink2);transform:rotate(-1.5deg)}
+.p .nav{position:absolute;left:0;right:0;bottom:0;height:74px;padding-bottom:14px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--cream);border-top:1px solid var(--line)}
+.p .nav div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:400 11px/1 var(--serif);color:var(--ink2);letter-spacing:1px}
+.p .nav .on{color:var(--moss);font-weight:700}
+
+.t{background:var(--paper)}
+.t .bar{display:flex;align-items:center;justify-content:space-between;padding:6px 32px 0;height:64px;font:600 16px/1 var(--serif);letter-spacing:2px}
+.t .bar .l{display:flex;align-items:center;gap:10px;color:var(--ink2)}
+.t .bar .c{font:600 22px/1 var(--lat);font-style:italic;letter-spacing:1px}
+.t .bar .r{display:flex;gap:18px;color:var(--ink2)}
+.t .page{position:absolute;left:0;right:0;top:104px;bottom:96px;
+  background:repeating-linear-gradient(180deg,transparent 0 39px,rgba(160,190,200,.45) 39px 40px) 0 22px,var(--paper)}
+.t .page::before{content:"";position:absolute;left:84px;top:0;bottom:0;width:1.5px;background:rgba(214,156,149,.65)}
+.t .dh{position:absolute;left:110px;top:20px;display:flex;align-items:baseline;gap:14px}
+.t .dh b{font:700 27px/1 var(--serif);letter-spacing:3px}
+.t .dh span{font:400 15px/1 var(--serif);color:var(--ink2);letter-spacing:2px}
+.t .photo{position:absolute;left:432px;top:84px;width:330px;padding:14px 14px 0;background:#fffefb;transform:rotate(3deg);box-shadow:0 6px 16px rgba(110,80,40,.18)}
+.t .photo svg{display:block;width:302px;height:228px}
+.t .photo .cap{height:50px;font:400 24px/50px var(--hand);text-align:center;color:var(--ink)}
+.tape{position:absolute;height:28px;width:96px;opacity:.85;
+  background:repeating-linear-gradient(90deg,rgba(214,156,149,.75) 0 8px,rgba(246,225,220,.75) 8px 16px)}
+.tape.g{background:repeating-linear-gradient(90deg,rgba(142,163,123,.6) 0 7px,rgba(230,236,217,.7) 7px 14px),repeating-linear-gradient(0deg,rgba(142,163,123,.35) 0 7px,transparent 7px 14px)}
+.t .wr{position:absolute;left:110px;font:400 27px/40px var(--hand);color:#45372b;white-space:nowrap}
+.t .pressed{position:absolute}
+.t .tag{position:absolute;left:560px;top:620px;width:170px;height:84px;background:#f4e6c6;border-radius:6px 30px 30px 6px;transform:rotate(-7deg);
+  box-shadow:0 4px 10px rgba(110,80,40,.18);display:flex;flex-direction:column;justify-content:center;padding-left:26px;font:400 23px/1.25 var(--hand);color:var(--ink)}
+.t .tag small{font:500 15px/1 var(--lat);font-style:italic;color:var(--ink2)}
+.t .tag::before{content:"";position:absolute;right:20px;top:34px;width:14px;height:14px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px #c9b48c}
+.t .tools{position:absolute;left:0;right:0;bottom:0;height:96px;padding-bottom:16px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--cream);border-top:1px solid var(--line)}
+.t .tools div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:400 13px/1 var(--serif);color:var(--ink2);letter-spacing:2px}
+.t .tools .on{color:var(--moss);font-weight:700}
+
+.d{display:flex;height:800px;background:var(--paper)}
+.d .side{width:224px;background:var(--cream);border-right:1px solid var(--line);padding:30px 22px;position:relative}
+.d .side .brand{font-size:20px}
+.d .side nav{margin-top:40px;display:flex;flex-direction:column;gap:6px}
+.d .side nav span{height:42px;display:flex;align-items:center;gap:12px;padding-left:12px;font:400 16px/1 var(--serif);letter-spacing:2px;color:var(--ink2);border-radius:21px}
+.d .side nav .on{color:var(--ink);font-weight:700;background:var(--sage-l)}
+.d .side .wx{position:absolute;left:18px;right:18px;bottom:26px;padding:18px 16px;text-align:left}
+.d .side .wx b{display:block;font:600 34px/1 var(--lat)}
+.d .side .wx span{display:block;margin-top:6px;font:400 13px/1.6 var(--serif);color:var(--ink2)}
+.d .side .wx svg{position:absolute;right:16px;top:14px}
+.d .main{flex:1;padding:28px 32px 0}
+.d .top{display:flex;align-items:flex-end;gap:16px}
+.d .top h1{font:700 32px/1 var(--serif);letter-spacing:4px}
+.d .top .hand{font-size:24px;color:var(--rose2)}
+.d .top .btn{margin-left:auto;height:42px;padding:0 22px;border-radius:21px;background:var(--sage2);color:#fffaf0;display:flex;align-items:center;gap:8px;font:600 15px/1 var(--serif);letter-spacing:2px;position:relative}
+.d .top .btn::before{content:"";position:absolute;inset:4px;border:1.2px dashed rgba(255,250,240,.6);border-radius:17px}
+.d .sub{margin-top:10px;font:400 14px/1 var(--serif);color:var(--ink2);letter-spacing:2px}
+.d .cols{display:flex;gap:24px;margin-top:20px}
+.d .plan{width:640px;height:610px;border-radius:14px;background:#f2e6c9;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(160,120,70,.25)}
+.d .plan svg{position:absolute;inset:0;width:640px;height:610px}
+.d .right{flex:1;display:flex;flex-direction:column;gap:16px}
+.d .cal{padding:18px 18px 14px}
+.d .cal h3,.d .seeds h3{font:700 16px/1 var(--serif);letter-spacing:2px;display:flex;align-items:baseline;justify-content:space-between}
+.d .cal h3 .hand,.d .seeds h3 .hand{font-size:17px;color:var(--sage2);letter-spacing:0;font-weight:400}
+.d .cal .mh,.d .cal .cr{display:grid;grid-template-columns:52px repeat(7,1fr);align-items:center}
+.d .cal .mh{margin-top:14px;font:400 12px/1 var(--serif);color:var(--ink2);text-align:center}
+.d .cal .cr{height:34px;border-top:1px dashed var(--line);font:400 13px/1 var(--serif)}
+.d .cal .cr .b{height:12px;border-radius:6px;position:relative}
+.d .cal .cr .sw{background:var(--sage)}
+.d .cal .cr .gr{background:var(--sage-l);box-shadow:inset 0 0 0 1px rgba(108,132,96,.35)}
+.d .cal .cr .hv{background:var(--terra)}
+.d .cal .now{position:relative}
+.d .cal .lg{display:flex;gap:16px;margin-top:10px;font:400 11.5px/1 var(--serif);color:var(--ink2)}
+.d .cal .lg i{display:inline-block;width:14px;height:8px;border-radius:4px;margin-right:6px;vertical-align:1px}
+.d .seeds{padding:18px 18px 16px}
+.d .pk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.d .pk div{height:132px;border-radius:6px;background:#fbf3df;box-shadow:0 2px 6px rgba(110,80,40,.12),inset 0 0 0 1px rgba(160,120,70,.2);display:flex;flex-direction:column;align-items:center;padding-top:8px;position:relative;overflow:hidden}
+.d .pk div::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,var(--c) 0 6px,transparent 6px 12px)}
+.d .pk svg{width:60px;height:60px;margin-top:8px}
+.d .pk b{font:600 13px/1.2 var(--serif);margin-top:4px;letter-spacing:1px}
+.d .pk small{font:400 17px/1.2 var(--hand);color:var(--ink2)}
+
+.wt{height:100%;background:var(--paper);position:relative;text-align:center;padding-top:26px}
+.wt .lb{font:400 18px/1 var(--hand);color:var(--rose2)}
+.wt .tm{font:600 54px/1 var(--lat);margin-top:4px;color:var(--ink)}
+.wt svg{display:block;margin:2px auto 0}
+.wt .pl{font:400 12px/1 var(--serif);color:var(--ink2);margin-top:4px;letter-spacing:1px}
+.wt .ok{position:absolute;left:30px;right:30px;bottom:18px;height:36px;border-radius:18px;background:var(--sage2);color:#fffaf0;font:600 14px/36px var(--serif);letter-spacing:3px}
+
+.petal{transform:rotate(var(--r0,0deg))}
+.replay{position:absolute;right:16px;bottom:10px;z-index:50;display:flex;align-items:center;gap:6px;height:26px;padding:0 12px;border:0;border-radius:13px;cursor:pointer;
+  background:rgba(253,248,236,.55);color:rgba(110,90,70,.6);font:400 13px/1 var(--hand);letter-spacing:1px;transition:color .3s,background .3s}
+.replay:hover{color:var(--ink);background:rgba(253,248,236,.9)}
+.replay svg{width:12px;height:12px}
+
+@keyframes dawn{from{opacity:.55}to{opacity:0}}
+@keyframes sunIn{from{opacity:0}}
+@keyframes sway{0%{transform:rotate(0)}25%{transform:rotate(2.2deg)}55%{transform:rotate(-1.6deg)}80%{transform:rotate(.8deg)}100%{transform:rotate(0)}}
+@keyframes grow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes bloom{0%{transform:scale(0) rotate(-40deg);opacity:0}70%{transform:scale(1.08) rotate(4deg);opacity:1}100%{transform:none;opacity:1}}
+@keyframes settle{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes fall{0%{opacity:0;transform:translate(var(--sx),var(--sy)) rotate(var(--sr))}10%{opacity:1}
+  35%{transform:translate(calc(var(--sx)*.62 + 26px),calc(var(--sy)*.64)) rotate(calc(var(--sr)*.6))}
+  68%{transform:translate(calc(var(--sx)*.26 - 18px),calc(var(--sy)*.3)) rotate(calc(var(--sr)*.25))}
+  100%{opacity:1;transform:rotate(var(--r0,0deg))}}
+@keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes flap{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.25)}}
+@keyframes pop{0%{transform:scale(0);opacity:0}70%{transform:scale(1.1)}100%{transform:none;opacity:1}}
+@keyframes fadeIn{from{opacity:0}}
+
+.play .dusk{animation:dawn 2.2s ease-out both}
+.play .sun{animation:sunIn 2.4s .2s ease-out both}
+.play .leafshade{animation:sway 4.2s ease-in-out both}
+.play .vine-stem{stroke-dasharray:1;animation:grow 2.2s .3s cubic-bezier(.4,0,.3,1) both}
+.play .vine-leaf,.play .bl{transform-box:fill-box;transform-origin:50% 100%;animation:bloom .9s cubic-bezier(.3,.7,.3,1) both;animation-delay:var(--d)}
+.play .slot{animation:settle 1.4s cubic-bezier(.25,.6,.3,1) both;animation-delay:var(--d)}
+.play .bouquet{animation:settle 1.4s .3s cubic-bezier(.25,.6,.3,1) both}
+.play .cup{animation:settle 1.4s .6s cubic-bezier(.25,.6,.3,1) both}
+.play .wr{animation:write .9s linear both;animation-delay:var(--d)}
+.play .ink{stroke-dasharray:1;animation:grow .7s ease-out both;animation-delay:var(--d)}
+.play .pop{transform-box:fill-box;transform-origin:50% 50%;animation:pop .7s cubic-bezier(.3,.7,.3,1) both;animation-delay:var(--d)}
+.play .fadeIn{animation:fadeIn 1s ease-out both;animation-delay:var(--d)}
+.play .petal{animation:fall 2.6s cubic-bezier(.35,.1,.4,1) both;animation-delay:var(--d)}
+.play .bfly{animation:fly 2.8s 2.1s cubic-bezier(.35,.1,.25,1) both}
+.play .bfly .wl,.play .bfly .wr2{animation:flap .22s 2.1s 13 ease-in-out both}
+
+@media (prefers-reduced-motion:reduce){
+  .play *,.play *::before,.play *::after{animation:none!important}
+}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+    <filter id="wc" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/></filter>
+    <radialGradient id="tom" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#f08a6c"/><stop offset=".6" stop-color="#d4553f"/><stop offset="1" stop-color="#b8432f"/></radialGradient>
+    <radialGradient id="pump" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#f3b26b"/><stop offset="1" stop-color="#d9823e"/></radialGradient>
+    <pattern id="ditsy" width="64" height="64" patternUnits="userSpaceOnUse">
+      <rect width="64" height="64" fill="#f6eedb"/>
+      <g opacity=".55">
+        <g transform="translate(14 16)"><circle r="2.4" fill="#e7b9b2"/><circle cx="3.2" cy="0" r="2" fill="#efcbc5"/><circle cx="-3.2" cy="0" r="2" fill="#efcbc5"/><circle cx="0" cy="3.2" r="2" fill="#efcbc5"/><circle cx="0" cy="-3.2" r="2" fill="#efcbc5"/><circle r="1.3" fill="#e9c97a"/><path d="M2 5q4 6 9 6" stroke="#a7b896" stroke-width="1.2" fill="none"/></g>
+        <g transform="translate(46 44)"><circle r="2" fill="#c8bfe0"/><circle cx="2.8" cy="0" r="1.7" fill="#d6cfe9"/><circle cx="-2.8" cy="0" r="1.7" fill="#d6cfe9"/><circle cx="0" cy="2.8" r="1.7" fill="#d6cfe9"/><circle cx="0" cy="-2.8" r="1.7" fill="#d6cfe9"/><circle r="1.1" fill="#f1d88a"/></g>
+        <path d="M44 12q3-4 7-3q-2 4-7 3z" fill="#a7b896"/><path d="M16 46q3-4 7-3q-2 4-7 3z" fill="#a7b896"/>
+      </g>
+    </pattern>
+  </defs>
+
+  <symbol id="daisy" viewBox="-20 -20 40 40">
+    <g fill="#fffaf0" stroke="#cbbfa6" stroke-width=".8"><ellipse cx="0" cy="-10" rx="4" ry="8.5"/><ellipse cx="0" cy="-10" rx="4" ry="8.5" transform="rotate(40)"/><ellipse cx="0" cy="-10" rx="4" ry="8.5" transform="rotate(80)"/><ellipse cx="0" cy="-10" rx="4" ry="8.5" transform="rotate(120)"/><ellipse cx="0" cy="-10" rx="4" ry="8.5" transform="rotate(160)"/><ellipse cx="0" cy="-10" rx="4" ry="8.5" transform="rotate(200)"/><ellipse cx="0" cy="-10" rx="4" ry="8.5" transform="rotate(240)"/><ellipse cx="0" cy="-10" rx="4" ry="8.5" transform="rotate(280)"/><ellipse cx="0" cy="-10" rx="4" ry="8.5" transform="rotate(320)"/></g>
+    <circle r="5.5" fill="#efc65a" stroke="#c99a3a" stroke-width=".8"/>
+  </symbol>
+
+  <symbol id="rose" viewBox="-20 -20 40 40">
+    <circle r="15" fill="#e3a59e"/><circle r="15" fill="none" stroke="#c07a73" stroke-width="1.2"/>
+    <path d="M0 -2a3 3 0 1 1 -3 4a6 6 0 1 1 9 -6a9 9 0 1 1 -15 3" fill="none" stroke="#b5655e" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="leaf" viewBox="0 0 30 50"><path d="M15 50C2 36 2 14 15 0c13 14 13 36 0 50z" fill="#93a97f" stroke="#6c8460" stroke-width="1.2"/><path d="M15 48V6" stroke="#6c8460" stroke-width="1.1"/></symbol>
+
+  <symbol id="lav" viewBox="0 0 30 120">
+    <path d="M15 120C15 80 14 50 15 20" stroke="#7d9468" stroke-width="2" fill="none"/>
+    <g fill="#a597c6" stroke="#8677ad" stroke-width=".6"><ellipse cx="12" cy="20" rx="3.6" ry="5"/><ellipse cx="18" cy="24" rx="3.6" ry="5"/><ellipse cx="12" cy="30" rx="3.6" ry="5"/><ellipse cx="18" cy="35" rx="3.6" ry="5"/><ellipse cx="12" cy="41" rx="3.6" ry="5"/><ellipse cx="18" cy="46" rx="3.6" ry="5"/><ellipse cx="15" cy="12" rx="3.2" ry="5"/><ellipse cx="13" cy="53" rx="3.2" ry="4.5"/></g>
+  </symbol>
+
+  <symbol id="tomato" viewBox="-20 -20 40 40"><circle r="15" fill="url(#tom)" stroke="#9e3a29" stroke-width="1"/><path d="M0 -13l3 -5 2 5 6 -1 -4 4 4 3 -6 0 -2 4 -2 -4 -6 0 4 -3 -4 -4 6 1z" fill="#6f8f4f"/><ellipse cx="-6" cy="-3" rx="3.5" ry="2" fill="#fff" opacity=".45"/></symbol>
+
+  <symbol id="pumpkin" viewBox="-30 -26 60 50"><ellipse cx="-12" cy="2" rx="14" ry="18" fill="url(#pump)" stroke="#a85c25" stroke-width="1"/><ellipse cx="12" cy="2" rx="14" ry="18" fill="url(#pump)" stroke="#a85c25" stroke-width="1"/><ellipse cx="0" cy="2" rx="13" ry="19" fill="url(#pump)" stroke="#a85c25" stroke-width="1"/><path d="M0 -16q-1 -6 3 -9" stroke="#6f8f4f" stroke-width="3.5" fill="none" stroke-linecap="round"/></symbol>
+
+  <symbol id="basket" viewBox="0 0 120 100">
+    <path d="M24 46C24 6 96 6 96 46" fill="none" stroke="#a5774f" stroke-width="5"/>
+    <use href="#tomato" x="28" y="26" width="30" height="30"/><use href="#tomato" x="50" y="22" width="32" height="32"/><use href="#tomato" x="70" y="28" width="28" height="28"/>
+    <path d="M18 70c2-8 6-13 9-13 0 0 18-8 24-3 6-6 22-4 26 0 8-2 18 4 20 14" fill="#93a97f" stroke="#6c8460" stroke-width="1"/>
+    <path d="M10 48h100l-10 46H20z" fill="#d1a273" stroke="#8c6240" stroke-width="1.5"/>
+    <path d="M14 58h92M17 70h86M20 82h80" stroke="#a5774f" stroke-width="2"/>
+    <path d="M30 48l4 46M50 48l1 46M70 48l-1 46M90 48l-4 46" stroke="#a5774f" stroke-width="1.6"/>
+  </symbol>
+
+  <symbol id="can" viewBox="0 0 80 60">
+    <path d="M18 18h34l4 36H14z" fill="#9bb188" stroke="#5f7752" stroke-width="1.6"/>
+    <path d="M52 26l20-14 4 3-6 4" fill="none" stroke="#5f7752" stroke-width="3" stroke-linecap="round"/>
+    <path d="M24 18c0-12 22-12 22 0" fill="none" stroke="#5f7752" stroke-width="3"/>
+    <g fill="#7fb0c9"><circle cx="72" cy="26" r="1.6"/><circle cx="76" cy="31" r="1.6"/><circle cx="70" cy="34" r="1.6"/></g>
+  </symbol>
+
+  <symbol id="sun" viewBox="-20 -20 40 40"><circle r="7.5" fill="#f1d88a" stroke="#c99a3a" stroke-width="1.2"/><g stroke="#c99a3a" stroke-width="1.6" stroke-linecap="round"><path d="M0-12v-5M0 12v5M-12 0h-5M12 0h5M8.5-8.5l3.5-3.5M-8.5 8.5l-3.5 3.5M8.5 8.5l3.5 3.5M-8.5-8.5l-3.5-3.5"/></g></symbol>
+
+  <symbol id="mush" viewBox="0 0 40 40"><path d="M14 22h12l2 16H12z" fill="#f6ead2" stroke="#9c8263" stroke-width="1"/><path d="M2 24C2 8 38 8 38 24z" fill="#cf6a55" stroke="#9e3a29" stroke-width="1"/><g fill="#fff6e6"><circle cx="12" cy="16" r="2.4"/><circle cx="22" cy="12" r="2"/><circle cx="30" cy="18" r="2.2"/></g></symbol>
+
+  <symbol id="box" viewBox="0 0 24 24"><path d="M4 5.5c5-1.2 11-1.4 15.6-.6.9 4.6.8 9.4.2 14-4.8.8-10 .9-15.4.3-.8-4.4-.9-9.2-.4-13.7z" fill="#fffaf0" stroke="#7d6a58" stroke-width="1.5"/></symbol>
+
+  <symbol id="sprout" viewBox="0 0 24 24"><path d="M12 21v-9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M12 12C12 7 8 5 4 5c0 4 3 7 8 7zM12 10c0-4 3-6 8-6 0 4-3 7-8 6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-garden" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 8V5M12 8V4M17 8V5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z M12 6v14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-seed" viewBox="0 0 24 24"><path d="M6 4h12v16H6z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 9h12" stroke="currentColor" stroke-width="1.4"/><ellipse cx="12" cy="14.5" rx="2" ry="3" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-flower" viewBox="0 0 24 24"><circle cx="12" cy="9" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 6.8c-1-3 2-3 1 0M14.2 9c3-1 3 2 0 1M12 11.2c1 3-2 3-1 0M9.8 9c-3 1-3-2 0-1M12 12v8" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 0-8 5 5 0 0 0-9.6-1A4.5 4.5 0 0 0 7 18z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="stage" id="stage">
+
+  <svg class="full wall" aria-hidden="true"><rect width="1200" height="610" fill="url(#ditsy)"/></svg>
+  <div class="abs sun"></div>
+
+  <svg class="abs leafshade" viewBox="0 0 620 520" aria-hidden="true">
+    <g fill="#3e4a2c">
+      <path d="M560 0C540 80 470 140 400 170" stroke="#3e4a2c" stroke-width="8" fill="none"/>
+      <path d="M520 60C500 140 430 220 340 260" stroke="#3e4a2c" stroke-width="6" fill="none"/>
+      <ellipse cx="420" cy="150" rx="40" ry="18" transform="rotate(-30 420 150)"/><ellipse cx="470" cy="110" rx="36" ry="16" transform="rotate(20 470 110)"/>
+      <ellipse cx="380" cy="230" rx="44" ry="18" transform="rotate(-10 380 230)"/><ellipse cx="450" cy="200" rx="38" ry="15" transform="rotate(35 450 200)"/>
+      <ellipse cx="520" cy="40" rx="40" ry="16" transform="rotate(-40 520 40)"/><ellipse cx="330" cy="280" rx="42" ry="17" transform="rotate(15 330 280)"/>
+      <ellipse cx="300" cy="230" rx="34" ry="14" transform="rotate(-35 300 230)"/><ellipse cx="560" cy="120" rx="34" ry="14" transform="rotate(50 560 120)"/>
+      <ellipse cx="250" cy="300" rx="36" ry="15" transform="rotate(-20 250 300)"/>
+    </g>
+  </svg>
+
+  <svg class="full" id="vine" aria-hidden="true" filter="url(#rough)">
+    <path class="vine-stem" pathLength="1" d="M-10 30C80 40 140 10 230 34S380 70 470 40 560 20 610 46" fill="none" stroke="#6c8460" stroke-width="3.2" stroke-linecap="round"/>
+    <path class="vine-stem" pathLength="1" d="M-10 30C30 90 20 150 46 210S40 300 22 360" fill="none" stroke="#6c8460" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+
+  <div class="abs cloth"></div>
+  <svg class="abs lace" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+    <path id="laceP" fill="#fffaf0" stroke="#e2d5bb" stroke-width="1"/>
+    <g id="laceH" fill="#efe4cc"></g>
+  </svg>
+
+  <svg class="abs bouquet" style="left:6px;top:300px;width:170px;height:320px" viewBox="0 0 170 320" aria-hidden="true" filter="url(#wc)">
+    <g stroke="#6c8460" stroke-width="2" fill="none"><path d="M86 200C80 150 60 110 40 70"/><path d="M88 200C90 140 96 90 92 40"/><path d="M90 200C104 150 124 110 140 80"/><path d="M84 200C70 160 40 140 20 130"/><path d="M92 200C110 170 140 160 160 150"/></g>
+    <use href="#leaf" x="50" y="120" width="18" height="30" transform="rotate(-30 59 135)"/><use href="#leaf" x="110" y="120" width="18" height="30" transform="rotate(35 119 135)"/><use href="#leaf" x="78" y="100" width="16" height="28"/>
+    <use href="#lav" x="80" y="0" width="26" height="104"/><use href="#lav" x="26" y="40" width="22" height="90" transform="rotate(-18 37 85)"/><use href="#lav" x="132" y="56" width="22" height="90" transform="rotate(18 143 100)"/>
+    <use href="#daisy" x="24" y="52" width="34" height="34"/><use href="#daisy" x="126" y="64" width="30" height="30"/><use href="#daisy" x="8" y="118" width="28" height="28"/><use href="#daisy" x="146" y="132" width="24" height="24"/>
+    <use href="#rose" x="64" y="64" width="34" height="34"/><use href="#rose" x="100" y="100" width="28" height="28"/>
+    <path d="M52 196h76c6 30 10 60 2 92-6 22-20 30-40 30s-34-8-40-30c-8-32-4-62 2-92z" fill="#f4ecdb" stroke="#9c8263" stroke-width="1.6"/>
+    <path d="M48 228c26 6 58 6 84 0" stroke="#7fa3c0" stroke-width="7" fill="none" opacity=".75"/>
+    <path d="M54 246c22 5 50 5 72 0" stroke="#7fa3c0" stroke-width="2" fill="none" opacity=".75"/>
+    <path d="M128 210c22-4 30 30 6 44" stroke="#9c8263" stroke-width="5" fill="none"/>
+    <path d="M60 210c-4 30-4 60 6 90" stroke="#fff" stroke-width="4" fill="none" opacity=".6"/>
+  </svg>
+
+  <div class="slot" style="left:318px;top:150px;--d:.7s">
+    <div class="dev monitor" style="transform:scale(.44)">
+      <div class="body"><div class="scr d">
+        <aside class="side">
+          <div class="brand"><svg width="26" height="26" style="color:#6c8460"><use href="#sprout"/></svg>My Garden Notes</div>
+          <nav>
+            <span><svg width="20" height="20"><use href="#sun"/></svg>Today</span>
+            <span class="on"><svg width="20" height="20" style="color:#6c8460"><use href="#i-garden"/></svg>Garden</span>
+            <span><svg width="20" height="20"><use href="#i-book"/></svg>Notes</span>
+            <span><svg width="20" height="20"><use href="#i-flower"/></svg>Planting Calendar</span>
+            <span><svg width="20" height="20"><use href="#i-seed"/></svg>Seed box</span>
+          </nav>
+          <div class="wx stitch"><svg width="40" height="40"><use href="#sun"/></svg><b>16°</b><span>Clear · Wind<br>Sunrise 6:12 Sunset 17:24</span></div>
+        </aside>
+        <div class="main">
+          <div class="top"><h1>My little garden</h1><span class="hand">Autumn · Year 3</span><span class="btn"><svg width="18" height="18"><use href="#sprout"/></svg>Add a plant</span></div>
+          <div class="sub">Four vegetable beds Floral border A scented spiral</div>
+          <div class="cols">
+            <div class="plan">
+              <svg viewBox="0 0 640 610" filter="url(#rough)">
+
+                <rect x="16" y="16" width="608" height="578" rx="18" fill="none" stroke="#b08a62" stroke-width="3" stroke-dasharray="4 8"/>
+
+                <g fill="#d9cfbd" stroke="#a89a82" stroke-width="1.2"><ellipse cx="320" cy="560" rx="22" ry="12"/><ellipse cx="312" cy="520" rx="20" ry="11"/><ellipse cx="324" cy="482" rx="22" ry="12"/><ellipse cx="316" cy="444" rx="20" ry="11"/><ellipse cx="322" cy="406" rx="21" ry="11"/><ellipse cx="318" cy="300" rx="20" ry="11"/><ellipse cx="324" cy="262" rx="21" ry="11"/></g>
+
+                <g class="pop" style="--d:2.0s"><rect x="56" y="60" width="210" height="130" rx="12" fill="#8c6a4f" stroke="#a97c55" stroke-width="9"/>
+                  <g><use href="#tomato" x="76" y="78" width="26" height="26"/><use href="#tomato" x="122" y="96" width="24" height="24"/><use href="#tomato" x="170" y="80" width="26" height="26"/><use href="#tomato" x="214" y="100" width="22" height="22"/><use href="#tomato" x="92" y="140" width="22" height="22"/><use href="#tomato" x="150" y="140" width="24" height="24"/><use href="#tomato" x="200" y="146" width="22" height="22"/></g></g>
+                <text class="hand" x="62" y="222" font-size="22" fill="#4e3d2f">Tomato · Completed</text>
+
+                <g class="pop" style="--d:2.15s"><rect x="376" y="60" width="210" height="130" rx="12" fill="#8c6a4f" stroke="#a97c55" stroke-width="9"/>
+                  <g stroke="#93a97f" stroke-width="3" stroke-linecap="round"><path d="M400 170v-30M400 170l-6-26M400 170l6-26M440 170v-34M440 170l-7-28M440 170l7-28M480 170v-30M480 170l-6-24M480 170l6-24M520 170v-32M520 170l-6-26M520 170l6-26M560 170v-30M560 170l-6-24M560 170l6-24"/><path d="M400 120v-30M400 120l-6-24M400 120l6-24M440 120v-32M440 120l-6-26M440 120l6-26M480 120v-30M480 120l-6-24M480 120l6-24M520 120v-30M520 120l-6-24M520 120l6-24M560 120v-30M560 120l-6-24M560 120l6-24"/></g></g>
+                <text class="hand" x="382" y="222" font-size="22" fill="#4e3d2f">Onion · Garlic</text>
+
+                <g class="pop" style="--d:2.3s"><rect x="56" y="350" width="210" height="130" rx="12" fill="#8c6a4f" stroke="#a97c55" stroke-width="9"/>
+                  <g fill="#9fb98a" stroke="#6c8460" stroke-width="1.2"><circle cx="92" cy="386" r="16"/><circle cx="142" cy="384" r="17"/><circle cx="192" cy="388" r="15"/><circle cx="236" cy="386" r="14"/><circle cx="96" cy="440" r="15"/><circle cx="146" cy="444" r="17"/><circle cx="196" cy="440" r="16"/><circle cx="238" cy="446" r="13"/></g>
+                  <g fill="#c4d6ae"><circle cx="92" cy="386" r="7"/><circle cx="142" cy="384" r="8"/><circle cx="192" cy="388" r="7"/><circle cx="236" cy="386" r="6"/><circle cx="96" cy="440" r="7"/><circle cx="146" cy="444" r="8"/><circle cx="196" cy="440" r="7"/><circle cx="238" cy="446" r="6"/></g></g>
+                <text class="hand" x="62" y="512" font-size="22" fill="#4e3d2f">lettuce · lettuce</text>
+
+                <g class="pop" style="--d:2.45s"><rect x="376" y="350" width="210" height="130" rx="12" fill="#9a7a5e" stroke="#a97c55" stroke-width="9"/>
+                  <g fill="none" stroke="#f3e3c4" stroke-width="2" stroke-dasharray="4 4"><circle cx="410" cy="384" r="10"/><circle cx="456" cy="384" r="10"/><circle cx="502" cy="384" r="10"/><circle cx="548" cy="384" r="10"/><circle cx="410" cy="416" r="10"/><circle cx="456" cy="416" r="10"/><circle cx="502" cy="416" r="10"/><circle cx="548" cy="416" r="10"/><circle cx="410" cy="448" r="10"/><circle cx="456" cy="448" r="10"/><circle cx="502" cy="448" r="10"/><circle cx="548" cy="448" r="10"/></g></g>
+                <text class="hand" x="382" y="512" font-size="22" fill="#c07a73">Tulips · The day the frost fell</text>
+
+                <g class="pop" style="--d:2.6s"><circle cx="318" cy="354" r="40" fill="#a98e70" stroke="#8c6a4f" stroke-width="2"/><path d="M318 354m0-6a6 6 0 1 1-6 8a14 14 0 1 1 22-10a22 22 0 1 1-34 14" fill="none" stroke="#e8dcc4" stroke-width="3"/>
+                  <g fill="#93a97f"><circle cx="300" cy="336" r="5"/><circle cx="340" cy="340" r="5"/><circle cx="330" cy="374" r="5"/><circle cx="298" cy="370" r="4"/></g></g>
+
+                <g class="pop" style="--d:2.7s">
+                  <use href="#daisy" x="22" y="236" width="24" height="24"/><use href="#rose" x="26" y="270" width="18" height="18"/><use href="#daisy" x="24" y="300" width="20" height="20"/><use href="#rose" x="20" y="322" width="20" height="20"/>
+                  <use href="#daisy" x="596" y="236" width="22" height="22"/><use href="#rose" x="598" y="266" width="18" height="18"/><use href="#daisy" x="594" y="296" width="24" height="24"/>
+                </g>
+                <text x="306" y="44" font-family="Noto Serif SC" font-size="14" fill="#7d6a58">North</text><path d="M313 50v14M309 54l4-5 4 5" stroke="#7d6a58" stroke-width="1.4" fill="none"/>
+              </svg>
+            </div>
+            <div class="right">
+              <div class="cal stitch">
+                <h3>Planting Calendar<span class="hand">September to March next year</span></h3>
+                <div class="mh"><span></span><span>Nine</span><span style="color:#c07a73;font-weight:700">Ten</span><span>11</span><span>12</span><span>One</span><span>Two</span><span>Three</span></div>
+                <div class="cr"><span>Tomato</span><span class="b hv" style="grid-column:2/4"></span></div>
+                <div class="cr"><span>Garlic</span><span class="b sw" style="grid-column:3/4"></span><span class="b gr" style="grid-column:4/9;margin-left:4px"></span></div>
+                <div class="cr"><span>lettuce</span><span class="b sw" style="grid-column:2/3"></span><span class="b gr" style="grid-column:3/5;margin-left:4px"></span><span class="b hv" style="grid-column:5/7;margin-left:4px"></span></div>
+                <div class="cr"><span>Tulips</span><span class="b sw" style="grid-column:3/5"></span><span class="b gr" style="grid-column:5/9;margin-left:4px"></span></div>
+                <div class="cr"><span>Peanut</span><span class="b sw" style="grid-column:4/5"></span><span class="b gr" style="grid-column:5/9;margin-left:4px"></span></div>
+                <div class="lg"><span><i style="background:#8ea37b"></i>Planting</span><span><i style="background:#e6ecd9;box-shadow:inset 0 0 0 1px rgba(108,132,96,.35)"></i>Grow</span><span><i style="background:#c9785b"></i>Get your rewards</span></div>
+              </div>
+              <div class="seeds stitch">
+                <h3>Seed box<span class="hand">Four bags left</span></h3>
+                <div class="pk">
+                  <div style="--c:#d69c95"><svg viewBox="-20 -20 40 40"><path d="M0 18V-2" stroke="#6c8460" stroke-width="2"/><path d="M-8 -14c0 10 4 14 8 14s8-4 8-14c-3 3-5 4-8 0-3 4-5 3-8 0z" fill="#d97a72" stroke="#a8504a" stroke-width="1"/></svg><b>Tulips</b><small>Twelve</small></div>
+                  <div style="--c:#8ea37b"><svg viewBox="-20 -20 40 40"><path d="M-12 8c6-12 18-12 24-4" stroke="#6c8460" stroke-width="2" fill="none"/><g fill="#a7c38d" stroke="#6c8460"><circle cx="-6" cy="2" r="4"/><circle cx="1" cy="0" r="4"/><circle cx="8" cy="2" r="4"/></g></svg><b>Peanut</b><small>A small packet</small></div>
+                  <div style="--c:#f1d88a"><svg viewBox="-20 -20 40 40"><path d="M-6 14c-4-10 0-24 6-28 6 4 10 18 6 28z" fill="#fbf3df" stroke="#9c8263" stroke-width="1.2"/><path d="M0-14v28" stroke="#c9b48c"/></svg><b>Garlic</b><small>Eight petals</small></div>
+                  <div style="--c:#a597c6"><svg viewBox="-20 -20 40 40"><path d="M0 18V0" stroke="#6c8460" stroke-width="2"/><g fill="#e0614f" stroke="#a8504a" stroke-width=".8"><ellipse cx="-6" cy="-6" rx="7" ry="6"/><ellipse cx="6" cy="-6" rx="7" ry="6"/><ellipse cx="0" cy="-12" rx="7" ry="6"/></g><circle cx="0" cy="-6" r="2.5" fill="#3a2e24"/></svg><b>Pavilion of Peony</b><small>Put a handful of</small></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <div class="neck"></div>
+      <div class="foot"></div>
+    </div>
+  </div>
+
+  <div class="slot" style="left:908px;top:262px;--d:1.0s">
+    <div class="tilt" style="transform:rotate(-3deg)">
+    <div class="dev tablet" style="transform:scale(.27)">
+      <div class="scr t">
+        <div class="sb"><span>16:40</span><span class="r">5G<span class="bat"><i></i></span></span></div>
+        <div class="bar"><span class="l"><svg width="22" height="22"><use href="#i-back"/></svg>Notes</span><span class="c">October</span><span class="r"><svg width="24" height="24"><use href="#i-pen"/></svg><svg width="24" height="24"><use href="#i-img"/></svg></span></div>
+        <div class="page">
+          <div class="dh"><b>October 18th</b><span>Sunday · Clear · 17°</span><svg width="30" height="30"><use href="#sun"/></svg></div>
+          <div class="photo"><span class="tape" style="left:-24px;top:-8px;transform:rotate(-28deg)"></span><span class="tape g" style="right:-26px;top:-6px;transform:rotate(30deg)"></span>
+            <svg viewBox="0 0 302 228" filter="url(#wc)">
+              <rect width="302" height="228" fill="#e9dcc0"/>
+              <rect y="150" width="302" height="78" fill="#c7a17a"/><path d="M0 170h302M0 196h302M0 214h302" stroke="#b08a62" stroke-width="1.5"/>
+              <rect x="0" y="0" width="302" height="150" fill="#f3e9d2"/><path d="M200 0v150M200 70h102" stroke="#e1d2b0" stroke-width="6"/>
+              <rect x="210" y="10" width="84" height="54" fill="#cfe0e8"/><rect x="210" y="78" width="84" height="64" fill="#d5e5ea"/>
+              <use href="#basket" x="34" y="72" width="150" height="125"/>
+              <use href="#pumpkin" x="176" y="140" width="70" height="58"/><use href="#pumpkin" x="232" y="154" width="54" height="45"/>
+              <use href="#lav" x="268" y="96" width="20" height="80" transform="rotate(18 278 136)"/>
+            </svg>
+            <div class="cap">Last batch of tomatoes</div>
+          </div>
+          <div class="wr" style="top:102px;--d:2.1s">Today, put away the shelves</div>
+          <div class="wr" style="top:142px;--d:2.5s">The tomatoes are all taken, </div>
+          <div class="wr" style="top:182px;--d:2.85s">total weight is 2.2 kg. </div>
+          <div class="wr" style="top:222px;--d:3.2s">ready to pour sauce, </div>
+          <div class="wr" style="top:262px;--d:3.5s">Its got three cans. </div>
+          <svg class="pressed fadeIn" style="left:120px;top:340px;width:170px;height:200px;--d:1.9s" viewBox="0 0 170 200" filter="url(#wc)">
+            <path d="M84 196C80 150 84 100 82 60" stroke="#7d9468" stroke-width="2.4" fill="none"/>
+            <use href="#leaf" x="60" y="120" width="20" height="34" transform="rotate(-40 70 137)"/><use href="#leaf" x="88" y="96" width="20" height="34" transform="rotate(40 98 113)"/>
+            <use href="#daisy" x="42" y="14" width="80" height="80"/>
+            <use href="#lav" x="112" y="40" width="30" height="130" transform="rotate(14 127 105)"/>
+          </svg>
+          <span class="tape g fadeIn" style="left:110px;top:470px;width:80px;height:22px;transform:rotate(-12deg);--d:1.9s"></span>
+          <div class="wr" style="top:582px;--d:3.8s">Digging holes for tulips in the evening, Well plant it the other day. </div>
+          <div class="wr" style="top:622px;--d:4.1s">Poppies are still blooming, The bees have come several times. </div>
+          <div class="tag fadeIn" style="top:690px;left:500px;--d:2.4s">Tomato sauce × 3<small>Oct. 18</small></div>
+          <svg class="pressed fadeIn" style="left:720px;top:560px;width:60px;height:60px;--d:2.6s"><use href="#mush"/></svg>
+          <svg class="pressed fadeIn" style="left:130px;top:700px;width:200px;height:220px;--d:2.8s" viewBox="0 0 200 220" filter="url(#wc)">
+            <path d="M30 210C70 150 110 90 170 20" stroke="#7d9468" stroke-width="2.4" fill="none"/>
+            <g><use href="#leaf" x="44" y="150" width="16" height="30" transform="rotate(-70 52 165)"/><use href="#leaf" x="58" y="170" width="16" height="30" transform="rotate(30 66 185)"/>
+            <use href="#leaf" x="76" y="110" width="18" height="32" transform="rotate(-70 85 126)"/><use href="#leaf" x="92" y="132" width="18" height="32" transform="rotate(30 101 148)"/>
+            <use href="#leaf" x="108" y="72" width="18" height="32" transform="rotate(-70 117 88)"/><use href="#leaf" x="124" y="94" width="18" height="32" transform="rotate(30 133 110)"/>
+            <use href="#leaf" x="140" y="38" width="16" height="28" transform="rotate(-70 148 52)"/><use href="#leaf" x="154" y="56" width="16" height="28" transform="rotate(30 162 70)"/></g>
+          </svg>
+          <span class="tape fadeIn" style="left:150px;top:860px;width:76px;height:22px;transform:rotate(18deg);--d:2.8s"></span>
+        </div>
+        <div class="tools"><div class="on"><svg width="24" height="24"><use href="#i-pen"/></svg>Write</div><div><svg width="24" height="24"><use href="#i-img"/></svg>Images</div><div><svg width="24" height="24"><use href="#i-flower"/></svg>Folding Flowers</div><div><svg width="24" height="24"><use href="#i-cloud"/></svg>Weather</div></div>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <div class="slot" style="left:150px;top:300px;--d:.85s">
+    <div class="tilt" style="transform:rotate(3deg)">
+    <div class="dev phone" style="transform:scale(.45)">
+      <div class="scr p">
+        <div class="sb"><span>16:40</span><span class="r">5G<span class="bat"><i></i></span></span></div>
+        <div class="hd"><div class="brand"><svg width="24" height="24" style="color:#6c8460"><use href="#sprout"/></svg>My Garden Notes</div><i class="av"></i></div>
+        <div class="date"><span class="dn">20</span><span class="m">October · Tuesday<span class="hand">Details</span></span><span class="w"><svg width="38" height="38"><use href="#sun"/></svg><b>16°</b>Clear</span></div>
+        <div class="tasks stitch">
+          <h3>Todays day<span class="hand">Two more</span></h3>
+          <div class="tk done"><svg class="chk" viewBox="0 0 24 24"><use href="#box"/><path class="ink" pathLength="1" style="--d:2.2s" d="M6 12l4 5 9-12" fill="none" stroke="#c07a73" stroke-width="2.4" stroke-linecap="round"/></svg><span>Morning mint, Water lemongrass</span><svg class="pl" viewBox="0 0 80 60"><use href="#can"/></svg></div>
+          <div class="tk done"><svg class="chk" viewBox="0 0 24 24"><use href="#box"/><path class="ink" pathLength="1" style="--d:2.5s" d="M6 12l4 5 9-12" fill="none" stroke="#c07a73" stroke-width="2.4" stroke-linecap="round"/></svg><span>Pick the last tomato</span><svg class="pl" viewBox="-20 -20 40 40"><use href="#tomato" x="-20" y="-20" width="40" height="40"/></svg></div>
+          <div class="tk"><svg class="chk" viewBox="0 0 24 24"><use href="#box"/></svg><span>Dig the hole for tulips, 12</span><svg class="pl" viewBox="0 0 40 40"><use href="#mush"/></svg></div>
+          <div class="tk"><svg class="chk" viewBox="0 0 24 24"><use href="#box"/></svg><span>Hang lavender upside down to dry</span><svg class="pl" viewBox="0 0 30 120" style="width:20px"><use href="#lav"/></svg></div>
+        </div>
+        <div class="harvest stitch">
+          <svg viewBox="0 0 120 100" class="pop" style="--d:2.0s"><use href="#basket"/></svg>
+          <div class="tx"><h3>This weeks harvest<span class="hand">Full basket</span></h3>Tomato <b>1.2</b> kilogram<br>Pumpkin <b>2</b> items · Rosemarys hand</div>
+        </div>
+        <div class="note"><svg width="26" height="40" viewBox="0 0 30 50"><use href="#leaf"/></svg><span class="hand">Three days later, its going down, Put a layer of cheesecloth over mint at night. </span></div>
+        <div class="nav"><div class="on"><svg width="22" height="22"><use href="#sun"/></svg>Today</div><div><svg width="22" height="22"><use href="#i-garden"/></svg>Garden</div><div><svg width="22" height="22"><use href="#i-book"/></svg>Notes</div><div><svg width="22" height="22"><use href="#i-seed"/></svg>seed</div></div>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <svg class="abs cup" style="left:1048px;top:596px;width:140px;height:96px" viewBox="0 0 140 96" aria-hidden="true" filter="url(#wc)">
+    <ellipse cx="70" cy="82" rx="66" ry="12" fill="#f4ecdb" stroke="#b9a684" stroke-width="1.4"/>
+    <path d="M28 28h84c0 30-14 50-42 50S28 58 28 28z" fill="#fbf6ea" stroke="#9c8263" stroke-width="1.6"/>
+    <ellipse cx="70" cy="28" rx="42" ry="9" fill="#c99a6a" stroke="#9c8263" stroke-width="1.4"/>
+    <path d="M110 36c22-4 24 24 2 26" fill="none" stroke="#9c8263" stroke-width="4"/>
+    <use href="#rose" x="54" y="44" width="22" height="22"/><use href="#leaf" x="74" y="48" width="8" height="14" transform="rotate(60 78 55)"/><use href="#leaf" x="48" y="50" width="8" height="14" transform="rotate(-60 52 57)"/>
+    <path d="M58 16c-6-8 6-10 0-18M74 14c-6-8 6-10 0-18" stroke="#c9b48c" stroke-width="1.6" fill="none" opacity=".7"/>
+  </svg>
+
+  <div class="slot" style="left:780px;top:520px;--d:1.15s">
+    <div class="tilt" style="transform:rotate(-2deg)">
+    <div class="dev watch" style="transform:scale(.42)">
+      <div class="strap t"></div>
+      <div class="case"><div class="scr"><div class="wt">
+        <div class="lb">Its time to water the evening</div>
+        <div class="tm">17:30</div>
+        <svg width="72" height="54" viewBox="0 0 80 60"><use href="#can"/></svg>
+        <div class="pl">mint · Lemon · Rosemary</div>
+        <div class="ok">Water it</div>
+      </div></div></div>
+      <div class="strap b"></div>
+    </div>
+    </div>
+  </div>
+
+  <svg class="abs fadeIn" style="left:470px;top:640px;width:150px;height:60px;--d:1.4s" viewBox="0 0 150 60" aria-hidden="true"><use href="#lav" x="50" y="-30" width="26" height="110" transform="rotate(78 63 25)"/><use href="#lav" x="58" y="-24" width="22" height="96" transform="rotate(70 69 24)"/></svg>
+  <div id="petals"></div>
+
+  <svg class="abs bfly" width="46" height="40" viewBox="-23 -20 46 40" aria-hidden="true"
+    style="left:0;top:0;offset-path:path('M1240 120C1100 40 980 220 820 160S560 60 420 140 240 260 95 318');offset-rotate:0deg;offset-distance:100%">
+    <g class="wl" style="transform-origin:0 0"><path d="M0 0C-8-16-24-18-20-4-24 8-10 14 0 2z" fill="#f1d88a" stroke="#a88a3e" stroke-width="1"/><circle cx="-12" cy="-6" r="2.4" fill="#c9785b"/></g>
+    <g class="wr2" style="transform-origin:0 0"><path d="M0 0C8-16 24-18 20-4 24 8 10 14 0 2z" fill="#f1d88a" stroke="#a88a3e" stroke-width="1"/><circle cx="12" cy="-6" r="2.4" fill="#c9785b"/></g>
+    <path d="M0-6v12" stroke="#5a4636" stroke-width="2.4" stroke-linecap="round"/>
+  </svg>
+
+  <div class="abs dusk"></div>
+  <button class="replay" id="replay" type="button" aria-label="Replay"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Replay</button>
+</div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage'),NS='http://www.w3.org/2000/svg';
+  function fit(){var s=Math.min(innerWidth/1200,innerHeight/750);document.documentElement.style.setProperty('--fit',s)}
+  fit();addEventListener('resize',fit);
+
+  var d='M0 0H1200V18',h='';
+  for(var x=1200;x>0;x-=30){d+='Q'+(x-15)+' 44 '+(x-30)+' 18';h+='<circle cx="'+(x-15)+'" cy="20" r="3.2"/>'}
+  document.getElementById('laceP').setAttribute('d',d+'Z');
+  document.getElementById('laceH').innerHTML=h;
+
+  var vine=document.getElementById('vine'),stems=vine.querySelectorAll('.vine-stem'),items='';
+  [[stems[0],[.06,.14,.22,.3,.38,.46,.54,.62,.7,.78,.86,.94]],[stems[1],[.12,.24,.36,.5,.64,.78,.9]]].forEach(function(pair,si){
+    var p=pair[0],L=p.getTotalLength();
+    pair[1].forEach(function(f,k){var pt=p.getPointAtLength(L*f),pt2=p.getPointAtLength(Math.min(L,L*f+2));
+      var ang=Math.atan2(pt2.y-pt.y,pt2.x-pt.x)*180/Math.PI,side=k%2?1:-1,delay=(.3+2.2*f*(si?0.9:1)).toFixed(2);
+      items+='<g transform="rotate('+(ang+90*side)+' '+pt.x+' '+pt.y+')"><use class="vine-leaf" href="#leaf" x="'+(pt.x-8)+'" y="'+(pt.y-26)+'" width="16" height="26" style="--d:'+delay+'s"/></g>';
+      if(k%3===1)items+='<use class="bl" href="#'+(k%2?'rose':'daisy')+'" x="'+(pt.x-13)+'" y="'+(pt.y-13)+'" width="26" height="26" style="--d:'+(+delay+.35).toFixed(2)+'s"/>';
+    })});
+  vine.insertAdjacentHTML('beforeend',items);
+
+  var P=[[300,662,-180,-560,'#efcbc5'],[392,690,-120,-620,'#fffaf0'],[640,672,140,-640,'#e7b9b2'],[720,704,90,-700,'#d6cfe9'],[1000,676,-160,-600,'#efcbc5'],[880,712,60,-680,'#fffaf0'],[560,718,-60,-720,'#e7b9b2']],ph='';
+  P.forEach(function(p,i){ph+='<svg class="abs petal" width="16" height="12" viewBox="0 0 16 12" style="left:'+p[0]+'px;top:'+p[1]+'px;--sx:'+p[2]+'px;--sy:'+p[3]+'px;--sr:'+(i%2?220:-200)+'deg;--d:'+(1.6+i*.28).toFixed(2)+'s;--r0:'+(i*37%90-45)+'deg"><path d="M1 6C4 0 12 0 15 6 12 12 4 12 1 6z" fill="'+p[4]+'" stroke="#c9a59a" stroke-width=".7"/></svg>'});
+  document.getElementById('petals').innerHTML=ph;
+
+  var timer,m=/[#&]t=([\d.]+)/.exec(location.hash);
+  function play(){clearTimeout(timer);stage.classList.remove('play');void stage.offsetWidth;stage.classList.add('play');
+    if(!m)timer=setTimeout(function(){stage.classList.remove('play')},5600)}
+  document.getElementById('replay').addEventListener('click',play);
+  play();
+  if(m){var t=parseFloat(m[1])*1000;document.getAnimations().forEach(function(a){a.pause();a.currentTime=t})}
+})();
+</script>
+</body>
+</html>

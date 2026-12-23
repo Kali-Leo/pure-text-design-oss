@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corn Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=block">
+<link data-cjk rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=ZCOOL+KuaiLe&display=block">
+<style>
+:root{
+  --pink:#e5157a; --org:#ff7a1a; --yel:#ffc81f; --grn:#2aa85a; --tq:#10a7b5; --pur:#7b3fc8; --ind:#2440a6;
+  --cream:#fbf3e3; --cloth:#f7efdf; --ink:#3b1d17; --soft:#8a6a5e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#1d3590}
+body{font-family:"Noto Sans SC",sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1200px;height:750px;margin:-375px 0 0 -600px;transform:scale(var(--k,1));overflow:hidden;background:var(--ind)}
+.kl{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-weight:400}
+.sl{font-family:"Alfa Slab One","Noto Sans SC",serif;font-weight:400}
+svg{overflow:visible}
+
+.wall{position:absolute;left:0;top:0;width:1200px;height:560px;background:radial-gradient(ellipse 80% 90% at 50% 40%,#2f50c4,#2440a6 55%,#1a2f86)}
+#wallsvg{position:absolute;left:0;top:0}
+.cloth{position:absolute;left:0;top:548px;width:1200px;height:202px;background:
+  repeating-linear-gradient(0deg,rgba(150,120,90,.07) 0 1px,transparent 1px 3px),
+  repeating-linear-gradient(90deg,rgba(150,120,90,.07) 0 1px,transparent 1px 3px),var(--cloth);
+  box-shadow:0 -6px 18px rgba(10,20,60,.35)}
+#clothsvg{position:absolute;left:0;top:548px}
+.shadow{position:absolute;border-radius:50%;background:rgba(60,35,20,.22);filter:blur(6px)}
+
+.dev{position:absolute}
+.scr{position:absolute;transform-origin:0 0;overflow:hidden;background:var(--cream)}
+.desk{left:308px;top:148px;width:584px;height:372px;background:#2a211e;border-radius:10px}
+.desk .scr{left:10px;top:10px;width:1280px;height:800px;transform:scale(.44)}
+.neck{position:absolute;left:575px;top:518px;width:50px;height:46px;background:linear-gradient(90deg,#2a211e,#4a3a33 50%,#2a211e)}
+.base{position:absolute;left:520px;top:560px;width:160px;height:14px;border-radius:7px;background:#2a211e}
+.tab{left:42px;top:226px;width:241px;height:339px;background:#2a211e;border-radius:18px}
+.tab .scr{left:10px;top:10px;width:820px;height:1180px;transform:scale(.27);border-radius:30px}
+.phone{left:922px;top:266px;width:155px;height:299px;border-radius:24px;background:var(--pink);box-shadow:inset 0 0 0 3px rgba(0,0,0,.12)}
+.phone .scr{left:9px;top:9px;width:360px;height:740px;transform:scale(.3806);border-radius:44px}
+.phone .case{position:absolute;inset:0;border-radius:24px;pointer-events:none}
+.watch{left:1092px;top:396px;width:104px;height:170px}
+.watch .band{position:absolute;left:24px;width:56px;height:46px;background:repeating-linear-gradient(0deg,var(--pink) 0 5px,var(--yel) 5px 7px,var(--tq) 7px 11px,var(--cream) 11px 12px,var(--org) 12px 16px,var(--pur) 16px 19px)}
+.watch .case{position:absolute;left:0;top:28px;width:104px;height:124px;border-radius:26px;background:#2a211e;padding:8px}
+.watch .scr{left:8px;top:8px;width:198px;height:242px;transform:scale(.4444);border-radius:48px;background:#120a08}
+.watch .crown{position:absolute;right:-5px;top:44px;width:8px;height:18px;border-radius:3px;background:#4a3a33}
+
+.D{font-size:15px}
+.D .pp{display:block;width:1280px;height:52px}
+.D .hdr{display:flex;align-items:center;gap:30px;padding:2px 32px 14px;border-bottom:2px dashed #e7cfb4}
+.logo{display:flex;align-items:center;gap:10px}
+.logo b{font-size:30px;color:var(--pink);letter-spacing:2px}
+.D .nav{display:flex;gap:6px;font-weight:700}
+.D .nav span{padding:7px 16px;border-radius:999px}
+.D .nav span.on{background:var(--ink);color:var(--cream)}
+.D .store{margin-left:auto;display:flex;align-items:center;gap:8px;padding:8px 14px;border:2px solid #ead6bf;border-radius:12px;font-size:14px}
+.D .store i{width:9px;height:9px;border-radius:50%;background:var(--grn);display:block}
+.D .body{display:grid;grid-template-columns:170px 1fr 330px;height:678px}
+.D .cats{padding:22px 0 0 24px;display:flex;flex-direction:column;gap:6px}
+.D .cats div{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-weight:700;color:var(--soft)}
+.D .cats div i{width:12px;height:12px;border-radius:3px;transform:rotate(45deg);display:block}
+.D .cats div.on{background:#fde2ee;color:var(--pink)}
+.D .menu{padding:22px 26px 0}
+.D .mh{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
+.D .mh h2{font-size:30px}
+.D .mh span{color:var(--soft);font-size:14px}
+.D .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.D .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 0 #ead6bf}
+.D .card .pic{height:150px;position:relative;display:grid;place-items:center}
+.D .card .pic::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:10px;background:conic-gradient(from 135deg at 50% 0,#fff 90deg,transparent 0) 0 0/14px 10px}
+.D .card .pic svg{width:150px;height:110px}
+.D .card .tx{padding:10px 14px 14px;display:grid;grid-template-columns:1fr auto;row-gap:2px;align-items:center}
+.D .card b{font-size:17px}
+.D .card small{grid-column:1;color:var(--soft);font-size:12px}
+.D .card .pr{grid-row:1/3;grid-column:2;display:flex;align-items:center;gap:8px}
+.D .card .pr em{font-style:normal;font-family:"Alfa Slab One";font-size:20px}
+.D .card .pr span{width:32px;height:32px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:22px;line-height:1}
+.D .cart{margin:22px 24px 22px 0;background:#fff;border-radius:20px;padding:20px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.D .cart::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(90deg,var(--pink) 0 30px,var(--yel) 30px 60px,var(--tq) 60px 90px,var(--org) 90px 120px,var(--grn) 120px 150px,var(--pur) 150px 180px)}
+.D .cart h3{font-size:22px;margin-top:6px;display:flex;justify-content:space-between;align-items:baseline}
+.D .cart h3 small{font-family:"Noto Sans SC";font-size:13px;color:var(--soft);font-weight:500}
+.D .li{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1.5px dashed #ead6bf}
+.D .li svg{width:44px;height:36px}
+.D .li b{display:block;font-size:15px}
+.D .li small{font-size:12px;color:var(--soft)}
+.D .li em{font-style:normal;font-family:"Alfa Slab One";font-size:17px}
+.D .li em small{font-family:"Noto Sans SC";font-size:12px;color:var(--soft);font-weight:700;margin-right:4px}
+.D .sug{margin-top:12px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:2px dashed #e7cfb4}
+.D .sug svg{width:48px;height:34px;flex:none}
+.D .sug b{display:block;font-size:14px}
+.D .sug small{font-size:12px;color:var(--soft)}
+.D .sug span{margin-left:auto;width:30px;height:30px;border-radius:50%;background:var(--pur);color:#fff;display:grid;place-items:center;font-size:20px;line-height:1}
+.D .stamp{margin-top:14px;padding:12px;border-radius:14px;background:#fff4d6;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
+.D .stamp .dots{display:flex;gap:4px}
+.D .stamp .dots i{width:14px;height:14px;border-radius:50%;border:2px solid #e2b34a;display:block}
+.D .stamp .dots i.on{background:var(--pink);border-color:var(--pink)}
+.D .tot{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;padding-top:12px}
+.D .tot span{color:var(--soft);font-size:14px}
+.D .tot b{font-family:"Alfa Slab One";font-size:28px;font-weight:400}
+.D .go{margin-top:12px;height:56px;border-radius:16px;background:var(--pink);color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;font-size:19px;font-weight:900;box-shadow:0 4px 0 #a80d58}
+
+.T{font-size:22px;display:flex;flex-direction:column;height:100%}
+.T .pp{display:block;width:820px;height:70px}
+.T .nb{display:flex;align-items:center;justify-content:space-between;padding:6px 36px 0}
+.T .nb span{width:60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 0 #ead6bf}
+.T .hero{position:relative;margin:16px 36px 0;height:420px;border-radius:28px;background:var(--cloth);overflow:hidden;border:3px solid #ecd8bd}
+.T .hero::after{content:"";position:absolute;inset:12px;border:3px dashed var(--pink);border-radius:20px;pointer-events:none}
+.T .hero svg.big{position:absolute;left:170px;top:70px;width:410px;height:274px}
+.T .hero .m{position:absolute;width:120px;height:96px}
+.T .nm{padding:26px 40px 0;display:flex;justify-content:space-between;align-items:flex-end}
+.T .nm h1{font-size:54px;line-height:1.1}
+.T .nm p{color:var(--soft);font-size:21px;margin-top:6px}
+.T .nm .pr{font-family:"Alfa Slab One";font-size:46px;color:var(--pink);text-align:right;line-height:1}
+.T .nm .pr small{display:block;font-family:"Noto Sans SC";font-size:18px;color:var(--soft);margin-top:6px}
+.T .opt{margin:24px 40px 0}
+.T .opt h4{font-size:20px;margin-bottom:12px;color:var(--soft);font-weight:700}
+.T .seg{display:flex;gap:14px}
+.T .seg span{flex:1;padding:16px 0;border-radius:18px;background:#fff;text-align:center;font-weight:700;border:3px solid transparent;display:flex;align-items:center;justify-content:center;gap:10px}
+.T .seg span.on{border-color:var(--ink);background:#fff}
+.T .seg span i{width:22px;height:22px;border-radius:50%;display:block}
+.T .chili{display:flex;gap:14px;align-items:center}
+.T .chili svg{width:46px;height:46px}
+.T .chili em{font-style:normal;margin-left:10px;font-weight:700}
+.T .add{display:flex;flex-wrap:wrap;gap:12px}
+.T .add span{padding:12px 20px;border-radius:999px;background:#fff;font-weight:700;font-size:20px;border:3px solid transparent}
+.T .add span.on{border-color:var(--grn);color:var(--grn)}
+.T .foot{margin:auto 40px 36px;display:flex;gap:18px;align-items:center}
+.T .step{display:flex;align-items:center;gap:22px;background:#fff;border-radius:999px;padding:10px 14px;font-family:"Alfa Slab One";font-size:28px}
+.T .step span{width:52px;height:52px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-size:30px;line-height:1}
+.T .go{flex:1;height:84px;border-radius:24px;background:var(--pink);color:#fff;display:flex;align-items:center;justify-content:center;gap:14px;font-size:28px;font-weight:900;box-shadow:0 6px 0 #a80d58}
+.T .go b{font-family:"Alfa Slab One";font-weight:400}
+
+.P{font-size:14px;height:100%;display:flex;flex-direction:column}
+.P .pp{display:block;width:360px;height:62px}
+.P .hi{padding:6px 18px 0;display:flex;justify-content:space-between;align-items:center}
+.P .hi h2{font-size:24px}
+.P .hi small{display:flex;align-items:center;gap:6px;color:var(--soft);font-size:12px;margin-top:2px}
+.P .hi small i{width:7px;height:7px;border-radius:50%;background:var(--grn);display:block}
+.P .hi .av{width:40px;height:40px;border-radius:50%;background:var(--yel);display:grid;place-items:center;font-weight:900;color:var(--ink)}
+.P .feat{position:relative;margin:14px 16px 0;height:190px;border-radius:22px;background:var(--pink);overflow:hidden;color:#fff;padding:16px 18px}
+.P .feat::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:12px;background:conic-gradient(from 135deg at 50% 0,var(--cream) 90deg,transparent 0) 0 0/16px 12px;transform:scaleY(-1);transform-origin:50% 100%;bottom:0;top:auto}
+.P .feat small{font-weight:700;font-size:12px;background:var(--yel);color:var(--ink);padding:3px 10px;border-radius:999px}
+.P .feat h3{font-size:26px;line-height:1.15;margin-top:10px}
+.P .feat .b{display:inline-block;margin-top:12px;background:#fff;color:var(--pink);font-weight:900;padding:8px 16px;border-radius:999px;font-size:14px}
+.P .feat svg{position:absolute;right:-8px;bottom:18px;width:170px;height:116px}
+.P .card{margin:14px 16px 0;padding:14px 16px;border-radius:20px;background:#fff}
+.P .card .t{display:flex;justify-content:space-between;align-items:baseline;font-weight:900;font-size:16px}
+.P .card .t span{font-family:"Alfa Slab One";font-weight:400;color:var(--pink);font-size:18px}
+.P .stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.P .stamps i{aspect-ratio:1;border-radius:50%;border:2px dashed #e2b34a;display:grid;place-items:center}
+.P .stamps i svg{width:100%;height:100%}
+.P .stamps i.on{border:0}
+.P .card p{font-size:12px;color:var(--soft);margin-top:8px}
+.P .re{display:flex;gap:10px;margin:12px 16px 0}
+.P .re div{flex:1;background:#fff;border-radius:16px;padding:10px;display:flex;align-items:center;gap:8px}
+.P .re svg{width:40px;height:32px;flex:none}
+.P .re b{display:block;font-size:13px}
+.P .re small{font-size:11px;color:var(--soft)}
+.P .tabs{margin-top:auto;height:64px;background:#fff;display:flex;border-top:2px dashed #ead6bf}
+.P .tabs div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:700;color:var(--soft)}
+.P .tabs div.on{color:var(--pink)}
+
+.W{height:100%;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.W .pp{position:absolute;left:0;top:0;width:198px;height:40px}
+.W small{font-size:14px;font-weight:700;color:var(--yel);margin-top:22px}
+.W b{font-family:"Alfa Slab One";font-weight:400;font-size:76px;line-height:1;color:#fff;text-shadow:4px 4px 0 var(--pink)}
+.W p{font-size:15px;font-weight:700;margin-top:8px}
+.W .ok{display:flex;align-items:center;gap:6px;margin-top:8px;background:var(--grn);padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700}
+
+#replay{position:absolute;right:14px;bottom:12px;z-index:50;display:flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:0;background:rgba(59,29,23,.08);color:var(--ink);font:700 12px "Noto Sans SC",sans-serif;cursor:pointer;opacity:.5;transition:opacity .2s}
+#replay:hover{opacity:1}
+@media (prefers-reduced-motion:reduce){#replay{display:none}}
+
+@keyframes flag{0%{scale:1 0;rotate:0deg;opacity:0}12%{opacity:1}28%{scale:1 1.06;rotate:9deg}44%{scale:1 1;rotate:-6deg}60%{rotate:4deg}74%{rotate:-2.4deg}87%{rotate:1deg}100%{scale:1 1;rotate:0deg;opacity:1}}
+@keyframes str{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+@keyframes stitch{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes stitchV{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes rise{0%{translate:0 50px;opacity:0}70%{translate:0 -6px;opacity:1}100%{translate:0 0;opacity:1}}
+@keyframes up{0%{translate:0 22px;opacity:0}100%{translate:0 0;opacity:1}}
+@keyframes pop{0%{scale:.5;opacity:0}70%{scale:1.08;opacity:1}100%{scale:1;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes clothIn{from{translate:0 210px}to{translate:0 0}}
+
+.play .cloth,.play #clothsvg{animation:clothIn .8s cubic-bezier(.2,.8,.2,1) both}
+.play .str{stroke-dasharray:1400;animation:str .9s var(--d,0s) cubic-bezier(.5,0,.3,1) both}
+.play .flag{animation:flag 2.4s var(--d) cubic-bezier(.3,.6,.4,1) both;transform-box:fill-box;transform-origin:50% 0}
+.play .emb{animation:stitch 1.1s var(--d) steps(11,end) both}
+.play .embv{animation:stitchV 1.1s var(--d) steps(11,end) both}
+.play .dev,.play .neck,.play .base{animation:rise .9s var(--d) cubic-bezier(.3,.7,.4,1) both}
+.play .shadow{animation:fade 1s .9s both}
+.play .u{animation:up .5s var(--d) cubic-bezier(.2,.8,.3,1) both}
+.play .pp-in .flag{animation-duration:1.8s}
+.play .pq{animation:pop .5s var(--d) cubic-bezier(.3,1.5,.5,1) both}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="plaster" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0"/>
+    </filter>
+    <filter id="thread" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".05 1.3" numOctaves="1" seed="7" result="n"/>
+      <feColorMatrix in="n" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.4 0 0 0 -.55" result="w"/>
+      <feComposite in="w" in2="SourceAlpha" operator="in" result="wi"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="wi"/></feMerge>
+    </filter>
+
+    <mask id="mA" maskUnits="userSpaceOnUse" x="0" y="0" width="80" height="100">
+      <path class="fs" fill="#fff"/>
+      <g fill="#000">
+        <g class="holes"></g>
+        <g transform="translate(40 50)"><ellipse rx="5" ry="12" cy="-13"/><ellipse rx="5" ry="12" cy="-13" transform="rotate(60)"/><ellipse rx="5" ry="12" cy="-13" transform="rotate(120)"/><ellipse rx="5" ry="12" cy="-13" transform="rotate(180)"/><ellipse rx="5" ry="12" cy="-13" transform="rotate(240)"/><ellipse rx="5" ry="12" cy="-13" transform="rotate(300)"/><circle r="4"/></g>
+        <path d="M14 24q6 0 8 6q-6 0-8-6zM66 24q-6 0-8 6q6 0 8-6zM14 76q6 0 8-6q-6 0-8 6zM66 76q-6 0-8-6q6 0 8 6z"/>
+      </g>
+    </mask>
+    <mask id="mB" maskUnits="userSpaceOnUse" x="0" y="0" width="80" height="100">
+      <path class="fs" fill="#fff"/>
+      <g fill="#000">
+        <g class="holes"></g>
+        <path d="M20 56C20 46 30 40 42 42C48 43 52 38 55 34C59 32 63 35 63 39C63 43 59 45 58 48C56 58 48 64 38 64C30 64 24 61 20 58ZM21 56L9 49 12 57 8 63 22 61ZM63 37L69 39 63 41Z"/>
+        <path d="M30 70h20v3H30zM36 76h8v3h-8z"/>
+      </g>
+      <path d="M33 50C40 45 49 47 50 54C44 57 37 57 33 50Z" fill="#fff"/>
+      <circle cx="59" cy="38" r="1.4" fill="#fff"/>
+    </mask>
+    <mask id="mC" maskUnits="userSpaceOnUse" x="0" y="0" width="80" height="100">
+      <path class="fs" fill="#fff"/>
+      <g fill="#000">
+        <g class="holes"></g>
+        <path d="M28 26l6 7-6 7-6-7zM52 26l6 7-6 7-6-7zM40 40l6 7-6 7-6-7zM28 54l6 7-6 7-6-7zM52 54l6 7-6 7-6-7zM40 68l5 6-5 6-5-6z"/>
+        <circle cx="40" cy="33" r="3"/><circle cx="28" cy="47" r="3"/><circle cx="52" cy="47" r="3"/><circle cx="40" cy="61" r="3"/>
+      </g>
+    </mask>
+    <mask id="mD" maskUnits="userSpaceOnUse" x="0" y="0" width="80" height="100">
+      <path class="fs" fill="#fff"/>
+      <g fill="#000">
+        <g class="holes"></g>
+        <g transform="translate(40 50)"><path d="M0-22L5-6 22 0 5 6 0 22-5 6-22 0-5-6Z"/><path d="M0-16L4-4 16 0 4 4 0 16-4 4-16 0-4-4Z" transform="rotate(45)"/></g>
+      </g>
+      <circle cx="40" cy="50" r="4" fill="#fff"/>
+    </mask>
+
+    <symbol id="bird" viewBox="0 0 100 80">
+      <path d="M20 50L2 40 6 52 0 62 20 60Z" fill="var(--c2,#ffc81f)"/>
+      <path d="M18 48C18 32 36 24 54 28C64 30 70 24 74 18C80 15 87 19 87 25C87 31 81 33 79 37C77 52 65 64 46 64C34 64 24 58 18 52Z" fill="var(--c1,#e5157a)"/>
+      <path d="M36 40C46 32 60 36 62 46C54 52 42 52 36 40Z" fill="var(--c2,#ffc81f)"/>
+      <path d="M40 42l4 6M46 39l3 8M52 39l2 8" stroke="var(--c1,#e5157a)" stroke-width="1.6"/>
+      <path d="M87 23L97 26 87 29Z" fill="var(--c3,#ff7a1a)"/>
+      <circle cx="80" cy="23" r="2.4" fill="#fff"/>
+      <path d="M44 64l-2 12M54 62l2 12" stroke="var(--c3,#ff7a1a)" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="rabbit" viewBox="0 0 100 80">
+      <path d="M70 30C64 12 67 2 72 4C77 7 78 18 77 29ZM78 30C80 12 86 5 91 8C94 13 88 24 83 32Z" fill="var(--c1,#10a7b5)"/>
+      <ellipse cx="44" cy="52" rx="31" ry="20" fill="var(--c1,#10a7b5)"/>
+      <circle cx="76" cy="40" r="13" fill="var(--c1,#10a7b5)"/>
+      <circle cx="13" cy="47" r="7" fill="var(--c2,#fbf3e3)"/>
+      <path d="M30 46q10-10 22 0q-10 8-22 0z" fill="var(--c2,#ffc81f)"/>
+      <path d="M58 64l12 10H54ZM24 64l10 10H18Z" fill="var(--c1,#10a7b5)"/>
+      <circle cx="81" cy="37" r="2.2" fill="#fff"/>
+    </symbol>
+    <symbol id="rooster" viewBox="0 0 100 90">
+      <path d="M32 48C14 40 8 22 16 10C20 28 30 34 36 40Z" fill="var(--c2,#2aa85a)"/>
+      <path d="M30 54C12 54 2 40 4 28C12 42 22 46 32 48Z" fill="var(--c3,#7b3fc8)"/>
+      <path d="M32 60C18 66 6 60 2 50C14 56 24 56 32 54Z" fill="var(--c2,#2aa85a)"/>
+      <path d="M30 50C30 36 44 30 58 34L66 20C68 12 78 10 82 18C86 24 82 32 78 36C80 52 70 66 52 66C40 66 30 60 30 50Z" fill="var(--c1,#ff7a1a)"/>
+      <path d="M70 14C70 6 76 4 78 8C80 2 86 4 84 10C88 10 88 16 82 16Z" fill="var(--c4,#e5157a)"/>
+      <path d="M82 22L91 24 82 27Z" fill="var(--c5,#ffc81f)"/>
+      <path d="M79 28C82 32 80 37 77 34Z" fill="var(--c4,#e5157a)"/>
+      <path d="M44 46C50 40 60 42 62 50C56 54 48 54 44 46Z" fill="var(--c5,#ffc81f)"/>
+      <circle cx="76" cy="20" r="2" fill="#fff"/>
+      <path d="M48 66l-2 16M58 64l2 16" stroke="var(--c5,#ffc81f)" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="flower" viewBox="0 0 80 80">
+      <g transform="translate(40 40)" fill="var(--c1,#e5157a)"><ellipse rx="9" ry="17" cy="-18"/><ellipse rx="9" ry="17" cy="-18" transform="rotate(45)"/><ellipse rx="9" ry="17" cy="-18" transform="rotate(90)"/><ellipse rx="9" ry="17" cy="-18" transform="rotate(135)"/><ellipse rx="9" ry="17" cy="-18" transform="rotate(180)"/><ellipse rx="9" ry="17" cy="-18" transform="rotate(225)"/><ellipse rx="9" ry="17" cy="-18" transform="rotate(270)"/><ellipse rx="9" ry="17" cy="-18" transform="rotate(315)"/></g>
+      <circle cx="40" cy="40" r="12" fill="var(--c2,#ffc81f)"/>
+      <circle cx="40" cy="40" r="5" fill="var(--c3,#ff7a1a)"/>
+    </symbol>
+    <symbol id="branch" viewBox="0 0 60 100">
+      <path d="M30 98C30 70 28 40 30 6" stroke="var(--c1,#2aa85a)" stroke-width="3" fill="none"/>
+      <g fill="var(--c1,#2aa85a)"><path d="M30 80C18 78 10 70 8 60C20 62 28 70 30 80Z"/><path d="M30 62C42 60 50 52 52 42C40 44 32 52 30 62Z"/><path d="M30 44C18 42 12 34 10 24C22 26 28 34 30 44Z"/></g>
+      <circle cx="30" cy="10" r="9" fill="var(--c2,#e5157a)"/><circle cx="30" cy="10" r="3.5" fill="var(--c3,#ffc81f)"/>
+    </symbol>
+
+    <symbol id="taco" viewBox="0 0 120 80">
+      <g transform="translate(60 70)">
+        <circle r="9" cx="-44" cy="-14" fill="#2aa85a"/><circle r="8" cx="-38" cy="-28" fill="#a8341f"/><circle r="9" cx="-27" cy="-40" fill="#2aa85a"/><rect x="-18" y="-54" width="10" height="10" rx="2" fill="#ffc81f" transform="rotate(20 -13 -49)"/><circle r="8" cx="-4" cy="-52" fill="#a8341f"/><circle r="5" cx="6" cy="-56" fill="#fff"/><circle r="9" cx="16" cy="-50" fill="#2aa85a"/><circle r="8" cx="29" cy="-40" fill="#a8341f"/><rect x="34" y="-34" width="10" height="10" rx="2" fill="#ffc81f" transform="rotate(-25 39 -29)"/><circle r="9" cx="45" cy="-16" fill="#2aa85a"/><circle r="4" cx="-20" cy="-46" fill="#fff"/><circle r="4" cx="38" cy="-26" fill="#fff"/>
+        <path d="M-48 0A48 48 0 0 1 48 0Z" fill="var(--tor,#f2b33a)"/>
+        <path d="M-38 0A38 38 0 0 1 38 0" fill="none" stroke="rgba(120,60,10,.35)" stroke-width="2" stroke-dasharray="4 4"/>
+        <g fill="rgba(140,70,10,.35)"><circle cx="-22" cy="-20" r="2.5"/><circle cx="8" cy="-30" r="2"/><circle cx="24" cy="-14" r="2.5"/><circle cx="-6" cy="-10" r="2"/></g>
+      </g>
+    </symbol>
+    <symbol id="nachos" viewBox="0 0 120 80">
+      <path d="M14 56L34 20 50 52ZM40 54L58 18 76 50ZM66 56L92 26 100 60Z" fill="#ffc81f"/>
+      <path d="M26 40l3 3M60 34l3 3M88 40l3 3" stroke="#d6922a" stroke-width="2"/>
+      <path d="M20 58h80l-8 18H28Z" fill="#c4512a"/>
+      <path d="M20 58h80" stroke="#8c3416" stroke-width="3"/>
+      <path d="M30 66h60" stroke="#ffc81f" stroke-width="2" stroke-dasharray="6 4"/>
+      <ellipse cx="60" cy="52" rx="20" ry="10" fill="#7cbf3c"/><circle cx="54" cy="49" r="2" fill="#e5157a"/><circle cx="64" cy="51" r="2" fill="#fff"/>
+    </symbol>
+    <symbol id="jamaica" viewBox="0 0 120 80">
+      <path d="M46 8h28l-4 68H50Z" fill="#b8123f"/>
+      <path d="M46 8h28l-1 14H47Z" fill="#d93366"/>
+      <rect x="52" y="30" width="9" height="9" rx="2" fill="rgba(255,255,255,.5)" transform="rotate(12 56 34)"/><rect x="58" y="44" width="8" height="8" rx="2" fill="rgba(255,255,255,.4)"/>
+      <path d="M66 0L60 30" stroke="#ffc81f" stroke-width="3"/>
+      <circle cx="76" cy="10" r="9" fill="#7cbf3c"/><circle cx="76" cy="10" r="6" fill="#c6e98c"/>
+      <path d="M22 70q8-10 16 0M84 70q8-10 16 0" stroke="#e5157a" stroke-width="3" fill="none"/>
+    </symbol>
+    <symbol id="burrito" viewBox="0 0 120 80">
+      <path d="M18 54L80 12a14 14 0 0 1 16 22L34 76a14 14 0 0 1-16-22Z" fill="#f2c568"/>
+      <path d="M78 13a14 14 0 0 1 18 21" fill="none" stroke="#2aa85a" stroke-width="6"/>
+      <path d="M80 18a10 10 0 0 1 11 13" fill="none" stroke="#a8341f" stroke-width="4"/>
+      <path d="M30 56L70 30M40 64L80 38" stroke="rgba(150,90,20,.35)" stroke-width="2" stroke-dasharray="5 5"/>
+      <path d="M16 60L46 40 58 58 30 78Z" fill="#cfd6db"/><path d="M22 62L44 48" stroke="#fff" stroke-width="2"/>
+    </symbol>
+    <symbol id="churro" viewBox="0 0 120 80">
+      <path d="M28 70L72 8" stroke="#c9752d" stroke-width="12" stroke-linecap="round"/>
+      <path d="M44 72L82 14" stroke="#d98838" stroke-width="12" stroke-linecap="round"/>
+      <path d="M28 70L72 8M44 72L82 14" stroke="#f3c27a" stroke-width="2" stroke-dasharray="3 5"/>
+      <path d="M74 50h34l-4 26H78Z" fill="#5a2a1a"/><ellipse cx="91" cy="50" rx="17" ry="5" fill="#7a3a22"/>
+      <path d="M78 58h26" stroke="#ffc81f" stroke-width="2"/>
+    </symbol>
+    <symbol id="bowl" viewBox="0 0 120 80">
+      <ellipse cx="60" cy="40" rx="44" ry="12" fill="#a8341f"/>
+      <circle cx="44" cy="36" r="8" fill="#2aa85a"/><circle cx="60" cy="32" r="7" fill="#ffc81f"/><circle cx="76" cy="36" r="8" fill="#fbf3e3"/><circle cx="66" cy="42" r="5" fill="#e5157a"/>
+      <path d="M16 40h88a44 34 0 0 1-88 0Z" fill="#10a7b5"/>
+      <path d="M24 50h72" stroke="#fbf3e3" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+      <path d="M30 60h60" stroke="#ffc81f" stroke-width="3"/>
+    </symbol>
+    <symbol id="corn" viewBox="0 0 40 40">
+      <path d="M20 6c7 0 10 8 10 16s-4 14-10 14-10-6-10-14 3-16 10-16z" fill="#ffc81f"/>
+      <g fill="#e09a12"><circle cx="16" cy="14" r="1.6"/><circle cx="22" cy="12" r="1.6"/><circle cx="18" cy="20" r="1.6"/><circle cx="24" cy="19" r="1.6"/><circle cx="16" cy="26" r="1.6"/><circle cx="22" cy="27" r="1.6"/></g>
+      <path d="M20 38C10 34 4 26 6 16c4 8 8 14 14 22zM20 38c10-4 16-12 14-22-4 8-8 14-14 22z" fill="#2aa85a"/>
+    </symbol>
+    <symbol id="chiliI" viewBox="0 0 40 40">
+      <path d="M12 10c-4 10 0 24 14 26 4 0 6-2 2-4-10-4-10-14-8-20z" fill="currentColor"/>
+      <path d="M14 10c0-4 4-6 8-4" stroke="#2aa85a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="stage">
+  <div class="wall"></div>
+  <svg id="wallsvg" width="1200" height="560">
+    <rect width="1200" height="560" filter="url(#plaster)"/>
+    <g id="string2"></g>
+    <g id="string1"></g>
+  </svg>
+
+  <div class="cloth"></div>
+  <svg id="clothsvg" width="1200" height="202" viewBox="0 0 1200 202">
+    <path d="M0 18H1200" stroke="#e5157a" stroke-width="2" stroke-dasharray="7 5"/>
+    <g fill="#e5157a"><path id="tri" d="M0 24l6 8 6-8z"/></g>
+    <g filter="url(#thread)" transform="rotate(-38 600 110)"><g id="motifs" transform="rotate(38 600 110)">
+      <g class="emb" style="--d:.7s"><use href="#branch" x="18" y="62" width="60" height="100" style="--c1:#2aa85a;--c2:#e5157a"/></g>
+      <g class="emb" style="--d:.85s"><use href="#rooster" x="70" y="54" width="150" height="135"/></g>
+      <g class="embv" style="--d:1s"><use href="#flower" x="232" y="88" width="80" height="80" style="--c1:#7b3fc8;--c2:#ffc81f;--c3:#e5157a"/></g>
+      <g class="emb" style="--d:1.15s"><use href="#rabbit" x="320" y="76" width="150" height="120" style="--c1:#10a7b5;--c2:#ffc81f"/></g>
+      <g class="emb" style="--d:1.3s"><use href="#branch" x="470" y="66" width="56" height="96" style="--c1:#7b3fc8;--c2:#ff7a1a"/></g>
+      <g class="emb" style="--d:1.45s"><use href="#bird" x="530" y="74" width="150" height="120" style="--c1:#e5157a;--c2:#ffc81f;--c3:#ff7a1a"/></g>
+      <g class="embv" style="--d:1.6s"><use href="#flower" x="690" y="84" width="84" height="84" style="--c1:#ff7a1a;--c2:#10a7b5;--c3:#ffc81f"/></g>
+      <g class="emb" style="--d:1.75s"><use href="#rabbit" x="784" y="74" width="150" height="120" style="--c1:#2aa85a;--c2:#e5157a"/></g>
+      <g class="emb" style="--d:1.9s"><use href="#bird" x="940" y="70" width="150" height="120" style="--c1:#7b3fc8;--c2:#10a7b5;--c3:#ffc81f"/></g>
+      <g class="emb" style="--d:2.05s"><use href="#branch" x="1100" y="62" width="60" height="100" style="--c1:#e5157a;--c2:#ffc81f"/></g>
+    </g></g>
+  </svg>
+
+  <div class="shadow" style="left:500px;top:560px;width:200px;height:20px"></div>
+  <div class="shadow" style="left:50px;top:556px;width:230px;height:22px"></div>
+  <div class="shadow" style="left:920px;top:556px;width:160px;height:20px"></div>
+  <div class="shadow" style="left:1092px;top:556px;width:100px;height:16px"></div>
+  <div class="neck" style="--d:.5s"></div>
+  <div class="base" style="--d:.5s"></div>
+
+  <div class="dev desk" style="--d:.5s">
+    <div class="scr D">
+      <svg class="pp pp-in" data-banner="1280,4,10,12,64,4,1.25" viewBox="0 0 1280 52"></svg>
+      <div class="hdr u" style="--d:1.5s">
+        <div class="logo"><svg width="40" height="40"><use href="#corn"/></svg><b class="kl">Corn Home</b></div>
+        <div class="nav"><span class="on">Order now</span><span>Store</span><span>Delivery</span><span>Points</span></div>
+        <div class="store"><i></i>Jingan Store · Open for business 10:00–22:00</div>
+      </div>
+      <div class="body">
+        <div class="cats u" style="--d:1.6s">
+          <div class="on"><i style="background:var(--pink)"></i>Taco</div>
+          <div><i style="background:var(--yel)"></i>Pancake</div>
+          <div><i style="background:var(--org)"></i>Cereal flakes</div>
+          <div><i style="background:var(--tq)"></i>Small bowl</div>
+          <div><i style="background:var(--grn)"></i>Cold drink</div>
+          <div><i style="background:var(--pur)"></i>Sweet treats</div>
+        </div>
+        <div class="menu">
+          <div class="mh u" style="--d:1.65s"><h2 class="kl">Todays menu</h2><span>Press to make cornbread · Daily freshly made</span></div>
+          <div class="grid">
+            <div class="card u" style="--d:1.75s"><div class="pic" style="background:var(--pink)"><svg viewBox="0 0 120 80"><use href="#taco"/></svg></div><div class="tx"><b>Grilled pork taco</b><small>pineapple · Onion · parsley</small><div class="pr"><em>38</em><span>+</span></div></div></div>
+            <div class="card u" style="--d:1.82s"><div class="pic" style="background:var(--tq)"><svg viewBox="0 0 120 80"><use href="#taco" style="--tor:#5b6fc4"/></svg></div><div class="tx"><b>Blue Corn Beef Tower Cake</b><small>Grilled beef steak · KFC</small><div class="pr"><em>42</em><span>+</span></div></div></div>
+            <div class="card u" style="--d:1.89s"><div class="pic" style="background:var(--yel)"><svg viewBox="0 0 120 80"><use href="#burrito"/></svg></div><div class="tx"><b>Moule chicken roll</b><small>Chocolate sauce · Rice</small><div class="pr"><em>46</em><span>+</span></div></div></div>
+            <div class="card u" style="--d:1.96s"><div class="pic" style="background:var(--org)"><svg viewBox="0 0 120 80"><use href="#nachos"/></svg></div><div class="tx"><b>Avocado chip corn chips</b><small>Cut avocado · Tomato</small><div class="pr"><em>32</em><span>+</span></div></div></div>
+            <div class="card u" style="--d:2.03s"><div class="pic" style="background:var(--grn)"><svg viewBox="0 0 120 80"><use href="#jamaica"/></svg></div><div class="tx"><b>Lolita Flower Ice Drink</b><small>Low sugar · Lime</small><div class="pr"><em>18</em><span>+</span></div></div></div>
+            <div class="card u" style="--d:2.1s"><div class="pic" style="background:var(--pur)"><svg viewBox="0 0 120 80"><use href="#churro"/></svg></div><div class="tx"><b>Lucky Fruit</b><small>Cinnamon sugar · Hot chocolate</small><div class="pr"><em>22</em><span>+</span></div></div></div>
+          </div>
+        </div>
+        <div class="cart u" style="--d:1.7s">
+          <h3 class="kl">My order<small>Get it · NYO 15 min</small></h3>
+          <div class="li"><svg viewBox="0 0 120 80"><use href="#taco"/></svg><div><b>Grilled pork taco</b><small>Blue corn tortilla · Spicy</small></div><em><small>×2</small> 76</em></div>
+          <div class="li"><svg viewBox="0 0 120 80"><use href="#nachos"/></svg><div><b>Avocado chip corn chips</b><small>Large portion</small></div><em><small>×1</small> 32</em></div>
+          <div class="li"><svg viewBox="0 0 120 80"><use href="#jamaica"/></svg><div><b>Lolita Flower Ice Drink</b><small>Low sugar</small></div><em><small>×2</small> 36</em></div>
+          <div class="stamp"><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>Next episode 3 Send one parcel</div>
+          <div class="sug"><svg viewBox="0 0 120 80"><use href="#churro"/></svg><div><b>Get a set of Kwanzaa fruits? </b><small>Just got out of the pot · ¥22</small></div><span>+</span></div>
+          <div class="tot"><span>Total</span><b>¥144</b></div>
+          <div class="go">Lets settle this</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dev tab" style="--d:.65s">
+    <div class="scr T">
+      <svg class="pp pp-in" data-banner="820,4,8,8,70,5,1.4" viewBox="0 0 820 70"></svg>
+      <div class="nb u" style="--d:1.55s"><span><svg width="26" height="26" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="#3b1d17" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><svg width="28" height="28" viewBox="0 0 22 22"><path d="M11 19S3 14 3 8.5A4 4 0 0 1 11 6a4 4 0 0 1 8 2.5C19 14 11 19 11 19z" fill="#e5157a"/></svg></span></div>
+      <div class="hero u" style="--d:1.6s">
+        <svg class="m" style="left:40px;top:40px" viewBox="0 0 100 80"><use href="#bird" style="--c1:#10a7b5;--c2:#ffc81f;--c3:#ff7a1a"/></svg>
+        <svg class="m" style="right:40px;top:40px;transform:scaleX(-1)" viewBox="0 0 100 80"><use href="#bird" style="--c1:#7b3fc8;--c2:#e5157a;--c3:#ffc81f"/></svg>
+        <svg class="m" style="left:44px;bottom:30px;width:90px;height:90px" viewBox="0 0 80 80"><use href="#flower" style="--c1:#ff7a1a;--c2:#ffc81f;--c3:#e5157a"/></svg>
+        <svg class="m" style="right:44px;bottom:30px;width:90px;height:90px" viewBox="0 0 80 80"><use href="#flower" style="--c1:#2aa85a;--c2:#ffc81f;--c3:#10a7b5"/></svg>
+        <svg class="big" viewBox="0 0 120 80"><use href="#taco" style="--tor:#5b6fc4"/></svg>
+      </div>
+      <div class="nm u" style="--d:1.7s"><div><h1 class="kl">Grilled pork taco</h1><p>Grilled pork belly · Baked pineapple · Onion and parsley · Lime</p></div><div class="pr">¥38<small>A document 3 Only</small></div></div>
+      <div class="opt u" style="--d:1.8s"><h4>cornmeal pie</h4><div class="seg"><span><i style="background:#f2b33a"></i>White corn</span><span class="on"><i style="background:#5b6fc4"></i>Blue corn</span></div></div>
+      <div class="opt u" style="--d:1.88s"><h4>Sauce intensity</h4><div class="chili"><svg style="color:#e5157a"><use href="#chiliI"/></svg><svg style="color:#e5157a"><use href="#chiliI"/></svg><svg style="color:#e4cdb4"><use href="#chiliI"/></svg><em>Spicy</em></div></div>
+      <div class="opt u" style="--d:1.96s"><h4>Add</h4><div class="add"><span class="on">✓ Avocado spread +6</span><span>Cheese +5</span><span>Grilled cactus +4</span><span>Pickled onions +2</span></div></div>
+      <div class="foot u" style="--d:2.05s"><div class="step"><span>−</span>2<span>+</span></div><div class="go">Add to Order <b>¥88</b></div></div>
+    </div>
+  </div>
+
+  <div class="dev phone" style="--d:.8s">
+    <svg class="case" viewBox="0 0 155 299"><g opacity=".9"><use href="#flower" x="4" y="120" width="14" height="14" style="--c1:#ffc81f;--c2:#fff;--c3:#ff7a1a"/><use href="#flower" x="137" y="60" width="14" height="14" style="--c1:#10a7b5;--c2:#fff;--c3:#ffc81f"/><use href="#flower" x="137" y="210" width="14" height="14" style="--c1:#ffc81f;--c2:#fff;--c3:#2aa85a"/></g></svg>
+    <div class="scr P">
+      <svg class="pp pp-in" data-banner="360,2,5,4,62,6,1.55" viewBox="0 0 360 62"></svg>
+      <div class="hi u" style="--d:1.7s"><div><h2 class="kl">Good afternoon, A Qing</h2><small><i></i>Jingan Store · 0.6 kilometer · Open for business</small></div><span class="av">Green</span></div>
+      <div class="feat u" style="--d:1.8s"><small>Details</small><h3 class="kl">Blue corn<br>Beef Tower Cake</h3><span class="b">Order the order immediately</span><svg viewBox="0 0 120 80"><use href="#taco" style="--tor:#5b6fc4"/></svg></div>
+      <div class="card u" style="--d:1.9s"><div class="t">Collectible Card<span>7/10</span></div>
+        <div class="stamps">
+          <i class="on pq" style="--d:2.2s"><svg viewBox="0 0 80 80"><use href="#flower" style="--c1:#e5157a"/></svg></i><i class="on pq" style="--d:2.27s"><svg viewBox="0 0 80 80"><use href="#flower" style="--c1:#ff7a1a"/></svg></i><i class="on pq" style="--d:2.34s"><svg viewBox="0 0 80 80"><use href="#flower" style="--c1:#10a7b5"/></svg></i><i class="on pq" style="--d:2.41s"><svg viewBox="0 0 80 80"><use href="#flower" style="--c1:#7b3fc8"/></svg></i><i class="on pq" style="--d:2.48s"><svg viewBox="0 0 80 80"><use href="#flower" style="--c1:#2aa85a"/></svg></i>
+          <i class="on pq" style="--d:2.55s"><svg viewBox="0 0 80 80"><use href="#flower" style="--c1:#e5157a"/></svg></i><i class="on pq" style="--d:2.62s"><svg viewBox="0 0 80 80"><use href="#flower" style="--c1:#ff7a1a"/></svg></i><i></i><i></i><i></i>
+        </div>
+        <p>Next episode 3 Min, Order a taco</p>
+      </div>
+      <div class="re u" style="--d:2s"><div><svg viewBox="0 0 120 80"><use href="#taco"/></svg><span><b>Grilled pork taco</b><small>Last time I did</small></span></div><div><svg viewBox="0 0 120 80"><use href="#jamaica"/></svg><span><b>Lolita Flower Ice Drink</b><small>Last time I did</small></span></div></div>
+      <div class="tabs"><div class="on"><svg width="22" height="22"><use href="#corn"/></svg>Home</div><div><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 4h12v12H4zM4 9h12" fill="none" stroke="currentColor" stroke-width="2"/></svg>Order now</div><div><svg width="20" height="20" viewBox="0 0 20 20"><path d="M5 3h10v14l-5-3-5 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Orders</div><div><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 18a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>Profile</div></div>
+    </div>
+  </div>
+
+  <div class="dev watch" style="--d:.95s">
+    <div class="band" style="top:0"></div>
+    <div class="band" style="top:124px"></div>
+    <div class="case">
+      <div class="scr W">
+        <svg class="pp pp-in" data-banner="198,0,4,3,40,7,1.7" viewBox="0 0 198 40"></svg>
+        <small class="u" style="--d:2s">Order number</small>
+        <b class="pq" style="--d:2.1s">47</b>
+        <p class="u" style="--d:2.25s">Ready, Please come to the counter</p>
+      </div>
+      <div class="crown"></div>
+    </div>
+  </div>
+
+  <button id="replay" type="button" aria-label="Replay"><svg width="12" height="12" viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2v3.5H9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Replay</button>
+</div>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  var COLORS=['#e5157a','#ffc81f','#10a7b5','#ff7a1a','#2aa85a','#7b3fc8','#fbf3e3'];
+  var MASKS=['mA','mB','mC','mD'];
+
+  var fs='M0 6H80V90L77.5 96L75 90L72.5 96L70 90L67.5 96L65 90L62.5 96L60 90L57.5 96L55 90L52.5 96L50 90L47.5 96L45 90L42.5 96L40 90L37.5 96L35 90L32.5 96L30 90L27.5 96L25 90L22.5 96L20 90L17.5 96L15 90L12.5 96L10 90L7.5 96L5 90L2.5 96L0 90Z';
+  var holes='';
+  for(var i=0;i<9;i++){holes+='<circle cx="'+(8+i*8)+'" cy="14" r="1.8"/><circle cx="'+(8+i*8)+'" cy="83" r="1.8"/>'}
+  for(var j=0;j<7;j++){holes+='<path d="M7 '+(22+j*8.5)+'l2.2 2.8-2.2 2.8-2.2-2.8z"/><path d="M73 '+(22+j*8.5)+'l2.2 2.8-2.2 2.8-2.2-2.8z"/>'}
+  document.querySelectorAll('mask .fs').forEach(function(p){p.setAttribute('d',fs)});
+  document.querySelectorAll('mask .holes').forEach(function(g){g.innerHTML=holes});
+
+  function banner(g,x0,y0,x1,y1,sag,n,fw,d0,step,colOff,strokeW){
+    var cx=(x0+x1)/2, ym=(y0+y1)/2+sag, cy=(4*ym-y0-y1)/2;
+    var s=document.createElementNS(NS,'path');
+    s.setAttribute('d','M'+x0+' '+y0+'Q'+cx+' '+cy+' '+x1+' '+y1);s.setAttribute('fill','none');s.setAttribute('stroke','#f4e6cf');s.setAttribute('stroke-width',strokeW||1.6);s.setAttribute('class','str');s.style.setProperty('--d',(d0-0.4).toFixed(2)+'s');
+    g.appendChild(s);
+    var k=fw/80;
+    for(var i=0;i<n;i++){
+      var t=(i+0.5)/n, x=(1-t)*(1-t)*x0+2*(1-t)*t*cx+t*t*x1, y=(1-t)*(1-t)*y0+2*(1-t)*t*cy+t*t*y1;
+      var dx=2*(1-t)*(cx-x0)+2*t*(x1-cx), dy=2*(1-t)*(cy-y0)+2*t*(y1-cy), a=Math.atan2(dy,dx)*180/Math.PI;
+      var o=document.createElementNS(NS,'g');
+      o.setAttribute('transform','translate('+(x-fw/2).toFixed(1)+' '+(y-6*k).toFixed(1)+') rotate('+a.toFixed(2)+' '+(fw/2)+' '+(6*k)+') scale('+k.toFixed(3)+')');
+      var f=document.createElementNS(NS,'g');f.setAttribute('class','flag');f.style.setProperty('--d',(d0+i*step).toFixed(3)+'s');
+      var c=COLORS[(i+colOff)%COLORS.length];
+      f.innerHTML='<path d="'+fs+'" fill="'+c+'" mask="url(#'+MASKS[(i+colOff)%4]+')"/><rect x="0" y="4" width="80" height="4" fill="'+c+'" opacity=".55"/>';
+      o.appendChild(f);g.appendChild(o);
+    }
+  }
+  banner(document.getElementById('string2'),-30,96,1230,104,58,17,64,.55,.05,3,1.4);
+  banner(document.getElementById('string1'),-30,6,1230,14,46,15,80,.2,.06,0,2);
+
+  document.querySelectorAll('svg[data-banner]').forEach(function(sv){
+    var p=sv.getAttribute('data-banner').split(',').map(Number); // w, y0, sag, n?, h, colOff, delay
+    var w=p[0],n=Math.round(w/(p[4]*0.62)),fw=w/n*0.92;
+    banner(sv,-6,p[1],w+6,p[1],p[2],n,fw,p[6],.035,p[5],1.6);
+  });
+
+  var tri=document.getElementById('tri'),d='';
+  for(var x=0;x<1200;x+=24){d+='M'+x+' 24l6 8 6-8z'}
+  tri.setAttribute('d',d);
+
+  var st=document.getElementById('stage');
+  function fit(){st.style.setProperty('--k',Math.min(innerWidth/1200,innerHeight/750))}
+  fit();addEventListener('resize',fit);
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,timer;
+  function play(){
+    if(reduce)return;
+    st.classList.remove('play');void st.offsetWidth;st.classList.add('play');
+    clearTimeout(timer);timer=setTimeout(function(){st.classList.remove('play')},4700);
+  }
+  document.getElementById('replay').addEventListener('click',play);
+  play();
+  var m=location.hash.match(/t=(\d+)/);
+  if(m&&!reduce){clearTimeout(timer);document.getAnimations().forEach(function(a){a.pause();a.currentTime=+m[1]})}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloud Mountain National Park</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=block" rel="stylesheet">
+<script>
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('play');
+</script>
+<style>
+:root{
+  --paper:#efe5cb;--paper2:#e6d8b6;--ink:#1f2b2d;--teal:#2f6d6c;--teal2:#4f8c87;--sky:#a8c6bf;
+  --rust:#c2522b;--ochre:#e3a12f;--sage:#87a06c;--olive:#5f7a3e;--navy:#24364a;--sand:#f3d699;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--paper)}
+body{font-family:"Noto Sans SC",sans-serif;color:var(--ink)}
+#fit{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1200px;height:750px;flex:none;overflow:hidden;background:var(--paper)}
+#land{position:absolute;inset:0;width:1200px;height:750px}
+.paper{position:absolute;inset:0;pointer-events:none;z-index:30;mix-blend-mode:multiply;opacity:.55}
+.paper svg{width:100%;height:100%;display:block}
+.num{font-family:"Oswald","Noto Sans SC",sans-serif}
+
+/* devices */
+.dev{position:absolute;transform-origin:0 0}
+.screen{position:absolute;overflow:hidden;background:var(--paper)}
+.inkf{background:var(--ink);box-shadow:inset 0 0 0 3px #2e3d40}
+#desk{left:360px;top:90px;transform:scale(.45)}
+.mon{position:relative;width:1320px;height:858px;border-radius:14px}
+.mon .screen{left:20px;top:20px;width:1280px;height:800px}
+.mon .chin{position:absolute;left:0;right:0;bottom:0;height:38px;display:flex;align-items:center;justify-content:center}
+.mon .chin i{width:60px;height:6px;border-radius:3px;background:var(--ochre)}
+.neck{width:120px;height:92px;margin:0 auto;background:var(--ink)}
+.base{width:420px;height:22px;margin:0 auto;border-radius:6px 6px 0 0;background:var(--ink)}
+#tab{left:926px;top:238px;transform:scale(.29)}
+.tabf{position:relative;width:876px;height:1268px;border-radius:44px}
+.tabf .screen{left:28px;top:44px;width:820px;height:1180px;border-radius:6px}
+#pho{left:70px;top:268px;transform:scale(.41)}
+.phof{position:relative;width:388px;height:820px;border-radius:50px}
+.phof .screen{left:14px;top:40px;width:360px;height:740px;border-radius:6px}
+.phof .spk{position:absolute;left:50%;top:17px;width:56px;height:6px;margin-left:-28px;border-radius:3px;background:var(--ochre)}
+#wat{left:262px;top:452px;transform:scale(.48)}
+.strap{width:140px;height:56px;margin:0 auto;background:var(--rust)}
+.strap.u{border-radius:16px 16px 0 0}.strap.d{border-radius:0 0 16px 16px}
+.strap i{display:block;width:140px;height:8px;background:var(--ink);opacity:.25;margin-top:22px}
+.watf{position:relative;width:226px;height:274px;border-radius:50px}
+.watf .screen{left:14px;top:16px;width:198px;height:242px;border-radius:38px}
+.crown{position:absolute;right:-10px;top:96px;width:12px;height:40px;border-radius:4px;background:var(--ochre)}
+
+/* shared UI */
+.banner{background:var(--ink);color:var(--paper);font-weight:900;letter-spacing:.08em;text-align:center}
+.tag{display:inline-block;padding:2px 8px;background:var(--rust);color:var(--paper);font-weight:700;font-size:11px;letter-spacing:.1em}
+.rule{height:4px;background:var(--ink)}
+.pic svg{display:block;width:100%;height:100%}
+.ico{display:block}
+
+/* ---------- desktop ---------- */
+.d{display:flex}
+.d .art{position:relative;width:400px;height:800px;flex:none;background:var(--navy)}
+.d .art .ttl{position:absolute;left:0;right:0;bottom:0;height:190px;background:var(--rust);color:var(--paper);text-align:center;padding-top:22px}
+.d .art .ttl b{display:block;font-size:64px;font-weight:900;letter-spacing:.14em;line-height:1}
+.d .art .ttl span{display:block;margin-top:14px;font-size:20px;font-weight:700;letter-spacing:.5em}
+.d .art .ttl small{display:block;margin-top:12px;font-size:14px;font-weight:700;letter-spacing:.3em;color:var(--ink)}
+.d .main{flex:1;padding:0 34px;position:relative}
+.d .nav{height:68px;display:flex;align-items:center;gap:28px;border-bottom:4px solid var(--ink);font-weight:700;font-size:16px;letter-spacing:.12em}
+.d .nav .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:.08em;margin-right:auto}
+.d .nav .on{background:var(--ink);color:var(--paper);padding:6px 14px}
+.d .cols{display:flex;gap:26px;margin-top:24px}
+.d h2{margin:0;font-size:30px;font-weight:900;letter-spacing:.08em}
+.d h2 small{font-size:15px;font-weight:700;letter-spacing:.2em;color:var(--teal);margin-left:12px}
+.d .cal{margin-top:16px;width:420px}
+.d .cal .wk,.d .cal .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.d .cal .wk span{text-align:center;font-weight:700;font-size:13px;color:var(--teal);letter-spacing:.1em;padding-bottom:4px}
+.d .cal .days span{height:50px;display:flex;align-items:flex-start;justify-content:flex-start;padding:5px 7px;font:500 17px/1 "Oswald",sans-serif;background:var(--sage);color:var(--ink);position:relative}
+.d .cal .days span.f{background:repeating-linear-gradient(135deg,var(--rust) 0 4px,var(--paper) 4px 8px);color:var(--ink)}
+.d .cal .days span.l{background:var(--ochre)}
+.d .cal .days span.x{background:transparent;color:#b9ab88}
+.d .cal .days span.s{background:var(--ink);color:var(--paper)}
+.d .cal .days span.s::after{content:"";position:absolute;right:6px;bottom:6px;width:14px;height:14px;background:var(--ochre);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.d .leg{display:flex;gap:16px;margin-top:12px;font-size:12.5px;font-weight:700;letter-spacing:.08em}
+.d .leg i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:5px}
+.d .sites{flex:1}
+.d .site{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:2px solid var(--ink)}
+.d .site .pic{width:64px;height:52px;flex:none}
+.d .site b{display:block;white-space:nowrap;font-size:16px;font-weight:900;letter-spacing:.06em}
+.d .site p{margin:3px 0 0;white-space:nowrap;font-size:12.5px;font-weight:500;color:#4b5552}
+.d .site .pr{margin-left:auto;text-align:right;font:700 22px/1 "Oswald",sans-serif}
+.d .site .pr small{display:block;font:700 11px/1.6 "Noto Sans SC",sans-serif;letter-spacing:.1em;color:var(--teal)}
+.d .site.on{background:var(--sand);margin:0 -10px;padding:12px 10px}
+.d .sum{position:absolute;left:34px;right:34px;bottom:28px;display:flex;align-items:stretch;border:4px solid var(--ink)}
+.d .sum div{flex:none;padding:14px 20px;border-right:4px solid var(--ink);font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--teal)}
+.d .sum div b{display:block;margin-top:4px;color:var(--ink);font:700 26px/1 "Oswald","Noto Sans SC",sans-serif;letter-spacing:.02em}
+.d .sum .go{flex:1;border:0;background:var(--rust);color:var(--paper);display:flex;align-items:center;justify-content:center;padding:0 30px;font-size:22px;font-weight:900;letter-spacing:.3em}
+.d .talks{margin-top:20px;display:flex;gap:12px}
+.d .talk{flex:1;background:var(--teal);color:var(--paper);padding:10px 12px}
+.d .talk b{display:block;font:700 22px/1 "Oswald",sans-serif}
+.d .talk span{display:block;margin-top:6px;font-size:13px;font-weight:700;letter-spacing:.06em}
+
+.d .fc{display:flex;gap:8px;margin-top:22px}
+.d .fc div{flex:1;display:flex;align-items:center;gap:8px;padding:10px 10px;border:3px solid var(--ink)}
+.d .fc div b{display:block;font:700 20px/1 "Oswald",sans-serif}
+.d .fc div span{display:block;margin-top:3px;font-size:12px;font-weight:700;letter-spacing:.02em;white-space:nowrap;color:var(--teal)}
+.d .note{margin-top:16px;padding:12px 14px;background:var(--ink);color:var(--paper);font-size:13px;font-weight:700;letter-spacing:.08em;line-height:22px}
+.d .note b{color:var(--ochre);letter-spacing:.2em;margin-right:6px}
+
+/* ---------- tablet (map) ---------- */
+.t .hd{height:96px;display:flex;align-items:center;gap:18px;padding:0 30px;background:var(--ink);color:var(--paper)}
+.t .hd b{font-size:36px;font-weight:900;letter-spacing:.12em}
+.t .hd span{margin-left:auto;font-size:16px;font-weight:700;letter-spacing:.2em;color:var(--ochre)}
+.t .map{position:absolute;left:0;top:96px;width:820px;height:760px}
+.t .panel{position:absolute;left:0;right:0;bottom:0;height:324px;background:var(--paper);border-top:6px solid var(--ink);padding:22px 30px}
+.t .panel .row{display:flex;align-items:center;gap:14px}
+.t .panel h3{margin:0;font-size:32px;font-weight:900;letter-spacing:.1em}
+.t .panel .stats{display:flex;margin-top:16px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.t .panel .stats div{flex:1;padding:10px 0;text-align:center;border-left:3px solid var(--ink);font-size:14px;font-weight:700;letter-spacing:.1em;color:var(--teal)}
+.t .panel .stats div:first-child{border-left:0}
+.t .panel .stats b{display:block;font:700 36px/1.1 "Oswald",sans-serif;color:var(--ink)}
+.t .panel .prof{margin-top:14px;height:72px}
+.t .panel .go{position:absolute;right:30px;top:22px;background:var(--rust);color:var(--paper);font-size:20px;font-weight:900;letter-spacing:.24em;padding:12px 26px}
+
+/* ---------- phone ---------- */
+.p .sb{height:26px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;background:var(--navy);color:var(--paper);font:500 12px "Oswald","Noto Sans SC",sans-serif;letter-spacing:.06em}
+.p .hero{position:relative;height:330px}
+.p .hero .ban{position:absolute;left:0;right:0;bottom:0;padding:10px 0 12px}
+.p .hero .ban b{display:block;font-size:34px;line-height:1.05;letter-spacing:.12em}
+.p .hero .ban span{display:block;margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.42em;color:var(--ochre)}
+.p .today{display:flex;border-bottom:3px solid var(--ink)}
+.p .today div{flex:1;padding:9px 0;text-align:center;border-left:3px solid var(--ink);font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--teal)}
+.p .today div:first-child{border-left:0}
+.p .today b{display:block;font:700 20px/1.15 "Oswald","Noto Sans SC",sans-serif;color:var(--ink)}
+.p h4{margin:12px 16px 8px;font-size:15px;font-weight:900;letter-spacing:.2em;display:flex;justify-content:space-between}
+.p h4 span{font-size:12px;color:var(--rust);letter-spacing:.1em}
+.p .tr{display:flex;gap:12px;align-items:center;margin:0 16px 10px;padding:10px;background:var(--sand)}
+.p .tr .pic{width:62px;height:62px;flex:none}
+.p .tr b{display:block;font-size:16px;font-weight:900;letter-spacing:.06em}
+.p .tr p{margin:4px 0 0;font-size:12px;font-weight:700;color:var(--teal);letter-spacing:.04em}
+.p .tr .lv{margin-left:auto;display:flex;gap:2px}
+.p .tr .lv i{width:10px;height:10px;background:var(--rust);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.p .tr .lv i.o{background:#cbbd98}
+.p .nav{position:absolute;left:0;right:0;bottom:0;height:58px;display:flex;background:var(--ink);color:var(--paper)}
+.p .nav span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:700;letter-spacing:.14em}
+.p .nav span.on{background:var(--rust)}
+.p .nav svg{width:22px;height:22px}
+
+/* ---------- watch ---------- */
+.w{background:var(--teal);color:var(--paper);text-align:center}
+.w svg.arc{position:absolute;left:0;top:0;width:198px;height:242px}
+.w .k{position:absolute;left:0;right:0;top:44px;font-size:12px;font-weight:700;letter-spacing:.3em;color:var(--sand)}
+.w .big{position:absolute;left:0;right:0;top:66px;font:700 62px/1 "Oswald",sans-serif}
+.w .of{position:absolute;left:0;right:0;top:134px;font-size:12px;font-weight:700;letter-spacing:.14em}
+.w .alt{position:absolute;left:30px;right:30px;top:160px;padding-top:8px;border-top:2px solid var(--paper);font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--sand)}
+.w .alt b{font:700 15px "Oswald",sans-serif;color:var(--paper)}
+
+#replay{position:absolute;right:12px;bottom:10px;z-index:40;width:30px;height:30px;padding:0;border:0;cursor:pointer;opacity:.45;background:var(--ink);color:var(--paper);font:700 15px/30px "Noto Sans SC",sans-serif}
+#replay:hover,#replay:focus-visible{opacity:1}
+
+/* ---------- motion: screen-print pulls, one ink at a time ---------- */
+@keyframes pull{0%{clip-path:inset(0 0 100% 0)}100%{clip-path:inset(0 0 0 0)}}
+@keyframes blade{0%{top:-14px;opacity:1}100%{top:752px;opacity:1}}
+@keyframes devPull{0%{clip-path:inset(-2% -2% 102% -2%)}100%{clip-path:inset(-2% -2% -2% -2%)}}
+@keyframes arc{0%{stroke-dashoffset:var(--len)}100%{stroke-dashoffset:var(--to)}}
+@keyframes pop{0%{opacity:0}100%{opacity:1}}
+#squeegee{position:absolute;left:-20px;right:-20px;top:-14px;height:12px;z-index:25;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,#56656a,#1f2b2d 40%,#0f1718);box-shadow:0 3px 0 rgba(31,43,45,.25)}
+.play .ink{animation:pull .52s linear both}
+.play .ink.i1{animation-delay:.1s}
+.play .ink.i2{animation-delay:.62s}
+.play .ink.i3{animation-delay:1.14s}
+.play .ink.i4{animation-delay:1.66s}
+.play #squeegee{animation:blade .52s linear 4 both;animation-delay:.1s;animation-duration:.52s}
+.play .dev{animation:devPull .55s linear both}
+.play #desk{animation-delay:2.3s}
+.play #pho{animation-delay:2.5s}
+.play #tab{animation-delay:2.7s}
+.play #wat{animation-delay:2.88s}
+.play .shd{animation:pop .01s linear both;animation-delay:2.3s}
+.play .w .prog{animation:arc 1s cubic-bezier(.3,.6,.3,1) both;animation-delay:3.2s}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="paperf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="9"/><feColorMatrix type="matrix" values="0 0 0 0 .55  0 0 0 0 .48  0 0 0 0 .36  0 0 0 -1.1 .95"/></filter>
+    <symbol id="pine" viewBox="0 0 60 160"><path d="M30 0 L44 38 L36 38 L51 74 L41 74 L57 112 L34 112 L34 160 L26 160 L26 112 L3 112 L19 74 L9 74 L24 38 L16 38Z"/></symbol>
+    <symbol id="tent" viewBox="0 0 60 40"><path d="M30 0 L60 40 L0 40Z"/></symbol>
+
+    <!-- phone hero: peak at sunrise -->
+    <symbol id="art-peak" viewBox="0 0 360 330" preserveAspectRatio="xMidYMid slice">
+      <rect width="360" height="330" fill="#f3d699"/>
+      <g fill="#f8e3b4"><path d="M180 150 L-40 0 L40 0Z"/><path d="M180 150 L100 0 L160 0Z"/><path d="M180 150 L200 0 L260 0Z"/><path d="M180 150 L320 0 L400 0Z"/><path d="M180 150 L400 70 L400 130Z"/><path d="M180 150 L-40 70 L-40 130Z"/></g>
+      <circle cx="180" cy="150" r="46" fill="#e3a12f"/>
+      <path d="M0 196 L70 120 L104 150 L150 84 L196 140 L232 104 L292 168 L360 128 V330 H0Z" fill="#a8c6bf"/>
+      <path d="M150 84 L170 108 L160 106 L152 116 L144 104 L136 108Z M70 120 L82 132 L72 134Z M232 104 L246 118 L236 118Z" fill="#efe5cb"/>
+      <path d="M0 236 L60 190 L110 220 L176 168 L236 214 L300 184 L360 214 V330 H0Z" fill="#2f6d6c"/>
+      <path d="M90 262 Q180 246 280 262 L280 274 Q180 266 90 274Z" fill="#a8c6bf"/>
+      <path d="M0 280 Q90 252 180 284 T360 270 V330 H0Z" fill="#5f7a3e"/>
+      <g fill="#1f2b2d"><use href="#pine" x="6" y="196" width="42" height="112"/><use href="#pine" x="36" y="226" width="30" height="80"/><use href="#pine" x="306" y="200" width="44" height="118"/><use href="#pine" x="286" y="240" width="26" height="70"/></g>
+    </symbol>
+    <!-- desktop panel: camp at night -->
+    <symbol id="art-camp" viewBox="0 0 400 610" preserveAspectRatio="xMidYMid slice">
+      <rect width="400" height="610" fill="#24364a"/>
+      <g fill="#efe5cb"><circle cx="60" cy="70" r="3"/><circle cx="140" cy="40" r="2"/><circle cx="210" cy="96" r="2.5"/><circle cx="330" cy="54" r="3"/><circle cx="270" cy="150" r="2"/><circle cx="96" cy="160" r="2"/><circle cx="360" cy="190" r="2.5"/><circle cx="30" cy="230" r="2"/><path d="M180 30 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z"/></g>
+      <circle cx="300" cy="110" r="44" fill="#e3a12f"/><circle cx="318" cy="96" r="40" fill="#24364a"/>
+      <path d="M0 330 L80 230 L130 270 L200 180 L270 262 L320 220 L400 300 V610 H0Z" fill="#2f6d6c"/>
+      <path d="M200 180 L222 206 L210 204 L200 216 L190 204 L178 206Z" fill="#a8c6bf"/>
+      <path d="M0 400 L90 350 L170 384 L260 336 L400 390 V610 H0Z" fill="#1f4a4a"/>
+      <path d="M0 470 Q200 430 400 470 V610 H0Z" fill="#5f7a3e"/>
+      <g fill="#1f2b2d"><use href="#pine" x="-10" y="300" width="80" height="214"/><use href="#pine" x="50" y="350" width="56" height="150"/><use href="#pine" x="320" y="290" width="86" height="230"/><use href="#pine" x="280" y="370" width="50" height="134"/></g>
+      <use href="#tent" x="120" y="452" width="96" height="64" fill="#c2522b"/><path d="M168 452 L180 516 L156 516Z" fill="#1f2b2d"/>
+      <use href="#tent" x="226" y="468" width="70" height="48" fill="#e3a12f"/>
+      <path d="M196 540 L206 520 L216 540Z" fill="#e3a12f"/><path d="M200 540 L206 528 L212 540Z" fill="#c2522b"/>
+      <path d="M186 544 L226 536 M186 536 L226 544" stroke="#1f2b2d" stroke-width="4"/>
+    </symbol>
+    <!-- small trail thumbs -->
+    <symbol id="th-peak" viewBox="0 0 62 62" preserveAspectRatio="xMidYMid slice"><rect width="62" height="62" fill="#f3d699"/><circle cx="44" cy="20" r="9" fill="#e3a12f"/><path d="M0 50 L22 18 L34 34 L42 26 L62 50 V62 H0Z" fill="#2f6d6c"/><path d="M22 18 L28 26 L22 25 L17 27Z" fill="#efe5cb"/></symbol>
+    <symbol id="th-lake" viewBox="0 0 62 62" preserveAspectRatio="xMidYMid slice"><rect width="62" height="62" fill="#a8c6bf"/><path d="M0 34 L18 20 L30 30 L44 16 L62 30 V40 H0Z" fill="#2f6d6c"/><rect y="38" width="62" height="12" fill="#4f8c87"/><path d="M8 44 h14 M32 46 h18" stroke="#efe5cb" stroke-width="2"/><rect y="50" width="62" height="12" fill="#5f7a3e"/></symbol>
+    <symbol id="th-camp" viewBox="0 0 62 62" preserveAspectRatio="xMidYMid slice"><rect width="62" height="62" fill="#24364a"/><circle cx="46" cy="16" r="6" fill="#e3a12f"/><rect y="40" width="62" height="22" fill="#5f7a3e"/><use href="#tent" x="12" y="24" width="34" height="22" fill="#c2522b"/><use href="#pine" x="44" y="18" width="16" height="40" fill="#1f2b2d"/></symbol>
+    <symbol id="th-falls" viewBox="0 0 62 62" preserveAspectRatio="xMidYMid slice"><rect width="62" height="62" fill="#f3d699"/><path d="M0 62 V14 L20 6 L20 62Z M62 62 V10 L40 4 L40 62Z" fill="#c2522b"/><rect x="20" y="8" width="20" height="54" fill="#a8c6bf"/><path d="M24 10 V58 M30 10 V58 M36 10 V58" stroke="#efe5cb" stroke-width="2"/><rect y="52" width="62" height="10" fill="#2f6d6c"/></symbol>
+  </defs>
+</svg>
+
+<div id="fit"><div id="stage">
+  <svg id="land" viewBox="0 0 1200 750">
+    <!-- ink 1: sky, rays, sun, clouds -->
+    <g class="ink i1">
+      <rect width="1200" height="750" fill="#f3d699"/>
+      <g fill="#f8e5ba">
+        <path d="M160 130 L-60 -40 L40 -40Z"/><path d="M160 130 L150 -40 L250 -40Z"/><path d="M160 130 L380 -40 L500 -40Z"/><path d="M160 130 L640 -40 L780 -40Z"/>
+        <path d="M160 130 L940 -40 L1100 -40Z"/><path d="M160 130 L1240 40 L1240 140Z"/><path d="M160 130 L1240 260 L1240 360Z"/><path d="M160 130 L-60 200 L-60 300Z"/>
+      </g>
+      <circle cx="160" cy="130" r="68" fill="#e3a12f"/>
+      <path d="M640 120 Q660 92 700 98 Q720 74 760 84 Q796 72 812 98 Q850 96 860 120Z" fill="#efe5cb"/>
+      <path d="M980 180 Q996 160 1030 164 Q1050 144 1084 154 Q1116 148 1124 180Z" fill="#efe5cb"/>
+      <path d="M300 60 Q316 40 346 46 Q368 30 396 42 Q420 40 428 60Z" fill="#efe5cb"/>
+    </g>
+    <!-- ink 2: far range -->
+    <g class="ink i2">
+      <path d="M0 360 L90 270 L150 300 L250 190 L330 260 L420 230 L520 300 L600 250 L700 150 L800 250 L880 220 L960 280 L1040 170 L1120 240 L1200 210 V750 H0Z" fill="#a8c6bf"/>
+      <path d="M250 190 L276 222 L262 220 L252 234 L240 218 L226 222Z M700 150 L730 186 L714 184 L702 200 L688 182 L672 188Z M1040 170 L1064 198 L1052 196 L1042 210 L1032 196 L1018 200Z" fill="#efe5cb"/>
+    </g>
+    <!-- ink 3: mid ridges + lake -->
+    <g class="ink i3">
+      <path d="M0 450 L110 380 L200 420 L320 350 L430 420 L540 390 L640 430 L760 360 L880 420 L980 380 L1080 430 L1200 390 V750 H0Z" fill="#2f6d6c"/>
+      <path d="M0 520 L140 470 L260 500 L400 456 L540 500 L700 470 L860 500 L1000 466 L1200 500 V750 H0Z" fill="#1f4a4a"/>
+      <path d="M380 560 Q600 528 840 560 L840 600 Q600 580 380 600Z" fill="#a8c6bf"/>
+      <path d="M440 572 h80 M600 566 h120 M520 586 h60 M700 584 h90" stroke="#efe5cb" stroke-width="3"/>
+    </g>
+    <!-- ink 4: foreground meadow, trail, pines -->
+    <g class="ink i4">
+      <path d="M0 600 Q200 560 380 610 T760 600 T1200 590 V750 H0Z" fill="#5f7a3e"/>
+      <path d="M0 660 Q260 620 520 670 T1200 650 V750 H0Z" fill="#c2522b"/>
+      <path d="M560 750 Q600 700 680 676 Q760 654 800 640" stroke="#f3d699" stroke-width="16" fill="none"/>
+      <path d="M0 718 Q300 690 640 724 T1200 708 V750 H0Z" fill="#8f3a1f"/>
+      <g fill="#1f2b2d">
+        <use href="#pine" x="-20" y="420" width="110" height="300"/><use href="#pine" x="40" y="520" width="70" height="190"/>
+        <use href="#pine" x="1110" y="400" width="120" height="330"/><use href="#pine" x="1060" y="520" width="70" height="190"/>
+        <use href="#pine" x="860" y="530" width="44" height="120"/><use href="#pine" x="890" y="556" width="30" height="90"/>
+        <use href="#pine" x="340" y="560" width="34" height="96"/>
+      </g>
+    </g>
+  </svg>
+
+  <!-- flat cast shadows -->
+  <svg class="shd" style="position:absolute;left:0;top:0;width:1200px;height:750px;pointer-events:none" viewBox="0 0 1200 750">
+    <g fill="#1f2b2d" opacity=".28"><path d="M560 526 L760 526 L820 548 L520 548Z"/><path d="M88 604 L232 604 L270 622 L70 622Z"/><path d="M934 606 L1182 606 L1196 626 L920 626Z"/><path d="M268 636 L372 636 L392 650 L256 650Z"/></g>
+  </svg>
+
+  <!-- ============ DESKTOP ============ -->
+  <div class="dev" id="desk" aria-label="Desktop">
+    <div class="mon inkf">
+      <div class="screen d">
+        <div class="art pic">
+          <svg style="height:610px"><use href="#art-camp"/></svg>
+          <div class="ttl"><b>Shengtao Camp</b><span>camping · Starry sky</span><small>Cloud Mountain National Park</small></div>
+        </div>
+        <div class="main">
+          <div class="nav"><span class="logo"><svg width="34" height="30" viewBox="0 0 34 30"><path d="M0 30 L12 8 L18 18 L23 10 L34 30Z" fill="#2f6d6c"/><circle cx="26" cy="7" r="5" fill="#e3a12f"/></svg>Cloud Mountain National Park</span><span>Path</span><span class="on">camping</span><span>Explanation</span><span>Ticket</span></div>
+          <div class="cols">
+            <div>
+              <h2>Book a campsite<small>October · 2026</small></h2>
+              <div class="cal">
+                <div class="wk"><span>One</span><span>Two</span><span>Three</span><span>Four</span><span>Five</span><span>Six</span><span>day</span></div>
+                <div class="days">
+                  <span class="x">28</span><span class="x">29</span><span class="x">30</span><span>1</span><span class="f">2</span><span class="f">3</span><span class="f">4</span>
+                  <span class="f">5</span><span class="l">6</span><span>7</span><span>8</span><span>9</span><span class="l">10</span><span class="f">11</span>
+                  <span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span class="l">17</span><span class="l">18</span>
+                  <span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span class="s">24</span><span class="s">25</span>
+                  <span class="l">26</span><span>27</span><span>28</span><span>29</span><span>30</span><span class="l">31</span><span class="x">1</span>
+                </div>
+                <div class="leg"><span><i style="background:var(--sage)"></i>Available slots</span><span><i style="background:var(--ochre)"></i>Theres not much left</span><span><i style="background:repeating-linear-gradient(135deg,var(--rust) 0 3px,var(--paper) 3px 6px)"></i>Full</span><span><i style="background:var(--ink)"></i>Selected</span></div>
+              </div>
+              <div class="fc">
+                <div><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="8" fill="#e3a12f"/><path d="M17 1v6M17 27v6M1 17h6M27 17h6M5.7 5.7l4.2 4.2M24.1 24.1l4.2 4.2M5.7 28.3l4.2-4.2M24.1 9.9l4.2-4.2" stroke="#e3a12f" stroke-width="3"/></svg><div style="border:0;padding:0;display:block"><b>18°</b><span>Saturday · Clear</span></div></div>
+                <div><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="13" cy="13" r="7" fill="#e3a12f"/><path d="M6 28 Q4 20 12 19 Q14 13 21 14 Q28 14 29 21 Q33 23 31 28Z" fill="#2f6d6c"/></svg><div style="border:0;padding:0;display:block"><b>16°</b><span>Sunday · Cloudy</span></div></div>
+                <div><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="8" fill="#e3a12f"/><path d="M17 1v6M17 27v6M1 17h6M27 17h6M5.7 5.7l4.2 4.2M24.1 24.1l4.2 4.2M5.7 28.3l4.2-4.2M24.1 9.9l4.2-4.2" stroke="#e3a12f" stroke-width="3"/></svg><div style="border:0;padding:0;display:block"><b>19°</b><span>Monday · Clear</span></div></div>
+              </div>
+            </div>
+            <div class="sites">
+              <h2 style="font-size:20px;letter-spacing:.2em">Venue</h2>
+              <div class="site on" style="margin-top:8px"><div class="pic"><svg viewBox="0 0 62 62" preserveAspectRatio="xMidYMid slice"><use href="#th-camp"/></svg></div><div><b>Shengtao Camp · A Zone</b><p>Forest platform · Its a fire</p></div><div class="pr">¥80<small>Remaining 3 bits</small></div></div>
+              <div class="site"><div class="pic"><svg viewBox="0 0 62 62" preserveAspectRatio="xMidYMid slice"><use href="#th-lake"/></svg></div><div><b>Mirror Lake Camp</b><p>The meadow on the lake · Watch the sunrise</p></div><div class="pr">¥100<small>Remaining 6 bits</small></div></div>
+              <div class="site"><div class="pic"><svg viewBox="0 0 62 62" preserveAspectRatio="xMidYMid slice"><use href="#th-peak"/></svg></div><div><b>Eagles Peak Base Camp</b><p>Mountain Camp · Need experience</p></div><div class="pr">¥60<small>Remaining 1 bits</small></div></div>
+              <div class="talks"><div class="talk"><b>19:30</b><span>The rangers lecture: Find stars</span></div><div class="talk" style="background:var(--olive)"><b>07:00</b><span>Morning birds</span></div></div>
+              <div class="note"><b>Please note</b>Nighttime 22:00 Please remain quiet<br>Take the garbage down the hill yourself</div>
+            </div>
+          </div>
+          <div class="sum"><div>Check In<b>10/24 — 10/26</b></div><div>Number of people<b>2 people · 2 Late</b></div><div>Total<b>¥160</b></div><span class="go">Confirm appointment</span></div>
+        </div>
+      </div>
+      <div class="chin"><i></i></div>
+    </div>
+    <div class="neck"></div><div class="base"></div>
+  </div>
+
+  <!-- ============ TABLET ============ -->
+  <div class="dev" id="tab" aria-label="Tablet">
+    <div class="tabf inkf">
+      <div class="screen t">
+        <div class="hd"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="none" stroke="#efe5cb" stroke-width="3"/><path d="M22 4 L28 22 L22 40 L16 22Z" fill="#e3a12f"/><path d="M22 4 L28 22 L16 22Z" fill="#c2522b"/></svg><b>Trail map</b><span>North ▲ · 1:25,000</span></div>
+        <svg class="map" viewBox="0 0 820 760">
+          <rect width="820" height="760" fill="#efe5cb"/>
+          <path d="M0 0 H820 V260 Q700 300 600 240 Q480 170 380 230 Q260 300 160 220 Q80 160 0 200Z" fill="#87a06c"/>
+          <path d="M0 0 H820 V170 Q700 210 600 150 Q500 90 400 140 Q280 200 170 130 Q90 80 0 110Z" fill="#4f8c87"/>
+          <path d="M260 0 Q300 60 380 70 Q470 80 520 30 L540 0Z" fill="#2f6d6c"/>
+          <path d="M380 22 L400 50 L360 50Z" fill="#efe5cb"/>
+          <path d="M0 520 Q140 470 260 540 T520 560 T820 500 V760 H0Z" fill="#87a06c"/>
+          <path d="M0 640 Q200 600 380 660 T820 620 V760 H0Z" fill="#5f7a3e"/>
+          <path d="M300 360 Q360 300 470 320 Q560 336 580 400 Q590 470 500 486 Q400 500 330 460 Q270 420 300 360Z" fill="#a8c6bf"/>
+          <path d="M340 390 h70 M430 420 h90 M370 450 h60" stroke="#efe5cb" stroke-width="4"/>
+          <path d="M820 300 Q720 330 640 420 Q600 470 580 420" stroke="#4f8c87" stroke-width="10" fill="none"/>
+          <path d="M120 700 Q200 600 260 560 Q320 500 330 460" stroke="#c2522b" stroke-width="7" stroke-dasharray="16 10" fill="none"/>
+          <path d="M330 460 Q300 380 330 320 Q360 240 380 90" stroke="#c2522b" stroke-width="9" stroke-dasharray="18 10" fill="none"/>
+          <path d="M580 400 Q660 480 700 600 Q720 680 680 740" stroke="#1f2b2d" stroke-width="5" stroke-dasharray="10 8" fill="none"/>
+          <g fill="#1f2b2d"><use href="#pine" x="60" y="300" width="30" height="80"/><use href="#pine" x="96" y="330" width="22" height="60"/><use href="#pine" x="660" y="280" width="30" height="80"/><use href="#pine" x="700" y="310" width="24" height="64"/><use href="#pine" x="200" y="580" width="24" height="64"/><use href="#pine" x="740" y="520" width="28" height="74"/></g>
+          <g><path d="M380 70 L400 100 L360 100Z" fill="#1f2b2d"/><rect x="306" y="104" width="148" height="34" fill="#1f2b2d"/><text x="380" y="128" text-anchor="middle" font-family="Noto Sans SC" font-weight="900" font-size="19" fill="#efe5cb" letter-spacing="2">Eagles Peak 3120</text></g>
+          <g><rect x="470" y="440" width="76" height="32" fill="#efe5cb" stroke="#1f2b2d" stroke-width="3"/><text x="508" y="463" text-anchor="middle" font-family="Noto Sans SC" font-weight="900" font-size="17" fill="#1f2b2d">Mirror Lake</text></g>
+          <g><use href="#tent" x="240" y="508" width="40" height="28" fill="#c2522b"/><text x="292" y="530" font-family="Noto Sans SC" font-weight="900" font-size="17" fill="#1f2b2d">Shengtao Camp</text></g>
+          <g><rect x="96" y="690" width="28" height="28" fill="#e3a12f" stroke="#1f2b2d" stroke-width="3"/><text x="134" y="712" font-family="Noto Sans SC" font-weight="900" font-size="17" fill="#1f2b2d">Tourist Center</text></g>
+          <g><circle cx="330" cy="460" r="13" fill="#e3a12f" stroke="#1f2b2d" stroke-width="4"/><circle cx="330" cy="460" r="4" fill="#1f2b2d"/></g>
+          <g><use href="#tent" x="660" y="590" width="34" height="24" fill="#e3a12f"/><text x="560" y="642" font-family="Noto Sans SC" font-weight="900" font-size="15" fill="#1f2b2d">Flying Falls · 1.2 kilometer</text></g>
+        </svg>
+        <div class="panel">
+          <div class="row"><span class="tag" style="font-size:14px;padding:4px 10px">For you</span><h3>Eagles Peak Trail</h3></div>
+          <span class="go">Start navigation</span>
+          <div class="stats"><div><b>6.4</b>kilometer</div><div><b>820</b>Up climb · Mee</div><div><b>4:00</b>Travel between · h</div><div><b>Hard</b>Difficulty</div></div>
+          <svg class="prof" viewBox="0 0 760 72" preserveAspectRatio="none" style="display:block;width:100%"><path d="M0 72 L0 60 L80 56 L160 46 L240 48 L320 30 L400 26 L470 12 L520 4 L560 10 L620 30 L700 44 L760 52 V72Z" fill="#2f6d6c"/><path d="M0 72 L0 60 L80 56 L160 46 L240 48 L320 30 L330 72Z" fill="#c2522b"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PHONE ============ -->
+  <div class="dev" id="pho" aria-label="Phone">
+    <div class="phof inkf"><span class="spk"></span>
+      <div class="screen p">
+        <div class="sb"><span>07:12</span><span>▮▮▮ 5G</span></div>
+        <div class="hero pic"><svg><use href="#art-peak"/></svg>
+          <div class="ban banner"><b>Cloud Mountain National Park</b><span>Today is open · Sunrise 06:41</span></div></div>
+        <div class="today"><div><b>Clear 18°</b>Weather</div><div><b>18:42</b>Sunset</div><div><b>Yu</b>Air</div><div><b>On</b>Gondola</div></div>
+        <h4>Todays Walk<span>All ›</span></h4>
+        <div class="tr"><div class="pic"><svg viewBox="0 0 62 62" preserveAspectRatio="xMidYMid slice"><use href="#th-peak"/></svg></div><div><b>Eagles Peak Trail</b><p>6.4 kilometer · Travel between 4 hours</p></div><div class="lv"><i></i><i></i><i></i></div></div>
+        <div class="tr"><div class="pic"><svg viewBox="0 0 62 62" preserveAspectRatio="xMidYMid slice"><use href="#th-lake"/></svg></div><div><b>Mirror Lake Ring</b><p>3.1 kilometer · NYO 1.5 hours</p></div><div class="lv"><i></i><i class="o"></i><i class="o"></i></div></div>
+        <div class="tr"><div class="pic"><svg viewBox="0 0 62 62" preserveAspectRatio="xMidYMid slice"><use href="#th-falls"/></svg></div><div><b>Waterfall Trail</b><p>1.2 kilometer · NYO 40 min</p></div><div class="lv"><i></i><i class="o"></i><i class="o"></i></div></div>
+        <div class="nav">
+          <span class="on"><svg viewBox="0 0 24 24"><path d="M1 22 L9 6 L14 14 L17 9 L23 22Z" fill="#efe5cb"/></svg>Home</span>
+          <span><svg viewBox="0 0 24 24"><path d="M2 5 L8 3 L16 5 L22 3 V19 L16 21 L8 19 L2 21Z" fill="none" stroke="#efe5cb" stroke-width="2.4"/><path d="M8 3 V19 M16 5 V21" stroke="#efe5cb" stroke-width="2"/></svg>Map</span>
+          <span><svg viewBox="0 0 24 24"><path d="M12 3 L23 21 H1Z" fill="#efe5cb"/><path d="M12 10 L15 21 H9Z" fill="#1f2b2d"/></svg>camping</span>
+          <span><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="5" fill="#efe5cb"/><path d="M3 23 Q3 13 12 13 Q21 13 21 23Z" fill="#efe5cb"/></svg>Profile</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ WATCH ============ -->
+  <div class="dev" id="wat" aria-label="Watch">
+    <div class="strap u"><i></i></div>
+    <div class="watf inkf"><span class="crown"></span>
+      <div class="screen w">
+        <svg class="arc" viewBox="0 0 198 242"><rect x="9" y="9" width="180" height="224" rx="32" fill="none" stroke="#1f4a4a" stroke-width="9"/><rect class="prog" x="9" y="9" width="180" height="224" rx="32" fill="none" stroke="#e3a12f" stroke-width="9" pathLength="100" stroke-dasharray="100 100" style="--len:100;--to:50;stroke-dashoffset:50"/></svg>
+        <div class="k">Eagles Peak Trail</div>
+        <div class="big">3.2</div>
+        <div class="of">/ 6.4 kilometer</div>
+        <div class="alt">altitude <b>2680</b> Mee</div>
+      </div>
+    </div>
+    <div class="strap d"><i></i></div>
+  </div>
+
+  <div id="squeegee"></div>
+  <div class="paper"><svg viewBox="0 0 600 375" preserveAspectRatio="none"><rect width="600" height="375" filter="url(#paperf)"/></svg></div>
+  <button id="replay" type="button" aria-label="Replay" title="Replay">↻</button>
+</div></div>
+<script>
+(function(){
+  var st=document.getElementById('stage'),root=document.documentElement,timer,T=4600;
+  function fit(){var s=Math.min(innerWidth/1200,innerHeight/750);st.style.transform='scale('+s+')'}
+  addEventListener('resize',fit);fit();
+  function end(){root.classList.remove('play')}
+  if(root.classList.contains('play'))timer=setTimeout(end,T);
+  document.getElementById('replay').addEventListener('click',function(){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    clearTimeout(timer);root.classList.remove('play');void st.offsetWidth;root.classList.add('play');timer=setTimeout(end,T);
+  });
+})();
+</script>
+</body>
+</html>

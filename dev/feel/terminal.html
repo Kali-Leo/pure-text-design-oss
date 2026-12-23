@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Watchtower</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="cjk" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=block" rel="stylesheet">
+<style>
+:root{
+  --bg:#060906; --scr:#090d09; --fg:#bdf2c4; --hi:#5cff8a; --dim:#4f7d58; --faint:#1d3323; --line:#2a4a31;
+  --amber:#ffbf47; --red:#ff5f57; --cyan:#62d6ff; --mag:#d68cff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#030503;overflow:hidden}
+body{font-family:'JetBrains Mono','Noto Sans SC',monospace;color:var(--fg)}
+#scene{position:absolute;left:50%;top:50%;width:1200px;height:750px;overflow:hidden;transform:translate(-50%,-50%);background:var(--bg)}
+b{font-weight:700}
+.hi{color:var(--hi);text-shadow:0 0 8px rgba(92,255,138,.45)}
+.dm{color:var(--dim)}.am{color:var(--amber)}.rd{color:var(--red)}.cy{color:var(--cyan)}.mg{color:var(--mag)}.ft{color:var(--faint)}
+.inv{background:var(--hi);color:#041006;text-shadow:none}
+
+.tty{position:absolute;inset:0;padding:14px 24px;font-size:12px;line-height:18px;color:#284d30;white-space:pre;overflow:hidden}
+.tty .ok{color:#347a45}.tty .w{color:#6e5f2a}.tty .p{color:#5fbf78}.tty .dm{color:#1f3d26}
+.tty-top{position:absolute;left:24px;top:14px;right:24px}
+.tty-bot{position:absolute;left:24px;bottom:12px;right:24px}
+.cmd{display:inline-block;vertical-align:top;overflow:hidden;white-space:pre}
+.cur{display:inline-block;width:.6em;height:1.15em;vertical-align:-.2em;background:var(--hi);box-shadow:0 0 8px rgba(92,255,138,.6)}
+.scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.22) 2px 3px)}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 100% at 50% 50%,transparent 60%,rgba(0,0,0,.6))}
+
+.dev{position:absolute;transform-origin:0 0}
+.frame{background:#0d110d;box-shadow:0 0 0 2px #1f3324,0 0 0 3px #0a0f0a,0 0 40px rgba(92,255,138,.08),0 30px 60px rgba(0,0,0,.6)}
+.screen{position:relative;overflow:hidden;background:var(--scr)}
+.screen::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(130% 120% at 50% 40%,rgba(92,255,138,.05),transparent 60%)}
+.d-desk{left:24px;top:132px;scale:.54}
+.d-desk .frame{padding:12px;border-radius:12px}
+.d-desk .screen{width:1280px;height:800px;border-radius:4px}
+.d-tab{left:752px;top:132px;scale:.3}
+.d-tab .frame{padding:22px;border-radius:44px}
+.d-tab .screen{width:820px;height:1180px;border-radius:24px}
+.d-pho{left:1028px;top:132px;scale:.4}
+.d-pho .frame{padding:11px;border-radius:52px}
+.d-pho .screen{width:360px;height:740px;border-radius:42px}
+.d-wat{left:1043px;top:450px;scale:.52}
+.d-wat .frame{padding:13px;border-radius:58px}
+.d-wat .screen{width:198px;height:242px;border-radius:44px}
+.strap{width:140px;height:60px;margin:0 auto;background:#111611;border:2px solid #1f3324}
+.strap.t{border-bottom:0;border-radius:20px 20px 0 0;margin-bottom:-2px}.strap.b{border-top:0;border-radius:0 0 20px 20px;margin-top:-2px}
+
+.box{position:relative;border:1px solid var(--line);border-radius:6px;padding:12px 14px 8px}
+.box>.tt{position:absolute;top:-.75em;left:12px;padding:0 4px;background:var(--scr);color:var(--dim)}
+.box>.tt b{color:var(--hi);font-weight:400}
+.box.warn{border-color:#6b5420}.box.warn>.tt b{color:var(--amber)}
+.bar{position:relative;display:inline-block;white-space:pre;color:#24412b}
+.bar>i{position:absolute;left:0;top:0;overflow:hidden;font-style:normal;white-space:pre;color:var(--hi);width:calc(var(--n) * 1ch)}
+.bar>i.a{color:var(--amber)}.bar>i.r{color:var(--red)}
+.spark{white-space:pre;letter-spacing:0}
+
+.dk{height:100%;display:flex;flex-direction:column;font-size:16px;line-height:23px;padding:0 0 0}
+.hdr{display:flex;gap:0;white-space:pre;padding:0 10px}
+.hdr span{padding:0 10px}
+.grid{flex:1;display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto 1fr;gap:18px 14px;padding:18px 14px 10px;min-height:0}
+.cpu{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:0 28px}
+.cpu .c{white-space:pre}
+.hist{grid-row:span 4;display:flex;flex-direction:column;justify-content:space-between}
+.hist .spark{color:var(--hi);line-height:20px;font-size:15px}
+.hist small{font-size:13px;color:var(--dim)}
+.svc{display:grid;grid-template-columns:22px 150px 66px 110px 1fr;row-gap:0}
+.svc span{white-space:pre}
+.proc table{border-collapse:collapse;width:100%}
+.proc td,.proc th{padding:0 8px 0 0;white-space:pre;font-weight:400;text-align:left}
+.proc th{color:var(--dim)}
+.proc td.r,.proc th.r{text-align:right;padding-right:16px}
+.proc tr.sel td{background:var(--hi);color:#041006}
+.log div{white-space:pre;overflow:hidden}
+.keys{display:flex;white-space:pre;padding:0 0 0 0;background:#0f1a11}
+.keys span{padding:0 10px 0 0}.keys b{background:var(--hi);color:#041006;padding:0 4px;margin-right:4px;font-weight:400}
+.tmux{display:flex;justify-content:space-between;white-space:pre;background:#1f6b35;color:#d8ffe0;padding:0 10px}
+.tmux .w{color:#041006;background:var(--hi);padding:0 6px}
+
+.tb{height:100%;padding:56px 34px 0;font-size:21px;line-height:34px}
+.tb .sb{position:absolute;left:34px;right:34px;top:14px;display:flex;justify-content:space-between;font-size:15px;color:var(--dim)}
+.tb p{white-space:pre}
+.step{display:flex;white-space:pre}
+.step .ld{flex:1;overflow:hidden;color:var(--faint);padding:0 8px}
+.cmp{display:grid;grid-template-columns:1.4fr 1fr 1fr;margin-top:6px}
+.cmp span{white-space:pre}
+.cmp .h{color:var(--dim)}
+
+.ph{height:100%;padding:44px 16px 0;font-size:14px;line-height:21px}
+.ph .sb{position:absolute;left:28px;right:28px;top:14px;display:flex;justify-content:space-between;font-size:13px;color:var(--dim)}
+.ph p{white-space:pre}
+.btns{display:flex;gap:10px;margin-top:8px}
+.btns span{white-space:pre;padding:2px 0}
+.btns .pri{background:var(--amber);color:#1a1000}
+.svl{display:grid;grid-template-columns:18px 1fr auto}
+.svl span{white-space:pre}
+.ptabs{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;justify-content:space-around;align-items:center;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+.ptabs .on{color:#041006;background:var(--hi);padding:0 6px}
+
+.wt{height:100%;padding:14px 16px;font-size:13px;line-height:19px}
+.wt .big{font-size:34px;line-height:40px;margin:6px 0 0}
+
+.replay{position:absolute;right:16px;bottom:12px;z-index:50;font:12px/18px 'JetBrains Mono',monospace;cursor:pointer;
+  background:transparent;border:0;color:#2f5a38;padding:0 2px}
+.replay:hover{color:var(--hi)}
+
+.rv{display:none}
+.play .rv{display:block;position:absolute;left:0;right:0;bottom:0;top:0;background:var(--scr);z-index:5;animation:print var(--d) steps(var(--n),end) var(--s) both}
+.play .rv::before{content:'';position:absolute;left:var(--x,14px);top:0;width:.6em;height:1.1em;background:var(--hi);box-shadow:0 0 8px rgba(92,255,138,.7);
+  animation:curoff var(--d) steps(1,end) var(--s) both}
+.play .tty .rv::before{display:none}
+@keyframes curoff{0%{opacity:1}100%{opacity:0}}
+.tcur{display:none}
+.play .tcur{display:inline-block;animation:curoff var(--e) steps(1,end) both}
+@keyframes print{from{top:var(--t0,0px)}to{top:100%}}
+.play .tty .rv{background:var(--bg)}
+.play .type{animation:type var(--d) steps(var(--n),end) var(--s) both}
+@keyframes type{from{width:0}}
+.play .bar>i{animation:fillb .9s steps(var(--n),end) var(--s,2.3s) both}
+@keyframes fillb{from{width:0}}
+.play .blink{animation:blink 1s steps(1,end) var(--s,3s) 3 both}
+@keyframes blink{0%{opacity:1}50%{opacity:0}100%{opacity:1}}
+.play .boot{animation:boot .35s steps(2,end) both}
+@keyframes boot{0%{opacity:0}60%{opacity:1}}
+
+@media (prefers-reduced-motion:reduce){
+  #scene *,#scene *::before,#scene *::after{animation:none!important}
+  .play .rv{display:none}
+  .replay{display:none}
+}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<div id="scene" class="play">
+
+  <div class="tty">
+    <div class="tty-top"><span class="p">ops@prod-sh-01</span>:<span class="cy">~</span>$ <span class="cmd type" style="--d:.7s;--n:23;--s:.1s;width:23ch">shaota up --all --watch</span><i class="cur tcur" style="--e:.85s"></i>
+<span class="ok">[  OK  ]</span> Watchtower agent 2.4.1 Started, Read /etc/shaota/agent.toml
+<span class="ok">[  OK  ]</span> Connected prod-sh-01  10.0.4.21    <span class="ok">[  OK  ]</span> Connected prod-sh-02  10.0.4.22    <span class="ok">[  OK  ]</span> Connected prod-bj-01  10.2.0.11
+<span class="ok">[  OK  ]</span> Sync alert rules 38 items                <span class="w">[ WARN ]</span> payments p99 820ms over threshold 500ms        <span class="ok">[  OK  ]</span> Push to 4 Android terminal
+<i class="rv" style="--d:.5s;--n:3;--s:.85s;--x:0;--t0:18px"></i></div>
+    <div class="tty-bot"><span class="dm">23:47:09</span> INFO  api-gateway  GET /v2/orders 200 38ms              <span class="dm">23:47:10</span> INFO  auth  Token refresh 1,204 times/min
+<span class="dm">23:47:10</span> <span class="w">WARN</span>  payments     Half-open fuse, Go ahead 10% Data usage          <span class="dm">23:47:11</span> INFO  search  Index merge complete 2.1s
+<span class="dm">23:47:11</span> INFO  deploy       Alert Bird payments v3.8.2 Health check passed    <span class="dm">23:47:12</span> <span class="w">WARN</span>  mail-worker  Retry 3/5
+<span class="dm">23:47:12</span> INFO  shaota       Subscriber 4 · Push delayed 12ms                  <span class="dm">23:47:12</span> INFO  pg  Checkpoint complete 0.8s
+<span class="dm">23:47:13</span> <span class="w">WARN</span>  payments     Queue backlog 1,830, Expand +2 Copy             <span class="dm">23:47:13</span> INFO  redis  Accuracy 94.1%
+<span class="dm">23:47:13</span> INFO  api-gateway  POST /v2/pay 201 44ms                   <span class="dm">23:47:14</span> INFO  auth  Conversation 52,118
+<span class="p">ops@prod-sh-01</span>:<span class="cy">~</span>$ <i class="cur blink" style="--s:3.2s"></i>
+<i class="rv" style="--d:.7s;--n:7;--s:2.6s;--x:0"></i></div>
+  </div>
+
+  <div class="dev d-desk boot" style="animation-delay:.75s">
+    <div class="frame"><div class="screen">
+      <div class="dk">
+        <div class="hdr inv"><span><b>Watchtower</b> shaota 2.4.1</span><span>│ prod-sh-01</span><span>│ Go 41 days 06:12</span><span>│ Load 1.82 1.64 1.51</span><span>│ Task 412, Go 6</span><span style="margin-left:auto">23:47:12</span></div>
+        <div class="grid">
+          <div class="box cpu"><span class="tt">┤<b>¹cpu</b>├─┤ 8 Nuclear · 3.20 GHz · 61°C ├</span>
+            <div id="cpuA"></div><div id="cpuB"></div>
+            <div class="hist"><span class="spark" id="hist"></span><small>Near 60 s · average 46%</small></div>
+          </div>
+          <div class="box"><span class="tt">┤<b>²Services</b>├─┤ 5 items · 1 Downgrade · 1 Down ├</span>
+            <div class="svc">
+              <span class="hi">●</span><span>api-gateway</span><span class="hi">OK</span><span>p99   42ms</span><span class="dm">99.99%</span>
+              <span class="hi">●</span><span>auth</span><span class="hi">OK</span><span>p99   18ms</span><span class="dm">100.0%</span>
+              <span class="am">▲</span><span class="am">payments</span><span class="am">Downgrade</span><span class="am">p99  820ms</span><span class="am">99.12%</span>
+              <span class="hi">●</span><span>search</span><span class="hi">OK</span><span>p99   65ms</span><span class="dm">99.98%</span>
+              <span class="rd">✕</span><span class="rd">mail-worker</span><span class="rd">Down</span><span class="rd">Already 3 min</span><span class="dm">97.40%</span>
+            </div>
+          </div>
+          <div class="box"><span class="tt">┤<b>³Memory · Network</b>├</span>
+            <div style="white-space:pre">Total 64.0G   <span class="dm">Used</span> <span class="bar" id="memU"></span> 41.2G</div>
+            <div style="white-space:pre">             <span class="dm">Cache</span> <span class="bar" id="memC"></span> 11.8G</div>
+            <div style="white-space:pre"><span class="cy">↓</span> 128.4 MB/s <span class="spark cy" id="netD"></span></div>
+            <div style="white-space:pre"><span class="mg">↑</span>  42.1 MB/s <span class="spark mg" id="netU"></span></div>
+            <div style="white-space:pre" class="dm">Connect 18,204   Lost packet 0.02%   Retry 0.1%</div>
+          </div>
+          <div class="box proc"><span class="tt">┤<b>⁴Process</b>├─┤ Press CPU Sort ├</span>
+            <table>
+              <tr><th class="r">PID</th><th>USER</th><th class="r">CPU%</th><th class="r">MEM%</th><th>COMMAND</th></tr>
+              <tr class="sel"><td class="r">2817</td><td>deploy</td><td class="r">62.4</td><td class="r">8.1</td><td>payments-svc --port 8443</td></tr>
+              <tr><td class="r">1022</td><td>www</td><td class="r">31.8</td><td class="r">4.6</td><td>nginx: worker process</td></tr>
+              <tr><td class="r">3390</td><td>deploy</td><td class="r">24.0</td><td class="r">12.3</td><td>api-gateway -c gw.yaml</td></tr>
+              <tr><td class="r">4471</td><td>search</td><td class="r">18.7</td><td class="r">21.9</td><td>search-node --shard 3</td></tr>
+              <tr><td class="r">905</td><td>pg</td><td class="r">11.2</td><td class="r">9.4</td><td>postgres: wal writer</td></tr>
+              <tr><td class="r">3391</td><td>deploy</td><td class="r">6.5</td><td class="r">3.2</td><td>auth-svc</td></tr>
+              <tr><td class="r">77</td><td>root</td><td class="r">2.1</td><td class="r">0.4</td><td>shaota-agent</td></tr>
+              <tr><td class="r">4502</td><td>search</td><td class="r">1.8</td><td class="r">6.0</td><td>search-node --shard 4</td></tr>
+              <tr><td class="r">1180</td><td>redis</td><td class="r">1.5</td><td class="r">2.7</td><td>redis-server *:6379</td></tr>
+              <tr><td class="r">3612</td><td>mail</td><td class="r">0.0</td><td class="r">0.9</td><td class="rd">mail-worker (zombie)</td></tr>
+              <tr><td class="r">612</td><td>root</td><td class="r">0.6</td><td class="r">0.2</td><td>sshd: ops@pts/0</td></tr>
+              <tr><td class="r">1</td><td>root</td><td class="r">0.1</td><td class="r">0.1</td><td>systemd</td></tr>
+            </table>
+          </div>
+          <div class="box log"><span class="tt">┤<b>⁵Log</b>├─┤ tail -f ├</span>
+            <div><span class="dm">23:47:09</span> INFO  GET /v2/orders 200</div>
+            <div><span class="dm">23:47:09</span> <span class="am">WARN  payments p99 820ms</span></div>
+            <div><span class="dm">23:47:10</span> INFO  Token refresh 1,204/min</div>
+            <div><span class="dm">23:47:10</span> <span class="rd">ERROR smtp Connection timeout</span></div>
+            <div><span class="dm">23:47:11</span> INFO  Index merge complete 2.1s</div>
+            <div><span class="dm">23:47:11</span> <span class="am">WARN  Half-open fuse</span></div>
+            <div><span class="dm">23:47:12</span> <span class="hi">INFO  Goldfish Health Check Pass</span></div>
+            <div><span class="dm">23:47:12</span> INFO  GET /v2/cart 200</div>
+            <div><span class="dm">23:47:12</span> INFO  Cache Hit Rate 94.1%</div>
+            <div><span class="dm">23:47:13</span> <span class="rd">ERROR smtp Retry 3/5</span></div>
+            <div><span class="dm">23:47:13</span> INFO  POST /v2/pay 201</div>
+            <div><span class="dm">23:47:13</span> <span class="am">WARN  payments Queue 1,830</span></div>
+          </div>
+        </div>
+        <div class="keys"><span><b>F1</b>Help</span><span><b>F2</b>Settings</span><span><b>F3</b>Search</span><span><b>F4</b>Filter</span><span><b>F5</b>Tree structure</span><span><b>F6</b>Sort</span><span><b>D</b>deploy</span><span><b>L</b>Log</span><span><b>F10</b>Exit</span></div>
+        <div class="tmux"><span><span class="w">0:top*</span>  1:logs  2:deploy-  3:db</span><span>"prod-sh-01" 23:47 20-10 month-26</span></div>
+      </div>
+      <i class="rv" style="--d:1.1s;--n:34;--s:.95s"></i>
+    </div></div>
+  </div>
+
+  <div class="dev d-tab boot" style="animation-delay:.9s">
+    <div class="frame"><div class="screen">
+      <div class="tb">
+        <div class="sb"><span>23:47 · ssh ops@prod-sh-01</span><span>82% ▮▮▮▯</span></div>
+        <p><span class="hi">ops@prod-sh-01</span>:<span class="cy">~</span>$ <span class="cmd type" style="--d:.55s;--n:26;--s:1.1s;width:26ch">shaota deploy payments \</span><i class="cur tcur" style="--e:1.65s"></i></p>
+        <p>    <span class="cmd type" style="--d:.4s;--n:24;--s:1.65s;width:24ch">--env prod --canary 10</span></p>
+        <p> </p>
+        <p><span class="dm">Goal</span>  payments  <span class="dm">v3.8.1</span> → <span class="hi">v3.8.2</span></p>
+        <p><span class="dm">Submit</span>  <span class="am">a3f9c1e</span>  Fix power issues in the refund API</p>
+        <p><span class="dm">Author</span>  Ling Xia · 12 Just now</p>
+        <p> </p>
+        <div class="step"><span class="hi">[✓]</span> Pull image payments:v3.8.2<span class="ld">............................................</span><span class="dm">4.2s</span></div>
+        <div class="step"><span class="hi">[✓]</span> Database migration 0042_refund<span class="ld">............................................</span><span class="dm">12.8s</span></div>
+        <div class="step"><span class="hi">[✓]</span> Preventive Health Check 3/3<span class="ld">............................................</span><span class="dm">1.1s</span></div>
+        <div class="step"><span class="am">[▸]</span> Alert Bird 10%  <span class="bar" id="canary" style="--s:2.6s"></span>  <span class="am">61%</span></div>
+        <div class="step"><span class="dm">[ ] Full release</span></div>
+        <div class="step"><span class="dm">[ ] Delete old versions</span></div>
+        <p> </p>
+        <div class="box"><span class="tt">┤<b>Alert Bird vs Stable version</b>├─┤ View 6 min ├</span>
+          <div class="cmp">
+            <span class="h"> </span><span class="h">Alert Bird</span><span class="h">Stable version</span>
+            <span>Error rate</span><span class="hi">0.08%</span><span>0.11%</span>
+            <span>p50</span><span class="hi">31ms</span><span>34ms</span>
+            <span>p99</span><span class="hi">212ms</span><span>238ms</span>
+            <span>Load</span><span>1.2k/s</span><span>10.9k/s</span>
+          </div>
+        </div>
+        <p> </p>
+        <div class="box"><span class="tt">┤<b>Recently submitted</b>├</span>
+          <p><span class="am">a3f9c1e</span> Fix power issues in the refund API</p>
+          <p><span class="am">9be2d07</span> Add signature verification to payment callback</p>
+          <p><span class="am">41c8aa3</span> Update grpc to 1.66</p>
+        </div>
+        <p> </p>
+        <p class="dm">Observe the remaining window 04:12</p>
+        <p>Continue full release? [y/N] <i class="cur blink" style="--s:3.3s"></i></p>
+      </div>
+      <i class="rv" style="--d:1s;--n:30;--s:2.05s;--t0:124px;--x:34px"></i>
+    </div></div>
+  </div>
+
+  <div class="dev d-pho boot" style="animation-delay:1.05s">
+    <div class="frame"><div class="screen">
+      <div class="ph">
+        <div class="sb"><span>23:47</span><span>5G 78%</span></div>
+        <p class="inv" style="display:flex;justify-content:space-between;padding:0 6px"><span>Watchtower ─ prod</span><span>● Online</span></p>
+        <p><span class="hi">$</span> shaota status</p>
+        <p> </p>
+        <div class="box"><span class="tt">┤<b>Overview</b>├</span>
+          <p><span class="hi" style="font-size:22px;line-height:30px">4/5</span> Service is normal</p>
+          <p><span class="dm">30 Availability Rate</span>  <span class="hi">99.98%</span></p>
+          <p class="spark hi" id="phSpark"></p>
+        </div>
+        <p> </p>
+        <div class="box warn"><span class="tt">┤<b>Alert · P1</b>├─┤ 6 min 12 s ├</span>
+          <p class="am">payments Delay increase</p>
+          <p>p99 <span class="am">820ms</span> &gt; threshold 500ms</p>
+          <p class="dm">Shift duty Ling Xia · Notified 2 people</p>
+          <div class="btns"><span class="pri">[ Confirm ]</span><span>[ Update ]</span><span class="dm">[ Silence 30m ]</span></div>
+        </div>
+        <p> </p>
+        <div class="box"><span class="tt">┤<b>Services</b>├</span>
+          <div class="svl">
+            <span class="hi">●</span><span>api-gateway</span><span class="dm">42ms</span>
+            <span class="hi">●</span><span>auth</span><span class="dm">18ms</span>
+            <span class="am">▲</span><span class="am">payments</span><span class="am">820ms</span>
+            <span class="hi">●</span><span>search</span><span class="dm">65ms</span>
+            <span class="rd">✕</span><span class="rd">mail-worker</span><span class="rd">Down</span>
+          </div>
+        </div>
+        <p> </p>
+        <div class="box"><span class="tt">┤<b>deploy</b>├</span>
+          <p>payments <span class="dm">v3.8.2</span> Alert Bird</p>
+          <p><span class="bar" id="phCan"></span> <span class="am">61%</span></p>
+        </div>
+        <p> </p>
+        <p><span class="hi">$</span> <i class="cur blink" style="--s:3.1s"></i></p>
+        <div class="ptabs"><span class="on">1 Overview</span><span>2 Alert</span><span>3 Log</span><span>4 Im</span></div>
+      </div>
+      <i class="rv" style="--d:.9s;--n:28;--s:1.35s"></i>
+    </div></div>
+  </div>
+
+  <div class="dev d-wat boot" style="animation-delay:1.2s">
+    <div class="strap t"></div>
+    <div class="frame"><div class="screen">
+      <div class="wt">
+        <p style="display:flex;justify-content:space-between"><span class="hi">Watchtower</span><span class="dm">23:47</span></p>
+        <p class="big hi">99.98%</p>
+        <p class="dm">30 Availability Rate</p>
+        <p style="margin-top:8px"><span class="hi">●●●</span><span class="am">▲</span><span class="rd">✕</span> 4/5</p>
+        <p class="am" style="margin-top:8px">! P1 payments</p>
+        <p>  p99 820ms</p>
+      </div>
+      <i class="rv" style="--d:.5s;--n:10;--s:1.8s;--x:16px"></i>
+    </div></div>
+    <div class="strap b"></div>
+  </div>
+
+  <div class="scan"></div>
+  <div class="vig"></div>
+  <button class="replay" id="replay" title="Replay" aria-label="Replay">[ ↻ ]</button>
+</div>
+<script>
+(function(){
+  var sc=document.getElementById('scene');
+  function fit(){var s=Math.min(innerWidth/1200,innerHeight/750);sc.style.transform='translate(-50%,-50%) scale('+s+')'}
+  fit();addEventListener('resize',fit);
+  var seed=11;function r(){seed=(seed*9301+49297)%233280;return seed/233280}
+  var B='▁▂▃▄▅▆▇█';
+  function rep(c,n){return new Array(n+1).join(c)}
+  function bar(p,w,cls,delay){var n=Math.round(p*w);
+    return '<span class="bar">'+rep('░',w)+'<i class="'+(cls||'')+'" style="--n:'+n+(delay?';--s:'+delay+'s':'')+'">'+rep('█',n)+'</i></span>'}
+  function spark(n,base,amp,f){var s='';for(var i=0;i<n;i++){var v=base+amp*(Math.sin(i*f)*.5+.5)+(r()-.5)*.25;v=Math.max(0,Math.min(.999,v));s+=B[Math.floor(v*8)]}return s}
+  var cp=[.61,.72,.24,.49,.29,.38,.77,.18];
+  function row(i){var p=cp[i],cls=p>.75?'r':(p>.6?'a':'');var pc=(' '+Math.round(p*100)).slice(-3);
+    return '<div class="c"><span class="dm">C'+i+'</span> '+bar(p,16,cls,(2.15+i*.05).toFixed(2))+' '+pc+'%</div>'}
+  document.getElementById('cpuA').innerHTML=[0,1,2,3].map(row).join('');
+  document.getElementById('cpuB').innerHTML=[4,5,6,7].map(row).join('');
+  document.getElementById('hist').textContent=spark(30,.25,.55,.35)+'\n'+spark(30,.2,.6,.27)+'\n'+spark(30,.3,.5,.41);
+  document.getElementById('memU').outerHTML=bar(.64,16,'',2.4);
+  document.getElementById('memC').outerHTML=bar(.18,16,'',2.5);
+  document.getElementById('netD').textContent=spark(18,.35,.6,.6);
+  document.getElementById('netU').textContent=spark(18,.15,.4,.5);
+  document.getElementById('phSpark').textContent=spark(26,.1,.3,.3).slice(0,18)+'▅█▇▅▃▂▂▃';
+  var cn=document.getElementById('canary');cn.outerHTML=bar(.61,20,'a',2.75);
+  document.getElementById('phCan').outerHTML=bar(.61,22,'a',2.6);
+  var t;function end(){sc.classList.remove('play')}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)end();else t=setTimeout(end,4700);
+  document.getElementById('replay').onclick=function(){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    sc.classList.remove('play');void sc.offsetWidth;sc.classList.add('play');clearTimeout(t);t=setTimeout(end,4700)};
+})();
+</script>
+</body>
+</html>

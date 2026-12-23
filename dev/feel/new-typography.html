@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ming Xiao screening Society</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=block">
+<style>
+:root{
+  --paper:#efe9dd;
+  --sheet:#f7f3ea;
+  --ink:#151412;
+  --grey:#6f6a61;
+  --red:#d8371d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--paper);overflow:hidden}
+body{font-family:'Archivo','Noto Sans SC',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.zh{font-family:'Noto Sans SC',sans-serif}
+.stage{position:absolute;left:50%;top:50%;width:1200px;height:750px;overflow:hidden;background:var(--paper)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.32;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.a{position:absolute}
+
+/* ---------- the sheet ---------- */
+.s-bar{left:48px;top:52px;width:352px;height:16px;background:var(--red);transform-origin:0 50%}
+.s-brand{left:46px;top:76px;font:900 46px/1 'Noto Sans SC';letter-spacing:.04em}
+.s-issue{left:440px;top:82px;font:700 12px/1.55 'Noto Sans SC';letter-spacing:.12em}
+.s-issue b{font-family:'Archivo';font-weight:800;letter-spacing:.06em}
+.s-date{right:70px;top:74px;font:800 46px/1 'Archivo';letter-spacing:-.01em;text-align:right}
+.s-date span{color:var(--red)}
+.s-rule{left:48px;top:142px;width:1082px;height:3px;background:var(--ink);transform-origin:0 50%}
+.s-rule2{left:48px;top:150px;width:1082px;height:1px;background:var(--ink);transform-origin:0 50%}
+.s-ten{left:40px;top:584px;font:900 158px/.8 'Archivo';color:var(--red);letter-spacing:-.06em}
+.s-tenl{left:50px;top:726px;font:700 11px/1 'Noto Sans SC';letter-spacing:.3em;display:none}
+.s-head{left:269px;top:580px;font:900 52px/1 'Noto Sans SC';letter-spacing:.02em;white-space:nowrap}
+.s-sub{left:269px;top:652px;display:flex;align-items:center;gap:14px;font:700 14px/1 'Noto Sans SC';letter-spacing:.1em}
+.s-sub i{display:block;width:44px;height:10px;background:var(--red)}
+.s-sub b{font-family:'Archivo';font-weight:800;letter-spacing:.04em}
+.s-col{left:620px;top:652px;font:500 12px/1.7 'Noto Sans SC';color:var(--ink);letter-spacing:.06em;display:none}
+.s-disc{left:946px;top:528px;width:250px;height:250px;border-radius:50%;background:var(--red)}
+.s-vert{left:1150px;top:180px;writing-mode:vertical-rl;font:700 12px/1 'Noto Sans SC';letter-spacing:.42em}
+.s-crop{width:14px;height:14px;border-color:var(--ink);border-style:solid;opacity:.55}
+
+/* ---------- devices: flat black, cut like photographs into the layout ---------- */
+.dev{position:absolute;background:var(--ink)}
+.scr{position:absolute;overflow:hidden;background:var(--sheet)}
+.ui{position:absolute;left:0;top:0;transform-origin:0 0}
+.ph{left:48px;top:168px;width:189px;height:371px;border-radius:24px}
+.ph .scr{left:8px;top:8px;width:173px;height:355px;border-radius:17px}
+.ph .ui{width:360px;height:740px;transform:scale(.48)}
+.lap{left:269px;top:168px;width:596px;height:380px;border-radius:10px 10px 0 0}
+.lap .scr{left:10px;top:10px;width:576px;height:360px}
+.lap .ui{width:1280px;height:800px;transform:scale(.45)}
+.lap-b{left:249px;top:548px;width:636px;height:11px;background:var(--ink);border-radius:0 0 6px 6px}
+.tab{left:897px;top:168px;width:233px;height:327px;border-radius:16px}
+.tab .scr{left:10px;top:10px;width:213px;height:307px;border-radius:7px}
+.tab .ui{width:820px;height:1180px;transform:scale(.26)}
+.st{position:absolute;left:984px;width:96px;background:var(--ink)}
+.st.t{top:512px;height:30px;border-radius:12px 12px 0 0}
+.st.b{top:706px;height:60px}
+.wt{left:963px;top:540px;width:138px;height:168px;border-radius:30px}
+.wt .scr{left:8px;top:9px;width:122px;height:150px;border-radius:23px}
+.wt .ui{width:198px;height:242px;transform:scale(.6163)}
+.wt-c{left:1099px;top:590px;width:6px;height:22px;background:var(--ink);border-radius:0 3px 3px 0}
+
+/* ---------- shared UI typography ---------- */
+.ui{font-family:'Noto Sans SC';color:var(--ink)}
+.n{font-family:'Archivo';font-feature-settings:"tnum" 1}
+.red{color:var(--red)}
+.rb{background:var(--red)}
+.hr{height:2px;background:var(--ink)}
+.hr1{height:1px;background:var(--ink)}
+.ht{display:block;background:var(--sheet)}
+.ht svg{display:block;width:100%;height:100%}
+
+/* ================= desktop ================= */
+.desk{width:1280px;height:800px;display:flex;flex-direction:column}
+.dtop{height:70px;display:flex;align-items:center;padding:0 40px;gap:48px;border-bottom:3px solid var(--ink)}
+.dtop .lg{font-weight:900;font-size:24px;letter-spacing:.05em}
+.dtop nav{display:flex;gap:30px;font-size:15px;font-weight:500}
+.dtop nav a{position:relative;padding:4px 0}
+.dtop nav a.on{font-weight:900}
+.dtop nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:5px;background:var(--red)}
+.dtop .me{margin-left:auto;font-size:13px;display:flex;gap:18px;align-items:center}
+.dtop .me b{font-family:'Archivo';font-weight:800}
+.dbody{flex:1;display:grid;grid-template-columns:330px 1fr 360px;min-height:0}
+.dl{padding:34px 30px 30px 40px;display:flex;flex-direction:column;border-right:1px solid var(--ink)}
+.dl .big{display:flex;align-items:flex-end;gap:6px;line-height:.8}
+.dl .big .n{font-weight:900;font-size:150px;letter-spacing:-.06em}
+.dl .big span{font-weight:900;font-size:56px;padding-bottom:4px}
+.dl h2{font-size:26px;font-weight:900;margin-top:26px;line-height:1.25}
+.dl p{font-size:13px;margin-top:10px;line-height:1.7;color:var(--grey)}
+.dl .cnt{margin-top:34px;display:flex;gap:30px;border-top:3px solid var(--ink);padding-top:12px}
+.dl .cnt div{font-size:12px;color:var(--grey)}
+.dl .cnt b{display:block;font:900 46px/1 'Archivo';color:var(--ink);letter-spacing:-.03em;margin-bottom:4px}
+.dl .dates{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--ink)}
+.dl .dates span{font-family:'Archivo';font-weight:700;font-size:20px;padding:9px 0 7px;border-bottom:1px solid var(--ink)}
+.dl .dates span small{display:block;font:500 10px/1 'Noto Sans SC';margin-top:3px;color:var(--grey)}
+.dl .dates .on{color:var(--red)}
+.dl .dates .on small{color:var(--red)}
+.dl .dates .x{color:#b8b1a4}
+.dm{padding:26px 34px 20px;overflow:hidden}
+.dm .day{display:flex;align-items:baseline;gap:12px;padding-bottom:8px;border-bottom:3px solid var(--ink);margin-top:20px}
+.dm .day:first-child{margin-top:0}
+.dm .day .n{font-weight:900;font-size:34px;line-height:1}
+.dm .day b{font-size:15px;font-weight:900}
+.dm .day small{margin-left:auto;font-size:12px;color:var(--grey)}
+.row{display:grid;grid-template-columns:92px 1fr auto;align-items:center;padding:13px 0;border-bottom:1px solid var(--ink);position:relative}
+.row .tm{font-family:'Archivo';font-weight:800;font-size:22px}
+.row .tt{font-size:22px;font-weight:900;line-height:1.1}
+.row .mt{font-size:12px;color:var(--grey);margin-top:4px;letter-spacing:.02em}
+.row .mt .n{font-weight:500}
+.row .ss{font-size:12px;font-weight:700;text-align:right}
+.row .ss .n{font-weight:800;font-size:15px}
+.row.sel{background:linear-gradient(90deg,rgba(216,55,29,.0),rgba(216,55,29,0))}
+.row.sel::before{content:"";position:absolute;left:-34px;top:-1px;bottom:-1px;width:12px;background:var(--red)}
+.row.sel .tm{color:var(--red)}
+.row.full .ss{color:var(--red)}
+.dr{border-left:1px solid var(--ink);display:flex;flex-direction:column;padding:0 0 26px}
+.dr .ht{height:270px;border-bottom:3px solid var(--ink)}
+.dr .info{padding:20px 28px 0}
+.dr .lbl{display:inline-block;background:var(--red);color:var(--sheet);font-weight:900;font-size:13px;padding:5px 10px 4px;letter-spacing:.1em}
+.dr h3{font-size:50px;font-weight:900;line-height:1;margin-top:14px;letter-spacing:.02em}
+.dr .en{font-family:'Archivo';font-weight:700;font-size:11px;letter-spacing:.32em;margin-top:9px}
+.dr dl{margin-top:16px;display:grid;grid-template-columns:56px 1fr;font-size:13px;row-gap:0}
+.dr dt,.dr dd{padding:5px 0;border-top:1px solid var(--ink)}
+.dr dt{color:var(--grey)}
+.dr dd{font-weight:500}
+.dr .btns{margin-top:auto;padding:0 28px;display:flex;gap:10px}
+.dr .buy{flex:1;height:52px;background:var(--red);color:var(--sheet);display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-weight:900;font-size:17px;letter-spacing:.08em}
+.dr .buy .n{font-weight:800;font-size:15px;letter-spacing:0}
+.dr .add{width:52px;height:52px;border:2px solid var(--ink);display:grid;place-items:center;font:500 26px/1 'Archivo'}
+
+/* ================= phone ================= */
+.phui{width:360px;height:740px;display:flex;flex-direction:column;padding:0 22px}
+.sb{height:42px;display:flex;justify-content:space-between;align-items:center;font:800 14px/1 'Archivo'}
+.sb i{display:inline-block;width:24px;height:11px;border:2px solid var(--ink);margin-left:6px;position:relative;vertical-align:-1px}
+.sb i::after{content:"";position:absolute;inset:1px 6px 1px 1px;background:var(--ink)}
+.ph-top{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0 12px;border-bottom:3px solid var(--ink)}
+.ph-top b{font-weight:900;font-size:17px;letter-spacing:.06em}
+.ph-top span{font:800 15px/1 'Archivo'}
+.ph-h{margin-top:20px;font-weight:900;font-size:76px;line-height:.95;letter-spacing:.02em}
+.ph-bar{width:132px;height:12px;margin-top:14px}
+.ph-e{margin-top:20px;border-top:3px solid var(--ink);padding-top:12px;position:relative}
+.ph-e + .ph-e{margin-top:14px}
+.ph-e .tm{font:900 46px/1 'Archivo';letter-spacing:-.02em}
+.ph-e .tt{font-size:30px;font-weight:900;line-height:1.1;margin-top:6px}
+.ph-e .mt{font-size:12px;color:var(--grey);margin-top:6px}
+.ph-e .st{position:absolute;right:0;top:16px;font-size:12px;font-weight:900;padding:4px 8px 3px}
+.ph-e .st.ok{background:var(--ink);color:var(--sheet)}
+.ph-e .st.no{border:2px solid var(--red);color:var(--red);padding:2px 6px 1px}
+.ph-e.dim .tm,.ph-e.dim .tt{color:#9c958a}
+.ph-wk{margin-top:18px;border-top:1px solid var(--ink)}
+.ph-wk div{display:grid;grid-template-columns:44px 1fr auto;padding:8px 0;border-bottom:1px solid var(--ink);font-size:14px;align-items:baseline}
+.ph-wk .n{font-weight:800;font-size:16px}
+.ph-wk em{font-style:normal;font-size:11px;color:var(--grey)}
+.ph-tk{margin-top:auto;margin-bottom:22px;height:60px;background:var(--ink);color:var(--sheet);display:flex;align-items:center;padding:0 16px;gap:12px;font-size:13px}
+.ph-tk i{width:10px;align-self:stretch;margin:12px 0;background:var(--red)}
+.ph-tk b{font-weight:900;font-size:15px}
+.ph-tk .n{margin-left:auto;font-weight:800;font-size:20px}
+
+/* ================= tablet ================= */
+.tabui{width:820px;height:1180px;position:relative}
+.tb-top{position:absolute;left:56px;right:56px;top:46px;display:flex;justify-content:space-between;font:800 20px/1 'Archivo';padding-bottom:16px;border-bottom:3px solid var(--ink)}
+.tb-top b{font:900 20px/1 'Noto Sans SC';letter-spacing:.1em}
+.tb-img{position:absolute;right:56px;top:120px;width:470px;height:440px}
+.tb-red{position:absolute;left:56px;top:150px;width:28px;height:410px}
+.tb-t{position:absolute;left:52px;top:600px;font-weight:900;font-size:200px;line-height:1;letter-spacing:.02em}
+.tb-en{position:absolute;left:62px;top:822px;font:700 18px/1 'Archivo';letter-spacing:.42em}
+.tb-meta{position:absolute;left:56px;right:56px;top:880px;display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid var(--ink)}
+.tb-meta div{padding:14px 0 0;font-size:16px;color:var(--grey)}
+.tb-meta b{display:block;color:var(--ink);font-weight:900;font-size:24px;margin-top:6px}
+.tb-meta .n{font-weight:800}
+.tb-side{position:absolute;left:120px;top:160px;width:180px;font-size:17px;line-height:1.75;color:var(--ink)}
+.tb-side b{display:block;font-size:22px;font-weight:900;margin-bottom:8px}
+.tb-side .n{font-weight:800}
+.tb-buy{position:absolute;left:56px;right:56px;bottom:56px;height:96px;display:flex}
+.tb-buy .p{flex:1;border:3px solid var(--ink);display:flex;align-items:center;padding:0 26px;gap:18px;font-size:18px}
+.tb-buy .p .n{font-weight:900;font-size:40px}
+.tb-buy .p small{color:var(--grey);font-size:15px}
+.tb-buy .b{width:300px;background:var(--red);color:var(--sheet);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:28px;letter-spacing:.14em}
+
+/* ================= watch ================= */
+.wui{width:198px;height:242px;padding:22px 18px 0 20px;display:flex;flex-direction:column}
+.wui .w1{display:flex;justify-content:space-between;align-items:center;font:800 13px/1 'Archivo'}
+.wui .w1 i{width:30px;height:8px;background:var(--red)}
+.wui .tm{font:900 58px/1 'Archivo';letter-spacing:-.04em;margin-top:12px}
+.wui .tt{font-weight:900;font-size:24px;line-height:1.1;margin-top:4px}
+.wui .hr{margin-top:10px}
+.wui .mt{display:flex;justify-content:space-between;font-size:12px;margin-top:8px;font-weight:700}
+.wui .mt .n{font-weight:800}
+.wui .left{margin-top:8px;font-size:12px;color:var(--red);font-weight:900}
+
+/* ---------- replay ---------- */
+.replay{position:absolute;right:22px;bottom:18px;border:0;background:none;cursor:pointer;font:700 11px/1 'Noto Sans SC';letter-spacing:.3em;color:var(--sheet);padding:6px 0 6px 6px;opacity:.75;display:flex;align-items:center;gap:6px}
+.replay:hover{opacity:1}
+.replay svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.6}
+
+/* ================= motion: set by hand, printed in two passes ================= */
+.play .wipe{animation:wipe .42s cubic-bezier(.75,0,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}}
+.play .drop{animation:drop .5s cubic-bezier(.75,0,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes drop{from{clip-path:inset(0 0 100% 0)}}
+.play .slide{animation:slide .55s cubic-bezier(.7,0,.15,1) both;animation-delay:var(--d,0s)}
+@keyframes slide{from{transform:scaleX(0)}}
+.play .lift{animation:lift .45s cubic-bezier(.7,0,.15,1) both;animation-delay:var(--d,0s)}
+@keyframes lift{from{transform:translateY(40px);opacity:0}}
+.play .disc{animation:disc .6s cubic-bezier(.7,0,.15,1) both;animation-delay:var(--d,0s)}
+@keyframes disc{from{transform:scale(0)}}
+/* second pass: the red plate lands a hair out of register, then locks in */
+.play .ui .rb,.play .ui .red,.play .ui .row.sel::before,.play .dtop nav a.on::after{animation:plate .5s cubic-bezier(.6,0,.2,1) 2.05s both}
+@keyframes plate{0%{opacity:0;transform:translate(7px,-5px)}55%{opacity:1;transform:translate(7px,-5px)}100%{transform:none}}
+.play .s-ten{animation:tenp .6s cubic-bezier(.6,0,.2,1) 1.85s both}
+@keyframes tenp{0%{opacity:0;transform:translate(10px,-8px)}50%{opacity:1;transform:translate(10px,-8px)}100%{transform:none}}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('play')</script>
+<div class="stage" id="stage">
+  <!-- the printed sheet -->
+  <div class="a s-disc disc" style="--d:1.6s"></div>
+  <div class="a s-bar slide" style="--d:.05s"></div>
+  <div class="a s-brand wipe" style="--d:.3s">Ming Xiao screening Society</div>
+  <div class="a s-issue wipe" style="--d:.5s">October Playlist · Rule <b>43</b> Period<br>Silent films and early sound films</div>
+  <div class="a s-date wipe" style="--d:.55s">10.20<span>—</span>10.31</div>
+  <div class="a s-rule slide" style="--d:.45s"></div>
+  <div class="a s-rule2 slide" style="--d:.55s"></div>
+  <div class="a s-ten">10</div>
+  <div class="a s-head wipe" style="--d:1.5s">Black and White, Twelve classic films</div>
+  <div class="a s-sub wipe" style="--d:1.7s"><i class="rb"></i><b>1920—1940</b>Main Hall 1 · Second Hall · Total 18 Field</div>
+  <div class="a s-vert wipe" style="--d:1.2s">Every evening at 7:30pm · Member preference</div>
+
+  <!-- phone: tonight -->
+  <div class="dev ph drop" style="--d:.75s">
+    <div class="scr"><div class="ui phui">
+      <div class="sb"><span>18:42</span><span>5G<i></i></span></div>
+      <div class="ph-top"><b>Ming Xiao screening Society</b><span>10.20 Tuesday</span></div>
+      <div class="ph-h">Tonight</div>
+      <div class="ph-bar rb"></div>
+      <div class="ph-e">
+        <div class="tm n red">19:30</div>
+        <div class="tt">Road Angel</div>
+        <div class="mt">Mr. Yu Mu-zhi · <span class="n">1937</span> · <span class="n">91′</span> · Main Hall 1</div>
+        <span class="st ok">Yu <span class="n">12</span> Sit</span>
+      </div>
+      <div class="ph-e dim">
+        <div class="tm n">21:15</div>
+        <div class="tt">City Lights</div>
+        <div class="mt">Charlie Chaplin · <span class="n">1931</span> · <span class="n">87′</span> · Second Hall</div>
+        <span class="st no">Full</span>
+      </div>
+      <div class="ph-wk">
+        <div><span class="n">21</span><span>Metropolitan</span><em>Live band</em></div>
+        <div><span class="n">23</span><span>The Spring of Little Town</span><em>4K Fix</em></div>
+        <div><span class="n">24</span><span>Divine Woman</span><em>On-site piano</em></div>
+      </div>
+      <div class="ph-tk"><i class="rb"></i><div><b>My ticket</b><br>Main Hall 1 · 7 Platoon 12 Sit</div><span class="n">19:30</span></div>
+    </div></div>
+  </div>
+
+  <!-- laptop: the month's programme -->
+  <div class="dev lap drop" style="--d:.9s">
+    <div class="scr"><div class="ui desk">
+      <div class="dtop">
+        <span class="lg">Ming Xiao screening Society</span>
+        <nav><a class="on">Playlist</a><a>Characters</a><a>Special Section</a><a>Library</a><a>Membership</a></nav>
+        <div class="me"><span>Lin Zhou</span><span>Membership card <b>No.0217</b></span></div>
+      </div>
+      <div class="dbody">
+        <div class="dl">
+          <div class="big"><span class="n">10</span><span>month</span></div>
+          <h2>Silent film and<br>Early sound films</h2>
+          <p>Twelve parts 1920—1940 1940s black and white movies, <br>All are repair copies. Silent film set<br>Play live piano or band. </p>
+          <div class="cnt"><div><b>12</b>Movies</div><div><b>18</b>Show screening</div><div><b class="red">5</b>Scene: On-site music</div></div>
+          <div class="dates">
+            <span class="x">18<small>Sunday</small></span><span class="x">19<small>Monday</small></span><span class="on">20<small>Tuesday</small></span><span>21<small>Wednesday</small></span>
+            <span>22<small>Thursday</small></span><span>23<small>Friday</small></span><span>24<small>Saturday</small></span><span>25<small>Sunday</small></span>
+          </div>
+        </div>
+        <div class="dm">
+          <div class="day"><span class="n">20</span><b>Tuesday · Today</b><small>2 Field</small></div>
+          <div class="row sel"><span class="tm">19:30</span><div><div class="tt">Road Angel</div><div class="mt">Mr. Yu Mu-zhi · <span class="n">1937</span> · <span class="n">91</span> min · Main Hall 1</div></div><span class="ss">Yu <span class="n">12</span></span></div>
+          <div class="row full"><span class="tm">21:15</span><div><div class="tt">City Lights</div><div class="mt">Charlie Chaplin · <span class="n">1931</span> · <span class="n">87</span> min · Second Hall</div></div><span class="ss">Full</span></div>
+          <div class="day"><span class="n">21</span><b>Wednesday</b><small>1 Field</small></div>
+          <div class="row"><span class="tm">19:00</span><div><div class="tt">Metropolitan</div><div class="mt">Fritz·Ron · <span class="n">1927</span> · <span class="n">153</span> min · Live band</div></div><span class="ss">Yu <span class="n">46</span></span></div>
+          <div class="day"><span class="n">23</span><b>Friday</b><small>2 Field</small></div>
+          <div class="row"><span class="tm">19:30</span><div><div class="tt">The Spring of Little Town</div><div class="mt">Feng Mu · <span class="n">1948</span> · <span class="n">98</span> min · Main Hall 1</div></div><span class="ss">Yu <span class="n">30</span></span></div>
+          <div class="row"><span class="tm">21:30</span><div><div class="tt">Dr. Kariaghis Cottage</div><div class="mt">Robert·Welcome, Vinne · <span class="n">1920</span> · <span class="n">76</span> min · Second Hall</div></div><span class="ss">Yu <span class="n">58</span></span></div>
+        </div>
+        <div class="dr">
+          <span class="ht" data-scene="window" data-cell="10"></span>
+          <div class="info">
+            <span class="lbl rb">Tonight 19:30</span>
+            <h3>Road Angel</h3>
+            <div class="en">STREET ANGEL · 1937</div>
+            <dl><dt>Director</dt><dd>Mr. Yu Mu-zhi</dd><dt>Theater</dt><dd>Main Hall 1 · 4K Fix</dd><dt>Price</dt><dd><span class="n">60</span> CNY · Membership <span class="n">40</span> CNY</dd></dl>
+          </div>
+          <div class="btns"><span class="buy rb">Seating tickets<span class="n">→</span></span><span class="add">+</span></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+  <div class="a lap-b drop" style="--d:.9s"></div>
+
+  <!-- tablet: one screening as a poster -->
+  <div class="dev tab drop" style="--d:1.05s">
+    <div class="scr"><div class="ui tabui">
+      <div class="tb-top"><b>Wednesday · Main Hall 1</b><span>10.21 &nbsp;19:00</span></div>
+      <span class="ht tb-img" data-scene="towers" data-cell="17"></span>
+      <i class="tb-red rb"></i>
+      <div class="tb-side"><b>Live band</b>The nine-man indoor band<br>Original soundtrack<br><span class="n">153</span> Minute Full Version<br>German word cards · Subtitles in Chinese</div>
+      <div class="tb-t">Metropolitan</div>
+      <div class="tb-en">METROPOLIS · 1927</div>
+      <div class="tb-meta">
+        <div>Director<b>Fritz·Ron</b></div>
+        <div>Year<b class="n">1927</b></div>
+        <div>Duration<b><span class="n">153</span> min</b></div>
+        <div>Remaining towers<b class="red"><span class="n">46</span> Sit</b></div>
+      </div>
+      <div class="tb-buy"><div class="p"><span class="n">80</span>CNY<small>Membership 60 CNY</small></div><div class="b rb">Seating tickets</div></div>
+    </div></div>
+  </div>
+
+  <!-- watch: tonight's ticket -->
+  <div class="st t drop" style="--d:1.2s"></div>
+  <div class="st b drop" style="--d:1.2s"></div>
+  <div class="dev wt drop" style="--d:1.2s">
+    <div class="scr"><div class="ui wui">
+      <div class="w1"><span>10.20</span><i class="rb"></i></div>
+      <div class="tm">19:30</div>
+      <div class="tt">Road Angel</div>
+      <div class="hr"></div>
+      <div class="mt"><span>Main Hall 1</span><span><span class="n">7</span> Platoon <span class="n">12</span> Sit</span></div>
+      <div class="left red"><span class="n">48</span> Well open in a minute</div>
+    </div></div>
+  </div>
+  <div class="a wt-c drop" style="--d:1.2s"></div>
+
+  <div class="grain"></div>
+  <button class="replay" id="replay" aria-label="Replay"><svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4.2h4.2"/></svg>Replay</button>
+</div>
+
+<script>
+const stage=document.getElementById('stage');
+function fit(){const s=Math.min(innerWidth/1200,innerHeight/750);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+fit();addEventListener('resize',fit);
+
+/* halftone stills: draw a soft scene, then screen it into dots on a 45° grid */
+const scenes={
+  window(c,w,h){ // across the lane: a lit window, someone singing in it
+    let g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,'#3a3a3a');g.addColorStop(1,'#111');
+    c.fillStyle=g;c.fillRect(0,0,w,h);
+    let L=c.createRadialGradient(w*.42,h*.42,4,w*.42,h*.42,w*.42);L.addColorStop(0,'#fff');L.addColorStop(.6,'#d9d9d9');L.addColorStop(1,'#8a8a8a');
+    c.fillStyle=L;c.fillRect(w*.16,h*.1,w*.52,h*.8);
+    c.fillStyle='#0c0c0c';
+    c.beginPath();c.ellipse(w*.44,h*.4,w*.075,h*.125,-.1,0,7);c.fill();
+    c.beginPath();c.moveTo(w*.28,h*.9);c.quadraticCurveTo(w*.3,h*.58,w*.44,h*.56);c.quadraticCurveTo(w*.58,h*.58,w*.6,h*.9);c.fill();
+    c.fillStyle='#1d1d1d';c.fillRect(w*.16,h*.47,w*.52,h*.025);c.fillRect(w*.415,h*.1,w*.022,h*.33);
+    c.fillStyle='#050505';c.fillRect(w*.13,h*.86,w*.58,h*.06);
+    c.fillStyle='#8c8c8c';c.fillRect(w*.8,h*.18,w*.14,h*.3);
+    c.fillStyle='#222';c.fillRect(w*.865,h*.18,w*.012,h*.3);
+  },
+  towers(c,w,h){ // a city of towers, a searchlight sky
+    let g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#555');g.addColorStop(.55,'#e8e8e8');g.addColorStop(1,'#fff');
+    c.fillStyle=g;c.fillRect(0,0,w,h);
+    c.fillStyle='rgba(255,255,255,.75)';c.beginPath();c.moveTo(w*.5,h);c.lineTo(w*.05,0);c.lineTo(w*.3,0);c.fill();
+    c.beginPath();c.moveTo(w*.5,h);c.lineTo(w*.78,0);c.lineTo(w*.98,0);c.fill();
+    const T=[[0,.62,.16],[.13,.4,.12],[.24,.55,.1],[.33,.14,.14],[.46,.3,.1],[.55,.05,.16],[.7,.36,.12],[.8,.22,.1],[.88,.5,.14]];
+    T.forEach(([x,y,ww],i)=>{c.fillStyle=i%2?'#151515':'#2c2c2c';c.fillRect(w*x,h*y,w*ww,h);
+      c.fillStyle='rgba(255,255,255,.55)';for(let k=h*y+18;k<h;k+=26)c.fillRect(w*x+6,k,w*ww-12,4);});
+    c.fillStyle='#111';c.fillRect(w*.616,0,w*.04,h*.06);
+    c.fillStyle='#0d0d0d';c.fillRect(0,h*.86,w,h*.02);c.fillRect(0,h*.9,w,h);
+  }
+};
+document.querySelectorAll('.ht').forEach(el=>{
+  const W=el.offsetWidth||parseFloat(getComputedStyle(el).width),H=el.offsetHeight||parseFloat(getComputedStyle(el).height);
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const c=cv.getContext('2d');c.filter='blur(2px)';scenes[el.dataset.scene](c,W,H);
+  const px=c.getImageData(0,0,W,H).data, s=+el.dataset.cell, a=Math.PI/4, ca=Math.cos(a), sa=Math.sin(a);
+  let dots='';const R=Math.hypot(W,H);
+  for(let u=-R;u<R;u+=s)for(let v=-R;v<R;v+=s){
+    const x=W/2+u*ca-v*sa, y=H/2+u*sa+v*ca;
+    if(x<-s||y<-s||x>W+s||y>H+s)continue;
+    const xi=Math.min(W-1,Math.max(0,x|0)), yi=Math.min(H-1,Math.max(0,y|0));
+    const d=1-px[(yi*W+xi)*4]/255;
+    if(d<.04)continue;
+    dots+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(s*.62*Math.sqrt(d)).toFixed(2)}"/>`;
+  }
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><g fill="#151412">${dots}</g></svg>`;
+});
+
+let timer;const root=document.documentElement;
+function done(){clearTimeout(timer);timer=setTimeout(()=>root.classList.remove('play'),4200)}
+if(root.classList.contains('play'))done();
+document.getElementById('replay').addEventListener('click',()=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  root.classList.remove('play');void stage.offsetWidth;root.classList.add('play');done();
+});
+</script>
+</body>
+</html>

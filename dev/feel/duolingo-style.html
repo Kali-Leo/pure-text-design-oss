@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rice ball Japanese</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Noto+Sans+SC:wght@500;700;900&family=M+PLUS+Rounded+1c:wght@700;800" rel="stylesheet">
+<style>
+:root{
+  --green:#58CC02; --greenL:#46A302; --greenBg:#D7FFB8; --greenT:#58A700;
+  --blue:#1CB0F6; --blueL:#1899D6; --blueBg:#DDF4FF;
+  --gold:#FFC800; --goldL:#E5A800; --orange:#FF9600; --red:#FF4B4B; --purple:#CE82FF; --purpleL:#A568CC;
+  --line:#E5E5E5; --lineD:#CECECE; --ink:#3C3C3C; --ink2:#777777; --mute:#AFAFAF;
+}
+html,body{margin:0;height:100%;overflow:hidden;background:#BFEAFF}
+#scene{position:absolute;left:50%;top:50%;width:1200px;height:750px;overflow:hidden;
+  transform:translate(-50%,-50%) scale(var(--s,1));background:#C4EDFF;
+  font-family:'Nunito','Noto Sans SC',sans-serif;font-weight:700;color:var(--ink)}
+#scene:not(.ready){visibility:hidden}
+svg{display:block}
+.jp{font-family:'M PLUS Rounded 1c','Noto Sans SC',sans-serif}
+.n{font-family:'Nunito',sans-serif;font-weight:900}
+
+.bgx{position:absolute}
+.sun{left:960px;top:40px;width:120px;height:120px;border-radius:50%;background:#FFE36E;box-shadow:0 0 0 22px rgba(255,236,140,.45)}
+.cloud{position:absolute;height:44px;border-radius:22px;background:#fff}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{left:22%;top:-26px;width:56px;height:56px}
+.cloud::after{left:48%;top:-38px;width:72px;height:72px}
+.hill{position:absolute;border-radius:50%}
+.h1{left:-160px;top:430px;width:900px;height:520px;background:#A5E46E}
+.h2{left:520px;top:400px;width:900px;height:560px;background:#93DB55}
+.h3{left:-260px;top:560px;width:1720px;height:520px;background:#78C93C}
+.h3::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 -10px 0 #8ED64F inset}
+.stones{position:absolute;left:0;top:0;width:1200px;height:750px}
+.bush{position:absolute;border-radius:40px 40px 10px 10px;background:#4FAF27}
+.bush::before,.bush::after{content:"";position:absolute;border-radius:50%;background:#4FAF27}
+.flt{position:absolute;filter:drop-shadow(0 6px 0 rgba(0,0,0,.08))}
+
+.dev{position:absolute}
+.vp{position:relative;overflow:hidden;background:#fff}
+.scr{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:#fff}
+.body3d{background:#fff;box-shadow:0 0 0 2.5px var(--line) inset,0 8px 0 #D2D2D2}
+
+.d-desk{left:256px;top:54px}
+.d-desk .mon{width:640px;height:410px;padding:13px;box-sizing:border-box;border-radius:22px}
+.d-desk .vp{width:614px;height:384px;border-radius:10px;box-shadow:0 0 0 2px var(--line)}
+.d-desk .scr{width:1280px;height:800px;scale:.48}
+.d-desk .neck{width:70px;height:42px;margin:6px auto 0;background:#EDEDED;box-shadow:0 0 0 2.5px var(--line) inset}
+.d-desk .foot{width:200px;height:16px;margin:0 auto;border-radius:10px 10px 6px 6px;background:#fff;box-shadow:0 0 0 2.5px var(--line) inset,0 6px 0 #D2D2D2}
+
+.d-phone{left:36px;top:292px}
+.d-phone .case{width:200px;height:390px;padding:10px;box-sizing:border-box;border-radius:36px}
+.d-phone .vp{width:180px;height:370px;border-radius:26px;box-shadow:0 0 0 2px var(--line)}
+.d-phone .scr{width:360px;height:740px;scale:.5}
+
+.d-tab{left:902px;top:234px}
+.d-tab .case{width:290px;height:406px;padding:14px;box-sizing:border-box;border-radius:32px}
+.d-tab .vp{width:262px;height:378px;border-radius:16px;box-shadow:0 0 0 2px var(--line)}
+.d-tab .scr{width:820px;height:1180px;scale:.32}
+
+.d-watch{left:708px;top:556px}
+.d-watch .band{position:absolute;left:28px;width:92px;height:90px;background:var(--orange);box-shadow:0 0 0 2.5px #E08600 inset}
+.d-watch .band.up{top:-70px;border-radius:20px 20px 0 0}
+.d-watch .band.dn{top:160px;border-radius:0 0 20px 20px}
+.d-watch .body{position:relative;width:148px;height:174px;padding:12px;box-sizing:border-box;border-radius:44px}
+.d-watch .crown{position:absolute;right:-9px;top:52px;width:12px;height:30px;border-radius:6px;background:#fff;box-shadow:0 0 0 2.5px var(--line) inset}
+.d-watch .vp{width:124px;height:150px;border-radius:34px;background:#131F24}
+.d-watch .scr{width:198px;height:242px;scale:.6262}
+
+.sb{height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font:800 15px 'Nunito'}
+.sb .r{display:flex;gap:6px;align-items:center}
+.sb .bat{width:24px;height:12px;border-radius:4px;border:2px solid currentColor;box-sizing:border-box;position:relative}
+.sb .bat::after{content:"";position:absolute;left:2px;top:2px;bottom:2px;width:13px;border-radius:1px;background:currentColor}
+.ico{width:28px;height:28px;flex:none}
+.stat{display:flex;align-items:center;gap:6px;font:900 17px 'Nunito'}
+.stat .ico{width:26px;height:26px}
+.c-or{color:var(--orange)} .c-bl{color:var(--blue)} .c-rd{color:var(--red)} .c-mu{color:var(--mute)}
+.kana{width:34px;height:28px;border-radius:8px;display:grid;place-items:center;background:#fff;box-shadow:0 0 0 2px var(--line) inset,0 3px 0 var(--line);
+  font:800 17px 'M PLUS Rounded 1c';color:var(--red)}
+.btn3d{display:flex;align-items:center;justify-content:center;border-radius:16px;font-weight:900;letter-spacing:.5px}
+.btn-g{background:var(--green);color:#fff;box-shadow:0 5px 0 var(--greenL)}
+.card3d{border-radius:16px;box-shadow:0 0 0 2px var(--line) inset}
+.unit{position:relative;border-radius:16px;background:var(--green);color:#fff;box-shadow:0 5px 0 var(--greenL);display:flex;align-items:center;justify-content:space-between}
+.unit small{display:block;opacity:.85;font-weight:800}
+.unit b{font-weight:900}
+.unit .gd{border-left:2px solid rgba(0,0,0,.1);display:grid;place-items:center;align-self:stretch}
+
+.node{position:absolute;border-radius:50%;display:grid;place-items:center}
+.node.done{background:var(--green);box-shadow:0 8px 0 var(--greenL)}
+.node.gold{background:var(--gold);box-shadow:0 8px 0 var(--goldL)}
+.node.lock{background:var(--line);box-shadow:0 8px 0 #B7B7B7}
+.node svg{width:56%;height:56%}
+.ring{position:absolute;border-radius:50%;background:conic-gradient(var(--green) 0 60%,var(--line) 0);
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px))}
+.tip{position:absolute;padding:9px 16px;border-radius:12px;background:#fff;box-shadow:0 0 0 2px var(--line) inset,0 4px 0 var(--line);
+  color:var(--green);font-weight:900;white-space:nowrap}
+.tip::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;margin-left:-7px;background:#fff;rotate:45deg;
+  box-shadow:2px 2px 0 0 var(--line)}
+
+.ph{width:360px;height:740px}
+.ph-top{display:flex;align-items:center;justify-content:space-between;padding:6px 20px 10px;border-bottom:2px solid var(--line)}
+.ph .unit{margin:14px 16px 0;height:76px;padding-left:18px}
+.ph .unit small{font-size:12px}
+.ph .unit b{font-size:19px;margin-top:2px;display:block}
+.ph .unit .gd{width:58px}
+.ph .unit .gd svg{width:26px;height:26px}
+.ph-path{position:relative;height:500px}
+.ph-tab{position:absolute;left:0;right:0;bottom:0;height:66px;border-top:2px solid var(--line);display:flex;justify-content:space-around;align-items:center;background:#fff}
+.ph-tab span{width:50px;height:44px;border-radius:12px;display:grid;place-items:center}
+.ph-tab span.on{background:var(--blueBg);box-shadow:0 0 0 2px #84D8FF inset}
+.ph-tab svg{width:30px;height:30px}
+
+.tb{width:820px;height:1180px}
+.tb .sb{padding:0 36px;font-size:17px}
+.tb-bar{display:flex;align-items:center;gap:22px;margin:22px 40px 0}
+.tb-bar .x{width:36px;height:36px}
+.prog{flex:1;height:22px;border-radius:11px;background:var(--line);position:relative;overflow:hidden}
+.prog i{position:absolute;left:0;top:0;bottom:0;width:72%;border-radius:11px;background:var(--green);transform-origin:0 50%}
+.prog i::after{content:"";position:absolute;left:12px;right:12px;top:5px;height:6px;border-radius:3px;background:rgba(255,255,255,.3)}
+.tb-bar .hrt{display:flex;align-items:center;gap:8px;font:900 22px 'Nunito';color:var(--red)}
+.tb-bar .hrt svg{width:34px;height:34px}
+.tb h2{margin:44px 40px 0;font-size:36px;font-weight:900}
+.say{display:flex;align-items:flex-end;gap:10px;margin:28px 40px 0}
+.say .mas{width:190px;height:190px;flex:none}
+.bub{position:relative;margin-bottom:56px;padding:20px 24px;border-radius:20px;box-shadow:0 0 0 2.5px var(--line) inset;display:flex;align-items:center;gap:14px}
+.bub::before{content:"";position:absolute;left:-12px;top:50%;width:20px;height:20px;margin-top:-10px;background:#fff;rotate:45deg;
+  box-shadow:-2.5px 2.5px 0 0 var(--line)}
+.bub svg{width:40px;height:40px;flex:none}
+.bub .jp{font-size:34px;font-weight:800;color:var(--ink);border-bottom:3px dashed var(--line);padding-bottom:2px}
+.ans{position:relative;margin:24px 40px 0;height:184px;
+  background:repeating-linear-gradient(180deg,transparent 0 90px,var(--line) 90px 92px)}
+.tile{position:absolute;height:64px;padding:0;border-radius:14px;background:#fff;box-shadow:0 0 0 2.5px var(--line) inset,0 5px 0 var(--line);
+  display:grid;place-items:center;font:700 26px 'Noto Sans SC';color:var(--ink);box-sizing:border-box}
+.slot{position:absolute;height:64px;border-radius:14px;background:var(--line)}
+.bank{position:relative;margin:56px 40px 0;height:170px}
+.fb{position:absolute;left:0;right:0;bottom:0;height:300px;background:var(--greenBg);padding:34px 40px;box-sizing:border-box}
+.fb .hd{display:flex;align-items:center;gap:18px}
+.fb .ok{width:68px;height:68px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.fb .ok svg{width:44px;height:44px}
+.fb h3{margin:0;font-size:40px;font-weight:900;color:var(--greenT)}
+.fb .xp{margin-left:auto;display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:14px;background:#fff;font:900 22px 'Nunito','Noto Sans SC';color:var(--gold);
+  box-shadow:0 0 0 2px #FFE38A inset}
+.fb .xp svg{width:28px;height:28px}
+.fb p{margin:14px 0 0;font-size:22px;color:var(--greenT);font-weight:700}
+.fb .btn3d{position:absolute;left:40px;right:40px;bottom:40px;height:76px;font-size:26px}
+
+.dk{width:1280px;height:800px;display:flex}
+.dk-side{width:250px;flex:none;border-right:2px solid var(--line);padding:30px 18px;box-sizing:border-box}
+.logo{display:flex;align-items:center;gap:8px;margin:0 10px 30px;font:900 30px 'Noto Sans SC';color:var(--green);letter-spacing:1px}
+.logo svg{width:44px;height:44px}
+.dk-nav a{display:flex;align-items:center;gap:16px;height:52px;padding:0 16px;border-radius:14px;font-size:16px;font-weight:900;color:var(--ink2);margin-bottom:6px;letter-spacing:1px}
+.dk-nav a.on{background:var(--blueBg);color:var(--blue);box-shadow:0 0 0 2px #84D8FF inset}
+.dk-nav svg{width:32px;height:32px}
+.dk-nav .kana{width:32px;height:30px;font-size:17px}
+.dk-mid{flex:1;position:relative;min-width:0}
+.dk-mid .unit{position:absolute;left:44px;right:44px;top:26px;height:96px;padding-left:26px}
+.dk-mid .unit small{font-size:15px}
+.dk-mid .unit b{font-size:24px;margin-top:4px;display:block}
+.dk-mid .unit .gd{width:150px;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:10px}
+.dk-mid .unit .gd svg{width:28px;height:28px}
+.dk-sep{position:absolute;left:44px;right:44px;top:752px;display:flex;align-items:center;gap:18px;color:var(--mute);font-size:17px;font-weight:900}
+.dk-sep::before,.dk-sep::after{content:"";flex:1;height:2px;background:var(--line)}
+.dk-right{width:384px;flex:none;padding:26px 30px 0 8px;box-sizing:border-box}
+.dk-stats{display:flex;justify-content:space-between;align-items:center;padding:0 6px}
+.dk-card{margin-top:22px;border-radius:18px;box-shadow:0 0 0 2px var(--line) inset;padding:20px 22px}
+.dk-card h4{margin:0;font-size:19px;font-weight:900;display:flex;justify-content:space-between;align-items:center}
+.dk-card h4 a{font-size:14px;color:var(--blue);letter-spacing:1px}
+.lg{display:flex;align-items:center;gap:14px;margin-top:12px}
+.lg .badge{width:54px;height:60px;flex:none}
+.lg p{margin:0;font-size:14px;color:var(--ink2);line-height:1.5}
+.lg p b{color:var(--ink);font-size:17px;font-weight:900;display:block}
+.rows{position:relative;margin-top:12px;height:220px}
+.row{position:absolute;left:0;right:0;height:52px;border-radius:14px;display:flex;align-items:center;gap:12px;padding:0 12px;font-size:15px}
+.row .rk{width:20px;font:900 16px 'Nunito';color:var(--ink2);text-align:center}
+.row .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:900}
+.row .nm{flex:1;font-weight:800}
+.row .pt{font:800 14px 'Nunito','Noto Sans SC';color:var(--ink2)}
+.row.me{background:var(--greenBg)}
+.row.me .rk,.row.me .pt{color:var(--greenT)}
+.q{display:flex;align-items:center;gap:14px;margin-top:16px}
+.q .ico{width:40px;height:40px}
+.q .t{flex:1}
+.q .t b{display:block;font-size:15px;font-weight:900}
+.qb{position:relative;margin-top:7px;height:18px;border-radius:9px;background:var(--line);overflow:hidden}
+.qb i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:var(--gold);transform-origin:0 50%}
+.qb i::after{content:"";position:absolute;left:8px;right:8px;top:4px;height:4px;border-radius:2px;background:rgba(255,255,255,.35)}
+.qb span{position:absolute;inset:0;display:grid;place-items:center;font:900 12px 'Nunito';color:var(--ink2)}
+.qb.full i{background:var(--green)}
+.qb.full span{color:#fff}
+.q .chest{width:34px;height:34px}
+
+.wt{width:198px;height:242px;background:#131F24;color:#fff;text-align:center;position:relative}
+.wt .tm{padding-top:12px;font:800 14px 'Nunito';color:#9AA5AB}
+.wt .fl{width:92px;height:96px;margin:4px auto 0}
+.wt .num{position:relative;height:50px;overflow:hidden;margin-top:-4px}
+.wt .num span{position:absolute;left:0;right:0;font:900 46px/50px 'Nunito';color:var(--orange)}
+.wt .num .old{translate:0 -100%}
+.wt small{display:block;font-size:13px;font-weight:900;color:#fff;margin-top:2px}
+.wt .wb{margin:10px auto 0;width:128px;height:10px;border-radius:5px;background:#37464F;position:relative;overflow:hidden}
+.wt .wb i{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:5px;background:var(--gold);transform-origin:0 50%}
+
+.mascot{position:absolute;left:318px;top:540px;width:190px;height:190px}
+.mascot .armR{transform-box:fill-box;transform-origin:20% 80%}
+
+.cf{position:absolute;left:1030px;top:540px;width:12px;height:18px;border-radius:3px;opacity:0;pointer-events:none}
+
+#replay{position:absolute;right:14px;bottom:14px;width:30px;height:30px;border-radius:10px;border:0;padding:0;cursor:pointer;
+  background:rgba(255,255,255,.75);box-shadow:0 3px 0 rgba(0,0,0,.08);color:var(--ink2);display:grid;place-items:center;opacity:.6;z-index:5}
+#replay:hover{opacity:1}
+#replay svg{width:16px;height:16px}
+
+@keyframes up{0%{translate:0 300px}70%{translate:0 -10px}100%{translate:0 0}}
+@keyframes slideL{from{translate:-260px 0}}
+@keyframes slideR{from{translate:260px 0}}
+@keyframes boing{0%{scale:.4;translate:0 80px;opacity:0}55%{scale:1.05;translate:0 -12px;opacity:1}75%{scale:.97;translate:0 3px}100%{scale:1;translate:0 0}}
+@keyframes pop{0%{scale:0}60%{scale:1.18}80%{scale:.94}100%{scale:1}}
+@keyframes hopIn{0%{translate:0 170px}55%{translate:0 -26px}72%{translate:0 0}84%{translate:0 -8px}100%{translate:0 0}}
+@keyframes wave{0%,100%{rotate:0deg}25%{rotate:-28deg}50%{rotate:6deg}75%{rotate:-24deg}}
+@keyframes fly{from{translate:var(--fx) var(--fy)}}
+@keyframes slideUp{0%{translate:0 100%}70%{translate:0 -4%}100%{translate:0 0}}
+@keyframes grow{from{scale:var(--g0,0) 1}}
+@keyframes drop{0%{translate:0 -30px;opacity:0;scale:.6}60%{translate:0 6px;opacity:1;scale:1.05}100%{translate:0 0;scale:1}}
+@keyframes conf{0%{opacity:1;translate:0 0;rotate:0deg}70%{opacity:1}100%{opacity:0;translate:var(--cx) var(--cy);rotate:var(--cr)}}
+@keyframes flipOut{from{translate:0 0}}
+@keyframes flipIn{from{translate:0 100%}}
+@keyframes ignite{0%{scale:.2;opacity:0}50%{scale:1.25;opacity:1}70%{scale:.92}100%{scale:1}}
+@keyframes rankUp{from{translate:0 56px}}
+@keyframes rankDn{from{translate:0 -56px}}
+@keyframes floatXP{0%{translate:0 20px;opacity:0;scale:.6}40%{translate:0 0;opacity:1;scale:1.1}100%{translate:0 0;opacity:1;scale:1}}
+
+.go .h1{animation:up .7s cubic-bezier(.3,.9,.4,1) 0s both}
+.go .h2{animation:up .7s cubic-bezier(.3,.9,.4,1) .08s both}
+.go .h3,.go .stones{animation:up .7s cubic-bezier(.3,.9,.4,1) .16s both}
+.go .sun{animation:pop .6s cubic-bezier(.3,1.4,.5,1) .2s both}
+.go .cloud.l{animation:slideL 1s cubic-bezier(.2,.8,.3,1) .1s both}
+.go .cloud.r{animation:slideR 1s cubic-bezier(.2,.8,.3,1) .1s both}
+.go .flt{animation:pop .5s cubic-bezier(.3,1.4,.5,1) calc(1.3s + var(--i)*.09s) both}
+
+.go .d-desk{animation:boing .75s cubic-bezier(.3,.8,.4,1) .35s both}
+.go .d-phone{animation:boing .75s cubic-bezier(.3,.8,.4,1) .5s both}
+.go .d-tab{animation:boing .75s cubic-bezier(.3,.8,.4,1) .65s both}
+.go .d-watch{animation:boing .75s cubic-bezier(.3,.8,.4,1) .8s both}
+.go .mascot{animation:hopIn .9s cubic-bezier(.3,.7,.4,1) .95s both}
+.go .mascot .armR{animation:wave 1s ease-in-out 1.85s 2}
+
+.go .node,.go .ring{animation:pop .45s cubic-bezier(.3,1.4,.5,1) calc(1.1s + var(--i)*.08s) both}
+.go .tip{animation:drop .5s cubic-bezier(.3,1.4,.5,1) 1.75s both}
+.go .unit{animation:drop .45s ease-out 1s both}
+
+.go .tile.fy{animation:fly .38s cubic-bezier(.3,1.2,.5,1) calc(1.5s + var(--i)*.24s) both}
+.go .fb{animation:slideUp .45s cubic-bezier(.3,1.2,.5,1) 2.62s both}
+.go .fb .ok{animation:pop .45s cubic-bezier(.3,1.4,.5,1) 2.95s both}
+.go .fb .xp{animation:floatXP .6s cubic-bezier(.3,1.4,.5,1) 3.1s both}
+.go .prog i{--g0:.833;animation:grow .5s cubic-bezier(.3,1.3,.5,1) 2.7s both}
+.go .cf{animation:conf 1.3s cubic-bezier(.15,.6,.4,1) calc(2.75s + var(--i)*.02s) forwards}
+
+.go .qb i{animation:grow .7s cubic-bezier(.3,1.1,.5,1) calc(2.2s + var(--i)*.15s) both}
+.go .row.me{animation:rankUp .45s cubic-bezier(.3,1.3,.5,1) 3.15s both}
+.go .row.r3{animation:rankDn .45s cubic-bezier(.3,1.3,.5,1) 3.15s both}
+
+.go .wt .fl{animation:ignite .6s cubic-bezier(.3,1.4,.5,1) 3.05s both}
+.go .wt .num .old{animation:flipOut .3s ease-in 3.4s both}
+.go .wt .num .new{animation:flipIn .35s cubic-bezier(.3,1.5,.5,1) 3.55s both}
+.go .wt .wb i{--g0:.66;animation:grow .5s cubic-bezier(.3,1.3,.5,1) 3.5s both}
+
+@media (prefers-reduced-motion: reduce){
+  #scene *, #scene *::before, #scene *::after{animation:none !important}
+}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <symbol id="flame" viewBox="0 0 32 32"><path d="M16 2.5c1.2 5.4 9 8.2 9 16.5a9 9 0 0 1-18 0c0-4.2 2.2-6.6 4.2-8.6.2 3 1.2 4.4 2.4 5.3C13.6 10.4 14.6 6.3 16 2.5z" fill="#FF9600"/><path d="M16 15.5c.6 3 4.4 4.6 4.4 8.6a4.4 4.4 0 0 1-8.8 0c0-2.4 1.5-3.9 2.6-4.9.4 1.3 1 1.9 1.5 2.3-.1-2.2.1-4.1.3-6z" fill="#FFC800"/></symbol>
+  <symbol id="gem" viewBox="0 0 32 32"><path d="M9 5h14l6.5 8.5L16 29 2.5 13.5z" fill="#1CB0F6"/><path d="M9 5h14l-3.5 8.5h-7z" fill="#84D8FF"/><path d="M2.5 13.5h10L16 29z" fill="#1899D6"/></symbol>
+  <symbol id="heart" viewBox="0 0 32 32"><path d="M16 28.5S2.5 20.5 2.5 11.6A6.8 6.8 0 0 1 16 8.2a6.8 6.8 0 0 1 13.5 3.4C29.5 20.5 16 28.5 16 28.5z" fill="#FF4B4B"/><ellipse cx="9" cy="11" rx="2.6" ry="1.7" fill="#fff" opacity=".55" transform="rotate(-35 9 11)"/></symbol>
+  <symbol id="bolt" viewBox="0 0 32 32"><path d="M19 2 6 18.5h8.5L12.5 30 26 13h-8.5z" fill="#FFC800"/></symbol>
+  <symbol id="check" viewBox="0 0 32 32"><path d="M7.5 16.5l5.5 5.5L25 10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="checkG" viewBox="0 0 32 32"><path d="M7.5 16.5l5.5 5.5L25 10" fill="none" stroke="#58A700" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="star" viewBox="0 0 32 32"><path d="M16 3.5l3.7 7.7 8.4 1.1-6.1 5.8 1.6 8.3L16 22.3l-7.6 4.1L10 18.1 3.9 12.3l8.4-1.1z" fill="#fff"/></symbol>
+  <symbol id="lock" viewBox="0 0 32 32"><rect x="7.5" y="14" width="17" height="13.5" rx="3.5" fill="#AFAFAF"/><path d="M11 14.5v-3.2a5 5 0 0 1 10 0v3.2" fill="none" stroke="#AFAFAF" stroke-width="3.2"/></symbol>
+  <symbol id="book" viewBox="0 0 32 32"><path d="M5 7.5c4.2-1.6 7.6-1 11 1.6 3.4-2.6 6.8-3.2 11-1.6v18c-4.2-1.6-7.6-1-11 1.6-3.4-2.6-6.8-3.2-11-1.6z" fill="#fff"/><path d="M16 9.1v18" stroke="#58CC02" stroke-width="2" opacity=".35"/></symbol>
+  <symbol id="bookG" viewBox="0 0 32 32"><path d="M5 7.5c4.2-1.6 7.6-1 11 1.6 3.4-2.6 6.8-3.2 11-1.6v18c-4.2-1.6-7.6-1-11 1.6-3.4-2.6-6.8-3.2-11-1.6z" fill="#AFAFAF"/></symbol>
+  <symbol id="chest" viewBox="0 0 32 32"><rect x="3.5" y="13" width="25" height="15" rx="3" fill="#FFC800"/><rect x="3.5" y="24" width="25" height="4" rx="2" fill="#E5A800"/><path d="M3.5 15.5A7.5 7.5 0 0 1 11 8h10a7.5 7.5 0 0 1 7.5 7.5z" fill="#FFB020"/><rect x="13" y="13" width="6" height="7.5" rx="1.6" fill="#fff"/></symbol>
+  <symbol id="chestG" viewBox="0 0 32 32"><rect x="3.5" y="13" width="25" height="15" rx="3" fill="#C9C9C9"/><path d="M3.5 15.5A7.5 7.5 0 0 1 11 8h10a7.5 7.5 0 0 1 7.5 7.5z" fill="#B7B7B7"/><rect x="13" y="13" width="6" height="7.5" rx="1.6" fill="#E5E5E5"/></symbol>
+  <symbol id="shield" viewBox="0 0 32 32"><path d="M16 2.5l11.5 4.2v8.6c0 7.2-5.2 12.3-11.5 14.2C9.7 27.6 4.5 22.5 4.5 15.3V6.7z" fill="#FFC800"/><path d="M16 6.8l7.6 2.8v6c0 4.7-3.2 8.2-7.6 9.8z" fill="#FFDE59"/></symbol>
+  <symbol id="shieldB" viewBox="0 0 32 32"><path d="M16 2.5l11.5 4.2v8.6c0 7.2-5.2 12.3-11.5 14.2C9.7 27.6 4.5 22.5 4.5 15.3V6.7z" fill="#1CB0F6"/><path d="M16 6.8l7.6 2.8v6c0 4.7-3.2 8.2-7.6 9.8z" fill="#84D8FF"/><path d="M11 13.5h10l-5 7z" fill="#fff"/></symbol>
+  <symbol id="house" viewBox="0 0 32 32"><path d="M7 15h18v11.5a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" fill="#FFC800"/><path d="M3.5 15.5 16 5l12.5 10.5" fill="none" stroke="#FF4B4B" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="19.5" width="6" height="9" rx="1.6" fill="#FF9600"/></symbol>
+  <symbol id="mic" viewBox="0 0 32 32"><rect x="11" y="3" width="10" height="17" rx="5" fill="#1CB0F6"/><path d="M6.5 15a9.5 9.5 0 0 0 19 0" fill="none" stroke="#1CB0F6" stroke-width="3.2" stroke-linecap="round"/><path d="M16 24.5v4.5" stroke="#1CB0F6" stroke-width="3.2" stroke-linecap="round"/></symbol>
+  <symbol id="avatar" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13.5" fill="#CE82FF"/><circle cx="16" cy="13" r="5" fill="#fff"/><path d="M7.5 25.5c2-3.8 5.2-5.6 8.5-5.6s6.5 1.8 8.5 5.6A13.4 13.4 0 0 1 16 29.5a13.4 13.4 0 0 1-8.5-4z" fill="#fff"/></symbol>
+  <symbol id="speaker" viewBox="0 0 32 32"><path d="M4.5 12.5h5.5l7.5-6.5v20l-7.5-6.5H4.5z" fill="#1CB0F6"/><path d="M21.5 11.5a6.2 6.2 0 0 1 0 9M25 7.5a11.5 11.5 0 0 1 0 17" fill="none" stroke="#1CB0F6" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="xx" viewBox="0 0 32 32"><path d="M8 8l16 16M24 8 8 24" stroke="#AFAFAF" stroke-width="3.6" stroke-linecap="round"/></symbol>
+  <symbol id="target" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#FF4B4B"/><circle cx="16" cy="16" r="8.5" fill="#fff"/><circle cx="16" cy="16" r="4.5" fill="#FF4B4B"/></symbol>
+  <symbol id="clock" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#1CB0F6"/><circle cx="16" cy="16" r="9.5" fill="#fff"/><path d="M16 10v6.5l4 2.5" fill="none" stroke="#1CB0F6" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="guide" viewBox="0 0 32 32"><rect x="6" y="4" width="20" height="24" rx="4" fill="#fff"/><path d="M11 11h10M11 16h10M11 21h6" stroke="#58CC02" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="bag" viewBox="0 0 32 32"><path d="M6 11h20l-1.6 16a2 2 0 0 1-2 1.8H9.6a2 2 0 0 1-2-1.8z" fill="#FF9600"/><path d="M11.5 13V9a4.5 4.5 0 0 1 9 0v4" fill="none" stroke="#E07B00" stroke-width="2.8" stroke-linecap="round"/></symbol>
+  <symbol id="dots" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#CE82FF"/><circle cx="10" cy="16" r="2.4" fill="#fff"/><circle cx="16" cy="16" r="2.4" fill="#fff"/><circle cx="22" cy="16" r="2.4" fill="#fff"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4M4.5 4v4.5H9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+
+  <symbol id="tuan" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="113" rx="34" ry="5" fill="#000" opacity=".07"/>
+    <ellipse cx="17" cy="72" rx="10" ry="8" fill="#fff" stroke="#E4DED0" stroke-width="2.5"/>
+    <ellipse cx="103" cy="72" rx="10" ry="8" fill="#fff" stroke="#E4DED0" stroke-width="2.5"/>
+    <path d="M60 10C70 10 76 16 83 28L104 70C111 84 103 106 84 106H36C17 106 9 84 16 70L37 28C44 16 50 10 60 10Z" fill="#fff" stroke="#E4DED0" stroke-width="2.5"/>
+    <path d="M86 40 104 70c7 14-1 36-20 36H70c18-4 26-20 22-40z" fill="#F4F0E6"/>
+    <path d="M41 80H79V106H41Z" fill="#2E4A3B"/>
+    <path d="M45 84H75" stroke="#4C6E5A" stroke-width="2.4" stroke-linecap="round"/>
+    <ellipse cx="47" cy="56" rx="6" ry="8" fill="#2B2B2B"/><circle cx="49" cy="52.5" r="2.4" fill="#fff"/>
+    <ellipse cx="73" cy="56" rx="6" ry="8" fill="#2B2B2B"/><circle cx="75" cy="52.5" r="2.4" fill="#fff"/>
+    <ellipse cx="37" cy="68" rx="6" ry="3.6" fill="#FFB8B8"/><ellipse cx="83" cy="68" rx="6" ry="3.6" fill="#FFB8B8"/>
+    <path d="M53 65Q60 76 67 65Z" fill="#E5484F"/>
+  </symbol>
+</defs>
+</svg>
+
+<div id="scene">
+
+  <div class="bgx sun"></div>
+  <div class="cloud l" style="left:60px;top:92px;width:170px"></div>
+  <div class="cloud r" style="left:1020px;top:190px;width:150px"></div>
+  <div class="cloud l" style="left:-20px;top:250px;width:120px;opacity:.85"></div>
+  <div class="hill h1"></div>
+  <div class="hill h2"></div>
+  <div class="hill h3"></div>
+  <svg class="stones" viewBox="0 0 1200 750">
+    <g fill="#fff" opacity=".9">
+      <ellipse cx="520" cy="742" rx="34" ry="11"/><ellipse cx="590" cy="712" rx="30" ry="10"/><ellipse cx="640" cy="684" rx="26" ry="8.5"/>
+      <ellipse cx="680" cy="660" rx="22" ry="7.5"/>
+    </g>
+    <g fill="#5FB82E"><ellipse cx="160" cy="736" rx="60" ry="10"/><ellipse cx="1060" cy="724" rx="80" ry="12"/></g>
+  </svg>
+
+  <svg class="flt" style="left:150px;top:180px;width:54px;height:54px;--i:0;rotate:-12deg"><use href="#gem"/></svg>
+  <svg class="flt" style="left:1090px;top:110px;width:50px;height:50px;--i:1;rotate:10deg"><use href="#heart"/></svg>
+  <svg class="flt" style="left:220px;top:60px;width:46px;height:46px;--i:2;rotate:8deg"><use href="#bolt"/></svg>
+  <svg class="flt" style="left:1050px;top:664px;width:56px;height:56px;--i:3;rotate:-6deg"><use href="#chest"/></svg>
+  <svg class="flt" style="left:1130px;top:300px;width:40px;height:40px;--i:4"><use href="#flame"/></svg>
+  <svg class="flt" style="left:22px;top:150px;width:36px;height:36px;--i:5;rotate:14deg"><use href="#bolt"/></svg>
+
+  <div class="dev d-desk">
+    <div class="mon body3d"><div class="vp"><div class="scr dk">
+      <aside class="dk-side">
+        <div class="logo"><svg viewBox="0 0 120 120"><use href="#tuan"/></svg>Rice ball Japanese</div>
+        <nav class="dk-nav">
+          <a class="on"><svg><use href="#house"/></svg>Learn</a>
+          <a><span class="kana">A</span>Japanese name list</a>
+          <a><svg><use href="#mic"/></svg>Pronunciation</a>
+          <a><svg><use href="#shield"/></svg>Rankings</a>
+          <a><svg><use href="#chest"/></svg>Task</a>
+          <a><svg><use href="#bag"/></svg>Shop</a>
+          <a><svg><use href="#avatar"/></svg>Profile</a>
+          <a><svg><use href="#dots"/></svg>More</a>
+        </nav>
+      </aside>
+      <section class="dk-mid">
+        <div class="unit"><div><small>Rule 2 unit · Rule 3 Section</small><b>Order at ramen shop</b></div><div class="gd"><svg><use href="#guide"/></svg>Instructions</div></div>
+        <div class="node done" style="--i:0;left:300px;top:158px;width:86px;height:78px"><svg><use href="#check"/></svg></div>
+        <div class="node done" style="--i:1;left:250px;top:256px;width:86px;height:78px"><svg><use href="#check"/></svg></div>
+        <div class="ring" style="--i:2;left:166px;top:410px;width:108px;height:108px"></div>
+        <div class="node done" style="--i:2;left:177px;top:422px;width:86px;height:78px"><svg><use href="#star"/></svg></div>
+        <div class="tip" style="left:178px;top:350px;font-size:17px;padding:10px 20px">Start</div>
+        <div class="node lock" style="--i:3;left:236px;top:548px;width:86px;height:78px"><svg><use href="#bookG"/></svg></div>
+        <div class="node lock" style="--i:4;left:300px;top:640px;width:86px;height:78px;border-radius:24px;background:transparent;box-shadow:none"><svg style="width:90px;height:90px"><use href="#chestG"/></svg></div>
+        <svg style="position:absolute;left:390px;top:380px;width:170px;height:170px"><use href="#tuan"/></svg>
+        <div class="dk-sep">Rule 3 unit · Take the bus</div>
+      </section>
+      <aside class="dk-right">
+        <div class="dk-stats">
+          <span class="kana">A</span>
+          <span class="stat c-or"><svg class="ico"><use href="#flame"/></svg>47</span>
+          <span class="stat c-bl"><svg class="ico"><use href="#gem"/></svg>1250</span>
+          <span class="stat c-rd"><svg class="ico"><use href="#heart"/></svg>5</span>
+        </div>
+        <div class="dk-card">
+          <h4>Blue Sapphire League<a>View</a></h4>
+          <div class="lg"><svg class="badge" viewBox="0 0 32 32"><use href="#shieldB"/></svg><p><b>This weeks week 3 Name</b>Front 7 The name goes to the ruby league, Theres still one left 2 days</p></div>
+          <div class="rows">
+            <div class="row" style="top:0"><span class="rk">1</span><span class="av" style="background:#FF9600">Lin</span><span class="nm">Mr. Takahashi</span><span class="pt">1,980 Experience</span></div>
+            <div class="row" style="top:56px"><span class="rk">2</span><span class="av" style="background:#1CB0F6">M</span><span class="nm">Mika</span><span class="pt">1,615 Experience</span></div>
+            <div class="row me" style="top:112px"><span class="rk">3</span><span class="av" style="background:#58CC02">Im</span><span class="nm">You</span><span class="pt">1,255 Experience</span></div>
+            <div class="row r3" style="top:168px"><span class="rk">4</span><span class="av" style="background:#CE82FF">Aah</span><span class="nm">Alex</span><span class="pt">1,240 Experience</span></div>
+          </div>
+        </div>
+        <div class="dk-card">
+          <h4>Daily Task<a>All</a></h4>
+          <div class="q"><svg class="ico"><use href="#bolt"/></svg><div class="t"><b>Access 30 Experience</b><div class="qb"><i style="width:100%;--i:0;--g0:.4"></i><span>30 / 30</span></div></div><svg class="chest"><use href="#chest"/></svg></div>
+          <div class="q"><svg class="ico"><use href="#target"/></svg><div class="t"><b>Keep answering right 10 Title</b><div class="qb"><i style="width:70%;--i:1;--g0:.3"></i><span>7 / 10</span></div></div><svg class="chest"><use href="#chestG"/></svg></div>
+          <div class="q"><svg class="ico"><use href="#clock"/></svg><div class="t"><b>Learn 15 min</b><div class="qb"><i style="width:40%;--i:2;--g0:.2"></i><span>6 / 15</span></div></div><svg class="chest"><use href="#chestG"/></svg></div>
+        </div>
+      </aside>
+    </div></div></div>
+    <div class="neck"></div><div class="foot"></div>
+  </div>
+
+  <div class="dev d-phone"><div class="case body3d"><div class="vp"><div class="scr ph">
+    <div class="sb"><b>9:41</b><span class="r">5G<span class="bat"></span></span></div>
+    <div class="ph-top">
+      <span class="kana">A</span>
+      <span class="stat c-or"><svg class="ico"><use href="#flame"/></svg>47</span>
+      <span class="stat c-bl"><svg class="ico"><use href="#gem"/></svg>1250</span>
+      <span class="stat c-rd"><svg class="ico"><use href="#heart"/></svg>5</span>
+    </div>
+    <div class="unit"><div><small>Rule 2 unit · Rule 3 Section</small><b>Order at ramen shop</b></div><div class="gd"><svg><use href="#guide"/></svg></div></div>
+    <div class="ph-path">
+      <div class="node done" style="--i:0;left:150px;top:24px;width:70px;height:63px"><svg><use href="#check"/></svg></div>
+      <div class="node done" style="--i:1;left:112px;top:104px;width:70px;height:63px"><svg><use href="#check"/></svg></div>
+      <div class="ring" style="--i:2;left:48px;top:224px;width:90px;height:90px"></div>
+      <div class="node done" style="--i:2;left:58px;top:234px;width:70px;height:63px"><svg><use href="#star"/></svg></div>
+      <div class="tip" style="left:55px;top:176px;font-size:15px">Start</div>
+      <div class="node lock" style="--i:3;left:104px;top:336px;width:70px;height:63px"><svg><use href="#bookG"/></svg></div>
+      <div class="node lock" style="--i:4;left:160px;top:418px;width:70px;height:63px;background:transparent;box-shadow:none"><svg style="width:74px;height:74px"><use href="#chestG"/></svg></div>
+      <svg style="position:absolute;left:196px;top:206px;width:124px;height:124px"><use href="#tuan"/></svg>
+    </div>
+    <nav class="ph-tab">
+      <span class="on"><svg><use href="#house"/></svg></span>
+      <span><svg><use href="#mic"/></svg></span>
+      <span><svg><use href="#shield"/></svg></span>
+      <span><svg><use href="#chest"/></svg></span>
+      <span><svg><use href="#avatar"/></svg></span>
+    </nav>
+  </div></div></div></div>
+
+  <div class="dev d-tab"><div class="case body3d"><div class="vp"><div class="scr tb">
+    <div class="sb"><b>9:41</b><span class="r">WiFi<span class="bat"></span></span></div>
+    <div class="tb-bar"><svg class="x"><use href="#xx"/></svg><div class="prog"><i></i></div><span class="hrt"><svg><use href="#heart"/></svg>5</span></div>
+    <h2>Ill translate that</h2>
+    <div class="say">
+      <svg class="mas" viewBox="0 0 120 120"><use href="#tuan"/></svg>
+      <div class="bub"><svg><use href="#speaker"/></svg><span class="jp">One bowl of ramen, please.</span></div>
+    </div>
+    <div class="ans">
+      <div class="tile fy" style="--i:0;left:0;top:14px;width:70px;--fx:335px;--fy:226px">Please</div>
+      <div class="tile fy" style="--i:1;left:86px;top:14px;width:96px;--fx:25px;--fy:226px">Give it to me</div>
+      <div class="tile fy" style="--i:2;left:198px;top:14px;width:96px;--fx:94px;--fy:310px">a bowl</div>
+      <div class="tile fy" style="--i:3;left:310px;top:14px;width:96px;--fx:111px;--fy:226px">Noodles</div>
+    </div>
+    <div class="bank">
+      <div class="slot" style="left:111px;top:0;width:96px"></div>
+      <div class="tile" style="left:223px;top:0;width:96px">Rice</div>
+      <div class="slot" style="left:335px;top:0;width:70px"></div>
+      <div class="slot" style="left:421px;top:0;width:96px"></div>
+      <div class="tile" style="left:533px;top:0;width:96px">Sushi</div>
+      <div class="tile" style="left:180px;top:84px;width:96px">Two cups</div>
+      <div class="slot" style="left:292px;top:84px;width:96px"></div>
+      <div class="tile" style="left:404px;top:84px;width:70px">Tea</div>
+      <div class="tile" style="left:490px;top:84px;width:70px">Water</div>
+    </div>
+    <div class="fb">
+      <div class="hd"><span class="ok"><svg><use href="#checkG"/></svg></span><h3>Great job! </h3><span class="xp"><svg><use href="#bolt"/></svg>+15 Experience</span></div>
+      <p>Keep answering right 7 Title</p>
+      <div class="btn3d btn-g">Continue</div>
+    </div>
+  </div></div></div></div>
+
+  <svg class="mascot" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="113" rx="36" ry="5" fill="#000" opacity=".1"/>
+    <ellipse cx="17" cy="74" rx="10" ry="8" fill="#fff" stroke="#E4DED0" stroke-width="2.5"/>
+    <g class="armR"><ellipse cx="106" cy="44" rx="8" ry="11" fill="#fff" stroke="#E4DED0" stroke-width="2.5" transform="rotate(30 106 44)"/></g>
+    <path d="M60 10C70 10 76 16 83 28L104 70C111 84 103 106 84 106H36C17 106 9 84 16 70L37 28C44 16 50 10 60 10Z" fill="#fff" stroke="#E4DED0" stroke-width="2.5"/>
+    <path d="M86 40 104 70c7 14-1 36-20 36H70c18-4 26-20 22-40z" fill="#F4F0E6"/>
+    <path d="M41 80H79V106H41Z" fill="#2E4A3B"/>
+    <path d="M45 84H75" stroke="#4C6E5A" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M41 56q6-8 12 0" fill="none" stroke="#2B2B2B" stroke-width="4" stroke-linecap="round"/>
+    <path d="M67 56q6-8 12 0" fill="none" stroke="#2B2B2B" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="37" cy="66" rx="6" ry="3.6" fill="#FFB8B8"/><ellipse cx="83" cy="66" rx="6" ry="3.6" fill="#FFB8B8"/>
+    <path d="M51 63Q60 78 69 63Z" fill="#E5484F"/>
+  </svg>
+
+  <div class="dev d-watch">
+    <div class="band up"></div><div class="band dn"></div>
+    <div class="body body3d"><div class="crown"></div><div class="vp"><div class="scr wt">
+      <div class="tm">9:41</div>
+      <svg class="fl" viewBox="0 0 32 32"><use href="#flame"/></svg>
+      <div class="num"><span class="old">46</span><span class="new">47</span></div>
+      <small>Im a winner</small>
+      <div class="wb"><i></i></div>
+    </div></div></div>
+  </div>
+
+  <i class="cf" style="--i:0;background:#58CC02;--cx:-260px;--cy:-300px;--cr:340deg"></i>
+  <i class="cf" style="--i:1;background:#1CB0F6;--cx:-180px;--cy:-380px;--cr:-280deg;border-radius:50%;width:14px;height:14px"></i>
+  <i class="cf" style="--i:2;background:#FFC800;--cx:-90px;--cy:-420px;--cr:420deg"></i>
+  <i class="cf" style="--i:3;background:#FF4B4B;--cx:20px;--cy:-400px;--cr:-360deg"></i>
+  <i class="cf" style="--i:4;background:#CE82FF;--cx:110px;--cy:-360px;--cr:300deg;border-radius:50%;width:14px;height:14px"></i>
+  <i class="cf" style="--i:5;background:#FF9600;--cx:170px;--cy:-260px;--cr:-320deg"></i>
+  <i class="cf" style="--i:6;background:#58CC02;--cx:-320px;--cy:-160px;--cr:260deg;width:10px;height:22px"></i>
+  <i class="cf" style="--i:7;background:#FFC800;--cx:-230px;--cy:-60px;--cr:-200deg;border-radius:50%;width:12px;height:12px"></i>
+  <i class="cf" style="--i:8;background:#1CB0F6;--cx:150px;--cy:-90px;--cr:280deg"></i>
+  <i class="cf" style="--i:9;background:#FF4B4B;--cx:-40px;--cy:-250px;--cr:380deg;width:10px;height:10px;border-radius:50%"></i>
+  <i class="cf" style="--i:10;background:#CE82FF;--cx:-140px;--cy:-200px;--cr:-300deg"></i>
+  <i class="cf" style="--i:11;background:#FF9600;--cx:80px;--cy:-180px;--cr:240deg;border-radius:50%;width:12px;height:12px"></i>
+  <i class="cf" style="--i:12;background:#58CC02;--cx:-380px;--cy:-300px;--cr:-260deg"></i>
+  <i class="cf" style="--i:13;background:#FFC800;--cx:60px;--cy:-330px;--cr:300deg;width:10px;height:22px"></i>
+  <i class="cf" style="--i:14;background:#1CB0F6;--cx:-300px;--cy:-420px;--cr:-340deg"></i>
+  <i class="cf" style="--i:15;background:#FF4B4B;--cx:160px;--cy:-400px;--cr:200deg"></i>
+
+  <button id="replay" aria-label="Replay" title="Replay"><svg><use href="#i-replay"/></svg></button>
+</div>
+
+<script>
+(function(){
+  var sc=document.getElementById('scene');
+  function fit(){sc.style.setProperty('--s',Math.min(innerWidth/1200,innerHeight/750));}
+  fit();addEventListener('resize',fit);
+  var done;
+  function play(){clearTimeout(done);sc.classList.remove('go');void sc.offsetWidth;sc.classList.add('go');
+    done=setTimeout(function(){sc.classList.remove('go');},5200);}
+  var started=false;
+  function start(){if(started)return;started=true;sc.classList.add('ready');play();}
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(start);}
+  setTimeout(start,2500);
+  document.getElementById('replay').addEventListener('click',play);
+})();
+</script>
+</body>
+</html>

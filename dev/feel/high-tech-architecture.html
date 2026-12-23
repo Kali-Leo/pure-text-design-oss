@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jiangwan Art Center Device Maintenance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link id="cjk" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --air:#1E5BC6; --water:#14A04F; --power:#F2BE00; --move:#E1262C;
+  --steel:#F3F4F2; --steel-d:#8D979D; --steel-dd:#4B5459; --ink:#1B2024; --mute:#69737A; --rule:#CBD1D3; --paper:#F7F8F6;
+  --sans:"IBM Plex Sans","Noto Sans SC",sans-serif; --mono:"IBM Plex Mono","Noto Sans SC",monospace; --cn:"Noto Sans SC","IBM Plex Sans",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#C9D1D4}
+.viewport{position:fixed;inset:0;overflow:hidden}
+.viewport>.stage{position:absolute;left:50%;top:50%;margin:-375px 0 0 -600px}
+.stage{width:1200px;height:750px;position:relative;overflow:hidden;flex:none;font-family:var(--cn);color:var(--ink);
+  background:linear-gradient(180deg,#CBD6DC 0%,#DCE3E5 45%,#E9ECEA 100%)}
+
+.bgsvg{position:absolute;inset:0;width:1200px;height:750px}
+.col{position:absolute;top:0;bottom:0;width:18px;margin-left:-9px;transform-origin:50% 100%;
+  background:linear-gradient(90deg,#8E989E 0%,#FFFFFF 32%,#E7EAEA 58%,#A3ACB1 88%,#7C868C 100%)}
+.truss{position:absolute;left:0;top:18px;width:1200px;height:44px;transform-origin:0 50%}
+.strut{position:absolute;left:560px;top:546px;width:380px;height:12px;border-radius:6px;transform-origin:0 50%;
+  background:linear-gradient(180deg,#9AA3A8,#FFFFFF 35%,#E2E6E6 60%,#8D969B)}
+.ground{position:absolute;left:0;right:0;bottom:0;height:44px;background:linear-gradient(180deg,#C7CCCB,#D8DCDA);border-top:2px solid #B4BBBC}
+.ground::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 119px,rgba(120,130,134,.35) 119px 120px)}
+.cable{position:absolute;height:700px;width:2px;margin-left:-1px;background:var(--steel-dd)}
+.cable i{position:absolute;left:-3px;width:8px;height:16px;bottom:calc(var(--L)*.45px);border-radius:2px;background:#6B757B;border:1px solid #3E464B}
+.clamp{position:absolute;width:16px;height:9px;margin-left:-8px;border-radius:2px;background:#59636A;box-shadow:inset 0 2px 0 rgba(255,255,255,.25)}
+
+/* ---------- devices ---------- */
+.dev{position:absolute}
+.vp{position:relative;overflow:hidden;width:calc(var(--w)*var(--s)*1px);height:calc(var(--h)*var(--s)*1px)}
+.scr{position:absolute;left:0;top:0;width:calc(var(--w)*1px);height:calc(var(--h)*1px);transform:scale(var(--s));transform-origin:0 0;overflow:hidden}
+.mon{left:296px;top:132px;--w:1280;--h:800;--s:.47}
+.mon .bz{padding:8px;background:#2A3034;border-radius:6px;box-shadow:0 0 0 1px #11161A,0 22px 40px rgba(40,52,60,.35)}
+.mon .vp{border-radius:2px}
+.tab{left:912px;top:238px;--w:820;--h:1180;--s:.3}
+.tab .bz{padding:10px;background:#2A3034;border-radius:20px;box-shadow:0 0 0 1px #11161A,0 22px 40px rgba(40,52,60,.35)}
+.tab .vp{border-radius:8px}
+.ph{left:96px;top:322px;--w:360;--h:740;--s:.44}
+.ph .bz{padding:8px;background:#2A3034;border-radius:28px;box-shadow:0 0 0 1px #11161A,0 22px 40px rgba(40,52,60,.35)}
+.ph .vp{border-radius:21px}
+.wt{left:704px;top:584px;--w:198;--h:242;--s:.46}
+.wt .case{position:relative;padding:8px;background:linear-gradient(150deg,#F4F5F3,#B9C1C5 60%,#8D969B);border-radius:28px;box-shadow:0 14px 26px rgba(40,52,60,.4)}
+.wt .case::after{content:"";position:absolute;right:-5px;top:44px;width:6px;height:20px;border-radius:3px;background:#8D969B}
+.wt .band{position:absolute;left:19px;width:68px;height:58px;background:linear-gradient(90deg,#B71C21,#E1262C 50%,#B71C21)}
+.wt .band.t{top:-50px;border-radius:10px 10px 0 0}.wt .band.b{bottom:-40px;border-radius:0 0 10px 10px}
+.wt .vp{border-radius:22px}
+
+.S{background:var(--paper);font-family:var(--cn);color:var(--ink)}
+.mono{font-family:var(--mono)}
+.bolt{position:absolute;width:7px;height:7px;border-radius:50%;background:#B9C1C5;box-shadow:inset -1px -1px 0 #7D878D,inset 1px 1px 0 #fff}
+.pipe{height:8px;border-radius:4px;position:relative}
+.pipe::after{content:"";position:absolute;left:4px;right:4px;top:1.5px;height:2px;border-radius:1px;background:rgba(255,255,255,.45)}
+.air{background:var(--air)}.water{background:var(--water)}.power{background:var(--power)}.move{background:var(--move)}
+.tag{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px;border-radius:11px;font:500 12px/1 var(--cn);white-space:nowrap}
+.tag.ok{background:#E3F3EA;color:#0E7A3B}.tag.warn{background:#FFF4CC;color:#7A5D00}.tag.bad{background:var(--move);color:#fff}
+svg.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* desktop */
+.D .top{position:absolute;left:0;right:0;top:0;height:60px;display:flex;align-items:center;gap:18px;padding:0 24px;background:#fff;border-bottom:1px solid var(--rule)}
+.D .top .mk{width:30px;height:30px;position:relative}
+.D .top h1{margin:0;font:700 18px/1 var(--cn);letter-spacing:1px}
+.D .top .sub{font:500 14px/1 var(--cn);color:var(--mute);padding-left:16px;border-left:1px solid var(--rule)}
+.D .legend{display:flex;gap:8px;margin-left:30px}
+.D .legend span{display:flex;align-items:center;gap:8px;height:30px;padding:0 12px 0 10px;border:1px solid var(--rule);border-radius:15px;font:500 13px/1 var(--cn)}
+.D .legend i{width:22px;height:8px;border-radius:4px}
+.D .top .r{margin-left:auto;display:flex;align-items:center;gap:16px;font:500 13px/1 var(--mono);color:var(--mute)}
+.D .top .av{width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:500 13px/1 var(--cn)}
+.D .draw{position:absolute;left:0;top:60px;width:840px;height:740px;
+  background:linear-gradient(var(--paper),var(--paper)),#fff}
+.D .draw .grid{position:absolute;inset:0;background:linear-gradient(90deg,rgba(27,32,36,.05) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(rgba(27,32,36,.05) 1px,transparent 1px) 0 0/20px 20px}
+.D .draw svg{position:absolute;left:0;top:0}
+.D .draw .ttl{position:absolute;left:28px;top:22px;display:flex;align-items:baseline;gap:12px}
+.D .draw .ttl b{font:700 20px/1 var(--cn)}
+.D .draw .ttl span{font:500 12px/1 var(--mono);color:var(--mute);letter-spacing:1px}
+.D .draw .seg{position:absolute;right:26px;top:16px;display:flex;border:1px solid var(--ink);border-radius:16px;overflow:hidden;font:500 13px/1 var(--cn)}
+.D .draw .seg span{padding:8px 14px}.D .draw .seg .on{background:var(--ink);color:#fff}
+.D .side{position:absolute;left:840px;top:60px;right:0;bottom:0;background:#fff;border-left:1px solid var(--rule);padding:22px 24px}
+.D .side h3{margin:0 0 14px;display:flex;justify-content:space-between;align-items:baseline;font:700 15px/1 var(--cn)}
+.D .side h3 span{font:500 11px/1 var(--mono);color:var(--mute);letter-spacing:1px}
+.D .sys{position:relative;padding:12px 0 14px;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr auto;row-gap:8px;align-items:center}
+.D .sys .pipe{grid-column:1/3;width:100%}
+.D .sys .n{font:600 14px/1.2 var(--cn)}
+.D .sys .n small{display:block;font:400 12px/1.3 var(--cn);color:var(--mute);margin-top:4px}
+.D .sys .v{text-align:right;font:600 22px/1 var(--sans)}
+.D .sys .v small{font:500 12px/1 var(--sans);color:var(--mute);margin-left:2px}
+.D .wo{display:grid;grid-template-columns:8px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--rule)}
+.D .wo i{width:8px;height:34px;border-radius:4px}
+.D .wo b{font:600 13.5px/1.25 var(--cn);display:block}
+.D .wo div span{font:400 12px/1.3 var(--mono);color:var(--mute)}
+
+/* tablet */
+.T .hd{position:absolute;left:0;right:0;top:0;height:96px;display:flex;align-items:center;gap:16px;padding:0 32px;background:#fff;border-bottom:1px solid var(--rule)}
+.T .hd b{font:700 26px/1 var(--cn)}
+.T .hd .fl{margin-left:auto;display:flex;gap:6px}
+.T .hd .fl span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--ink);font:600 16px/1 var(--sans)}
+.T .hd .fl .on{background:var(--ink);color:#fff}
+.T .axo{position:absolute;left:0;top:96px;width:820px;height:560px;background:linear-gradient(90deg,rgba(27,32,36,.045) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(rgba(27,32,36,.045) 1px,transparent 1px) 0 0/24px 24px}
+.T .axo svg{position:absolute;inset:0}
+.T .card{position:absolute;left:28px;right:28px;top:680px;bottom:28px;background:#fff;border:1px solid var(--rule);border-radius:14px;padding:26px 28px}
+.T .card .pipe{position:absolute;left:28px;right:28px;top:0;height:10px;border-radius:0 0 5px 5px}
+.T .card h2{margin:6px 0 0;font:700 30px/1.1 var(--cn)}
+.T .card .code{font:500 16px/1 var(--mono);color:var(--mute);margin-top:10px;letter-spacing:1px}
+.T .card .tag{position:absolute;right:28px;top:30px;height:34px;padding:0 16px;border-radius:17px;font-size:16px}
+.T .rd{display:grid;grid-template-columns:repeat(4,1fr);margin-top:26px;border-top:1px solid var(--rule)}
+.T .rd div{padding:18px 0 0;border-right:1px solid var(--rule);padding-left:16px}
+.T .rd div:first-child{padding-left:0}.T .rd div:last-child{border-right:0}
+.T .rd span{display:block;font:400 15px/1 var(--cn);color:var(--mute)}
+.T .rd b{display:block;margin-top:10px;font:600 32px/1 var(--sans)}
+.T .rd b small{font:500 15px/1 var(--sans);color:var(--mute);margin-left:3px}
+.T .rd .hi b{color:#A27C00}
+.T .btns{position:absolute;left:28px;right:28px;bottom:26px;display:flex;gap:14px}
+.T .btns span{flex:1;height:64px;border-radius:32px;display:grid;place-items:center;font:600 20px/1 var(--cn);border:2px solid var(--ink)}
+.T .btns .p{background:var(--ink);color:#fff}
+
+.T .ck{margin-top:20px;border-top:1px solid var(--rule)}
+.T .ck div{display:flex;align-items:center;gap:14px;height:46px;border-bottom:1px solid var(--rule);font:500 18px/1 var(--cn)}
+.T .ck i{width:24px;height:24px;border-radius:50%;border:2px solid var(--ink);position:relative}
+.T .ck .on i{background:var(--water);border-color:var(--water)}
+.T .ck .on i::after{content:"";position:absolute;left:6px;top:3px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.T .ck span{margin-left:auto;font:400 15px/1 var(--mono);color:var(--mute)}
+.T .ck div:last-child span{color:#A27C00}
+/* phone */
+.P .sb{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font:600 13px/1 var(--sans)}
+.P .sb i{width:22px;height:10px;border:1.5px solid var(--ink);border-radius:3px;position:relative}
+.P .sb i::after{content:"";position:absolute;inset:1.5px 6px 1.5px 1.5px;background:var(--ink);border-radius:1px}
+.P .hd{padding:10px 20px 0}
+.P .hd small{font:500 12px/1 var(--cn);color:var(--mute)}
+.P .hd h1{margin:6px 0 0;font:700 26px/1.1 var(--cn)}
+.P .prog{margin:16px 20px 0;display:flex;gap:4px}
+.P .prog i{flex:1;height:10px;border-radius:5px;background:#E2E6E7}
+.P .prog i.d{background:var(--ink)}
+.P .pl{margin:8px 20px 0;display:flex;justify-content:space-between;font:500 12px/1 var(--mono);color:var(--mute)}
+.P .it{position:relative;margin:12px 16px 0;padding:14px 14px 14px 34px;background:#fff;border:1px solid var(--rule);border-radius:12px}
+.P .it .pv{position:absolute;left:12px;top:12px;bottom:12px;width:8px;border-radius:4px}
+.P .it .pv::after{content:"";position:absolute;top:4px;bottom:4px;left:1.5px;width:2px;border-radius:1px;background:rgba(255,255,255,.45)}
+.P .it b{display:block;font:600 15px/1.2 var(--cn)}
+.P .it span{display:block;margin-top:6px;font:400 12px/1 var(--mono);color:var(--mute)}
+.P .it .tag{position:absolute;right:12px;top:14px}
+.P .tb{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;justify-content:space-around;align-items:center;background:#fff;border-top:1px solid var(--rule)}
+.P .tb div{display:grid;justify-items:center;gap:4px;font:500 10.5px/1 var(--cn);color:var(--mute)}
+.P .tb svg{width:22px;height:22px}
+.P .tb .on{color:var(--ink)}
+
+/* watch */
+.W{background:#000;color:#fff;font-family:var(--cn)}
+.W .ring{position:absolute;left:24px;top:22px;width:150px;height:150px;border-radius:50%;border:12px solid var(--move);display:grid;place-content:center;justify-items:center}
+.W .ring b{font:700 46px/1 var(--sans);letter-spacing:-1px}
+.W .ring span{font:500 12px/1 var(--cn);color:#FFB3B5;margin-top:4px}
+.W .l1{position:absolute;left:0;right:0;top:184px;text-align:center;font:700 16px/1 var(--cn)}
+.W .l2{position:absolute;left:0;right:0;top:208px;text-align:center;font:400 11px/1 var(--mono);color:#9AA3A8}
+
+.replay{position:absolute;right:20px;bottom:8px;z-index:20;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--steel-dd);background:rgba(255,255,255,.4);color:var(--steel-dd);display:grid;place-items:center;cursor:pointer;padding:0;opacity:.5;transition:opacity .2s}
+.replay:hover{opacity:1}
+.replay svg{width:13px;height:13px}
+
+.play .col{animation:colUp .9s cubic-bezier(.6,0,.25,1) both;animation-delay:var(--d)}
+.play .truss{animation:spanX .8s .45s cubic-bezier(.6,0,.25,1) both}
+.play .brace{stroke-dasharray:1;stroke-dashoffset:0;animation:drawL .7s cubic-bezier(.5,0,.3,1) both;animation-delay:var(--d)}
+.play .duct{animation:drawL 1s cubic-bezier(.55,0,.25,1) both;animation-delay:var(--d)}
+.play .strut{animation:spanX .6s 1.1s cubic-bezier(.6,0,.25,1) both}
+.play .hang{animation:lower 1.5s cubic-bezier(.35,0,.15,1) both;animation-delay:var(--d)}
+.play .wt{animation:clip .7s 2.6s cubic-bezier(.5,0,.2,1.3) both}
+.play .flow{animation:drawL 1.1s cubic-bezier(.5,0,.3,1) both;animation-delay:var(--d)}
+.play .mark{animation:mk .35s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}
+.play .ribs{animation:fadeIn .5s 2.1s both}
+.play .rings{animation:fadeIn .4s 1.3s both}
+.play .alarm{animation:alarm 1.2s 3.3s ease-out both}
+.alarm{opacity:0}
+@keyframes colUp{from{transform:scaleY(0)}}
+@keyframes spanX{from{transform:scaleX(0)}}
+@keyframes drawL{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes lower{0%{transform:translateY(calc(var(--drop)*-1px))}86%{transform:translateY(4px)}93%{transform:translateY(-1px)}100%{transform:none}}
+@keyframes clip{from{transform:translateY(-36px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes mk{from{transform:scale(0)}}
+@keyframes alarm{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+.mark{transform-box:fill-box;transform-origin:center}
+.alarm{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.replay{display:none}}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<div class="viewport"><div class="stage play" id="stage">
+
+  <svg class="bgsvg" viewBox="0 0 1200 750">
+    <g stroke="#5E676D" stroke-width="2" fill="none">
+      <path class="brace" pathLength="1" style="--d:.7s" d="M40 62 L420 700 M420 62 L40 700"/>
+      <path class="brace" pathLength="1" style="--d:.8s" d="M420 62 L800 700 M800 62 L420 700"/>
+      <path class="brace" pathLength="1" style="--d:.9s" d="M800 62 L1180 700 M1180 62 L800 700"/>
+    </g>
+    <g fill="#F3F4F2" stroke="#5E676D" stroke-width="2" class="rings">
+      <circle cx="230" cy="381" r="9"/><circle cx="610" cy="381" r="9"/><circle cx="990" cy="381" r="9"/>
+    </g>
+  </svg>
+  <div class="col" style="left:40px;--d:0s"></div>
+  <div class="col" style="left:420px;--d:.1s"></div>
+  <div class="col" style="left:800px;--d:.2s"></div>
+  <div class="col" style="left:1180px;--d:.3s"></div>
+  <svg class="bgsvg" viewBox="0 0 1200 750" style="pointer-events:none">
+
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path class="duct" pathLength="1" stroke-dasharray="1" style="--d:.9s" d="M330 760 V140 Q330 96 374 96 H760" stroke="#173F8A" stroke-width="40"/>
+      <path class="duct" pathLength="1" stroke-dasharray="1" style="--d:.9s" d="M330 760 V140 Q330 96 374 96 H760" stroke="#1E5BC6" stroke-width="34"/>
+      <path class="duct" pathLength="1" stroke-dasharray="1" style="--d:.9s" d="M322 760 V140 Q322 88 374 88 H760" stroke="#6E9BEA" stroke-width="5" opacity=".8"/>
+
+      <path class="duct" pathLength="1" stroke-dasharray="1" style="--d:1.05s" d="M862 760 V170 Q862 140 892 140 H1200" stroke="#0E7A3B" stroke-width="16"/>
+      <path class="duct" pathLength="1" stroke-dasharray="1" style="--d:1.05s" d="M862 760 V170 Q862 140 892 140 H1200" stroke="#14A04F" stroke-width="12"/>
+      <path class="duct" pathLength="1" stroke-dasharray="1" style="--d:1.1s" d="M886 760 V190 Q886 164 912 164 H1200" stroke="#0E7A3B" stroke-width="16"/>
+      <path class="duct" pathLength="1" stroke-dasharray="1" style="--d:1.1s" d="M886 760 V190 Q886 164 912 164 H1200" stroke="#14A04F" stroke-width="12"/>
+
+      <path class="duct" pathLength="1" stroke-dasharray="1" style="--d:1.2s" d="M-10 238 H210 Q236 238 236 264 V760" stroke="#B88F00" stroke-width="12"/>
+      <path class="duct" pathLength="1" stroke-dasharray="1" style="--d:1.2s" d="M-10 238 H210 Q236 238 236 264 V760" stroke="#F2BE00" stroke-width="8"/>
+
+      <path class="duct" pathLength="1" stroke-dasharray="1" style="--d:1.25s" d="M-20 316 L380 120" stroke="#E1262C" stroke-width="40"/>
+      <path class="duct" pathLength="1" stroke-dasharray="1" style="--d:1.25s" d="M-20 316 L380 120" stroke="#E4EEF1" stroke-width="30"/>
+      <path class="duct" pathLength="1" stroke-dasharray="1" style="--d:1.25s" d="M-20 316 L380 120" stroke="rgba(150,190,205,.35)" stroke-width="12"/>
+    </g>
+        <g stroke="#E1262C" stroke-width="3" class="ribs">
+      <path d="M2 290 l15 30 M42 270 l15 30 M82 251 l15 30 M122 231 l15 30 M162 212 l15 30 M202 192 l15 30 M242 172 l15 30 M282 153 l15 30 M322 133 l15 30" />
+    </g>
+  </svg>
+
+  <div class="cable hang" style="left:380px;top:-568px;--L:70;--d:1.3s;--drop:560"><i></i></div>
+  <div class="cable hang" style="left:832px;top:-568px;--L:70;--d:1.3s;--drop:560"><i></i></div>
+  <div class="cable hang" style="left:1045px;top:-462px;--L:176;--d:1.6s;--drop:650"><i></i></div>
+  <div class="cable hang" style="left:183px;top:-378px;--L:260;--d:1.85s;--drop:700"><i></i></div>
+  <svg class="truss" viewBox="0 0 1200 44">
+    <rect x="0" y="0" width="1200" height="8" fill="#F3F4F2" stroke="#5E676D" stroke-width="1.5"/>
+    <rect x="0" y="36" width="1200" height="8" fill="#F3F4F2" stroke="#5E676D" stroke-width="1.5"/>
+    <path d="M0 40 L20 4 L40 40 L60 4 L80 40 L100 4 L120 40 L140 4 L160 40 L180 4 L200 40 L220 4 L240 40 L260 4 L280 40 L300 4 L320 40 L340 4 L360 40 L380 4 L400 40 L420 4 L440 40 L460 4 L480 40 L500 4 L520 40 L540 4 L560 40 L580 4 L600 40 L620 4 L640 40 L660 4 L680 40 L700 4 L720 40 L740 4 L760 40 L780 4 L800 40 L820 4 L840 40 L860 4 L880 40 L900 4 L920 40 L940 4 L960 40 L980 4 L1000 40 L1020 4 L1040 40 L1060 4 L1080 40 L1100 4 L1120 40 L1140 4 L1160 40 L1180 4 L1200 40" fill="none" stroke="#7C868C" stroke-width="3"/>
+    <g fill="#4B5459"><path d="M28 36 h24 l-6 8 h-12 z"/><path d="M408 36 h24 l-6 8 h-12 z"/><path d="M788 36 h24 l-6 8 h-12 z"/><path d="M1168 36 h24 l-6 8 h-12 z"/></g>
+  </svg>
+  <div class="strut"></div>
+  <div class="ground"></div>
+
+  <div class="dev mon hang" style="--d:1.3s;--drop:560">
+    <div class="clamp" style="left:84px;top:-6px"></div><div class="clamp" style="left:536px;top:-6px"></div>
+    <div class="bz"><div class="vp"><div class="scr S D">
+      <div class="top">
+        <svg class="mk" viewBox="0 0 30 30"><rect x="1" y="1" width="28" height="28" fill="none" stroke="#1B2024" stroke-width="2"/><path d="M1 1 L29 29 M29 1 L1 29" stroke="#1B2024" stroke-width="2"/><circle cx="15" cy="15" r="4" fill="#E1262C"/></svg>
+        <h1>Jiangwan Art Center</h1><span class="sub">Device Maintenance</span>
+        <div class="legend"><span><i class="air"></i>Warm through</span><span><i class="water"></i>Give it to the drain</span><span><i class="power"></i>Electricity</span><span><i class="move"></i>Transportation</span></div>
+        <div class="r">10 month 20 day Tuesday 14:32<span class="av">Wang</span></div>
+      </div>
+      <div class="draw">
+        <div class="grid"></div>
+        <div class="ttl"><b>Building section</b><span>SECTION A–A · 1:200</span></div>
+        <div class="seg"><span class="on">Section</span><span>Flat</span><span>Axonometric</span></div>
+        <svg width="840" height="740" viewBox="0 0 840 740">
+
+          <g font-family="IBM Plex Mono" font-size="13" text-anchor="middle" fill="#1B2024">
+            <g fill="#fff" stroke="#1B2024" stroke-width="1.5"><circle cx="150" cy="86" r="13"/><circle cx="290" cy="86" r="13"/><circle cx="430" cy="86" r="13"/><circle cx="570" cy="86" r="13"/><circle cx="710" cy="86" r="13"/></g>
+            <text x="150" y="91">A</text><text x="290" y="91">B</text><text x="430" y="91">C</text><text x="570" y="91">D</text><text x="710" y="91">E</text>
+          </g>
+          <g stroke="#1B2024" stroke-width="1" stroke-dasharray="6 4 1 4" opacity=".35"><path d="M150 99 V650 M290 99 V650 M430 99 V650 M570 99 V650 M710 99 V650"/></g>
+
+          <rect x="150" y="190" width="560" height="440" fill="#D7E6EC" opacity=".55"/>
+
+          <g fill="#1B2024"><rect x="130" y="186" width="600" height="6"/><rect x="130" y="274" width="600" height="6"/><rect x="130" y="362" width="600" height="6"/><rect x="130" y="450" width="600" height="6"/><rect x="130" y="538" width="600" height="6"/><rect x="100" y="626" width="660" height="8"/></g>
+
+          <g stroke="#1B2024" stroke-width="2" fill="none">
+            <path d="M126 150 V630 M134 150 V630 M726 150 V630 M734 150 V630"/>
+            <path d="M130 192 L80 274 M130 280 L80 362 M130 368 L80 450 M130 456 L80 538 M130 544 L80 626" stroke-width="1.4"/>
+            <path d="M80 190 V630" stroke-width="2"/>
+            <path d="M730 192 L780 274 M730 280 L780 362 M730 368 L780 450 M730 456 L780 538 M730 544 L780 626" stroke-width="1.4"/>
+            <path d="M780 190 V630"/>
+          </g>
+          <g fill="#4B5459"><circle cx="130" cy="189" r="5"/><circle cx="130" cy="277" r="5"/><circle cx="130" cy="365" r="5"/><circle cx="130" cy="453" r="5"/><circle cx="130" cy="541" r="5"/><circle cx="730" cy="189" r="5"/><circle cx="730" cy="277" r="5"/><circle cx="730" cy="365" r="5"/><circle cx="730" cy="453" r="5"/><circle cx="730" cy="541" r="5"/></g>
+
+          <g fill="#fff" stroke="#1B2024" stroke-width="1.5"><rect x="286" y="192" width="8" height="434"/><rect x="426" y="192" width="8" height="434"/><rect x="566" y="192" width="8" height="434"/></g>
+
+          <g stroke="#1B2024" stroke-width="1.5">
+            <rect x="200" y="140" width="110" height="46" fill="#fff"/><rect x="340" y="150" width="70" height="36" fill="#fff"/><rect x="470" y="132" width="90" height="54" fill="#fff"/><rect x="600" y="148" width="60" height="38" fill="#fff"/>
+          </g>
+          <g font-family="IBM Plex Mono" font-size="11" fill="#1B2024"><text x="210" y="167">AHU-02</text><text x="350" y="172">CH-1</text><text x="482" y="163">Cooling tower</text><text x="610" y="171">Water tank</text></g>
+
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M255 186 V200 H700 M300 200 V230" stroke="#1E5BC6" stroke-width="7"/>
+            <path d="M760 186 V600 M760 286 H700 M760 374 H700 M760 462 H700 M760 550 H700" stroke="#1E5BC6" stroke-width="10"/>
+            <path d="M310 168 H340 M410 168 H470 M560 168 H600" stroke="#1E5BC6" stroke-width="4"/>
+            <path d="M630 186 V610 H460" stroke="#14A04F" stroke-width="6"/>
+            <path d="M650 186 V600" stroke="#14A04F" stroke-width="6"/>
+            <path d="M180 610 V300 M180 610 H260" stroke="#F2BE00" stroke-width="6"/>
+          </g>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#fff" stroke-width="2" opacity=".85">
+            <path class="flow" pathLength="1" stroke-dasharray="1" style="--d:2.6s" d="M255 186 V200 H700"/>
+            <path class="flow" pathLength="1" stroke-dasharray="1" style="--d:2.7s" d="M760 186 V600"/>
+            <path class="flow" pathLength="1" stroke-dasharray="1" style="--d:2.8s" d="M630 186 V610 H460"/>
+            <path class="flow" pathLength="1" stroke-dasharray="1" style="--d:2.9s" d="M180 610 V300"/>
+          </g>
+
+          <rect x="160" y="574" width="44" height="40" fill="#fff" stroke="#1B2024" stroke-width="1.5"/><text x="166" y="598" font-family="IBM Plex Mono" font-size="11">T2</text>
+
+          <rect x="500" y="192" width="44" height="434" fill="#fff" stroke="#E1262C" stroke-width="2"/>
+          <rect x="506" y="290" width="32" height="58" fill="#E1262C"/>
+          <path d="M522 192 V290" stroke="#1B2024" stroke-width="1"/>
+
+          <g font-family="IBM Plex Mono" font-size="12" fill="#69737A">
+            <text x="22" y="236">L5 +17.6</text><text x="22" y="324">L4 +13.2</text><text x="22" y="412">L3 +8.8</text><text x="22" y="500">L2 +4.4</text><text x="22" y="588">L1 ±0.0</text><text x="22" y="170">R +22.0</text>
+          </g>
+          <g stroke="#69737A" stroke-width="1"><path d="M22 242 H70 M22 330 H70 M22 418 H70 M22 506 H70 M22 594 H70 M22 176 H70"/></g>
+
+          <path d="M60 634 H800" stroke="#1B2024" stroke-width="2"/>
+          <g stroke="#1B2024" stroke-width="1" opacity=".5"><path d="M60 642 l-8 8 M80 642 l-8 8 M100 642 l-8 8 M120 642 l-8 8 M140 642 l-8 8 M160 642 l-8 8 M180 642 l-8 8 M200 642 l-8 8 M220 642 l-8 8 M240 642 l-8 8 M260 642 l-8 8 M280 642 l-8 8 M300 642 l-8 8 M320 642 l-8 8 M340 642 l-8 8 M360 642 l-8 8 M380 642 l-8 8 M400 642 l-8 8 M420 642 l-8 8 M440 642 l-8 8 M460 642 l-8 8 M480 642 l-8 8 M500 642 l-8 8 M520 642 l-8 8 M540 642 l-8 8 M560 642 l-8 8 M580 642 l-8 8 M600 642 l-8 8 M620 642 l-8 8 M640 642 l-8 8 M660 642 l-8 8 M680 642 l-8 8 M700 642 l-8 8 M720 642 l-8 8 M740 642 l-8 8 M760 642 l-8 8 M780 642 l-8 8"/></g>
+
+          <g font-family="IBM Plex Sans" font-weight="600" font-size="12" text-anchor="middle">
+            <circle class="alarm" cx="522" cy="319" r="22" fill="none" stroke="#E1262C" stroke-width="3"/>
+            <g class="mark" style="--d:3.0s"><circle cx="560" cy="300" r="15" fill="#E1262C"/><text x="560" y="305" fill="#fff">E3</text></g>
+            <g class="mark" style="--d:3.1s"><circle cx="255" cy="128" r="15" fill="#F2BE00" stroke="#1B2024" stroke-width="1.5"/><text x="255" y="133" fill="#1B2024">!</text></g>
+            <g class="mark" style="--d:3.2s"><circle cx="630" cy="128" r="11" fill="#14A04F"/><path d="M625 128 l4 4 l7 -8" stroke="#fff" stroke-width="2" fill="none"/></g>
+            <g class="mark" style="--d:3.25s"><circle cx="182" cy="560" r="11" fill="#14A04F"/><path d="M177 560 l4 4 l7 -8" stroke="#fff" stroke-width="2" fill="none"/></g>
+          </g>
+
+          <g stroke="#1B2024" stroke-width="1" font-family="IBM Plex Mono" font-size="11" fill="#69737A">
+            <path d="M150 690 H710 M150 684 V696 M290 684 V696 M430 684 V696 M570 684 V696 M710 684 V696"/>
+            <text x="208" y="684" stroke="none">8400</text><text x="348" y="684" stroke="none">8400</text><text x="488" y="684" stroke="none">8400</text><text x="628" y="684" stroke="none">8400</text>
+          </g>
+        </svg>
+      </div>
+      <div class="side">
+        <h3>System<span>SYSTEMS · 4</span></h3>
+        <div class="sys"><div class="pipe air"></div><div class="n">Warm through<small>Temperature setting · 7 Air conditioner</small></div><div class="v">18.5<small>°C</small></div></div>
+        <div class="sys"><div class="pipe water"></div><div class="n">Give it to the drain<small>Water pressure · Roof water tank 78%</small></div><div class="v">0.42<small>MPa</small></div></div>
+        <div class="sys"><div class="pipe power"></div><div class="n">Electricity<small>Real-time load · 2 Transformer</small></div><div class="v">612<small>kW</small></div></div>
+        <div class="sys"><div class="pipe move"></div><div class="n">Transportation<small>6 Elevator · 4 Elevator</small></div><div class="v" style="color:var(--move)">1<small>Error</small></div></div>
+        <h3 style="margin-top:22px">Ticket<span>TODAY · 3</span></h3>
+        <div class="wo"><i class="move"></i><div><b>E3 The elevators parked L4</b><span>14:21 · Mr. Wang Go to</span></div><span class="tag bad">Emergency</span></div>
+        <div class="wo"><i class="air"></i><div><b>AHU-02 The filters high</b><span>Roof · 182 Pa</span></div><span class="tag warn">Today</span></div>
+        <div class="wo"><i class="water"></i><div><b>L2 The tap leaks in the bathroom</b><span>Done · 11:05</span></div><span class="tag ok">Done</span></div>
+      </div>
+    </div></div></div>
+  </div>
+
+  <div class="dev tab hang" style="--d:1.6s;--drop:650">
+    <div class="clamp" style="left:133px;top:-6px"></div>
+    <div class="bz"><div class="vp"><div class="scr S T">
+      <div class="hd"><svg class="ic" width="28" height="28" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><b>Roof equipment layer</b><div class="fl"><span>L3</span><span>L4</span><span>L5</span><span class="on">R</span></div></div>
+      <div class="axo"><svg id="axo" viewBox="0 0 820 560"></svg></div>
+      <div class="card">
+        <div class="pipe air"></div>
+        <h2>Portfolio air conditioners</h2><div class="code">AHU-02 · Roof · Services L3–L5 Gallery</div>
+        <span class="tag warn">The filters high</span>
+        <div class="rd">
+          <div><span>Wind delivery</span><b>18.5<small>°C</small></b></div>
+          <div><span>Return Air</span><b>24.1<small>°C</small></b></div>
+          <div><span>Ventilation rate</span><b>12.4<small>k m³/h</small></b></div>
+          <div class="hi"><span>Filter pressure differential</span><b>182<small>Pa</small></b></div>
+        </div>
+        <div class="ck">
+          <div class="on"><i></i>Return air temperature<span>14:05</span></div>
+          <div class="on"><i></i>Vibration and noise from fans<span>14:08</span></div>
+          <div><i></i>Replace initial filter<span>Pending</span></div>
+        </div>
+        <div class="btns"><span>Photograph records</span><span class="p">Work Order</span></div>
+      </div>
+    </div></div></div>
+  </div>
+
+  <div class="dev ph hang" style="--d:1.85s;--drop:700">
+    <div class="clamp" style="left:87px;top:-6px"></div>
+    <div class="bz"><div class="vp"><div class="scr S P">
+      <div class="sb"><span>14:32</span><i></i></div>
+      <div class="hd"><small>Jiangwan Art Center · Tuesday</small><h1>Todays inspection</h1></div>
+      <div class="prog"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i></i></div>
+      <div class="pl"><span>7 / 11 Done</span><span>Expected 16:10</span></div>
+      <div class="it"><i class="pv move"></i><b>E3 Elevator</b><span>L4 · Door crane failure</span><em class="tag bad">Error</em></div>
+      <div class="it"><i class="pv air"></i><b>AHU-02 Air conditioners</b><span>Roof · Pressure difference 182 Pa</span><em class="tag warn">High</em></div>
+      <div class="it"><i class="pv water"></i><b>Roof water tank</b><span>R · Level 78%</span><em class="tag ok">OK</em></div>
+      <div class="it"><i class="pv power"></i><b>2# Transformer</b><span>L1 · winding 61 °C</span><em class="tag ok">OK</em></div>
+      <div class="it"><i class="pv move"></i><b>Elevator S1–S4</b><span>Exterior facade · Running</span><em class="tag ok">OK</em></div>
+      <div class="tb">
+        <div class="on"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M4 4l16 16M20 4L4 20"/></svg>Inspection</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11zM9 20v-6h6v6"/></svg>Floor</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Ticket</div>
+        <div><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profile</div>
+      </div>
+    </div></div></div>
+  </div>
+
+  <div class="dev wt"><div class="band t"></div><div class="band b"></div><div class="case"><div class="vp"><div class="scr W">
+    <div class="ring"><b>E3</b><span>Stop at L4</span></div>
+    <div class="l1">Faulty elevator</div>
+    <div class="l2">Sending Lists · 4 Just now</div>
+  </div></div></div></div>
+
+  <button class="replay" id="replay" aria-label="Replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button>
+</div></div>
+<script>
+const st=document.getElementById('stage');
+function fit(){const s=Math.min(innerWidth/1200,innerHeight/750);st.style.transform='scale('+s+')'}
+addEventListener('resize',fit);fit();
+
+(function(){
+  const S=1, c=Math.cos(Math.PI/6), sn=.5, ox=410, oy=150;
+  const P=(x,y,z)=>[(ox+(x-y)*c*S).toFixed(1),(oy+(x+y)*sn*S-z*S).toFixed(1)];
+  const poly=(pts,f,st='#1B2024',sw=1.5)=>`<polygon points="${pts.map(p=>P(...p).join(',')).join(' ')}" fill="${f}" stroke="${st}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+  const box=(x,y,z,w,d,h,t,l,r)=>poly([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],t)+poly([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],l)+poly([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],r);
+  const line=(pts,col,w,extra='')=>`<polyline points="${pts.map(p=>P(...p).join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+  let s='';
+
+  s+=poly([[0,0,0],[440,0,0],[440,360,0],[0,360,0]],'#EEF0EF');
+  for(let i=40;i<440;i+=40)s+=line([[i,0,0],[i,360,0]],'#CBD1D3',1);
+  for(let j=40;j<360;j+=40)s+=line([[0,j,0],[440,j,0]],'#CBD1D3',1);
+  const colL=([x,y])=>line([[x,y,0],[x,y,150]],'#8D979D',7)+line([[x,y,0],[x,y,150]],'#F3F4F2',4);
+
+  [[0,0],[440,0],[220,0],[0,180]].forEach(c=>s+=colL(c));
+  s+=line([[0,0,150],[440,0,150]],'#8D979D',6)+line([[0,0,150],[0,360,150]],'#8D979D',6);
+  s+=line([[0,0,0],[220,0,150],[440,0,0]],'#5E676D',1.5)+line([[0,0,150],[0,180,0],[0,360,150]],'#5E676D',1.5);
+
+  s+=line([[0,14,138],[440,14,138],[440,14,0]],'#F2BE00',6,'class="flow" pathLength="1" stroke-dasharray="1" style="--d:3.1s"');
+
+  s+=box(40,40,0,120,70,56,'#F7F8F6','#DCE1E3','#BFC7CB');
+  s+=line([[100,110,30],[100,125,30],[240,125,30]],'#1E5BC6',9,'class="flow" pathLength="1" stroke-dasharray="1" style="--d:2.7s"');
+  // CH-2
+  s+=box(40,140,0,120,70,56,'#F7F8F6','#DCE1E3','#BFC7CB');
+
+  s+=box(230,40,0,170,80,70,'#DCE6F7','#AFC4EA','#88A6DB');
+
+  s+=line([[160,175,20],[205,175,20],[205,255,20],[250,255,20]],'#14A04F',8,'class="flow" pathLength="1" stroke-dasharray="1" style="--d:2.9s"');
+
+  s+=box(250,200,0,110,110,90,'#F7F8F6','#DCE1E3','#BFC7CB');
+  const cx=P(305,255,90);s+=`<ellipse cx="${cx[0]}" cy="${cx[1]}" rx="62" ry="34" fill="#4B5459" stroke="#1B2024" stroke-width="1.5"/><ellipse cx="${cx[0]}" cy="${cx[1]}" rx="40" ry="22" fill="none" stroke="#9AA3A8" stroke-width="2"/>`;
+
+  s+=box(60,250,0,90,80,64,'#E2F3E9','#B5DEC5','#8CC9A4');
+  s+=line([[150,290,20],[205,290,20],[205,255,20]],'#14A04F',8,'class="flow" pathLength="1" stroke-dasharray="1" style="--d:3.0s"');
+
+  s+=line([[400,80,50],[470,80,50],[470,80,-60]],'#1E5BC6',16,'class="flow" pathLength="1" stroke-dasharray="1" style="--d:2.8s"');
+
+  [[0,360],[220,360],[440,360],[440,180]].forEach(c=>s+=colL(c));
+  s+=line([[0,360,150],[440,360,150],[440,0,150]],'#8D979D',6)+line([[0,360,150],[440,360,150],[440,0,150]],'#F3F4F2',3);
+
+  const lab=(x,y,z,t,col,fg='#fff')=>{const p=P(x,y,z);return `<g class="mark" style="--d:3.3s"><rect x="${+p[0]-4}" y="${+p[1]-30}" width="${t.length*9+18}" height="24" rx="12" fill="${col}" stroke="#1B2024" stroke-width="1.2"/><text x="${+p[0]+5}" y="${+p[1]-13}" font-family="IBM Plex Mono" font-size="13" font-weight="600" fill="${fg}">${t}</text></g>`};
+  s+=lab(315,40,70,'AHU-02','#F2BE00','#1B2024')+lab(100,40,56,'CH-1','#fff','#1B2024')+lab(100,140,56,'CH-2','#fff','#1B2024')+lab(105,250,64,'T-1','#fff','#1B2024')+lab(305,200,90,'CT-1','#fff','#1B2024');
+  const a=P(315,80,70);s+=`<circle class="alarm" cx="${a[0]}" cy="${a[1]}" r="26" fill="none" stroke="#F2BE00" stroke-width="3"/>`;
+  document.getElementById('axo').innerHTML=s;
+})();
+let done;function settle(){st.classList.remove('play')}
+function play(){clearTimeout(done);st.classList.remove('play');void st.offsetWidth;st.classList.add('play');done=setTimeout(settle,5200)}
+done=setTimeout(settle,5200);
+document.getElementById('replay').onclick=play;
+</script>
+</body>
+</html>

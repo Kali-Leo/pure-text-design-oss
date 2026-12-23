@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Draw with your hands</title>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('play')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Long+Cang&display=block" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf7ef; --white:#fffefb; --ink:#1e1e1e; --ink2:#5c5c5c; --mute:#9a9a9a;
+  --violet:#6965db; --violet-l:#e3e0ff; --red:#e03131; --blue:#1971c2; --green:#2f9e44; --yellow:#f5c518;
+  --hl:#ffe066; --st-y:#fff3a3; --st-p:#ffd6e5; --st-b:#cfe8ff; --pink:#e64980;
+  --hand:'ZCOOL KuaiLe',cursive; --pen:'Long Cang','ZCOOL KuaiLe',cursive;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#e9e4d6}
+body{font-family:var(--hand);color:var(--ink)}
+.stage{position:absolute;left:50%;top:50%;width:1200px;height:750px;overflow:hidden;transform:translate(-50%,-50%);
+  background:
+   radial-gradient(circle,rgba(60,70,110,.20) 1.1px,transparent 1.6px) 0 0/24px 24px,
+   radial-gradient(120% 100% at 50% 40%,#fdfbf4,#f3eee0);}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .37 0 0 0 0 .3 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23p)'/%3E%3C/svg%3E")}
+.layer{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+
+/* rough overlay */
+.rb{position:relative}
+.rk{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.rk path,#scene path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* devices */
+.dev{position:absolute}
+.bezel{position:absolute;inset:0;background:var(--paper)}
+.glass{position:absolute;overflow:hidden;background:var(--white)}
+.scr{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--white);overflow:hidden}
+
+/* shared ui */
+.island{position:absolute;background:#fff;display:flex;align-items:center;gap:6px;padding:6px 8px}
+.tool{width:40px;height:40px;display:grid;place-items:center}
+.tool.on{background:var(--violet-l);border-radius:8px}
+.tool svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wr{display:inline-block}
+.stk{position:absolute;padding:16px 22px 18px;font-family:var(--pen);font-size:30px;line-height:1.2;white-space:nowrap;transform:rotate(var(--rot))}
+.stk::before{content:"";position:absolute;left:30%;top:-12px;width:40%;height:22px;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.06);transform:rotate(-3deg)}
+.cur{position:absolute}
+.cur svg{width:22px;height:26px;display:block}
+.cur span{position:absolute;left:18px;top:20px;font-size:14px;color:#fff;padding:2px 8px;border-radius:6px;white-space:nowrap}
+
+/* desktop */
+.ui-desk{width:1280px;height:800px;
+  background:radial-gradient(circle,#d9d6cc 1.2px,transparent 1.6px) 0 0/22px 22px,var(--white)}
+.ui-desk .big{position:absolute;left:262px;top:92px;font-size:56px;letter-spacing:2px}
+.ui-desk .sub{position:absolute;left:268px;top:166px;font-size:20px;color:var(--ink2)}
+.stop{position:absolute;width:168px;height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:28px;line-height:1.1}
+.stop small{font-size:16px;color:var(--ink2)}
+.panel{position:absolute;left:16px;top:86px;width:196px;background:#fff;padding:14px 14px 16px;font-size:15px;color:var(--ink2)}
+.panel h5{margin:0 0 8px;font-weight:400;font-size:14px;color:var(--mute)}
+.sw{display:flex;gap:8px;margin-bottom:16px}
+.sw i{width:26px;height:26px;border-radius:6px;display:block}
+.sw i.on{outline:2px solid var(--violet);outline-offset:2px}
+.thick{display:flex;gap:8px;margin-bottom:16px}
+.thick span{width:44px;height:34px;display:grid;place-items:center;border-radius:6px;background:#f3f3f7}
+.thick span.on{background:var(--violet-l)}
+.thick span b{display:block;width:24px;background:var(--ink);border-radius:3px}
+.budget{position:absolute;left:720px;top:470px;width:250px;padding:12px 18px;font-size:21px;background:transparent}
+.budget h4{margin:0 0 6px;font-weight:400;font-size:24px}
+.budget div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1.5px dashed #cfcfcf}
+.budget div.tot{border:0;padding-top:10px;font-size:26px}
+.share{padding:9px 18px;background:var(--violet);color:#fff;font-size:17px;border-radius:9px}
+
+/* tablet */
+.ui-tab{width:820px;height:1180px;background:radial-gradient(circle,#dedad0 1.3px,transparent 1.8px) 0 0/26px 26px,var(--white)}
+.t-bar{position:absolute;left:0;right:0;top:0;height:86px;display:flex;align-items:center;justify-content:space-between;padding:20px 32px 0;font-size:22px;color:var(--ink2)}
+.t-bar b{font-weight:400;color:var(--ink);font-size:28px}
+.t-done{padding:8px 20px;color:var(--ink)}
+.place{position:absolute;font-size:34px;white-space:nowrap}
+.place small{display:block;font-size:20px;color:var(--ink2)}
+.pens{position:absolute;left:150px;top:1050px;width:520px;height:96px;background:#fff;display:flex;align-items:flex-end;justify-content:space-around;padding:0 20px}
+
+/* phone */
+.ui-phone{width:360px;height:740px;background:var(--white)}
+.p-stat{display:flex;justify-content:space-between;padding:14px 24px 0;font-size:15px}
+.p-h{position:absolute;left:22px;top:52px;font-size:34px}
+.p-av{position:absolute;right:22px;top:56px;width:42px;height:42px;display:grid;place-items:center;font-size:20px;background:var(--st-p);border-radius:50%}
+.p-tabs{position:absolute;left:22px;top:118px;display:flex;gap:22px;font-size:20px;color:var(--ink2)}
+.p-tabs b{font-weight:400;color:var(--ink);position:relative}
+.p-tabs b::before{content:"";position:absolute;left:-4px;right:-4px;bottom:1px;height:11px;background:var(--hl);z-index:-1;transform:rotate(-2deg);border-radius:3px}
+.cards{position:absolute;left:22px;right:22px;top:166px}
+.card{height:112px;margin-bottom:16px;display:flex;align-items:center;gap:14px;padding:10px 12px}
+.thumb{width:104px;height:86px;flex:none;position:relative}
+.card h3{margin:0;font-weight:400;font-size:22px}
+.card p{margin:6px 0 0;font-size:15px;color:var(--ink2)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:5px}
+.fab{position:absolute;right:26px;bottom:84px;width:66px;height:66px;display:grid;place-items:center;font-size:46px;line-height:1}
+.p-nav{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;justify-content:space-around;align-items:center;font-size:17px;color:var(--mute)}
+.p-nav b{font-weight:400;color:var(--ink)}
+
+/* watch */
+.ui-watch{width:198px;height:242px;background:var(--white);border-radius:40px}
+.w-q{position:absolute;left:0;right:0;top:26px;text-align:center;font-size:20px}
+.w-row{position:absolute;left:22px;right:18px;display:flex;align-items:center;justify-content:space-between;font-size:19px}
+.w-left{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:16px;color:var(--ink2)}
+
+.replay{position:absolute;right:16px;bottom:12px;z-index:9;border:0;background:none;font:16px var(--hand);color:rgba(30,30,30,.32);cursor:pointer;padding:4px 8px}
+.replay:hover{color:rgba(30,30,30,.8)}
+
+/* ---------- motion ---------- */
+.play .rk path.s,.play #scene path.s{stroke-dasharray:1;animation:draw var(--t,.55s) var(--d,0s) cubic-bezier(.5,.1,.4,1) both}
+.play .rk path.h,.play #scene path.h{stroke-dasharray:1;animation:draw .14s var(--d,0s) linear both}
+.play .dd{stroke-dasharray:1;animation:draw var(--t,.6s) var(--d,0s) cubic-bezier(.5,.1,.4,1) both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.play .wr{animation:write var(--t,.6s) var(--d,0s) steps(var(--n,6),end) both}
+@keyframes write{from{clip-path:inset(-20% 100% -20% 0)}99.9%,to{clip-path:inset(-20% -10% -20% 0)}}
+.play .stk{animation:slap .42s var(--d,0s) cubic-bezier(.2,1.4,.4,1) both}
+@keyframes slap{from{opacity:0;transform:translate(10px,-18px) scale(1.18) rotate(calc(var(--rot) + 7deg))}to{opacity:1;transform:rotate(var(--rot))}}
+.play .cur{animation:glide var(--t,1s) var(--d,0s) cubic-bezier(.55,0,.3,1) both}
+@keyframes glide{from{transform:translate(var(--fx),var(--fy));opacity:0}15%{opacity:1}to{transform:none;opacity:1}}
+.play .budget>*{animation:fadein .25s calc(2.25s + var(--i)*.12s) both}
+.play .card>div:nth-child(2){animation:fadein .3s var(--d) both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.play .glass{animation:fadein .5s var(--gd,0s) ease-out both}
+.play .pop{animation:pop .35s var(--d,0s) cubic-bezier(.3,1.5,.5,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.play .hlb{animation:swipe .45s var(--d,0s) cubic-bezier(.5,0,.3,1) both;transform-origin:left}
+@keyframes swipe{from{transform:scaleX(0) rotate(-1.5deg)}to{transform:rotate(-1.5deg)}}
+@media (prefers-reduced-motion:reduce){.play *{animation:none!important}}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <!-- scene doodles (generated) -->
+  <svg class="layer" id="scene" width="1200" height="750" viewBox="0 0 1200 750"></svg>
+
+  <!-- DESKTOP -->
+  <div class="dev rb" data-r="14" data-sw="2.4" data-shadow="1" data-d=".05" style="left:44px;top:62px;width:618px;height:396px">
+    <div class="bezel" style="border-radius:14px"></div>
+    <div class="glass rb" data-r="4" data-sw="1.6" data-d=".3" style="--gd:.3s;left:13px;top:13px;width:592px;height:370px">
+      <div class="scr ui-desk" style="transform:scale(.4625)">
+        <!-- canvas content -->
+        <div class="hlb" style="--d:1.65s;position:absolute;left:256px;top:138px;width:236px;height:22px;background:var(--hl);opacity:.8;border-radius:4px;z-index:0;transform:rotate(-1.5deg)"></div>
+        <div class="big" style="z-index:1"><span class="wr" style="--d:1.0s;--t:.7s;--n:4">Seven days in Yunnan</span></div>
+        <div class="sub"><span class="wr" style="--d:1.5s;--t:.5s;--n:6">November · Seven people</span></div>
+
+        <div class="stop rb" data-r="10" data-fill="#f5c518" data-sw="2" data-d="1.15" style="left:262px;top:250px"><span class="wr" style="--d:1.45s;--t:.3s;--n:2">Kunming</span><small class="wr" style="--d:1.70s;--t:.25s;--n:3">D1</small></div>
+        <div class="stop rb" data-r="10" data-fill="#4dabf7" data-sw="2" data-d="1.3" style="left:502px;top:214px"><span class="wr" style="--d:1.6s;--t:.3s;--n:2">Dali</span><small class="wr" style="--d:1.85s;--t:.25s;--n:3">D2–3</small></div>
+        <div class="stop rb" data-r="10" data-fill="#69db7c" data-sw="2" data-d="1.45" style="left:742px;top:250px"><span class="wr" style="--d:1.75s;--t:.3s;--n:2">Ningxia</span><small class="wr" style="--d:2.00s;--t:.25s;--n:3">D4–5</small></div>
+        <div class="stop rb" data-r="10" data-fill="#f783ac" data-sw="2" data-d="1.6" style="left:982px;top:214px"><span class="wr" style="--d:1.9s;--t:.4s;--n:3">Luzn Lake</span><small class="wr" style="--d:2.15s;--t:.25s;--n:3">D6–7</small></div>
+
+        <svg class="layer" width="1280" height="800" viewBox="0 0 1280 800" fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <!-- arrows -->
+          <path class="dd" pathLength="1" style="--d:1.55s;--t:.4s" d="M434 282 C462 270 476 258 498 254"/>
+          <path class="dd" pathLength="1" style="--d:1.9s;--t:.15s" d="M486 244 L499 254 L484 263"/>
+          <path class="dd" pathLength="1" style="--d:1.7s;--t:.4s" d="M674 250 C700 258 716 272 738 284"/>
+          <path class="dd" pathLength="1" style="--d:2.05s;--t:.15s" d="M727 271 L739 285 L722 288"/>
+          <path class="dd" pathLength="1" style="--d:1.85s;--t:.4s" d="M914 284 C940 272 956 258 978 252"/>
+          <path class="dd" pathLength="1" style="--d:2.2s;--t:.15s" d="M965 243 L979 252 L965 262"/>
+          <!-- bowl -->
+          <g transform="translate(300 350)">
+            <path class="dd" pathLength="1" style="--d:2.0s;--t:.35s" d="M4 24 Q46 74 88 24"/>
+            <path class="dd" pathLength="1" style="--d:2.1s;--t:.2s" d="M0 24 Q44 20 92 25"/>
+            <path class="dd" pathLength="1" style="--d:2.2s;--t:.2s" d="M58 4 L92 20 M66 0 L95 15" stroke-width="2"/>
+            <path class="dd" pathLength="1" style="--d:2.3s;--t:.3s" d="M28 16 q-7 -7 0 -13 q6 -6 0 -12 M44 14 q-7 -7 0 -13 q6 -6 0 -12" stroke="#868e96" stroke-width="1.8"/>
+          </g>
+          <!-- waves -->
+          <g transform="translate(528 318)" stroke="#1971c2">
+            <path class="dd" pathLength="1" style="--d:2.1s;--t:.4s" d="M0 10 q12 -12 24 0 t24 0 t24 0 t24 0"/>
+            <path class="dd" pathLength="1" style="--d:2.2s;--t:.4s" d="M12 28 q12 -12 24 0 t24 0 t24 0"/>
+          </g>
+          <!-- mountain -->
+          <g transform="translate(772 344)">
+            <path class="dd" pathLength="1" style="--d:2.2s;--t:.5s" d="M0 62 L40 8 L58 32 L74 16 L114 62"/>
+            <path class="dd" pathLength="1" style="--d:2.4s;--t:.3s" d="M29 23 L40 8 L51 22 L45 19 L40 24 L35 19 Z" fill="#e7f5ff"/>
+          </g>
+          <!-- boat -->
+          <g transform="translate(1010 312)">
+            <path class="dd" pathLength="1" style="--d:2.3s;--t:.3s" d="M0 34 Q42 54 84 34 Z"/>
+            <path class="dd" pathLength="1" style="--d:2.4s;--t:.3s" d="M40 34 V0 L68 28 L40 28"/>
+            <path class="dd" pathLength="1" style="--d:2.5s;--t:.3s" d="M-10 52 q10 -8 20 0 t20 0 M60 54 q10 -8 20 0 t20 0" stroke="#1971c2" stroke-width="1.8"/>
+          </g>
+
+          <path class="dd" pathLength="1" style="--d:3.25s;--t:.6s" stroke="#e03131" stroke-width="3" d="M905 655 C930 640 965 650 966 672 C967 696 920 706 878 700 C842 694 834 670 860 656 C878 647 905 645 925 650"/>
+        </svg>
+
+        <div class="stk rb" data-r="2" data-sw="1.4" data-c="#c9a400" style="--rot:-3deg;--d:2.25s;left:476px;top:420px;background:var(--st-y)">Eagle Beach<br>Bike! </div>
+        <div class="stk rb" data-r="2" data-sw="1.4" data-c="#d6336c" style="--rot:2.5deg;--d:2.4s;left:262px;top:470px;background:var(--st-p)">Details<br>One point, Calm</div>
+        <div class="stk rb" data-r="2" data-sw="1.4" data-c="#1c7ed6" style="--rot:-1.5deg;--d:2.55s;left:1012px;top:420px;background:var(--st-b);font-size:28px">Rule 6 days<br>Luzn Lake Still<br>Shangri-La? </div>
+
+        <div class="budget rb" data-r="6" data-sw="1.8" data-d="2.0">
+          <h4 style="--i:0">Budget / people</h4>
+          <div style="--i:1"><span>Air tickets</span><span>1200</span></div>
+          <div style="--i:2"><span>Stay</span><span>1100</span></div>
+          <div style="--i:3"><span>Eat and drink</span><span>700</span></div>
+          <div style="--i:4"><span>Ticket</span><span>400</span></div>
+          <div class="tot" style="--i:5"><span>Total</span><span style="color:var(--red)">3400</span></div>
+        </div>
+
+        <!-- cursors -->
+        <div class="cur" style="--d:2.5s;--t:1s;--fx:-160px;--fy:120px;left:448px;top:548px">
+          <svg viewBox="0 0 22 26"><path d="M2 2 L2 21 L7 16 L11 24 L14 22.5 L10 15 L17 14 Z" fill="#e64980" stroke="#fff" stroke-width="1.5"/></svg>
+          <span style="background:#e64980">Airen</span>
+        </div>
+        <div class="cur" style="--d:2.4s;--t:.85s;--fx:-220px;--fy:-60px;left:920px;top:640px">
+          <svg viewBox="0 0 22 26"><path d="M3 23 L6 15 L18 3 L22 7 L10 19 Z M3 23 L6 15 L10 19Z" fill="#1971c2" stroke="#fff" stroke-width="1.4"/></svg>
+          <span style="background:#1971c2;left:22px;top:22px">Great Zhou</span>
+        </div>
+
+        <!-- chrome -->
+        <div class="island rb" data-r="10" data-sw="1.4" data-d=".85" style="left:16px;top:16px;padding:6px">
+          <div class="tool"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></div>
+        </div>
+        <div class="island rb" data-r="10" data-sw="1.4" data-d=".9" style="left:418px;top:16px">
+          <div class="tool"><svg viewBox="0 0 24 24"><path d="M6 3l12 9-5 1 3 6-3 1-3-6-4 4z"/></svg></div>
+          <div class="tool"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/></svg></div>
+          <div class="tool"><svg viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9z"/></svg></div>
+          <div class="tool"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="7"/></svg></div>
+          <div class="tool"><svg viewBox="0 0 24 24"><path d="M4 20L20 4M12 4h8v8"/></svg></div>
+          <div class="tool on"><svg viewBox="0 0 24 24"><path d="M4 20l2-6L17 3l4 4L10 18zM14 6l4 4"/></svg></div>
+          <div class="tool"><svg viewBox="0 0 24 24"><path d="M6 5h12M12 5v14M9 19h6"/></svg></div>
+          <div class="tool"><svg viewBox="0 0 24 24"><path d="M5 4h14v10l-6 6H5zM13 20v-6h6"/></svg></div>
+          <div class="tool"><svg viewBox="0 0 24 24"><path d="M8 20h12M5 15l9-10 6 6-8 9H8z"/></svg></div>
+        </div>
+        <div style="position:absolute;right:16px;top:20px;display:flex;align-items:center;gap:10px">
+          <span style="display:flex">
+            <i class="rb" data-shape="e" data-sw="1.4" data-d="1.0" style="width:36px;height:36px;display:grid;place-items:center;font-style:normal;font-size:15px;background:#ffd6e5;border-radius:50%">Boom</i>
+            <i class="rb" data-shape="e" data-sw="1.4" data-d="1.05" style="width:36px;height:36px;display:grid;place-items:center;font-style:normal;font-size:15px;background:#d0ebff;border-radius:50%;margin-left:-8px">weeks</i>
+            <i class="rb" data-shape="e" data-sw="1.4" data-d="1.1" style="width:36px;height:36px;display:grid;place-items:center;font-style:normal;font-size:15px;background:#fff3bf;border-radius:50%;margin-left:-8px">Lin</i>
+          </span>
+          <span class="share rb" data-r="9" data-sw="1.4" data-d="1.1">Share</span>
+        </div>
+        <div class="panel rb" data-r="10" data-sw="1.4" data-d=".95">
+          <h5>Color of the pen</h5>
+          <div class="sw"><i style="background:#1e1e1e"></i><i class="on" style="background:#e03131"></i><i style="background:#2f9e44"></i><i style="background:#1971c2"></i><i style="background:#f08c00"></i></div>
+          <h5>thickness</h5>
+          <div class="thick"><span><b style="height:2px"></b></span><span class="on"><b style="height:4px"></b></span><span><b style="height:7px"></b></span></div>
+          <h5>Trembling hands</h5>
+          <div class="thick"><span><svg width="26" height="10"><path d="M1 5h24" stroke="#1e1e1e" stroke-width="2" fill="none"/></svg></span><span class="on"><svg width="26" height="10"><path d="M1 6q6-5 12 0t12-1" stroke="#1e1e1e" stroke-width="2" fill="none"/></svg></span><span><svg width="26" height="12"><path d="M1 6q3-6 6 0t6 0 6 0 6 0" stroke="#1e1e1e" stroke-width="2" fill="none"/></svg></span></div>
+        </div>
+        <div class="island rb" data-r="10" data-sw="1.4" data-d="1.0" style="left:16px;bottom:16px;top:auto;font-size:18px;gap:16px;padding:8px 14px"><span>－</span><span>100%</span><span>＋</span></div>
+        <div class="island rb" data-r="10" data-sw="1.4" data-d="1.05" style="left:190px;bottom:16px;top:auto;font-size:18px;gap:16px;padding:8px 14px"><span>↶</span><span>↷</span></div>
+      </div>
+    </div>
+    <!-- stand -->
+    <div class="rb" data-r="3" data-sw="2.2" data-d=".35" style="position:absolute;left:280px;top:396px;width:58px;height:48px;background:var(--paper)"></div>
+    <div class="rb" data-shape="e" data-sw="2.4" data-fill="#adb5bd" data-gap="7" data-d=".45" style="position:absolute;left:200px;top:440px;width:218px;height:26px"></div>
+  </div>
+
+  <!-- TABLET -->
+  <div class="dev rb" data-r="22" data-sw="2.4" data-shadow="1" data-d=".3" style="left:700px;top:46px;width:282px;height:402px;transform:rotate(-2.5deg)">
+    <div class="bezel" style="border-radius:22px"></div>
+    <div class="glass rb" data-r="8" data-sw="1.5" data-d=".55" style="--gd:.55s;left:12px;top:12px;width:258px;height:378px">
+      <div class="scr ui-tab" style="transform:scale(.3146)">
+        <div class="t-bar"><span>‹ Whiteboard</span><b>Seven days in Yunnan · Route</b><span class="t-done rb" data-r="10" data-sw="1.8" data-d="1.0">Done</span></div>
+        <svg class="layer" width="820" height="1180" viewBox="0 0 820 1180" fill="none" stroke="#1e1e1e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <defs><mask id="routeMask" maskUnits="userSpaceOnUse" x="0" y="0" width="820" height="1180"><path class="dd" pathLength="1" style="--d:1.3s;--t:1.3s" stroke="#fff" stroke-width="16" d="M230 960 C150 880 330 820 300 720 C280 640 380 600 470 530 C540 470 520 380 610 310"/></mask></defs>
+          <path mask="url(#routeMask)" stroke-dasharray="2 16" stroke-width="6" d="M230 960 C150 880 330 820 300 720 C280 640 380 600 470 530 C540 470 520 380 610 310"/>
+          <!-- sun -->
+          <g transform="translate(110 190)" stroke="#f08c00">
+            <path class="dd" pathLength="1" style="--d:1.2s;--t:.4s" d="M0 -30 C18 -30 31 -16 30 2 C29 19 15 31 -2 30 C-19 29 -31 14 -29 -3 C-27 -19 -14 -30 4 -29"/>
+            <path class="dd" pathLength="1" style="--d:1.5s;--t:.3s" d="M0 -44 V-56 M31 -31 L40 -40 M44 0 H56 M31 31 L40 40 M0 44 V56 M-31 31 L-40 40 M-44 0 H-56 M-31 -31 L-40 -40"/>
+          </g>
+
+          <g transform="translate(170 650)" stroke="#1971c2">
+            <path class="dd" pathLength="1" style="--d:1.7s;--t:.5s" d="M30 -80 C60 -76 66 -30 58 10 C50 52 48 86 22 88 C-6 90 -10 50 -6 10 C-2 -30 -4 -82 32 -80" fill="#e7f5ff"/>
+            <path class="dd" pathLength="1" style="--d:2.0s;--t:.3s" d="M8 -20 q8 -8 16 0 t16 0 M6 20 q8 -8 16 0 t16 0"/>
+          </g>
+
+          <g transform="translate(560 560)">
+            <path class="dd" pathLength="1" style="--d:1.9s;--t:.5s" d="M0 70 L46 6 L68 34 L88 14 L140 70"/>
+            <path class="dd" pathLength="1" style="--d:2.2s;--t:.3s" d="M34 22 L46 6 L58 22 L51 18 L46 25 L40 18Z" fill="#e7f5ff"/>
+          </g>
+          <!-- train -->
+          <g transform="translate(330 860) rotate(-18)">
+            <path class="dd" pathLength="1" style="--d:1.6s;--t:.5s" d="M0 0 H86 Q100 0 100 16 V36 H0 Z" fill="#fff3bf"/>
+            <path class="dd" pathLength="1" style="--d:1.9s;--t:.3s" d="M14 8 h16 v12 h-16z M42 8 h16 v12 h-16z"/>
+            <path class="dd" pathLength="1" style="--d:2.0s;--t:.3s" d="M20 46 a8 8 0 1 0 0.1 0 M74 46 a8 8 0 1 0 0.1 0"/>
+            <path class="dd" pathLength="1" style="--d:2.1s;--t:.3s" d="M-14 -10 q-10 -10 0 -18 q14 -6 18 6" stroke="#adb5bd"/>
+          </g>
+          <!-- compass -->
+          <g transform="translate(700 960)">
+            <path class="dd" pathLength="1" style="--d:2.2s;--t:.4s" d="M0 -46 L12 6 L0 0 L-12 6 Z M0 0 V40"/>
+          </g>
+          <!-- stops -->
+          <path class="dd" pathLength="1" style="--d:1.35s;--t:.25s" d="M230 948 a12 12 0 1 0 .1 0" fill="#f5c518"/>
+          <path class="dd" pathLength="1" style="--d:1.6s;--t:.25s" d="M300 708 a12 12 0 1 0 .1 0" fill="#4dabf7"/>
+          <path class="dd" pathLength="1" style="--d:1.95s;--t:.25s" d="M470 518 a12 12 0 1 0 .1 0" fill="#69db7c"/>
+          <path class="dd" pathLength="1" style="--d:2.4s;--t:.25s" d="M610 298 a12 12 0 1 0 .1 0" fill="#f783ac"/>
+
+          <path class="dd" pathLength="1" style="--d:2.9s;--t:.7s" stroke="#e03131" stroke-width="5" d="M640 250 C700 240 790 262 786 300 C782 344 660 358 600 340 C548 324 556 280 600 262 C626 252 660 248 690 252"/>
+        </svg>
+        <div class="place wr" style="left:262px;top:948px;--d:1.45s;--t:.5s;--n:6">Kunming<small>D1 · Dine-in Mien Lian</small></div>
+        <div class="place wr" style="left:336px;top:690px;--d:1.75s;--t:.5s;--n:6">Dali<small>D2–3 · Ehha Lake</small></div>
+        <div class="place wr" style="left:328px;top:490px;--d:2.1s;--t:.5s;--n:6">Ningxia<small>D4–5 · Mountain Range</small></div>
+        <div class="place wr" style="left:640px;top:262px;--d:2.55s;--t:.5s;--n:7">Luzn Lake<small>D6–7</small></div>
+        <div class="place" style="left:686px;top:1012px;font-size:26px">North</div>
+        <div class="pens rb" data-r="22" data-sw="2" data-d="1.1">
+          <svg width="480" height="96" viewBox="0 0 480 96" fill="none" stroke="#1e1e1e" stroke-width="2.4" stroke-linejoin="round">
+            <g transform="translate(30 28)"><path d="M0 70 V14 L10 0 L20 14 V70" fill="#fff"/><path d="M6 8 L14 8 L10 0Z" fill="#1e1e1e"/></g>
+            <g transform="translate(110 14)"><path d="M0 84 V18 L10 0 L20 18 V84" fill="#fff"/><path d="M5 9 L15 9 L10 0Z" fill="#e03131" stroke="#e03131"/><path d="M0 26 H20" stroke="#e03131"/></g>
+            <g transform="translate(190 28)"><path d="M-2 70 V20 L4 4 H16 L22 20 V70" fill="#fff"/><path d="M4 4 H16 L14 0 H6Z" fill="#1971c2"/></g>
+            <g transform="translate(270 28)"><path d="M-2 70 V22 L2 4 H18 L22 22 V70" fill="#fff"/><path d="M2 4 H18 V12 H2Z" fill="#ffe066" stroke="#e8b900"/></g>
+            <g transform="translate(350 30)"><path d="M0 68 V8 Q0 0 8 0 H14 Q22 0 22 8 V68" fill="#fff"/><path d="M0 18 H22" /><path d="M2 2 H20 V16 H2Z" fill="#ffd6e5"/></g>
+            <g transform="translate(420 38)"><path class="" d="M6 0 a10 10 0 1 0 .1 0" fill="#e03131" stroke="#e03131"/><path d="M6 30 a10 10 0 1 0 .1 0" fill="#1e1e1e"/></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHONE -->
+  <div class="dev rb" data-r="22" data-sw="2.4" data-shadow="1" data-d=".5" style="left:1012px;top:118px;width:158px;height:316px;transform:rotate(3deg)">
+    <div class="bezel" style="border-radius:22px"></div>
+    <div class="glass rb" data-r="15" data-sw="1.4" data-d=".7" style="--gd:.7s;left:7px;top:8px;width:144px;height:300px;border-radius:15px">
+      <div class="scr ui-phone" style="transform:scale(.4)">
+        <div class="p-stat"><span>9:41</span><span>●●●</span></div>
+        <div class="p-h"><span class="wr" style="--d:1.0s;--t:.4s;--n:4">My whiteboard</span></div>
+        <div class="p-av rb" data-shape="e" data-sw="1.6" data-d="1.0">Lin</div>
+        <div class="p-tabs"><b>Recently</b><span>Share</span><span>Save</span></div>
+        <div class="cards">
+          <div class="card rb" data-r="12" data-sw="1.8" data-d="1.15" style="--d:1.50s">
+            <div class="thumb rb" data-r="6" data-sw="1.2" data-fill="#fff3bf" data-gap="9" data-d="1.3">
+              <svg width="104" height="86" viewBox="0 0 104 86" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 70 L34 34 L46 50 L58 38 L84 70"/><path d="M14 20 h22 v14 h-22z M60 14 h24 v14 h-24z" fill="#fff"/><path d="M38 26 Q48 18 58 22"/></svg>
+            </div>
+            <div><h3>Seven days in Yunnan</h3><p><i class="dot"></i>3 People in art</p></div>
+          </div>
+          <div class="card rb" data-r="12" data-sw="1.8" data-d="1.3" style="--d:1.65s">
+            <div class="thumb rb" data-r="6" data-sw="1.2" data-fill="#d0ebff" data-gap="9" data-d="1.45">
+              <svg width="104" height="86" viewBox="0 0 104 86" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M26 34 L52 22 L78 34 V64 L52 76 L26 64Z" fill="#fff"/><path d="M26 34 L52 46 L78 34 M52 46 V76"/><path d="M38 28 L64 40" stroke="#c9a400" stroke-width="5"/></svg>
+            </div>
+            <div><h3>Moving List</h3><p>Yesterday</p></div>
+          </div>
+          <div class="card rb" data-r="12" data-sw="1.8" data-d="1.45" style="--d:1.80s">
+            <div class="thumb rb" data-r="6" data-sw="1.2" data-fill="#d3f9d8" data-gap="9" data-d="1.6">
+              <svg width="104" height="86" viewBox="0 0 104 86" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M52 14 C70 14 76 30 70 42 C66 50 62 52 62 60 H42 C42 52 38 50 34 42 C28 30 34 14 52 14Z" fill="#fff"/><path d="M44 66 H60 M46 72 H58"/><path d="M52 4 V8 M24 16 L28 20 M80 16 L76 20"/></svg>
+            </div>
+            <div><h3>Details</h3><p>Monday</p></div>
+          </div>
+          <div class="card rb" data-r="12" data-sw="1.8" data-d="1.6" style="--d:1.95s">
+            <div class="thumb rb" data-r="6" data-sw="1.2" data-fill="#ffd6e5" data-gap="9" data-d="1.75">
+              <svg width="104" height="86" viewBox="0 0 104 86" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M30 30 L34 12 L46 24 Q52 22 58 24 L70 12 L74 30 C80 40 76 64 52 64 C28 64 24 40 30 30Z" fill="#fff"/><path d="M44 40 v2 M60 40 v2 M50 48 h4 M30 48 H18 M30 52 H20 M74 48 H86 M74 52 H84"/></svg>
+            </div>
+            <div><h3>How do you change cat food</h3><p>Last week</p></div>
+          </div>
+        </div>
+        <div class="fab rb pop" data-shape="e" data-sw="2.2" data-fill="#ffe066" data-gap="6" data-d="2.0" style="--d:1.9s">＋</div>
+        <div class="p-nav"><b>Whiteboard</b><span>Template</span><span>Im</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WATCH -->
+  <div class="dev" style="left:742px;top:500px;width:128px;height:220px;transform:rotate(-4deg)">
+    <div class="rb" data-r="8" data-sw="2.2" data-fill="#adb5bd" data-gap="8" data-d=".7" style="position:absolute;left:28px;top:0;width:72px;height:44px;background:var(--paper)"></div>
+    <div class="rb" data-r="8" data-sw="2.2" data-fill="#adb5bd" data-gap="8" data-d=".75" style="position:absolute;left:28px;top:176px;width:72px;height:44px;background:var(--paper)"></div>
+    <div class="rb" data-r="30" data-sw="2.4" data-shadow="1" data-d=".65" style="position:absolute;left:0;top:30px;width:128px;height:160px">
+      <div class="bezel" style="border-radius:30px"></div>
+      <div class="rb" data-r="4" data-sw="2" data-d=".8" style="position:absolute;right:-9px;top:44px;width:10px;height:26px;background:var(--paper)"></div>
+      <div class="glass" style="--gd:.85s;left:8px;top:10px;width:112px;height:140px;border-radius:24px">
+        <div class="scr ui-watch" style="transform:scale(.5657,.5785)">
+          <div class="w-q">Rule 6 Where are you going? </div>
+          <div class="w-row" style="top:72px"><span>Luzn Lake</span>
+            <svg width="70" height="40" viewBox="0 0 70 40" fill="none" stroke="#e03131" stroke-width="3.2" stroke-linecap="round">
+              <path class="dd" pathLength="1" style="--d:1.6s;--t:.18s" d="M8 6 H52"/>
+              <path class="dd" pathLength="1" style="--d:1.85s;--t:.18s" d="M30 6 V36"/>
+              <path class="dd" pathLength="1" style="--d:2.1s;--t:.18s" d="M31 20 H48"/>
+              <path class="dd" pathLength="1" style="--d:2.35s;--t:.18s" d="M14 20 V36"/>
+            </svg></div>
+          <div class="w-row" style="top:124px"><span>Shangri-La</span>
+            <svg width="70" height="40" viewBox="0 0 70 40" fill="none" stroke="#1e1e1e" stroke-width="3.2" stroke-linecap="round">
+              <path class="dd" pathLength="1" style="--d:1.75s;--t:.18s" d="M8 6 H52"/>
+              <path class="dd" pathLength="1" style="--d:2.0s;--t:.18s" d="M30 6 V36"/>
+            </svg></div>
+          <div class="w-left">Theres still one left 12 min</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="replay" id="replay" aria-label="Replay">Replay</button>
+</div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  function fit(){var s=Math.min(innerWidth/1200,innerHeight/750);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+  fit();addEventListener('resize',fit);
+  var NS='http://www.w3.org/2000/svg';
+  // ---------- tiny rough-line kit ----------
+  var R;function rng(seed){var s=seed>>>0;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+  function j(a){return (R()-.5)*2*a;}
+  function f(n){return Math.round(n*10)/10;}
+  function rrect(x,y,w,h,r,k){
+    r=Math.min(r,w/2,h/2);
+    var P=[[x+r,y],[x+w-r,y],[x+w,y+r],[x+w,y+h-r],[x+w-r,y+h],[x+r,y+h],[x,y+h-r],[x,y+r]].map(function(p){return [p[0]+j(k*.6),p[1]+j(k*.6)];});
+    var C=[[x+w,y],[x+w,y+h],[x,y+h],[x,y]];
+    var sx=P[0][0]-k*2-R()*k*3, d='M'+f(sx)+' '+f(P[0][1]+j(k*.8));
+    for(var i=0;i<4;i++){
+      var a=P[2*i],b=P[2*i+1],c=C[i],n=P[(2*i+2)%8];
+      var len=Math.hypot(b[0]-a[0],b[1]-a[1]),bo=Math.min(k*1.6,len*.012+k*.4);
+      d+=' Q'+f((a[0]+b[0])/2+j(bo))+' '+f((a[1]+b[1])/2+j(bo))+' '+f(b[0])+' '+f(b[1]);
+      d+=' Q'+f(c[0]+j(k*.5))+' '+f(c[1]+j(k*.5))+' '+f(i==3?n[0]+k*3+R()*k*4:n[0])+' '+f(n[1]+(i==3?j(k):0));
+    }
+    return d;
+  }
+  function rell(cx,cy,rx,ry,k){
+    var n=9,st=R()*6.28,ov=.35+R()*.3,pts=[];
+    for(var i=0;i<=n;i++){var t=st+i*(6.283+ov)/n,rr=1+j(.05*k/1.5);pts.push([cx+Math.cos(t)*rx*rr,cy+Math.sin(t)*ry*rr]);}
+    var d='M'+f(pts[0][0])+' '+f(pts[0][1]);
+    for(i=0;i<pts.length-1;i++){
+      var p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+      d+=' C'+f(p1[0]+(p2[0]-p0[0])/6)+' '+f(p1[1]+(p2[1]-p0[1])/6)+' '+f(p2[0]-(p3[0]-p1[0])/6)+' '+f(p2[1]-(p3[1]-p1[1])/6)+' '+f(p2[0])+' '+f(p2[1]);
+    }
+    return d;
+  }
+  function clipSeg(x1,y1,x2,y2,bx,by,bw,bh){ // Liang-Barsky
+    var t0=0,t1=1,dx=x2-x1,dy=y2-y1,p=[-dx,dx,-dy,dy],q=[x1-bx,bx+bw-x1,y1-by,by+bh-y1];
+    for(var i=0;i<4;i++){if(p[i]==0){if(q[i]<0)return null;}else{var r=q[i]/p[i];if(p[i]<0){if(r>t1)return null;if(r>t0)t0=r;}else{if(r<t0)return null;if(r<t1)t1=r;}}}
+    return [x1+t0*dx,y1+t0*dy,x1+t1*dx,y1+t1*dy];
+  }
+  function hatch(x,y,w,h,gap,k){
+    var out=[],sl=.62;
+    for(var s=gap*.5;s<w+h*sl;s+=gap){
+      var seg=clipSeg(x+s-h*sl,y+h,x+s,y,x,y,w,h);if(!seg)continue;
+      out.push('M'+f(seg[0]+j(k))+' '+f(seg[1]+j(k))+' L'+f(seg[2]+j(k))+' '+f(seg[3]+j(k)));
+    }
+    return out;
+  }
+  // ---------- shapes registry ----------
+  var shapes=[],uid=0;
+  function mk(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var a in attrs)e.setAttribute(a,attrs[a]);parent&&parent.appendChild(e);return e;}
+  function register(svg,spec){
+    // spec: {gen:function()->{s:[d,d],h:[d...]}, c, sw, fill, d, clip}
+    R=rng(spec.seed);var g=spec.gen(),sh={spec:spec,s:[],h:[]};
+    var hg=svg;
+    if(g.h.length){
+      hg=mk('g',{},svg);
+      if(spec.clip){var id='c'+(uid++);var cp=mk('clipPath',{id:id},svg);mk('path',{d:spec.clip,'clip-rule':'evenodd'},cp);hg.setAttribute('clip-path','url(#'+id+')');}
+      g.h.forEach(function(d,i){var p=mk('path',{d:d,pathLength:1,class:'h',stroke:spec.fill,'stroke-width':spec.hw||1.6,style:'--d:'+(spec.d+.25+i*.018).toFixed(3)+'s'},hg);sh.h.push(p);});
+    }
+    g.s.forEach(function(d,i){var p=mk('path',{d:d,pathLength:1,class:'s',stroke:spec.c||'#1e1e1e','stroke-width':spec.sw*(i?.75:1),style:'--d:'+(spec.d+i*.12).toFixed(2)+'s;--t:'+(spec.t||.55)+'s'},svg);sh.s.push(p);});
+    shapes.push(sh);
+  }
+  function redraw(frame){
+    shapes.forEach(function(sh){R=rng(sh.spec.seed+frame*7919);var g=sh.spec.gen();sh.s.forEach(function(p,i){p.setAttribute('d',g.s[i]);});if(frame===0)sh.h.forEach(function(p,i){if(g.h[i])p.setAttribute('d',g.h[i]);});});
+  }
+  // decorate .rb elements
+  var seed=11;
+  document.querySelectorAll('.rb').forEach(function(el){
+    var w=el.offsetWidth,h=el.offsetHeight,pad=14;
+    var svg=mk('svg',{class:'rk',width:w+pad*2,height:h+pad*2,viewBox:(-pad)+' '+(-pad)+' '+(w+pad*2)+' '+(h+pad*2)});
+    svg.style.left=-pad+'px';svg.style.top=-pad+'px';
+    var sw=+(el.dataset.sw||2),r=+(el.dataset.r||0),k=Math.max(1,sw*.75),d=+(el.dataset.d||0),ell=el.dataset.shape=='e',fill=el.dataset.fill,gap=+(el.dataset.gap||(sw>2?8:7));
+    if(el.dataset.shadow){
+      var ox=7,oy=9;
+      var clip='M'+ox+' '+oy+' h'+w+' v'+h+' h'+(-w)+'z M0 0 h'+w+' v'+h+' h'+(-w)+'z';
+      register(svg,{seed:seed++,d:d+.6,fill:'#9aa0a6',hw:1.4,clip:clip,gen:function(){return {s:[],h:hatch(ox,oy,w,h,6,.8)};}});
+    }
+    var clipShape=ell?null:('M'+r+' 0 H'+(w-r)+' Q'+w+' 0 '+w+' '+r+' V'+(h-r)+' Q'+w+' '+h+' '+(w-r)+' '+h+' H'+r+' Q0 '+h+' 0 '+(h-r)+' V'+r+' Q0 0 '+r+' 0Z');
+    if(ell)clipShape='M0 '+h/2+' A'+w/2+' '+h/2+' 0 1 0 '+w+' '+h/2+' A'+w/2+' '+h/2+' 0 1 0 0 '+h/2+'Z';
+    register(svg,{seed:seed++,d:d,c:el.dataset.c,sw:sw,fill:fill,clip:fill?clipShape:null,hw:sw>2?2:1.5,gen:function(){
+      var s=ell?[rell(w/2,h/2,w/2,h/2,k),rell(w/2,h/2,w/2+1,h/2+1,k)]:[rrect(0,0,w,h,r,k),rrect(0,0,w,h,r,k*1.2)];
+      return {s:s,h:fill?hatch(3,3,w-6,h-6,gap,1):[]};
+    }});
+    el.appendChild(svg);
+  });
+  // scene doodles
+  var scene=document.getElementById('scene');
+  function poly(pts,k){var d='';for(var i=0;i<pts.length;i++){var a=pts[i],b=pts[(i+1)%pts.length];d+='M'+f(a[0]+j(k))+' '+f(a[1]+j(k))+' Q'+f((a[0]+b[0])/2+j(k*1.4))+' '+f((a[1]+b[1])/2+j(k*1.4))+' '+f(b[0]+j(k))+' '+f(b[1]+j(k))+' ';}return d;}
+  function polyClip(pts){return 'M'+pts.map(function(p){return p.join(' ');}).join(' L')+'Z';}
+  function shape(pts,fill,d,gap,c){
+    var xs=pts.map(function(p){return p[0];}),ys=pts.map(function(p){return p[1];});
+    var bx=Math.min.apply(0,xs),by=Math.min.apply(0,ys),bw=Math.max.apply(0,xs)-bx,bh=Math.max.apply(0,ys)-by;
+    register(scene,{seed:seed++,d:d,sw:2.2,c:c,fill:fill,clip:fill?polyClip(pts):null,hw:1.8,gen:function(){return {s:[poly(pts,1.4),poly(pts,1.8)],h:fill?hatch(bx,by,bw,bh,gap||6,1):[]};}});
+  }
+  // pencil lying across the bottom-left
+  var P=function(x,y){var a=-.12,cx=80,cy=640;return [f(cx+x*Math.cos(a)-y*Math.sin(a)),f(cy+x*Math.sin(a)+y*Math.cos(a))];};
+  shape([P(0,0),P(44,0),P(44,28),P(0,28)],'#f783ac',.9,6);
+  shape([P(44,-1),P(70,-1),P(70,29),P(44,29)],'#868e96',1.0,4);
+  shape([P(70,0),P(360,0),P(360,28),P(70,28)],'#fab005',1.1,7);
+  shape([P(360,0),P(404,12),P(404,16),P(360,28)],'#e9c48a',1.35,6);
+  shape([P(392,9),P(412,14),P(392,19)],'#1e1e1e',1.5,3);
+  register(scene,{seed:seed++,d:1.3,sw:1.6,gen:function(){return {s:['M'+P(72,9).join(' ')+' L'+P(358,9).join(' '),'M'+P(72,19).join(' ')+' L'+P(358,19).join(' ')],h:[]};}});
+  // eraser
+  shape([[520,620],[600,612],[606,652],[526,660]],'#ffc9c9',1.2,6);
+  shape([[548,617],[586,613],[592,655],[554,658]],'#74c0fc',1.3,5);
+  // coffee ring
+  register(scene,{seed:seed++,d:.9,sw:7,c:'rgba(160,110,60,.22)',t:.9,gen:function(){return {s:[rell(1060,610,78,74,3),rell(1062,612,74,70,4)],h:[]};}});
+  // stars & scribbles
+  function star(cx,cy,r,d){var pts=[];for(var i=0;i<5;i++){var a=-Math.PI/2+i*4*Math.PI/5;pts.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r]);}
+    register(scene,{seed:seed++,d:d,sw:2,gen:function(){var s='M'+f(pts[0][0])+' '+f(pts[0][1]);for(var i=1;i<=5;i++){var p=pts[i%5];s+=' L'+f(p[0]+j(1.5))+' '+f(p[1]+j(1.5));}return {s:[s],h:[]};}});}
+  star(1150,58,16,1.6);star(1110,86,9,1.75);star(660,598,12,1.9);
+  register(scene,{seed:seed++,d:1.8,sw:2,t:.7,gen:function(){var s='M40 718';for(var i=0;i<6;i++){s+=' q'+f(14+j(2))+' '+f(-16+j(2))+' '+f(28+j(2))+' 0';}return {s:[s],h:[]};}});
+  register(scene,{seed:seed++,d:2.0,sw:2,t:.6,gen:function(){var s='',cx=950,cy=480;for(var t=0;t<16;t+=.5){var r=2+t*1.6;s+=(t?' L':'M')+f(cx+Math.cos(t)*r)+' '+f(cy+Math.sin(t)*r);}return {s:[s],h:[]};}});
+
+  // ---------- play ----------
+  var root=document.documentElement,timer,boil,boilEnd,frame=0;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  function stop(){clearInterval(boil);redraw(0);root.classList.remove('play');}
+  function play(first){
+    if(reduce.matches)return;
+    clearTimeout(timer);clearInterval(boil);
+    if(!first){root.classList.remove('play');void root.offsetWidth;root.classList.add('play');}
+    frame=0;boil=setInterval(function(){frame=(frame%3)+1;redraw(frame);},125);
+    clearTimeout(boilEnd);boilEnd=setTimeout(function(){clearInterval(boil);redraw(0);},3900);
+    timer=setTimeout(stop,4700);
+  }
+  document.getElementById('replay').onclick=function(){play();};
+  play(true);
+})();
+</script>
+</body>
+</html>

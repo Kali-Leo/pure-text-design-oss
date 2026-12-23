@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Star Tank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link id="zhfont" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#efe7ff;--bg2:#ffe9dc;--lav:#b7a4ff;--lav2:#9b84f5;--peach:#ffb895;--mint:#8fe0c0;--sky:#93cbff;--butter:#ffd86b;--pink:#ff9cc0;--cream:#fff8f0;
+  --txt:#3d3463;--sub:#8a81ad;
+  --fun:'ZCOOL KuaiLe','Noto Sans SC',sans-serif;--zh:'Noto Sans SC',sans-serif;--num:'Fredoka','Noto Sans SC',sans-serif;
+  --clay:inset 6px 8px 14px rgba(255,255,255,.7),inset -7px -9px 16px rgba(80,55,160,.2);
+  --drop:0 18px 28px -10px rgba(90,60,170,.38);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#e9e1fb}
+body{font-family:var(--zh);color:var(--txt)}
+#stage{position:absolute;left:50%;top:50%;width:1200px;height:750px;margin:-375px 0 0 -600px;transform:scale(var(--k,1));overflow:hidden;
+  background:radial-gradient(ellipse 70% 60% at 30% 20%,#f6f0ff,transparent 70%),linear-gradient(170deg,#ece2ff 0%,#f7e9f4 48%,#ffe6d6 100%)}
+
+.floor{position:absolute;left:-100px;right:-100px;top:592px;bottom:-200px;border-radius:50% 50% 0 0/40px 40px 0 0;
+  background:linear-gradient(#f6dcff,#f2cfee 40%,#f0c4e4);box-shadow:inset 0 10px 18px rgba(255,255,255,.7),inset 0 -20px 40px rgba(160,100,200,.15)}
+.blob{position:absolute}
+.ball{border-radius:50%}
+.rainbow{position:absolute;left:380px;top:70px;width:470px;height:520px}
+.cloud{position:absolute;width:190px;height:82px}
+.cloud i{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f3eeff 55%,#dcd2f5);box-shadow:var(--drop)}
+.shadow{position:absolute;height:18px;border-radius:50%;background:radial-gradient(ellipse,rgba(120,70,170,.35),rgba(120,70,170,0) 70%)}
+
+.dev{position:absolute;transform-origin:50% 100%;z-index:1}
+.body{position:absolute;inset:0;box-shadow:var(--clay),var(--drop)}
+.scr{position:absolute;transform-origin:0 0;overflow:hidden;background:var(--cream)}
+.laptop{left:336px;top:196px;width:576px;height:376px}
+.laptop .body{border-radius:34px;background:linear-gradient(150deg,#fff1e8,#ffd5c0)}
+.laptop .scr{left:20px;top:20px;width:1280px;height:800px;transform:scale(.4172);border-radius:40px}
+.laptop .base{position:absolute;left:-34px;right:-34px;top:370px;height:34px;border-radius:12px 12px 30px 30px;background:linear-gradient(#ffe2d2,#ffc6ab);box-shadow:var(--clay),var(--drop)}
+.laptop .base:after{content:"";position:absolute;left:50%;top:6px;width:90px;height:9px;margin-left:-45px;border-radius:9px;background:#f5b296;box-shadow:inset 2px 2px 4px rgba(120,60,40,.25)}
+.tablet{left:46px;top:168px;width:312px;height:440px}
+.tablet .body{border-radius:40px;background:linear-gradient(150deg,#d9fff0,#93e2c4)}
+.tablet .scr{left:18px;top:18px;width:820px;height:1180px;transform:scale(.3366);border-radius:64px}
+.phone{left:902px;top:268px;width:176px;height:348px}
+.phone .body{border-radius:40px;background:linear-gradient(150deg,#e3dbff,#ae9bff)}
+.phone .scr{left:12px;top:12px;width:360px;height:740px;transform:scale(.4222);border-radius:62px}
+.watch{left:1062px;top:470px;width:120px;height:140px}
+.watch .body{border-radius:40px;background:linear-gradient(150deg,#ffe0ec,#ff9cc0)}
+.watch .scr{left:11px;top:11px;width:198px;height:242px;transform:scale(.495);border-radius:58px}
+.watch .strap{position:absolute;left:30px;width:60px;border-radius:22px;background:linear-gradient(90deg,#ffb2cf,#ff8fb6);box-shadow:var(--clay);z-index:-1}
+.watch .strap.top{top:-34px;height:60px}
+.watch .strap.bot{bottom:-40px;height:64px}
+
+.card{background:linear-gradient(150deg,#ffffff,#f6f0ff);border-radius:30px;box-shadow:inset 5px 6px 10px rgba(255,255,255,.9),inset -6px -8px 14px rgba(90,60,170,.14),0 12px 22px -10px rgba(90,60,170,.35)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:8px 16px;font:700 16px var(--zh);box-shadow:inset 3px 4px 7px rgba(255,255,255,.65),inset -4px -5px 9px rgba(80,55,160,.2),0 8px 14px -8px rgba(90,60,170,.45)}
+.ic{display:inline-block;flex:none}
+.ok{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b4f5d8,#5fcf9f);box-shadow:inset 3px 4px 6px rgba(255,255,255,.6),inset -3px -4px 7px rgba(20,110,70,.3),0 6px 10px -4px rgba(40,140,90,.5);display:flex;align-items:center;justify-content:center}
+.ok:after{content:"";width:16px;height:8px;border-left:5px solid #fff;border-bottom:5px solid #fff;transform:translateY(-2px) rotate(-45deg);border-radius:2px}
+.todo{width:40px;height:40px;border-radius:50%;background:#efe9ff;box-shadow:inset 3px 4px 6px rgba(120,90,200,.25),inset -3px -3px 6px rgba(255,255,255,.9)}
+.prog{height:22px;border-radius:999px;background:#ece5ff;box-shadow:inset 3px 4px 6px rgba(120,90,200,.25),inset -3px -3px 6px rgba(255,255,255,.9);padding:3px}
+.prog i{display:block;height:100%;width:var(--w);border-radius:999px;background:linear-gradient(#ffe28a,#ffbe3d);box-shadow:inset 2px 3px 4px rgba(255,255,255,.7),inset -2px -3px 4px rgba(200,120,0,.3)}
+
+.ui-d{width:1280px;height:800px;display:grid;grid-template-columns:230px 1fr 360px;gap:28px;padding:34px 34px 34px 30px;background:linear-gradient(160deg,#fbf7ff,#f4ecff)}
+.d-nav{display:flex;flex-direction:column;gap:14px}
+.d-nav .logo{display:flex;align-items:center;gap:10px;font:400 34px var(--fun);margin-bottom:14px}
+.d-nav .it{display:flex;align-items:center;gap:12px;font:700 19px var(--zh);padding:14px 18px;border-radius:22px;color:var(--sub)}
+.d-nav .it.on{color:var(--txt);background:linear-gradient(150deg,#fff,#efe8ff);box-shadow:inset 4px 5px 8px rgba(255,255,255,.9),inset -5px -6px 10px rgba(90,60,170,.14),0 10px 18px -10px rgba(90,60,170,.4)}
+.d-nav .it b{width:30px;height:30px;border-radius:12px;box-shadow:inset 2px 3px 5px rgba(255,255,255,.6),inset -3px -3px 6px rgba(80,55,160,.2)}
+.d-nav .kids{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+.d-nav .kid{display:flex;align-items:center;gap:12px;font:700 18px var(--zh);padding:10px 14px;border-radius:22px}
+.d-nav .kid.on{background:#fff;box-shadow:inset -4px -5px 9px rgba(90,60,170,.12),0 10px 18px -10px rgba(90,60,170,.4)}
+.d-nav .kid small{display:block;font:500 13px var(--zh);color:var(--sub)}
+.d-main{display:flex;flex-direction:column;gap:22px;min-width:0}
+.d-main .hd{display:flex;align-items:flex-end;justify-content:space-between}
+.d-main .hd h2{font:400 40px var(--fun)}
+.d-main .hd p{font:500 17px var(--zh);color:var(--sub);margin-top:4px}
+.week{padding:22px 26px}
+.week .row{display:grid;grid-template-columns:190px repeat(7,1fr);align-items:center;height:66px}
+.week .row.h{height:36px;font:700 16px var(--zh);color:var(--sub);text-align:center}
+.week .row.h span:first-child{text-align:left}
+.week .row.h .td{color:var(--lav2)}
+.week .tn{display:flex;align-items:center;gap:10px;font:700 18px var(--zh)}
+.week .cell{display:flex;justify-content:center}
+.dot{width:36px;height:36px;border-radius:50%;background:#efe9ff;box-shadow:inset 2px 3px 5px rgba(120,90,200,.22),inset -2px -2px 4px rgba(255,255,255,.9)}
+.dot.s{background:radial-gradient(circle at 35% 30%,#fff1b5,#ffc93f);box-shadow:inset 2px 3px 4px rgba(255,255,255,.7),inset -2px -3px 5px rgba(200,120,0,.3),0 5px 8px -4px rgba(200,140,0,.6)}
+.dot.f{opacity:.45}
+.week .col-td{position:relative}
+.d-side{display:flex;flex-direction:column;gap:22px}
+.streaks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.streaks .card{display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:26px}
+.streaks b{display:block;font:700 24px var(--num)}
+.streaks small{font:700 14px var(--zh);color:var(--sub)}
+.total{padding:24px 26px;background:linear-gradient(150deg,#c5b6ff,#9d86f7);color:#fff}
+.total small{font:700 16px var(--zh);opacity:.9}
+.total .n{display:flex;align-items:center;gap:12px;font:700 72px/1 var(--num);margin:10px 0 6px}
+.total p{font:500 15px var(--zh);opacity:.92}
+.rw{padding:20px 22px;display:flex;flex-direction:column;gap:16px}
+.rw h3{font:400 24px var(--fun)}
+.rw .r{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center}
+.rw .r b{font:700 17px var(--zh);display:flex;justify-content:space-between}
+.rw .r b span{font:600 16px var(--num);color:var(--sub)}
+.rw .r .prog{margin-top:8px;height:18px}
+.rw .em{width:52px;height:52px;border-radius:18px;display:flex;align-items:center;justify-content:center}
+
+.ui-t{width:820px;height:1180px;background:linear-gradient(170deg,#e9fff6,#fdf8ff 45%,#fff2e8);padding:52px 50px;display:flex;flex-direction:column;gap:30px;position:relative}
+.t-hd{display:flex;align-items:center;gap:18px}
+.t-hd h1{font:400 50px/1.1 var(--fun)}
+.t-hd p{font:700 20px var(--zh);color:var(--sub);margin-top:4px}
+.t-hd .cnt{margin-left:auto;font:700 30px var(--num);background:linear-gradient(#fff3c4,#ffd36b);color:#8a5a00;padding:10px 22px}
+.t-jar{position:relative;height:560px;display:flex;align-items:flex-end;justify-content:center}
+.t-jar .goal{position:absolute;right:0;top:40px;width:250px;padding:22px;text-align:center}
+.t-jar .goal b{display:block;font:400 30px var(--fun);margin:8px 0 4px}
+.t-jar .goal small{font:700 17px var(--zh);color:var(--sub)}
+.t-jar .goal .prog{margin-top:14px}
+.t-jar .mascot{position:absolute;left:0;bottom:6px;width:210px}
+.t-jar .bubble{position:absolute;left:10px;top:150px;padding:16px 22px;font:700 21px/1.4 var(--zh);border-radius:28px 28px 28px 6px}
+.t-tasks{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.task{display:flex;align-items:center;gap:16px;padding:22px 22px}
+.task .tx{flex:1}
+.task .tx b{display:block;font:700 23px var(--zh)}
+.task .tx small{font:600 17px var(--num);color:var(--sub)}
+.task .ok,.task .todo{width:48px;height:48px}
+
+.ui-p{width:360px;height:740px;background:linear-gradient(170deg,#f6f1ff,#fff6ee);padding:30px 20px 20px;display:flex;flex-direction:column;gap:16px}
+.p-hd{display:flex;align-items:center;gap:12px}
+.p-hd h1{font:400 28px/1.15 var(--fun)}
+.p-hd p{font:700 14px var(--zh);color:var(--sub)}
+.p-hd .mascot{width:64px;margin-left:auto}
+.p-week{padding:16px 18px;background:linear-gradient(150deg,#ffe7a6,#ffc964);color:#6d4500}
+.p-week .top{display:flex;justify-content:space-between;align-items:center;font:700 15px var(--zh)}
+.p-week .top b{font:700 30px var(--num)}
+.p-week .prog{margin-top:10px;background:rgba(255,255,255,.55)}
+.p-week .prog i{background:linear-gradient(#fff,#ffefc0)}
+.p-list{display:flex;flex-direction:column;gap:11px}
+.p-list .task{padding:11px 14px;gap:12px;border-radius:24px}
+.p-list .task .tx b{font-size:17px}
+.p-list .task .tx small{font-size:14px}
+.p-list .task .ok,.p-list .task .todo{width:36px;height:36px}
+.p-list .task .ok:after{width:13px;height:7px;border-width:4px}
+.p-tab{margin-top:auto;display:flex;justify-content:space-around;padding:10px;border-radius:30px}
+.p-tab span{width:46px;height:46px;border-radius:18px;display:flex;align-items:center;justify-content:center}
+.p-tab span.on{background:linear-gradient(150deg,#cbbcff,#9d86f7);box-shadow:inset 3px 4px 6px rgba(255,255,255,.5),inset -3px -4px 6px rgba(60,30,140,.25)}
+
+.ui-w{width:198px;height:242px;background:linear-gradient(170deg,#fff5fa,#ffe9f2);padding:18px 16px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.ui-w .tm{font:600 22px var(--num);color:var(--sub);align-self:stretch;display:flex;justify-content:space-between;align-items:center}
+.ui-w .tm b{font:700 18px var(--num);color:#b37a00;display:flex;align-items:center;gap:3px}
+.ui-w .nm{font:400 25px var(--fun);margin-top:2px}
+.ui-w .go{margin-top:auto;width:100%;height:76px;border-radius:30px;background:linear-gradient(150deg,#b4f5d8,#5fcf9f);box-shadow:inset 4px 6px 10px rgba(255,255,255,.6),inset -5px -6px 10px rgba(20,110,70,.3),0 10px 16px -8px rgba(40,140,90,.6);
+  display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;font:700 22px var(--zh);text-shadow:0 2px 3px rgba(20,100,60,.4)}
+
+#replay{position:absolute;left:18px;bottom:16px;width:40px;height:40px;border:0;border-radius:50%;cursor:pointer;color:var(--lav2);font:700 18px/40px var(--num);
+  background:linear-gradient(150deg,#fff,#efe8ff);box-shadow:inset 3px 4px 7px rgba(255,255,255,.9),inset -4px -5px 9px rgba(90,60,170,.18),0 8px 14px -8px rgba(90,60,170,.5);z-index:20}
+
+@keyframes pop{0%{transform:scale(0)}55%{transform:scale(1.14,.9)}75%{transform:scale(.95,1.06)}90%{transform:scale(1.02,.99)}100%{transform:none}}
+@keyframes drop{0%{transform:translateY(-640px) scale(.96,1.06)}46%{transform:translateY(0) scale(1,1)}56%{transform:translateY(0) scale(1.08,.88)}70%{transform:translateY(-34px) scale(.97,1.04)}82%{transform:translateY(0) scale(1.03,.96)}91%{transform:translateY(-6px)}100%{transform:none}}
+@keyframes shad{0%{opacity:0;transform:scale(.3)}46%{opacity:1;transform:scale(1)}56%{transform:scale(1.12)}70%{transform:scale(.8)}82%{transform:scale(1.04)}100%{transform:none}}
+@keyframes fly{0%{transform:translate(var(--fx),var(--fy)) scale(.6);opacity:0}15%{opacity:1}55%{transform:translate(calc(var(--fx) * .4),calc(var(--fy) * .4 - 160px)) scale(1.25)}100%{transform:none}}
+@keyframes wob{0%,100%{transform:none}30%{transform:scale(1.1,.88)}55%{transform:scale(.94,1.07)}78%{transform:scale(1.03,.98)}}
+@keyframes press{0%,100%{transform:none}40%{transform:scale(.9,.84)}70%{transform:scale(1.04,1.03)}}
+
+.run .blob,.run .cloud{animation:pop .8s cubic-bezier(.3,.7,.4,1) var(--d) both}
+.run .dev{animation:drop 1.15s cubic-bezier(.4,0,.3,1) var(--d) both}
+.run .shadow{animation:shad 1.15s cubic-bezier(.4,0,.3,1) var(--d) both}
+.run .laptop,.run .sh-l{--d:.45s}.run .tablet,.run .sh-t{--d:.65s}.run .phone,.run .sh-p{--d:.85s}.run .watch,.run .sh-w{--d:1.05s}
+.run .popin{animation:pop .6s cubic-bezier(.3,.7,.4,1) var(--d) both}
+.run .flystar{animation:fly .9s cubic-bezier(.4,0,.3,1) var(--d) both}
+.run .jarwob{animation:wob .5s ease-out var(--d) both}
+.run .press{animation:press .45s ease-in-out var(--d) both}
+
+@media (prefers-reduced-motion:reduce){#stage *{animation:none!important}}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<div id="stage" class="run">
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <radialGradient id="gStar" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3b8"/><stop offset=".55" stop-color="#ffcf45"/><stop offset="1" stop-color="#f4a21c"/></radialGradient>
+      <radialGradient id="gLav" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#e8e0ff"/><stop offset=".55" stop-color="#b7a4ff"/><stop offset="1" stop-color="#8f74f0"/></radialGradient>
+      <radialGradient id="gPink" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffe3ee"/><stop offset=".55" stop-color="#ff9cc0"/><stop offset="1" stop-color="#ef6f9d"/></radialGradient>
+      <radialGradient id="gMint" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#e2fff2"/><stop offset=".55" stop-color="#8fe0c0"/><stop offset="1" stop-color="#4fbf96"/></radialGradient>
+      <radialGradient id="gSky" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#e6f4ff"/><stop offset=".55" stop-color="#93cbff"/><stop offset="1" stop-color="#5aa5ee"/></radialGradient>
+      <radialGradient id="gPeach" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff0e6"/><stop offset=".55" stop-color="#ffb895"/><stop offset="1" stop-color="#f08a63"/></radialGradient>
+      <radialGradient id="gWhite" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f1ecff"/><stop offset="1" stop-color="#d6ccf5"/></radialGradient>
+      <linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset=".25" stop-color="#eef6ff" stop-opacity=".35"/><stop offset=".8" stop-color="#d9ccff" stop-opacity=".35"/><stop offset="1" stop-color="#b9a8f5" stop-opacity=".55"/></linearGradient>
+      <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#5a3caa" flood-opacity=".28"/></filter>
+      <path id="star" d="M32 4 C35 4 36.5 6 38 9.5 L42.5 19 L53 20.5 C57 21 59 22.8 59.5 25 C60 27.5 58.6 29.4 56 31.8 L48.3 39 L50.2 49.6 C50.9 53.6 50 56 48 57.2 C45.8 58.4 43.6 57.6 40.3 55.8 L32 51.3 L23.7 55.8 C20.4 57.6 18.2 58.4 16 57.2 C14 56 13.1 53.6 13.8 49.6 L15.7 39 L8 31.8 C5.4 29.4 4 27.5 4.5 25 C5 22.8 7 21 11 20.5 L21.5 19 L26 9.5 C27.5 6 29 4 32 4Z"/>
+    </defs>
+  </svg>
+
+  <div class="floor"></div>
+  <svg class="rainbow blob" style="--d:.1s;transform-origin:50% 100%" viewBox="0 0 470 520">
+    <g fill="none" stroke-linecap="round" filter="url(#soft)">
+      <path d="M40 520 L40 250 A195 195 0 0 1 430 250 L430 520" stroke="#ffb3c9" stroke-width="58"/>
+      <path d="M96 520 L96 252 A139 139 0 0 1 374 252 L374 520" stroke="#ffd98a" stroke-width="54"/>
+      <path d="M150 520 L150 254 A85 85 0 0 1 320 254 L320 520" stroke="#a9e8cf" stroke-width="50"/>
+    </g>
+    <g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="8" stroke-linecap="round">
+      <path d="M40 300 L40 250 A195 195 0 0 1 150 75"/><path d="M96 300 L96 252 A139 139 0 0 1 170 135"/><path d="M150 300 L150 254 A85 85 0 0 1 200 180"/>
+    </g>
+  </svg>
+  <div class="cloud blob" style="left:120px;top:60px;--d:.25s"><i style="left:0;top:30px;width:86px;height:52px"></i><i style="left:40px;top:0;width:90px;height:82px"></i><i style="left:100px;top:22px;width:90px;height:60px"></i></div>
+  <div class="cloud blob" style="left:960px;top:120px;--d:.35s;transform:scale(.8)"><i style="left:0;top:30px;width:86px;height:52px"></i><i style="left:40px;top:0;width:90px;height:82px"></i><i style="left:100px;top:22px;width:90px;height:60px"></i></div>
+  <svg class="blob" style="left:1074px;top:40px;width:84px;height:84px;--d:.4s;overflow:visible" viewBox="0 0 64 64"><use href="#star" fill="url(#gStar)" filter="url(#soft)" transform="rotate(14 32 32)"/></svg>
+  <div class="blob ball" style="left:30px;top:600px;width:76px;height:76px;--d:.5s;background:radial-gradient(circle at 35% 30%,#e6f4ff,#93cbff 55%,#5aa5ee);box-shadow:var(--drop)"></div>
+  <div class="blob ball" style="left:870px;top:58px;width:44px;height:44px;--d:.3s;background:radial-gradient(circle at 35% 30%,#ffe3ee,#ff9cc0 55%,#ef6f9d);box-shadow:var(--drop)"></div>
+  <div class="blob" style="left:300px;top:40px;width:96px;height:40px;border-radius:20px;--d:.45s;transform:rotate(-20deg);background:linear-gradient(150deg,#e2fff2,#8fe0c0);box-shadow:var(--clay),var(--drop)"></div>
+  <div class="blob" style="left:760px;top:640px;width:120px;height:120px;border-radius:50%;--d:.55s;background:radial-gradient(circle,transparent 26px,#ffd98a 27px,#ffb85c 58px,transparent 59px);filter:drop-shadow(0 12px 14px rgba(160,90,40,.3))"></div>
+
+  <div class="shadow sh-l" style="left:300px;top:592px;width:650px"></div>
+  <div class="shadow sh-t" style="left:40px;top:598px;width:330px"></div>
+  <div class="shadow sh-p" style="left:892px;top:606px;width:200px"></div>
+  <div class="shadow sh-w" style="left:1050px;top:640px;width:146px"></div>
+
+  <div class="dev laptop">
+    <div class="base"></div>
+    <div class="body"></div>
+    <div class="scr"><div class="ui-d">
+      <div class="d-nav">
+        <div class="logo"><svg width="44" height="44" viewBox="0 0 64 64"><use href="#star" fill="url(#gStar)"/></svg>Star Tank</div>
+        <div class="it on"><b style="background:linear-gradient(150deg,#cbbcff,#9d86f7)"></b>Last 7 days</div>
+        <div class="it"><b style="background:linear-gradient(150deg,#ffe7a6,#ffc964)"></b>habit</div>
+        <div class="it"><b style="background:linear-gradient(150deg,#ffd0e0,#ff9cc0)"></b>Reward</div>
+        <div class="it"><b style="background:linear-gradient(150deg,#d4f7e9,#8fe0c0)"></b>Reminder</div>
+        <div class="kids">
+          <div class="kid on"><svg class="mascot-s" width="46" height="46" viewBox="0 0 120 120" data-m="lav"></svg><div>Lulu<small>7 Age</small></div></div>
+          <div class="kid"><svg class="mascot-s" width="46" height="46" viewBox="0 0 120 120" data-m="peach"></svg><div>Gogo<small>4 Age</small></div></div>
+        </div>
+      </div>
+      <div class="d-main">
+        <div class="hd"><div><h2>Last 7 days of LiLis</h2><p>10 month 14 day — 10 month 20 day · Collecting 44 One</p></div><span class="pill" style="background:linear-gradient(150deg,#fff,#efe8ff);color:var(--lav2)">＋ New habit</span></div>
+        <div class="card week" id="week"></div>
+        <div class="streaks">
+          <div class="card"><span class="ic" data-ic="book" data-s="46"></span><div><b>12 days</b><small>Read continuously</small></div></div>
+          <div class="card"><span class="ic" data-ic="brush" data-s="46"></span><div><b>30 days</b><small>Keep brushing your teeth</small></div></div>
+          <div class="card"><span class="ic" data-ic="moon" data-s="46"></span><div><b>5 days</b><small>Go to bed at 9pm</small></div></div>
+        </div>
+      </div>
+      <div class="d-side">
+        <div class="card total"><small>Theres something in the star jar</small><div class="n"><svg width="62" height="62" viewBox="0 0 64 64"><use href="#star" fill="url(#gStar)"/></svg><span data-count="23">23</span></div><p>Weve got it today 4 One · Still missing 7 Go to the zoo</p></div>
+        <div class="card rw">
+          <h3>Reward</h3>
+          <div class="r"><span class="em" style="background:linear-gradient(150deg,#d4f7e9,#8fe0c0)" data-ic="zoo"></span><div><b>Go to the zoo on weekends<span>23/30</span></b><div class="prog"><i style="--w:77%"></i></div></div></div>
+          <div class="r"><span class="em" style="background:linear-gradient(150deg,#ffe3ee,#ff9cc0)" data-ic="ice"></span><div><b>An ice cream<span>10 ★ You can change it</span></b><div class="prog"><i style="--w:100%"></i></div></div></div>
+          <div class="r"><span class="em" style="background:linear-gradient(150deg,#e6f4ff,#93cbff)" data-ic="game"></span><div><b>Play a lot 20 min<span>15 ★ You can change it</span></b><div class="prog"><i style="--w:100%"></i></div></div></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="dev tablet">
+    <div class="body"></div>
+    <div class="scr"><div class="ui-t">
+      <div class="t-hd"><div><h1>Lulu, Good evening</h1><p>Theres more today 3 Small matters</p></div><span class="cnt card"><span data-count="23">23</span> ★</span></div>
+      <div class="t-jar">
+        <div class="card bubble popin" style="--d:2.7s">Try again 7 One<br>Go to the zoo on weekends! </div>
+        <svg class="mascot" viewBox="0 0 120 120" data-m="lav"></svg>
+        <svg class="jarwob" style="--d:2.45s;transform-origin:50% 100%;margin-left:120px" width="390" height="520" viewBox="0 0 300 400" id="jar"></svg>
+      </div>
+      <div class="t-tasks">
+        <div class="card task"><span class="ic" data-ic="brush" data-s="64"></span><div class="tx"><b>Morning brushing</b><small>+1 ★</small></div><span class="ok popin" style="--d:1.9s"></span></div>
+        <div class="card task"><span class="ic" data-ic="book" data-s="64"></span><div class="tx"><b>Read books 20 min</b><small>+2 ★</small></div><span class="ok popin" style="--d:2.05s"></span></div>
+        <div class="card task"><span class="ic" data-ic="bag" data-s="64"></span><div class="tx"><b>Organize backpack</b><small>+1 ★</small></div><span class="ok popin" style="--d:2.2s"></span></div>
+        <div class="card task"><span class="ic" data-ic="cup" data-s="64"></span><div class="tx"><b>Drink water 6 Cups</b><small>4/6 · +1 ★</small></div><span class="todo"></span></div>
+        <div class="card task"><span class="ic" data-ic="piano" data-s="64"></span><div class="tx"><b>Practice piano 15 min</b><small>+2 ★</small></div><span class="todo"></span></div>
+        <div class="card task"><span class="ic" data-ic="moon" data-s="64"></span><div class="tx"><b>Go to bed at 9pm</b><small>+1 ★</small></div><span class="todo"></span></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="dev phone">
+    <div class="body"></div>
+    <div class="scr"><div class="ui-p">
+      <div class="p-hd"><div><p>10 month 20 day Tuesday</p><h1>Today of Lele</h1></div><svg class="mascot" viewBox="0 0 120 120" data-m="lav"></svg></div>
+      <div class="card p-week"><div class="top"><span>Star Tank</span><b><span data-count="23">23</span> / 30</b></div><div class="prog"><i style="--w:77%"></i></div><div style="font:700 13px var(--zh);margin-top:8px">Fill 30 One · Go to the zoo on weekends</div></div>
+      <div class="p-list">
+        <div class="card task"><span class="ic" data-ic="brush" data-s="40"></span><div class="tx"><b>Morning brushing</b><small>+1 ★</small></div><span class="ok popin" style="--d:2.0s"></span></div>
+        <div class="card task"><span class="ic" data-ic="book" data-s="40"></span><div class="tx"><b>Read books 20 min</b><small>+2 ★</small></div><span class="ok popin" style="--d:2.15s"></span></div>
+        <div class="card task"><span class="ic" data-ic="bag" data-s="40"></span><div class="tx"><b>Organize backpack</b><small>+1 ★</small></div><span class="ok popin" style="--d:2.3s"></span></div>
+        <div class="card task"><span class="ic" data-ic="cup" data-s="40"></span><div class="tx"><b>Drink water 6 Cups</b><small>4/6</small></div><span class="todo"></span></div>
+        <div class="card task"><span class="ic" data-ic="piano" data-s="40"></span><div class="tx"><b>Practice piano 15 min</b><small>+2 ★</small></div><span class="todo"></span></div>
+      </div>
+      <div class="card p-tab"><span class="on" data-ic="home-w" data-s="26"></span><span data-ic="star-g" data-s="26"></span><span data-ic="gift" data-s="26"></span></div>
+    </div></div>
+  </div>
+
+  <div class="dev watch">
+    <div class="strap top"></div><div class="strap bot"></div>
+    <div class="body"></div>
+    <div class="scr"><div class="ui-w">
+      <div class="tm"><span>19:30</span><b><svg width="20" height="20" viewBox="0 0 64 64"><use href="#star" fill="url(#gStar)"/></svg><span data-count="23">23</span></b></div>
+      <span class="ic" data-ic="piano" data-s="62"></span>
+      <div class="nm">Practice piano now</div>
+      <div class="go press" style="--d:2.9s">Start 15 min</div>
+    </div></div>
+  </div>
+
+  <button id="replay" title="Replay" aria-label="Replay">↻</button>
+</div>
+
+<script>
+(function(){
+  var st=document.getElementById('stage');
+  function fit(){st.style.setProperty('--k',Math.min(innerWidth/1200,innerHeight/750))}
+  addEventListener('resize',fit);fit();
+
+  var MC={lav:['url(#gLav)','#7a5fe0'],peach:['url(#gPeach)','#e07a52']};
+  function mascot(k){var c=MC[k];return '<ellipse cx="60" cy="112" rx="40" ry="6" fill="rgba(90,60,170,.18)"/>'+
+    '<path d="M60 14 C92 14 108 44 108 72 C108 98 88 110 60 110 C32 110 12 98 12 72 C12 44 28 14 60 14Z" fill="'+c[0]+'"/>'+
+    '<ellipse cx="42" cy="34" rx="14" ry="8" fill="#fff" opacity=".55" transform="rotate(-25 42 34)"/>'+
+    '<ellipse cx="44" cy="64" rx="6" ry="8" fill="#3d3463"/><ellipse cx="76" cy="64" rx="6" ry="8" fill="#3d3463"/>'+
+    '<circle cx="46" cy="61" r="2.2" fill="#fff"/><circle cx="78" cy="61" r="2.2" fill="#fff"/>'+
+    '<ellipse cx="34" cy="78" rx="8" ry="5" fill="#ff8fb6" opacity=".7"/><ellipse cx="86" cy="78" rx="8" ry="5" fill="#ff8fb6" opacity=".7"/>'+
+    '<path d="M52 78 Q60 86 68 78" stroke="#3d3463" stroke-width="4" fill="none" stroke-linecap="round"/>'+
+    '<path d="M60 14 C62 6 68 4 72 6" stroke="'+c[1]+'" stroke-width="5" fill="none" stroke-linecap="round"/>'}
+  document.querySelectorAll('svg[data-m]').forEach(function(s){s.innerHTML=mascot(s.dataset.m)});
+
+  var IC={
+    brush:'<rect x="12" y="30" width="44" height="12" rx="6" fill="url(#gMint)" transform="rotate(-30 34 36)"/><rect x="40" y="12" width="16" height="14" rx="6" fill="url(#gWhite)" transform="rotate(-30 48 19)"/><circle cx="18" cy="50" r="4" fill="#fff" opacity=".7"/>',
+    book:'<path d="M8 18 Q20 12 32 18 L32 54 Q20 48 8 54Z" fill="url(#gPink)"/><path d="M56 18 Q44 12 32 18 L32 54 Q44 48 56 54Z" fill="url(#gPeach)"/><path d="M14 26 Q20 23 26 26" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>',
+    bag:'<path d="M22 18 Q22 8 32 8 Q42 8 42 18" stroke="#f08a63" stroke-width="5" fill="none"/><rect x="12" y="16" width="40" height="42" rx="14" fill="url(#gPeach)"/><rect x="20" y="36" width="24" height="14" rx="6" fill="url(#gWhite)"/>',
+    cup:'<path d="M16 14 L48 14 L44 56 Q32 60 20 56Z" fill="url(#gSky)"/><path d="M19 30 L45 30 L43 54 Q32 58 21 54Z" fill="#5aa5ee" opacity=".55"/><ellipse cx="32" cy="14" rx="16" ry="5" fill="#e6f4ff"/>',
+    piano:'<rect x="6" y="16" width="52" height="36" rx="12" fill="url(#gLav)"/><rect x="12" y="28" width="40" height="18" rx="5" fill="#fff"/><g fill="#3d3463"><rect x="18" y="28" width="5" height="10" rx="2"/><rect x="28" y="28" width="5" height="10" rx="2"/><rect x="38" y="28" width="5" height="10" rx="2"/></g>',
+    moon:'<path d="M42 8 A24 24 0 1 0 56 44 A20 20 0 1 1 42 8Z" fill="url(#gStar)"/><circle cx="20" cy="40" r="3" fill="#f4a21c" opacity=".5"/>',
+    zoo:'<circle cx="32" cy="36" r="18" fill="url(#gPeach)"/><circle cx="16" cy="20" r="8" fill="url(#gPeach)"/><circle cx="48" cy="20" r="8" fill="url(#gPeach)"/><circle cx="26" cy="34" r="3" fill="#3d3463"/><circle cx="38" cy="34" r="3" fill="#3d3463"/><ellipse cx="32" cy="43" rx="6" ry="4" fill="#fff"/>',
+    ice:'<path d="M20 30 L44 30 L32 60Z" fill="url(#gPeach)"/><circle cx="32" cy="24" r="14" fill="url(#gPink)"/><circle cx="28" cy="18" r="4" fill="#fff" opacity=".6"/>',
+    game:'<rect x="6" y="20" width="52" height="28" rx="14" fill="url(#gSky)"/><circle cx="20" cy="34" r="5" fill="#fff"/><circle cx="42" cy="30" r="3.5" fill="#ff9cc0"/><circle cx="48" cy="37" r="3.5" fill="#ffd86b"/>',
+    'home-w':'<path d="M10 30 L32 12 L54 30 L54 52 Q54 56 50 56 L14 56 Q10 56 10 52Z" fill="#fff"/>',
+    'star-g':'<use href="#star" fill="#cfc4f2"/>',
+    gift:'<rect x="10" y="26" width="44" height="30" rx="8" fill="#cfc4f2"/><rect x="6" y="18" width="52" height="12" rx="6" fill="#ddd4f8"/><rect x="28" y="18" width="8" height="38" fill="#b9acea"/>'
+  };
+  document.querySelectorAll('[data-ic]').forEach(function(el){var s=+el.dataset.s||40;el.innerHTML='<svg width="'+s+'" height="'+s+'" viewBox="0 0 64 64" filter="url(#soft)">'+IC[el.dataset.ic]+'</svg>'});
+
+  var j='<ellipse cx="150" cy="392" rx="120" ry="10" fill="rgba(90,60,170,.18)"/>';
+  j+='<path d="M60 90 Q50 90 50 104 L50 350 Q50 386 90 388 L210 388 Q250 386 250 350 L250 104 Q250 90 240 90Z" fill="#fff" fill-opacity=".35"/>';
+  var stars=[[86,340,-12],[134,348,8],[184,342,-4],[226,346,16],[106,302,20],[156,306,-10],[206,300,6],[80,262,-6],[128,266,12],[178,262,-18],[222,258,4],[102,226,-2],[152,222,14]];
+  stars.forEach(function(p,i){j+='<use href="#star" fill="url(#gStar)" transform="translate('+(p[0]-26)+' '+(p[1]-26)+') rotate('+p[2]+' 26 26) scale(.82)"/>'});
+  j+='<g class="flys">'+[[150,190,10,'-120px','420px','2.0s'],[196,214,-14,'60px','430px','2.15s'],[110,186,-6,'-40px','440px','2.3s']].map(function(p){
+     return '<g class="flystar" style="--fx:'+p[3]+';--fy:'+p[4]+';--d:'+p[5]+'"><use href="#star" fill="url(#gStar)" transform="translate('+(p[0]-26)+' '+(p[1]-26)+') rotate('+p[2]+' 26 26) scale(.82)"/></g>'}).join('')+'</g>';
+  j+='<path d="M60 90 Q50 90 50 104 L50 350 Q50 386 90 388 L210 388 Q250 386 250 350 L250 104 Q250 90 240 90Z" fill="url(#gGlass)" stroke="#fff" stroke-width="5" stroke-opacity=".9"/>';
+  j+='<path d="M72 120 L72 330" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".7"/><path d="M90 116 L90 160" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>';
+  j+='<rect x="64" y="54" width="172" height="44" rx="20" fill="url(#gPink)" filter="url(#soft)"/><rect x="84" y="62" width="70" height="10" rx="5" fill="#fff" opacity=".55"/>';
+  j+='<rect x="96" y="146" width="108" height="46" rx="23" fill="#fff" opacity=".9"/><text x="150" y="178" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="28" fill="#b37a00">23/30</text>';
+  document.getElementById('jar').innerHTML=j;
+
+  var H=[['brush','Morning brushing','sssssss'],['book','Read books 20 min','sssssss'],['bag','Organize backpack','sesssss'],['cup','Drink water 6 Cups','ssessee'],['piano','Practice piano 15 min','essesse'],['moon','Go to bed at 9pm','essssse']];
+  var days=['Wednesday','Thursday','Friday','Saturday','Sunday','Monday','Today'];
+  var w='<div class="row h"><span>habit</span>'+days.map(function(d,i){return '<span class="'+(i===6?'td':'')+'">'+d+'</span>'}).join('')+'</div>';
+  H.forEach(function(h,r){w+='<div class="row"><div class="tn"><svg width="36" height="36" viewBox="0 0 64 64">'+IC[h[0]]+'</svg>'+h[1]+'</div>';
+    for(var c=0;c<7;c++){var k=h[2][c];if(c===6&&r>=3)k='e';var cls=k==='s'?'dot s':'dot';
+      w+='<div class="cell"><span class="'+cls+(c===6&&k==='s'?' popin':'')+'" style="--d:'+(1.6+r*.08)+'s"></span></div>'}
+    w+='</div>'});
+  document.getElementById('week').innerHTML=w;
+
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,gen=0;
+  var nums=[].slice.call(document.querySelectorAll('[data-count]'));
+  function setN(v){nums.forEach(function(el){el.textContent=v})}
+  function count(){var my=++gen;if(reduce)return;setN(20);var t0=performance.now();
+    [[2.65,21],[2.8,22],[2.95,23]].forEach(function(s){setTimeout(function(){if(my===gen)setN(s[1])},s[0]*1000)})}
+  count();
+
+  function done(){gen++;st.classList.remove('run');setN(23)}
+  var END=4300,tid=setTimeout(done,END);
+  document.getElementById('replay').addEventListener('click',function(){
+    clearTimeout(tid);st.classList.remove('run');void st.offsetWidth;st.classList.add('run');count();tid=setTimeout(done,END);
+  });
+})();
+</script>
+</body>
+</html>

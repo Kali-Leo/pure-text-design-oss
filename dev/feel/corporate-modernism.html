@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LongSky Airlines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wall:#f2f1ec; --paper:#fbfbf9; --white:#ffffff; --ink:#111112; --ink2:#55565c; --ink3:#9b9ca1; --rule:#dcdbd5; --rule2:#e9e8e3;
+  --blue:#0b3d91; --blue2:#1a56c4; --blue-l:#e8eef9; --red:#e1251b; --yellow:#ffcf1f; --board:#161616;
+  --lat:'Inter Tight','Noto Sans SC',sans-serif;
+  --cn:'Noto Sans SC',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#e6e5df}
+body{font-family:var(--cn);color:var(--ink);-webkit-font-smoothing:antialiased}
+i{font-style:normal}
+.L{font-family:var(--lat)}
+
+.stage{position:fixed;left:50%;top:50%;width:1200px;height:750px;overflow:hidden;background:var(--wall);
+  transform:translate(-50%,-50%) scale(var(--fit,1))}
+.abs{position:absolute;pointer-events:none}
+
+.gridv{left:0;top:0;bottom:110px;width:1px;background:#dedcd4}
+.gridh{left:0;right:0;height:1px;background:#dedcd4}
+.mark{left:830px;top:-110px;width:460px;height:460px}
+.sign{left:0;top:56px;height:74px;width:620px;background:var(--board);display:flex;align-items:center;gap:22px;padding-left:40px;color:#f3f2ee;overflow:hidden}
+.sign .pic{width:50px;height:50px;background:var(--yellow);display:flex;align-items:center;justify-content:center}
+.sign b{font:700 30px/1 var(--lat);letter-spacing:-.5px;color:var(--yellow)}
+.sign span{font:500 19px/1 var(--cn);letter-spacing:2px}
+.sign small{font:500 13px/1 var(--lat);letter-spacing:1px;color:#a9a8a2;margin-left:-10px}
+.sign .arr{margin-left:auto;margin-right:26px}
+.floor{left:0;right:0;top:640px;bottom:0;background:#e3e1da}
+.floor::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--blue)}
+.floor::after{content:"";position:absolute;left:0;right:0;top:5px;height:3px;background:var(--red);width:240px;left:40px}
+.shadow{position:absolute;top:640px;height:16px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.22),transparent);pointer-events:none}
+
+.slot{position:absolute}
+.dev{transform-origin:0 0;position:relative}
+.scr{position:relative;overflow:hidden;background:var(--paper)}
+.phone{width:380px;height:760px;padding:10px;border-radius:50px;background:#1b1b1d;box-shadow:inset 0 0 0 2px #3a3a3e}
+.phone>.scr{width:360px;height:740px;border-radius:41px}
+.tablet{width:860px;height:1220px;padding:20px;border-radius:48px;background:#1b1b1d;box-shadow:inset 0 0 0 2px #3a3a3e}
+.tablet>.scr{width:820px;height:1180px;border-radius:30px}
+.monitor{width:1312px}
+.monitor .body{padding:16px;background:#1b1b1d;border-radius:10px;box-shadow:inset 0 0 0 2px #3a3a3e}
+.monitor .scr{width:1280px;height:800px}
+.monitor .neck{width:90px;height:150px;margin:0 auto;background:linear-gradient(90deg,#b9b9bd,#dcdcdf 50%,#a9a9ae)}
+.monitor .foot{width:380px;height:16px;margin:0 auto;background:linear-gradient(#d6d6d9,#a3a3a8)}
+.watch{width:222px}
+.watch .band{width:132px;height:64px;margin:0 auto;background:var(--blue)}
+.watch .case{width:222px;height:266px;padding:12px;border-radius:58px;background:#1b1b1d;box-shadow:inset 0 0 0 2px #3a3a3e;position:relative}
+.watch .case::after{content:"";position:absolute;right:-9px;top:112px;width:10px;height:40px;border-radius:3px;background:#3a3a3e}
+.watch .scr{width:198px;height:242px;border-radius:46px}
+
+.lbl{font:500 11px/1 var(--cn);color:var(--ink2);letter-spacing:1px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo b{font:700 19px/1 var(--cn);letter-spacing:3px}
+.logo small{display:block;font:600 9px/1 var(--lat);letter-spacing:2.6px;margin-top:4px;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--blue);color:#fff;font:700 15px/1 var(--cn);letter-spacing:2px}
+.sb{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font:600 14px/1 var(--lat)}
+.sb .r{display:flex;gap:6px;align-items:center;font-size:12px}
+.sb .bat{width:22px;height:11px;border:1.5px solid currentColor;border-radius:3px;padding:1px}
+.sb .bat i{display:block;width:70%;height:100%;background:currentColor;border-radius:1px}
+.flap{display:inline-flex;align-items:center;justify-content:center;position:relative;background:linear-gradient(#232323 50%,#1a1a1a 50%);border-radius:3px;color:#f4f3ee}
+.flap::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;background:#050505}
+
+.d .nav{height:64px;display:flex;align-items:center;padding:0 40px;gap:44px;border-bottom:1px solid var(--ink)}
+.d .nav .m{display:flex;gap:30px;font:500 14px/1 var(--cn);letter-spacing:1px}
+.d .nav .m .on{font-weight:700;position:relative}
+.d .nav .m .on::after{content:"";position:absolute;left:0;right:0;bottom:-25px;height:3px;background:var(--blue)}
+.d .nav .r{margin-left:auto;display:flex;gap:22px;font:500 13px/1 var(--cn);color:var(--ink2)}
+.d .q{display:grid;grid-template-columns:3fr 3fr 2fr 2fr 1.3fr;height:96px;border-bottom:1px solid var(--rule);padding:0 40px}
+.d .q>div{display:flex;flex-direction:column;justify-content:center;gap:8px;border-right:1px solid var(--rule);padding-left:22px}
+.d .q>div:first-child{padding-left:0}
+.d .q>div:nth-last-child(2){border:0}
+.d .q b{font:700 26px/1 var(--cn);letter-spacing:1px}
+.d .q b em{font:600 26px/1 var(--lat);font-style:normal;color:var(--ink3);margin-left:8px;letter-spacing:0}
+.d .q .sm{font:500 18px/1 var(--cn)}
+.d .q .btn{height:52px;align-self:center;width:100%}
+.d .dates{display:grid;grid-template-columns:repeat(7,1fr);margin:0 40px;border-bottom:1px solid var(--rule)}
+.d .dates div{height:68px;display:flex;flex-direction:column;justify-content:center;padding-left:16px;gap:6px;border-right:1px solid var(--rule2)}
+.d .dates div:last-child{border:0}
+.d .dates small{font:500 12px/1 var(--cn);color:var(--ink2)}
+.d .dates b{font:600 17px/1 var(--lat)}
+.d .dates .low b{color:var(--red)}
+.d .dates .on{background:var(--blue);color:#fff}
+.d .dates .on small{color:#bfd0f0}
+.d .dates .on b{color:#fff}
+.d .main{display:grid;grid-template-columns:230px 1fr;gap:40px;padding:22px 40px 0}
+.d .flt h5{font:700 13px/1 var(--cn);letter-spacing:1px;padding-bottom:10px;border-bottom:1px solid var(--ink);margin:0 0 4px}
+.d .flt h5+h5,.d .flt div+h5{margin-top:22px}
+.d .flt div{display:flex;align-items:center;gap:10px;height:30px;font:400 13px/1 var(--cn);color:var(--ink)}
+.d .flt div i{width:14px;height:14px;border:1.5px solid var(--ink);flex:none}
+.d .flt div.c i{background:var(--ink);box-shadow:inset 0 0 0 2.5px var(--paper)}
+.d .flt div em{margin-left:auto;font:500 12px/1 var(--lat);font-style:normal;color:var(--ink3)}
+.d .res .hd{display:grid;grid-template-columns:3.4fr 1.4fr 1.2fr 1.2fr 1.2fr;font:500 11px/1 var(--cn);color:var(--ink2);letter-spacing:1px;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.d .res .hd span:nth-child(n+3){text-align:right;padding-right:16px}
+.d .row{display:grid;grid-template-columns:3.4fr 1.4fr 1.2fr 1.2fr 1.2fr;height:82px;border-bottom:1px solid var(--rule);align-items:stretch;position:relative}
+.d .row .tt{display:flex;align-items:center;gap:16px}
+.d .row .tt b{font:600 28px/1 var(--lat);letter-spacing:-.5px}
+.d .row .tt small{display:block;font:500 11px/1.2 var(--cn);color:var(--ink2);margin-top:5px;letter-spacing:.5px}
+.d .row .tt .ln{flex:1;max-width:120px;height:1px;background:var(--ink);position:relative}
+.d .row .tt .ln::before,.d .row .tt .ln::after{content:"";position:absolute;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.d .row .tt .ln::before{left:0}
+.d .row .tt .ln::after{right:0;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.d .row .tt .ln span{position:absolute;left:50%;top:-18px;transform:translateX(-50%);font:500 11px/1 var(--cn);color:var(--ink2);white-space:nowrap}
+.d .row .fn{display:flex;flex-direction:column;justify-content:center;gap:5px;font:600 14px/1 var(--lat)}
+.d .row .fn small{font:400 11px/1 var(--cn);color:var(--ink2)}
+.d .row .fare{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:5px;padding-right:16px;border-left:1px solid var(--rule2)}
+.d .row .fare b{font:600 20px/1 var(--lat)}
+.d .row .fare b small{font-size:13px;margin-right:1px}
+.d .row .fare span{font:400 11px/1 var(--cn);color:var(--ink2)}
+.d .row .fare.na b{color:var(--ink3);font-size:14px;font-family:var(--cn);font-weight:500}
+.d .row.sel{background:var(--blue-l)}
+.d .row.sel::before{content:"";position:absolute;left:-12px;top:0;bottom:0;width:4px;background:var(--blue)}
+.d .row .fare.pick{background:var(--blue);color:#fff;border-color:var(--blue)}
+.d .row .fare.pick span{color:#bfd0f0}
+.d .bar{position:absolute;left:0;right:0;bottom:0;height:76px;background:var(--ink);color:#fff;display:flex;align-items:center;padding:0 0 0 40px;gap:30px}
+.d .bar .k{font:500 12px/1 var(--cn);color:#9b9ca1;letter-spacing:1px}
+.d .bar .v{font:600 18px/1 var(--lat);margin-top:6px}
+.d .bar .v span{font-family:var(--cn);font-weight:500;font-size:15px}
+.d .bar .tot{margin-left:auto;text-align:right}
+.d .bar .tot .v{font-size:30px}
+.d .bar .go{height:76px;padding:0 44px;background:var(--red);display:flex;align-items:center;gap:14px;font:700 17px/1 var(--cn);letter-spacing:3px}
+
+.p .top{background:var(--blue);color:#fff;height:286px;position:relative}
+.p .top .hd{display:flex;align-items:center;justify-content:space-between;padding:6px 24px 0}
+.p .top .hd .logo b{color:#fff;font-size:16px}
+.p .top .hd .logo small{color:#9fb6e3}
+.p .top .hd .t{font:500 12px/1.4 var(--cn);text-align:right;letter-spacing:1px}
+.p .top .hd .t small{display:block;font:600 9px/1.4 var(--lat);letter-spacing:2px;color:#9fb6e3}
+.p .route{display:grid;grid-template-columns:1fr 64px 1fr;padding:36px 24px 0;align-items:end}
+.p .route b{display:block;font:700 66px/.82 var(--lat);letter-spacing:-2px}
+.p .route .r{text-align:right}
+.p .route small{display:block;margin-top:12px;font:500 12px/1.3 var(--cn);letter-spacing:1px;color:#d2ddf3}
+.p .route .t{display:block;margin-top:4px;font:600 20px/1 var(--lat)}
+.p .route .mid{align-self:center;display:flex;align-items:center;justify-content:center;margin-bottom:46px;position:relative}
+.p .route .mid::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#7f9bd3}
+.p .route .mid svg{position:relative;background:var(--blue);padding:0 4px}
+.p .fields{display:grid;grid-template-columns:1fr 1fr 1fr;padding:0 24px}
+.p .fields div{padding:14px 0 12px;border-bottom:1px solid var(--rule)}
+.p .fields div b{display:block;font:600 17px/1 var(--lat);margin-top:7px}
+.p .fields div b.cn{font:500 16px/1 var(--cn)}
+.p .fields .big b{font:700 34px/1 var(--lat);letter-spacing:-1px}
+.p .fields .big b .flap{width:28px;height:40px;font:700 28px/1 var(--lat);margin-right:2px}
+.p .perf{height:24px;position:relative;margin:2px 0}
+.p .perf::before{content:"";position:absolute;left:20px;right:20px;top:50%;border-top:1.5px dashed var(--rule)}
+.p .perf i{position:absolute;top:0;width:24px;height:24px;border-radius:50%;background:#1b1b1d}
+.p .perf i:first-child{left:-12px}
+.p .perf i:last-child{right:-12px}
+.p .qr{display:flex;align-items:center;gap:20px;padding:4px 24px 0}
+.p .qr svg{width:116px;height:116px;flex:none}
+.p .qr .tx{font:500 12px/1.6 var(--cn);color:var(--ink2)}
+.p .qr .tx b{display:block;font:700 15px/1.4 var(--cn);color:var(--ink);letter-spacing:1px}
+.p .qr .tx .warn{display:inline-block;margin-top:10px;padding:5px 8px;background:var(--yellow);color:var(--ink);font:600 12px/1 var(--cn);letter-spacing:1px}
+.p .acts{position:absolute;left:24px;right:24px;bottom:22px;display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.p .acts div{height:48px;display:flex;align-items:center;justify-content:center;font:700 14px/1 var(--cn);letter-spacing:2px}
+.p .acts .a{background:var(--ink);color:#fff}
+.p .acts .b{box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+.t .hd{display:flex;align-items:center;padding:8px 32px 0;gap:24px}
+.t .hd h2{font:700 30px/1 var(--cn);letter-spacing:2px}
+.t .seg{display:flex;margin-left:auto;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.t .seg span{width:84px;height:38px;display:flex;align-items:center;justify-content:center;font:500 14px/1 var(--cn);letter-spacing:2px}
+.t .seg .on{background:var(--ink);color:#fff}
+.t .sub{display:flex;align-items:baseline;gap:16px;padding:16px 32px 18px;border-bottom:1px solid var(--ink);margin:0 32px;padding-left:0;padding-right:0}
+.t .sub b{font:700 20px/1 var(--cn);letter-spacing:1px}
+.t .sub span{font:500 14px/1 var(--cn);color:var(--ink2)}
+.t .sub .clk{margin-left:auto;font:600 30px/1 var(--lat);color:var(--ink)}
+.t .board{margin:22px 24px 0;background:var(--board);padding:18px 14px 14px;border-radius:4px}
+.t .board .cols,.t .board .r{display:grid;grid-template-columns:155px 186px 136px 93px 1fr;column-gap:8px}
+.t .board .cols{font:500 12px/1 var(--cn);color:#8f8e88;letter-spacing:2px;padding:0 2px 10px}
+.t .board .cols small{font:600 9px/1 var(--lat);letter-spacing:1.5px;margin-left:6px;color:#6b6a65}
+.t .board .r{padding:3px 0}
+.t .board .g{display:flex;gap:2px}
+.t .board .flap{width:29px;height:48px;font:600 26px/1 var(--lat)}
+.t .board .zh .flap{width:32px;font:500 21px/1 var(--cn)}
+.t .board .st .flap{width:32px;font:500 20px/1 var(--cn)}
+.t .board .r.me{margin:0 -8px;padding:3px 8px;background:#2a2a2a;box-shadow:inset 3px 0 0 var(--yellow)}
+.t .board .st.y .flap{color:var(--yellow)}
+.t .board .st.rd .flap{color:#ff6a5c}
+.t .board .st.gy .flap{color:#8f8e88}
+.t .mine{margin:28px 32px 0;display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--ink)}
+.t .mine .a{padding:18px 20px 0 0;border-right:1px solid var(--rule)}
+.t .mine .b{padding:18px 0 0 22px}
+.t .mine h4{font:500 12px/1 var(--cn);color:var(--ink2);letter-spacing:2px}
+.t .mine .fl{display:flex;align-items:baseline;gap:12px;margin-top:12px}
+.t .mine .fl b{font:700 34px/1 var(--lat);letter-spacing:-1px}
+.t .mine .fl span{font:500 15px/1 var(--cn)}
+.t .steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:30px;position:relative}
+.t .steps::before{content:"";position:absolute;left:6px;right:12%;top:6px;height:2px;background:var(--rule)}
+.t .steps::after{content:"";position:absolute;left:6px;width:58%;top:6px;height:2px;background:var(--blue)}
+.t .steps div{position:relative;z-index:1;font:500 13px/1 var(--cn);padding-top:24px}
+.t .steps div::before{content:"";position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--rule)}
+.t .steps .ok::before{background:var(--blue);box-shadow:none}
+.t .steps .now::before{background:var(--yellow);box-shadow:0 0 0 3px var(--ink)}
+.t .steps div small{display:block;font:500 12px/1 var(--lat);color:var(--ink2);margin-top:6px}
+.t .gate svg{display:block;width:100%;height:170px;margin-top:10px}
+.t .tabs{position:absolute;left:0;right:0;bottom:0;height:86px;padding-bottom:18px;border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper)}
+.t .tabs div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font:500 12px/1 var(--cn);color:var(--ink2);letter-spacing:1px}
+.t .tabs div i{width:22px;height:22px;box-shadow:inset 0 0 0 2px currentColor}
+.t .tabs div:nth-child(2) i{border-radius:50%}
+.t .tabs .on{color:var(--blue);font-weight:700}
+.t .tabs .on i{background:var(--blue)}
+
+.wt{height:100%;background:var(--paper);padding:26px 24px 0;position:relative}
+.wt .lb{display:flex;justify-content:space-between;font:500 12px/1 var(--cn);color:var(--ink2);letter-spacing:1px}
+.wt .lb b{font:600 12px/1 var(--lat);color:var(--ink)}
+.wt .gt{display:flex;gap:3px;margin-top:10px}
+.wt .gt .flap{width:44px;height:62px;font:700 46px/1 var(--lat);border-radius:5px}
+.wt .ln{height:1px;background:var(--ink);margin:14px 0 10px}
+.wt .kv{display:flex;justify-content:space-between}
+.wt .kv div{font:500 11px/1 var(--cn);color:var(--ink2)}
+.wt .kv b{display:block;font:700 19px/1 var(--lat);color:var(--ink);margin-top:5px}
+.wt .pg{position:absolute;left:0;right:0;bottom:0;height:34px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font:500 12px/1 var(--cn);letter-spacing:1px}
+.wt .pg b{font:700 15px/1 var(--lat);margin:0 4px}
+
+.replay{position:absolute;right:20px;bottom:16px;z-index:50;display:flex;align-items:center;gap:6px;height:26px;padding:0 4px;border:0;background:none;cursor:pointer;
+  color:#a4a39c;font:500 12px/1 var(--cn);letter-spacing:2px;transition:color .2s}
+.replay:hover{color:var(--ink)}
+.replay svg{width:12px;height:12px}
+
+@keyframes lineH{from{transform:scaleX(0)}to{transform:none}}
+@keyframes lineV{from{transform:scaleY(0)}to{transform:none}}
+@keyframes wipeR{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes wipeU{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes rise{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}}
+@keyframes stripe{from{transform:translateX(-110%)}to{transform:none}}
+@keyframes halfIn{from{transform:scaleY(0)}to{transform:none}}
+
+.play .gridh{transform-origin:0 50%;animation:lineH .9s cubic-bezier(.65,0,.35,1) both;animation-delay:calc(var(--i)*.06s)}
+.play .gridv{transform-origin:50% 0;animation:lineV .9s cubic-bezier(.65,0,.35,1) both;animation-delay:calc(.2s + var(--i)*.05s)}
+.play .floor{animation:wipeR .8s .15s cubic-bezier(.65,0,.35,1) both}
+.play .sign{animation:wipeR .7s .5s cubic-bezier(.65,0,.35,1) both}
+.play .mark .half{transform-origin:50% 100%;transform-box:fill-box;animation:halfIn .6s .55s cubic-bezier(.65,0,.35,1) both}
+.play .mark .st{animation:stripe .5s cubic-bezier(.65,0,.35,1) both;animation-delay:calc(.75s + var(--i)*.1s)}
+.play .slot{animation:rise .7s cubic-bezier(.65,0,.35,1) both;animation-delay:calc(.95s + var(--i)*.12s)}
+.play .shadow{animation:fade .7s both;animation-delay:calc(.95s + var(--i)*.12s)}
+.play .m-in{animation:wipeR .55s cubic-bezier(.65,0,.35,1) both;animation-delay:var(--d)}
+.play .m-up{animation:wipeU .55s cubic-bezier(.65,0,.35,1) both;animation-delay:var(--d)}
+
+@media (prefers-reduced-motion:reduce){
+  .play *,.play *::before,.play *::after{animation:none!important}
+}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+
+  <symbol id="mk" viewBox="0 0 100 100">
+    <path d="M0 50a50 50 0 0 1 100 0z" fill="#e1251b"/>
+    <clipPath id="mkc"><path d="M0 50a50 50 0 0 0 100 0z"/></clipPath>
+    <g clip-path="url(#mkc)" fill="#0b3d91"><rect x="0" y="54" width="100" height="9"/><rect x="0" y="68" width="100" height="9"/><rect x="0" y="82" width="100" height="9"/><rect x="0" y="96" width="100" height="9"/></g>
+  </symbol>
+  <symbol id="plane" viewBox="0 0 24 24"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0v5l-8 5v2l8-2.5v5.5l-2 1.5V21l3.5-1 3.5 1v-1.5l-2-1.5V13z" fill="currentColor"/></symbol>
+  <symbol id="arrowR" viewBox="0 0 24 24"><path d="M3 12h16M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
+</svg>
+
+<div class="stage" id="stage">
+
+  <div id="grid"></div>
+  <svg class="abs mark" viewBox="0 0 100 100" aria-hidden="true">
+    <path class="half" d="M0 50a50 50 0 0 1 100 0z" fill="#e1251b"/>
+    <clipPath id="mkc2"><path d="M0 50a50 50 0 0 0 100 0z"/></clipPath>
+    <g clip-path="url(#mkc2)" fill="#0b3d91"><rect class="st" style="--i:0" x="0" y="54" width="100" height="9"/><rect class="st" style="--i:1" x="0" y="68" width="100" height="9"/><rect class="st" style="--i:2" x="0" y="82" width="100" height="9"/><rect class="st" style="--i:3" x="0" y="96" width="100" height="9"/></g>
+  </svg>
+  <div class="abs sign"><span class="pic"><svg width="34" height="34" style="color:#161616"><use href="#plane"/></svg></span><b>B</b><span>Gate</span><small>11 — 20</small><svg class="arr" width="40" height="40" style="color:#ffcf1f"><use href="#arrowR"/></svg></div>
+  <div class="abs floor"></div>
+
+  <div class="shadow" style="left:200px;width:224px;margin-top:-8px;--i:0"></div>
+  <div class="shadow" style="left:606px;width:252px;margin-top:-8px;--i:1"></div>
+  <div class="shadow" style="left:864px;width:186px;margin-top:-8px;--i:2"></div>
+  <div class="shadow" style="left:1058px;width:118px;margin-top:-8px;--i:3"></div>
+
+  <div class="slot" style="left:36px;top:221px;--i:0">
+    <div class="dev monitor" style="transform:scale(.42)">
+      <div class="body"><div class="scr d">
+        <div class="nav">
+          <div class="logo"><svg width="34" height="34"><use href="#mk"/></svg><div><b>LongSky Airlines</b><small>CHANGKONG</small></div></div>
+          <div class="m"><span class="on">Book</span><span>Check-in</span><span>Flight updates</span><span>Long Sky Member</span><span>Services</span></div>
+          <div class="r"><span>Sign in</span><span>English</span></div>
+        </div>
+        <div class="q m-in" style="--d:1.35s">
+          <div><span class="lbl">Go out</span><b>Shanghai Hongqiao<em>SHA</em></b></div>
+          <div><span class="lbl">Arrive</span><b>Beijing Capital<em>PEK</em></b></div>
+          <div><span class="lbl">Date</span><span class="sm">10 month 21 day Wednesday</span></div>
+          <div><span class="lbl">Passenger · Seats</span><span class="sm">1 Adults · ECONOMY CLASS</span></div>
+          <div><span class="btn" style="height:52px">Search edit</span></div>
+        </div>
+        <div class="dates m-in" style="--d:1.45s">
+          <div><small>10/18 Sunday</small><b>¥1,320</b></div><div><small>10/19 Monday</small><b>¥1,260</b></div><div><small>10/20 Tuesday</small><b>¥1,410</b></div>
+          <div class="on"><small>10/21 Wednesday</small><b>¥1,180</b></div><div class="low"><small>10/22 Thursday</small><b>¥980</b></div><div><small>10/23 Friday</small><b>¥1,560</b></div><div><small>10/24 Saturday</small><b>¥1,490</b></div>
+        </div>
+        <div class="main">
+          <div class="flt m-up" style="--d:1.55s">
+            <h5>Take-off time</h5>
+            <div class="c"><i></i>06:00 — 12:00<em>6</em></div><div><i></i>12:00 — 18:00<em>5</em></div><div><i></i>18:00 — 24:00<em>3</em></div>
+            <h5>Seats</h5>
+            <div class="c"><i></i>ECONOMY CLASS<em>14</em></div><div><i></i>Premium Economy Section<em>9</em></div><div><i></i>First Class<em>14</em></div>
+          </div>
+          <div class="res">
+            <div class="hd"><span>Take off — Arrive</span><span>Flight</span><span>ECONOMY CLASS</span><span>Premium Economy Section</span><span>First Class</span></div>
+            <div class="row m-in" style="--d:1.6s"><div class="tt"><div><b>07:00</b><small>Shanghai Hongqiao T2</small></div><div class="ln"><span>2 hours 15 min</span></div><div><b>09:15</b><small>Capital City T3</small></div></div><div class="fn">CK1502<small>Airbus A321</small></div><div class="fare"><b><small>¥</small>1,260</b><span>Yu 4 Sit</span></div><div class="fare"><b><small>¥</small>1,720</b><span>Resigned</span></div><div class="fare"><b><small>¥</small>3,980</b><span>The VIP room</span></div></div>
+            <div class="row sel m-in" style="--d:1.68s"><div class="tt"><div><b>08:30</b><small>Shanghai Hongqiao T2</small></div><div class="ln"><span>2 hours 15 min</span></div><div><b>10:45</b><small>Capital City T3</small></div></div><div class="fn">CK1508<small>Boeing 787</small></div><div class="fare pick"><b><small>¥</small>1,180</b><span>Selected</span></div><div class="fare"><b><small>¥</small>1,640</b><span>Resigned</span></div><div class="fare"><b><small>¥</small>3,980</b><span>The VIP room</span></div></div>
+            <div class="row m-in" style="--d:1.76s"><div class="tt"><div><b>10:00</b><small>Shanghai Hongqiao T2</small></div><div class="ln"><span>2 hours 20 min</span></div><div><b>12:20</b><small>Capital City T3</small></div></div><div class="fn">CK1510<small>Airbus A330</small></div><div class="fare"><b><small>¥</small>1,180</b><span>Yu 9 Sit</span></div><div class="fare"><b><small>¥</small>1,640</b><span>Resigned</span></div><div class="fare na"><b>Out of stock</b></div></div>
+            <div class="row m-in" style="--d:1.84s"><div class="tt"><div><b>11:30</b><small>Shanghai Hongqiao T2</small></div><div class="ln"><span>2 hours 10 min</span></div><div><b>13:40</b><small>Capital City T3</small></div></div><div class="fn">CK1516<small>Airbus A321</small></div><div class="fare"><b><small>¥</small>1,340</b><span>Yu 12 Sit</span></div><div class="fare"><b><small>¥</small>1,800</b><span>Resigned</span></div><div class="fare"><b><small>¥</small>4,260</b><span>The VIP room</span></div></div>
+            <div class="row m-in" style="--d:1.92s"><div class="tt"><div><b>14:00</b><small>Shanghai Hongqiao T2</small></div><div class="ln"><span>2 hours 15 min</span></div><div><b>16:15</b><small>Capital City T3</small></div></div><div class="fn">CK1520<small>Boeing 787</small></div><div class="fare"><b><small>¥</small>1,420</b><span>Yu 20 Sit</span></div><div class="fare"><b><small>¥</small>1,880</b><span>Resigned</span></div><div class="fare"><b><small>¥</small>4,260</b><span>The VIP room</span></div></div>
+          </div>
+        </div>
+        <div class="bar">
+          <div><div class="k">Selected flight</div><div class="v">CK1508 · 08:30 <span>Shanghai Hongqiao — Beijing Capital</span></div></div>
+          <div><div class="k">Seats</div><div class="v"><span>ECONOMY CLASS · Ship your package 23 kilogram</span></div></div>
+          <div class="tot"><div class="k">Total · Including taxes and charges ¥50</div><div class="v">¥1,230</div></div>
+          <div class="go">Continue<svg width="22" height="22"><use href="#arrowR"/></svg></div>
+        </div>
+      </div></div>
+      <div class="neck"></div>
+      <div class="foot"></div>
+    </div>
+  </div>
+
+  <div class="slot" style="left:620px;top:323px;--i:1">
+    <div class="dev tablet" style="transform:scale(.26)">
+      <div class="scr t">
+        <div class="sb"><span>07:46</span><span class="r">5G<span class="bat"><i></i></span></span></div>
+        <div class="hd"><div class="logo"><svg width="40" height="40"><use href="#mk"/></svg></div><h2>Flight updates</h2><div class="seg"><span class="on">Go out</span><span>Arrive</span></div></div>
+        <div class="sub m-in" style="--d:1.5s"><b>Shanghai Hongqiao</b><span>2 Terminal 1 · 10 month 21 day</span><span class="clk">07:46</span></div>
+        <div class="board m-up" style="--d:1.6s">
+          <div class="cols"><span>Plan<small>TIME</small></span><span>Flight<small>FLIGHT</small></span><span>Destination<small>TO</small></span><span>Gate<small>GATE</small></span><span>Status<small>STATUS</small></span></div>
+          <div id="rows"></div>
+        </div>
+        <div class="mine m-in" style="--d:1.9s">
+          <div class="a">
+            <h4>My flight</h4>
+            <div class="fl"><b>CK1508</b><span>Shanghai Hongqiao — Beijing Capital</span></div>
+            <div class="steps"><div class="ok">Check-in<small>06:58</small></div><div class="ok">Security check<small>07:31</small></div><div class="now">Boarding<small>08:00</small></div><div>Take off<small>08:30</small></div></div>
+          </div>
+          <div class="b gate">
+            <h4>Open B12 · Walk approximately 6 min</h4>
+            <svg viewBox="0 0 360 150">
+              <path d="M10 90H350" stroke="#111" stroke-width="4"/>
+              <path d="M70 90V40M150 90V40M230 90V40M310 90V40" stroke="#111" stroke-width="2"/>
+              <g font-family="Inter Tight" font-weight="600" font-size="13" fill="#55565c" text-anchor="middle"><text x="70" y="30">B06</text><text x="150" y="30">B08</text><text x="310" y="30">B14</text></g>
+              <path d="M40 90H230V40" stroke="#0b3d91" stroke-width="6" fill="none"/>
+              <circle cx="40" cy="90" r="9" fill="#ffcf1f" stroke="#111" stroke-width="3"/>
+              <rect x="212" y="10" width="36" height="24" fill="#0b3d91"/><text x="230" y="27" font-family="Inter Tight" font-weight="700" font-size="14" fill="#fff" text-anchor="middle">B12</text>
+              <text x="40" y="122" font-family="Noto Sans SC" font-weight="500" font-size="12" fill="#111" text-anchor="middle">You are here</text>
+              <g font-family="Noto Sans SC" font-weight="500" font-size="12" fill="#9b9ca1"><text x="270" y="122">Bookstore · Coffee</text></g>
+            </svg>
+          </div>
+        </div>
+        <div class="tabs"><div><i></i>Book</div><div><i></i>Trip</div><div class="on"><i></i>DYNAMIC</div><div><i></i>Profile</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slot" style="left:877px;top:321px;--i:2">
+    <div class="dev phone" style="transform:scale(.42)">
+      <div class="scr p">
+        <div class="top">
+          <div class="sb" style="color:#fff"><span>07:46</span><span class="r">5G<span class="bat"><i></i></span></span></div>
+          <div class="hd"><div class="logo"><svg width="30" height="30"><use href="#mk"/></svg><div><b>LongSky Airlines</b><small>CHANGKONG</small></div></div><div class="t">Flight ticket<small>BOARDING PASS</small></div></div>
+          <div class="route m-in" style="--d:1.55s">
+            <div><b>SHA</b><small>Shanghai Hongqiao T2</small><span class="t">08:30</span></div>
+            <div class="mid"><svg width="26" height="26" style="color:#fff;transform:rotate(90deg)"><use href="#plane"/></svg></div>
+            <div class="r"><b>PEK</b><small>Beijing Capital T3</small><span class="t">10:45</span></div>
+          </div>
+        </div>
+        <div class="fields m-up" style="--d:1.7s">
+          <div><span class="lbl">Passenger</span><b class="cn">Li Ming</b></div>
+          <div><span class="lbl">Flight</span><b>CK1508</b></div>
+          <div><span class="lbl">Date</span><b>10.21</b></div>
+          <div class="big"><span class="lbl">Gate</span><b id="pGate">B12</b></div>
+          <div class="big"><span class="lbl">Boarding</span><b>08:00</b></div>
+          <div class="big"><span class="lbl">Seat</span><b id="pSeat">14A</b></div>
+          <div><span class="lbl">Seats</span><b class="cn">ECONOMY CLASS</b></div>
+          <div><span class="lbl">Number</span><b>087</b></div>
+          <div><span class="lbl">Membership</span><b class="cn">Gold Card</b></div>
+        </div>
+        <div class="perf"><i></i><i></i></div>
+        <div class="qr m-in" style="--d:1.85s"><svg id="qr" viewBox="0 0 29 29" shape-rendering="crispEdges"></svg><div class="tx"><b>Please show us at the gate</b>Gate 08:15 Close<br><span class="warn">Please go ahead 15 Minutes to arrive</span></div></div>
+        <div class="acts"><div class="a">Add to Wallet</div><div class="b">Share</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slot" style="left:1070px;top:475px;--i:3">
+    <div class="dev watch" style="transform:scale(.42)">
+      <div class="band"></div>
+      <div class="case"><div class="scr"><div class="wt">
+        <div class="lb"><span>Gate</span><b>CK1508</b></div>
+        <div class="gt" id="wGate"></div>
+        <div class="ln"></div>
+        <div class="kv"><div>Boarding<b>08:00</b></div><div>Seat<b>14A</b></div></div>
+        <div class="pg">Ready to board<b>14</b>min</div>
+      </div></div></div>
+      <div class="band"></div>
+    </div>
+  </div>
+
+  <button class="replay" id="replay" type="button" aria-label="Replay"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>Replay</button>
+</div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  function fit(){var s=Math.min(innerWidth/1200,innerHeight/750);document.documentElement.style.setProperty('--fit',s)}
+  fit();addEventListener('resize',fit);
+
+  var g='',k=0;
+  for(var x=150;x<1200;x+=150)g+='<div class="abs gridv" style="left:'+x+'px;--i:'+(k++)+'"></div>';
+  k=0;for(var y=160;y<640;y+=160)g+='<div class="abs gridh" style="top:'+y+'px;--i:'+(k++)+'"></div>';
+  document.getElementById('grid').innerHTML=g;
+
+  var seed=1508;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  var q='',N=29;
+  function finder(x0,y0){q+='<path d="M'+x0+' '+y0+'h7v7h-7zM'+(x0+1)+' '+(y0+1)+'v5h5v-5z" fill="#111" fill-rule="evenodd"/><rect x="'+(x0+2)+'" y="'+(y0+2)+'" width="3" height="3" fill="#111"/>'}
+  for(var r=0;r<N;r++)for(var c=0;c<N;c++){var inF=(r<8&&c<8)||(r<8&&c>N-9)||(r>N-9&&c<8);if(!inF&&rnd()<.48)q+='<rect x="'+c+'" y="'+r+'" width="1" height="1" fill="#111"/>'}
+  finder(0,0);finder(N-7,0);finder(0,N-7);
+  document.getElementById('qr').innerHTML=q;
+
+  var ROWS=[
+    ['07:50','CK1103','Guangzhou Baiyun','B03','Deadlineed','gy'],
+    ['08:05','CK1721','Chengdu Tianfu','B06','Were boarding','y'],
+    ['08:30','CK1508','Beijing Capital','B12','On time','me'],
+    ['08:45','CK2235','Shenzhen Baoan','B15','On time',''],
+    ['09:10','CK0817','Hong Kong  ','B18','Delay','rd'],
+    ['09:25','CK1365','Xian Xianyang','B09','On time',''],
+    ['09:40','CK5002','Tokyo Narita','D21','On time',''],
+    ['10:05','CK1819','Kunming Longhua','B11','On time',''],
+    ['10:20','CK0961','Singapore ','D25','On time','']
+  ];
+  var LAT='0123456789ABCDEFGHJKLMNPRSTUVWXYZ:',ZH='Beijing Shanghai Guangzhou Chengdu Shenzhen Tokyo Kunming Hong Kong Singapore Baiyun Tianfu Baoan Xianyang Wuhan Daxing Capital on time delay check-in cutoff now',cells=[];
+  function flapHTML(str,set,cls){var h='';for(var i=0;i<str.length;i++){var id=cells.length;cells.push({f:str[i],set:set,id:id});h+='<span class="flap" data-c="'+id+'">'+str[i]+'</span>'}return '<span class="g '+(cls||'')+'">'+h+'</span>'}
+  var bh='';
+  ROWS.forEach(function(rw,ri){
+    var st=rw[4];while(st.length<4)st+=' ';
+    bh+='<div class="r'+(rw[5]==='me'?' me':'')+'">'+flapHTML(rw[0],LAT)+flapHTML(rw[1],LAT)+flapHTML(rw[2],ZH,'zh')+flapHTML(rw[3],LAT)+flapHTML(st,ZH,'st '+(rw[5]!=='me'?rw[5]:''))+'</div>';
+  });
+  document.getElementById('rows').innerHTML=bh;
+  document.getElementById('wGate').innerHTML=flapHTML('B12',LAT);
+  document.getElementById('pGate').innerHTML=flapHTML('B12',LAT);
+  document.getElementById('pSeat').innerHTML=flapHTML('14A',LAT);
+  var els=[].slice.call(document.querySelectorAll('.flap[data-c]'));
+
+  els.forEach(function(e,n){var c=cells[+e.dataset.c],row=e.closest('.r'),ri=row?[].indexOf.call(row.parentNode.children,row):3;
+    var col=[].indexOf.call(e.parentNode.parentNode.querySelectorAll('.flap'),e);
+    c.start=1700+ri*70;c.stop=c.start+380+col*35+(c.f===' '?-300:0);c.el=e;c.off=(c.id*7)%c.set.length});
+  function render(t){cells.forEach(function(c){if(!c.el)return;var ch;
+    if(t>=END||t>=c.stop||c.f===' ')ch=c.f;else if(t<c.start)ch=c.set[c.off];else ch=c.set[(c.off+Math.floor((t-c.start)/70))%c.set.length];
+    if(c.el.textContent!==ch)c.el.textContent=ch})}
+
+  var END=3700,t0=0,raf=0,run=0,timer,frozen=/[#&]t=([\d.]+)/.exec(location.hash),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function loop(){if(!run)return;var t=performance.now()-t0;render(Math.min(t,END));if(t<END)raf=requestAnimationFrame(loop)}
+  function play(){clearTimeout(timer);cancelAnimationFrame(raf);stage.classList.remove('play');void stage.offsetWidth;stage.classList.add('play');
+    if(reduce){run=0;render(END);return}
+    t0=performance.now();run=1;render(0);raf=requestAnimationFrame(loop);
+    if(!frozen)timer=setTimeout(function(){run=0;cancelAnimationFrame(raf);stage.classList.remove('play');render(END)},END+500)}
+  document.getElementById('replay').addEventListener('click',play);
+  play();
+  if(frozen){var tt=parseFloat(frozen[1])*1000;run=0;cancelAnimationFrame(raf);render(tt);document.getAnimations().forEach(function(a){a.pause();a.currentTime=tt})}
+})();
+</script>
+</body>
+</html>

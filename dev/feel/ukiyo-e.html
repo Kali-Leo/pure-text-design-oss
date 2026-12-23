@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travel Sketch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="cjk" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=Ma+Shan+Zheng&display=block" rel="stylesheet">
+<style>
+:root{
+  --paper:#efe3c8; --paper2:#f5ecd8; --sumi:#2a2522; --ai:#1f3b73; --ai2:#14284f; --sora:#6f8fb5; --mizu:#a9bfd3;
+  --kasumi:#e3a896; --ochre:#d8b06a; --shu:#c8402a; --matcha:#6d8a58; --grey:#8b8f93;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#d9cdb2;overflow:hidden}
+body{font-family:'Noto Serif SC',serif;color:var(--sumi)}
+#scene{position:absolute;left:50%;top:50%;width:1200px;height:750px;overflow:hidden;transform:translate(-50%,-50%);background:var(--paper)}
+svg{display:block}
+.brush{font-family:'Ma Shan Zheng','Noto Serif SC',serif;font-weight:400}
+.v{writing-mode:vertical-rl;text-orientation:upright}
+.washi{position:absolute;inset:0;pointer-events:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.035 .6' numOctaves='3' seed='3'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .22  0 0 0 .13 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>"),
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .32  0 0 0 0 .2  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  mix-blend-mode:multiply}
+.edge{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 90px rgba(120,85,40,.28)}
+.bg{position:absolute;left:0;top:0;width:1200px;height:750px}
+
+.dev{position:absolute;transform-origin:0 0}
+.frame{background:var(--sumi);box-shadow:0 0 0 2px #1a1614,10px 10px 0 rgba(31,59,115,.18)}
+.screen{position:relative;overflow:hidden;background:var(--paper2)}
+.screen::after{content:'';position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.04 .7' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .22  0 0 0 .08 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>")}
+.d-desk{left:388px;top:58px;scale:.41}
+.d-desk .frame{padding:16px;border-radius:10px}
+.d-desk .screen{width:1280px;height:800px;border-radius:2px}
+.stand{width:200px;height:70px;margin:0 auto;background:var(--sumi);clip-path:polygon(30% 0,70% 0,80% 100%,20% 100%)}
+.base{width:420px;height:16px;margin:0 auto;background:var(--sumi);border-radius:3px}
+.d-tab{left:940px;top:58px;scale:.27}
+.d-tab .frame{padding:26px;border-radius:44px}
+.d-tab .screen{width:820px;height:1180px;border-radius:20px}
+.d-pho{left:880px;top:416px;scale:.42}
+.d-pho .frame{padding:12px;border-radius:50px}
+.d-pho .screen{width:360px;height:740px;border-radius:40px}
+.d-wat{left:1068px;top:446px;scale:.5}
+.d-wat .frame{padding:14px;border-radius:56px}
+.d-wat .screen{width:198px;height:242px;border-radius:42px}
+.strap{width:140px;height:64px;margin:0 auto;background:var(--ai);box-shadow:0 0 0 2px var(--sumi);
+  background-image:repeating-linear-gradient(90deg,transparent 0 18px,rgba(255,255,255,.12) 18px 20px)}
+.strap.t{border-radius:16px 16px 0 0}.strap.b{border-radius:0 0 16px 16px}
+
+.seal{display:inline-grid;place-items:center;background:var(--shu);color:#f7e9d6;font-family:'Ma Shan Zheng';border-radius:3px;
+  box-shadow:inset 0 0 0 2px rgba(247,233,214,.55)}
+.cart{border:2px solid var(--sumi);background:#f7eeda;padding:6px 4px}
+.kband{height:14px;border-radius:7px;background:var(--kasumi);box-shadow:inset 0 -3px 0 rgba(160,80,60,.25)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ai);color:#f5ecd8;border:2px solid var(--sumi);font-weight:600}
+.rule{border-top:1.5px solid var(--sumi)}
+
+.dk{height:100%;display:grid;grid-template-columns:230px 1fr 340px;grid-template-rows:74px 1fr}
+.top{grid-column:1/-1;display:flex;align-items:center;gap:26px;padding:0 28px;border-bottom:2px solid var(--sumi);
+  background:linear-gradient(180deg,rgba(31,59,115,.16),rgba(31,59,115,0))}
+.top .logo{display:flex;align-items:center;gap:10px}
+.top .logo .seal{width:40px;height:40px;font-size:24px}
+.top .logo b{font-family:'Ma Shan Zheng';font-size:34px;font-weight:400}
+.tabs{display:flex;gap:4px;margin-left:16px}
+.tabs span{padding:6px 18px;font-size:17px;border:2px solid transparent}
+.tabs span.on{border-color:var(--sumi);background:var(--ai);color:#f5ecd8}
+.top .trip{margin-left:auto;font-size:15px;color:#5b524a}
+.top .me{width:38px;height:38px;font-size:20px}
+.days{padding:22px 18px;border-right:2px solid var(--sumi)}
+.days h6{font-size:13px;letter-spacing:.3em;color:#7a6e60;margin:0 6px 12px}
+.day{display:flex;align-items:center;gap:14px;padding:12px 12px;margin-bottom:10px;border:1.5px solid rgba(42,37,34,.35)}
+.day .n{font-family:'Ma Shan Zheng';font-size:30px;width:36px;text-align:center;line-height:1}
+.day b{display:block;font-size:17px}
+.day small{font-size:13px;color:#7a6e60}
+.day.on{background:var(--ai);color:#f5ecd8;border:2px solid var(--sumi)}
+.day.on small{color:#c9d5e6}
+.day.done{opacity:.6}
+.map{position:relative;overflow:hidden;border-right:2px solid var(--sumi)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.detail{padding:24px 24px}
+.detail .hd{display:flex;gap:16px;align-items:flex-start}
+.detail .hd .cart{font-family:'Ma Shan Zheng';font-size:30px;line-height:1.1;padding:10px 6px}
+.detail h3{font-size:30px;font-weight:900;line-height:1.2}
+.detail .wx{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:15px;color:#4a4540}
+.rainbox{width:58px;height:40px;border:1.5px solid var(--sumi);background:repeating-linear-gradient(100deg,transparent 0 5px,rgba(42,37,34,.55) 5px 6px),linear-gradient(180deg,#9aaabd,#d9d6cc)}
+.tl{margin-top:22px;position:relative}
+.tl::before{content:'';position:absolute;left:58px;top:8px;bottom:8px;border-left:2px dashed var(--shu)}
+.ev{display:flex;gap:16px;align-items:flex-start;padding:9px 0}
+.ev time{width:44px;font-size:15px;font-weight:600;text-align:right}
+.ev i{position:relative;flex:none;width:12px;height:12px;margin:5px 0 0;border-radius:50%;background:var(--paper2);border:2px solid var(--shu)}
+.ev.now i{background:var(--shu)}
+.ev div{font-size:16px;font-weight:600}
+.ev small{display:block;font-size:13px;font-weight:400;color:#7a6e60}
+.detail .btn{margin-top:18px;padding:10px 22px;font-size:16px}
+
+.tb{height:100%;display:flex;flex-direction:column}
+.tb .sbar{display:flex;justify-content:space-between;padding:16px 30px 10px;font-size:16px;color:#5b524a}
+.print{position:relative;height:640px;margin:0 30px;border:3px solid var(--sumi);overflow:hidden}
+.print svg{width:100%;height:100%}
+.print .cart{position:absolute;right:22px;top:22px;font-family:'Ma Shan Zheng';font-size:44px;line-height:1.05;padding:14px 8px}
+.print .seal{position:absolute;right:30px;top:226px;width:52px;height:52px;font-size:22px;line-height:1}
+.tb-body{padding:30px 34px 0}
+.tb-body .eyebrow{font-size:17px;letter-spacing:.3em;color:var(--shu)}
+.tb-body h2{font-size:56px;font-weight:900;line-height:1.2;margin:4px 0 10px}
+.tb-body p{font-size:20px;line-height:1.7;color:#4a4540}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:12px 22px;margin-top:22px;font-size:19px}
+.facts dt{color:#7a6e60}.facts dd{font-weight:600}
+.tb-body .btn{margin-top:28px;padding:14px 30px;font-size:21px}
+
+.ph{height:100%;padding:0 18px}
+.ph .sbar{display:flex;justify-content:space-between;padding:14px 12px 0;font-size:13px;font-weight:600}
+.ph-h{display:flex;justify-content:space-between;align-items:flex-end;margin:16px 2px 12px}
+.ph-h small{font-size:13px;color:#7a6e60}
+.ph-h b{display:block;font-size:26px;font-weight:900}
+.ph-h .seal{width:36px;height:36px;font-size:18px}
+.pcard{position:relative;height:210px;border:2px solid var(--sumi);overflow:hidden}
+.pcard svg{width:100%;height:100%}
+.pcard .wx{position:absolute;left:10px;bottom:10px;padding:4px 10px;background:var(--paper2);border:1.5px solid var(--sumi);font-size:13px;font-weight:600}
+.pcard .cart{position:absolute;right:10px;top:10px;font-family:'Ma Shan Zheng';font-size:20px;line-height:1.05;padding:8px 4px}
+.next{display:flex;gap:12px;align-items:center;margin-top:14px;padding:12px 14px;background:var(--ai);color:#f5ecd8;border:2px solid var(--sumi)}
+.next .t{font-size:34px;font-weight:900;line-height:1}
+.next small{display:block;font-size:12px;color:#c9d5e6}
+.next b{font-size:15px}
+.next .left{margin-left:auto;text-align:center;font-size:12px}
+.next .left b{display:block;font-size:22px;color:#ffd9b0}
+.ph .tl{margin-top:12px}
+.ph .tl::before{left:50px}
+.ph .ev{padding:6px 0}
+.ph .ev time{width:38px;font-size:13px}
+.ph .ev div{font-size:14px}.ph .ev small{font-size:12px}
+.ptabs{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;justify-content:space-around;align-items:center;border-top:2px solid var(--sumi);font-size:13px;background:var(--paper2)}
+.ptabs span{padding:3px 10px}
+.ptabs .on{background:var(--ai);color:#f5ecd8}
+
+.wt{height:100%;padding:16px 14px 0 16px;display:flex;gap:8px}
+.wt .cart{font-family:'Ma Shan Zheng';font-size:22px;line-height:1.05;padding:8px 3px;align-self:flex-start}
+.wt .m{flex:1}
+.wt small{font-size:12px;color:#7a6e60}
+.wt .big{font-size:44px;font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-top:2px}
+.wt .left{display:inline-block;margin-top:6px;padding:2px 8px;background:var(--shu);color:#f7e9d6;font-size:14px;font-weight:600}
+.wt .pl{font-size:13px;margin-top:8px;font-weight:600}
+.wt .wv{position:absolute;left:0;right:0;bottom:0;height:44px}
+
+.replay{position:absolute;right:16px;bottom:14px;z-index:50;width:28px;height:28px;border-radius:50%;cursor:pointer;display:grid;place-items:center;
+  border:1.5px solid rgba(42,37,34,.5);background:rgba(245,236,216,.6);color:rgba(42,37,34,.6);transition:.2s}
+.replay:hover{color:var(--shu);border-color:var(--shu)}
+.replay svg{width:13px;height:13px}
+
+.play .blk{animation:press .32s cubic-bezier(.2,.8,.3,1) both}
+.play .k{animation-delay:.35s}.play .b1{animation-delay:.8s}.play .b2{animation-delay:1.15s}.play .b3{animation-delay:1.5s}.play .b4{animation-delay:1.85s}
+@keyframes press{0%{opacity:0;transform:translate(4px,-3px)}55%{opacity:1}}
+.play .sky{animation:bokashi 1.1s ease-out 1.9s both}
+@keyframes bokashi{from{transform:translateY(-100%)}}
+.play .frame,.play .stand,.play .base,.play .strap{animation:press .32s cubic-bezier(.2,.8,.3,1) .35s both}
+.play .ink{animation:baren .9s cubic-bezier(.4,0,.3,1) both}
+.play .d-desk .ink{animation-delay:2.2s}.play .d-tab .ink{animation-delay:2.45s}.play .d-pho .ink{animation-delay:2.65s}.play .d-wat .ink{animation-delay:2.85s}
+@keyframes baren{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+.play .ink{-webkit-mask-image:linear-gradient(100deg,#000 45%,transparent 55%);mask-image:linear-gradient(100deg,#000 45%,transparent 55%);
+  -webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.play .stamp{animation:stamp .45s cubic-bezier(.3,1.6,.5,1) 3.45s both}
+@keyframes stamp{0%{opacity:0;transform:scale(1.8) rotate(-8deg)}50%{opacity:1}}
+
+@media (prefers-reduced-motion:reduce){
+  #scene *,#scene *::before,#scene *::after{animation:none!important}
+  .play .ink{-webkit-mask-image:none;mask-image:none}
+  .replay{display:none}
+}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<div id="scene" class="play">
+  <svg class="bg" viewBox="0 0 1200 750" aria-hidden="true">
+    <defs>
+      <path id="wave" d="M0 750V640C60 520 120 300 230 162 290 110 382 108 422 160 446 196 432 240 396 250 370 254 354 236 366 222 330 226 300 262 300 322 300 420 362 560 488 750Z"/>
+      <path id="wave3" d="M0 750V566C26 528 66 506 108 508 140 510 162 530 162 554 150 544 136 545 133 557 129 584 152 624 192 662 222 690 248 720 266 750Z"/>
+      <path id="curl" d="M366 222C330 226 300 262 300 322 300 400 322 470 360 540 338 440 336 330 392 252Z"/>
+      <path id="wave2" d="M440 750C470 704 512 672 556 664 590 658 618 670 628 690 614 682 598 684 596 696 594 716 614 736 640 750Z"/>
+      <path id="fuji" d="M556 650L626 580C632 574 640 571 646 571S660 574 666 580L740 650Z"/>
+      <path id="snow" d="M604 602L626 580C632 574 640 571 646 571S660 574 666 580L690 604 682 600 676 610 668 599 660 612 652 600 644 613 636 600 628 611 620 599 612 608Z"/>
+      <path id="sea" d="M0 640C120 630 260 646 400 640S700 626 860 636 1080 648 1200 640V750H0Z"/>
+      <pattern id="ripple" width="44" height="22" patternUnits="userSpaceOnUse"><path d="M0 22a22 22 0 0 1 44 0M8 22a14 14 0 0 1 28 0M16 22a6 6 0 0 1 12 0" fill="none" stroke="#a9bfd3" stroke-width="1.6"/></pattern>
+      <mask id="nw3" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="750"><rect width="1200" height="750" fill="#fff"/><use href="#wave3" fill="#000"/></mask>
+      <linearGradient id="waveg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#14284f"/><stop offset=".6" stop-color="#1f3b73"/><stop offset="1" stop-color="#2d5089"/></linearGradient>
+      <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3b73" stop-opacity=".95"/><stop offset=".45" stop-color="#4c6c9c" stop-opacity=".55"/><stop offset="1" stop-color="#6f8fb5" stop-opacity="0"/></linearGradient>
+      <linearGradient id="fujig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7393"/><stop offset="1" stop-color="#a9bfd3"/></linearGradient>
+    </defs>
+
+    <g class="sky"><rect x="0" y="0" width="1200" height="260" fill="url(#skyg)"/></g>
+
+    <g class="blk b3">
+      <path d="M380 26h560c14 0 20 18 6 22 14 4 8 22-6 22H380c-14 0-20-18-6-22-14-4-8-22 6-22z" fill="#e3a896" opacity=".85"/>
+      <path d="M0 470h330c14 0 20 16 6 20 14 4 8 20-6 20H0z" fill="#d8b06a" opacity=".8"/>
+      <path d="M760 470h440v40H760c-14 0-20-16-6-20-14-4-8-20 6-20z" fill="#e3a896" opacity=".85"/>
+      <path d="M430 520h260c12 0 18 14 5 18 13 4 7 18-5 18H430c-12 0-18-14-5-18-13-4-7-18 5-18z" fill="#e3a896" opacity=".7"/>
+    </g>
+
+    <g class="blk b2">
+      <use href="#fuji" fill="url(#fujig)"/>
+      <use href="#sea" fill="#6f8fb5"/>
+    </g>
+    <g class="blk b4"><use href="#snow" fill="#f7f1e2"/><g id="spray" transform="matrix(.8 0 0 .8 0 150)"></g></g>
+
+    <g class="blk b1">
+      <rect x="0" y="660" width="1200" height="90" fill="url(#ripple)"/>
+      <use href="#wave" fill="url(#waveg)" transform="matrix(.8 0 0 .8 0 150)"/>
+      <use href="#wave2" fill="#1f3b73"/>
+      <use href="#curl" fill="#6f8fb5" transform="matrix(.8 0 0 .8 0 150)"/>
+      <g id="wstripes" transform="matrix(.8 0 0 .8 0 150)" fill="none" stroke="#6f8fb5" stroke-width="5" stroke-linecap="round" opacity=".9"></g>
+      <use href="#wave3" fill="#14284f"/>
+      <path d="M20 750C30 680 60 600 110 548M70 750C80 690 110 630 150 590" fill="none" stroke="#6f8fb5" stroke-width="4" stroke-linecap="round"/>
+      <path d="M44 750C56 676 86 610 128 568" fill="none" stroke="#f7f1e2" stroke-width="2" stroke-dasharray="30 8 5 8"/>
+    </g>
+    <g class="blk b4"><g id="foam" transform="matrix(.8 0 0 .8 0 150)"></g><g id="foam2"></g></g>
+
+    <g class="blk k" fill="none" stroke="#2a2522" stroke-width="2.6" stroke-linejoin="round">
+      <g mask="url(#nw3)"><use href="#wave" transform="matrix(.8 0 0 .8 0 150)"/></g><use href="#wave2"/><use href="#wave3"/><use href="#fuji"/><use href="#curl" stroke-width="1.6" transform="matrix(.8 0 0 .8 0 150)"/><use href="#snow" stroke-width="1.8"/>
+      <path d="M330 641C360 641 380 640 400 640S700 626 860 636 1080 648 1200 640" stroke-width="2"/>
+    </g>
+
+    <g class="blk k">
+      <rect x="24" y="24" width="52" height="176" fill="#f2e6c4" stroke="#2a2522" stroke-width="2.4"/>
+      <rect x="29" y="29" width="42" height="166" fill="none" stroke="#2a2522" stroke-width="1"/>
+      <text x="50" y="62" font-family="Ma Shan Zheng" font-size="30" text-anchor="middle" fill="#2a2522">Brigade</text>
+      <text x="50" y="96" font-family="Ma Shan Zheng" font-size="30" text-anchor="middle" fill="#2a2522">Paint</text>
+      <text x="50" y="128" font-family="Ma Shan Zheng" font-size="18" text-anchor="middle" fill="#2a2522">East</text>
+      <text x="50" y="148" font-family="Ma Shan Zheng" font-size="18" text-anchor="middle" fill="#2a2522">Hey</text>
+      <text x="50" y="168" font-family="Ma Shan Zheng" font-size="18" text-anchor="middle" fill="#2a2522">Dao</text>
+      <text x="50" y="188" font-family="Ma Shan Zheng" font-size="18" text-anchor="middle" fill="#2a2522">five days</text>
+    </g>
+    <g class="stamp" style="transform-origin:102px 196px"><rect x="86" y="180" width="32" height="32" rx="2" fill="#c8402a"/><text x="102" y="203" font-family="Ma Shan Zheng" font-size="20" text-anchor="middle" fill="#f7e9d6">Paint</text></g>
+  </svg>
+
+  <div class="dev d-desk">
+    <div class="frame"><div class="screen"><div class="ink" style="height:100%">
+      <div class="dk">
+        <div class="top">
+          <div class="logo"><span class="seal">Brigade</span><b>Travel Sketch</b></div>
+          <div class="tabs"><span class="on">Trip</span><span>Map</span><span>Notes</span><span>Book</span></div>
+          <span class="trip">Five-day Tohoku trip · 4 month 7 day — 4 month 11 day · 2 people</span>
+          <span class="seal me">Lin</span>
+        </div>
+        <aside class="days">
+          <h6>Five day Okay Process</h6>
+          <div class="day done"><span class="n">One</span><div><b>Tokyo · Japan Bridge</b><small>4 month 7 day · Clear</small></div></div>
+          <div class="day done"><span class="n">Yeah</span><div><b>Mount Fuji · Lake of Lotus</b><small>4 month 8 day · Cloudy</small></div></div>
+          <div class="day on"><span class="n">Three</span><div><b>River Mouth Lake</b><small>4 month 9 day · Rain to Clear</small></div></div>
+          <div class="day"><span class="n">Yuzuki</span><div><b>By the way · Sadampo Peak</b><small>4 month 10 day · Clear</small></div></div>
+          <div class="day"><span class="n">Woo</span><div><b>Kyoto · Three bridges</b><small>4 month 11 day · Clear</small></div></div>
+        </aside>
+        <section class="map">
+          <svg viewBox="0 0 710 726" preserveAspectRatio="xMidYMid slice">
+            <defs><pattern id="rip2" width="34" height="17" patternUnits="userSpaceOnUse"><path d="M0 17a17 17 0 0 1 34 0M7 17a10 10 0 0 1 20 0" fill="none" stroke="#6f8fb5" stroke-width="1.4"/></pattern></defs>
+            <rect width="710" height="726" fill="#f3e9d2"/>
+            <path d="M0 470C80 450 150 500 230 486S340 430 410 452 520 520 600 500 680 470 710 480V726H0Z" fill="#a9bfd3"/>
+            <path d="M0 520C80 500 150 550 230 536S340 480 410 502 520 570 600 550 680 520 710 530V726H0Z" fill="url(#rip2)"/>
+            <path d="M0 470C80 450 150 500 230 486S340 430 410 452 520 520 600 500 680 470 710 480" fill="none" stroke="#2a2522" stroke-width="2"/>
+            <path d="M330 300l70-80c10-10 22-10 32 0l70 80z" fill="#a9bfd3" stroke="#2a2522" stroke-width="2"/>
+            <path d="M380 250l20-30c10-10 22-10 32 0l20 30-12-4-8 10-10-10-10 10-8-10z" fill="#fff" stroke="#2a2522" stroke-width="1.6"/>
+            <path d="M170 380l40-46 26 22 30-36 44 60z" fill="#6d8a58" stroke="#2a2522" stroke-width="2"/>
+            <ellipse cx="300" cy="330" rx="40" ry="14" fill="#6f8fb5" stroke="#2a2522" stroke-width="1.6"/>
+            <path d="M430 210h240c12 0 16 14 4 17 12 3 8 17-4 17H430c-12 0-16-14-4-17-12-3-8-17 4-17z" fill="#e3a896" opacity=".8"/>
+            <path d="M20 600h220c12 0 16 14 4 17 12 3 8 17-4 17H20c-12 0-16-14-4-17-12-3-8-17 4-17z" fill="#d8b06a" opacity=".7"/>
+            <path d="M640 430C560 420 520 400 470 370S380 330 330 345 220 380 160 400 70 420 40 430" fill="none" stroke="#c8402a" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+            <g font-family="Ma Shan Zheng" font-size="20" fill="#2a2522" text-anchor="middle">
+              <g transform="translate(640 430)"><circle r="9" fill="#f5ecd8" stroke="#2a2522" stroke-width="2.4"/><rect x="-14" y="-104" width="28" height="86" fill="#f7eeda" stroke="#2a2522" stroke-width="1.6"/><text y="-80">day</text><text y="-60">Ben</text><text y="-40">Bridge</text></g>
+              <g transform="translate(470 370)"><circle r="9" fill="#f5ecd8" stroke="#2a2522" stroke-width="2.4"/><rect x="-14" y="-82" width="28" height="64" fill="#f7eeda" stroke="#2a2522" stroke-width="1.6"/><text y="-58">Box</text><text y="-38">Root</text></g>
+              <g transform="translate(330 345)"><circle r="12" fill="#c8402a" stroke="#2a2522" stroke-width="2.4"/><rect x="-14" y="-104" width="28" height="86" fill="#1f3b73" stroke="#2a2522" stroke-width="1.6"/><text y="-80" fill="#f5ecd8">River</text><text y="-60" fill="#f5ecd8">Mouth</text><text y="-40" fill="#f5ecd8">Lake</text></g>
+              <g transform="translate(160 400)"><circle r="9" fill="#f5ecd8" stroke="#2a2522" stroke-width="2.4"/><rect x="-14" y="22" width="28" height="64" fill="#f7eeda" stroke="#2a2522" stroke-width="1.6"/><text y="46">By</text><text y="66">Compare</text></g>
+              <g transform="translate(40 430)"><circle r="9" fill="#f5ecd8" stroke="#2a2522" stroke-width="2.4"/><rect x="-14" y="22" width="28" height="64" fill="#f7eeda" stroke="#2a2522" stroke-width="1.6"/><text y="46">Kyoto</text><text y="66">Both</text></g>
+            </g>
+            <g font-family="Noto Serif SC" font-size="15" fill="#4a4540"><text x="560" y="300">Lined 128 kilometer</text><text x="210" y="560">Jindora Bay</text></g>
+            <rect x="560" y="640" width="130" height="64" fill="#f7eeda" stroke="#2a2522" stroke-width="1.6"/>
+            <text x="625" y="668" font-family="Noto Serif SC" font-size="14" text-anchor="middle" fill="#4a4540">All the way 492 kilometer</text>
+            <text x="625" y="692" font-family="Noto Serif SC" font-size="14" text-anchor="middle" fill="#4a4540">Rule 3 Stand / Total 5 Stand</text>
+          </svg>
+        </section>
+        <section class="detail">
+          <div class="hd"><span class="cart v">River Mouth Lake</span><div><small style="font-size:14px;color:#c8402a;letter-spacing:.2em">Day 3 · 4 month 9 day Thursday</small><h3>Five Lakes<br>One day</h3>
+            <div class="wx"><span class="rainbox"></span>Rain to Clear · 9° / 16°</div></div></div>
+          <div class="tl">
+            <div class="ev"><time>08:42</time><i></i><div>Shinjuku Line<small>January → River Mouth Lake · 2 Platform 1</small></div></div>
+            <div class="ev now"><time>10:30</time><i></i><div>River cruise boat<small>Look at Fuji on the lake · NYO 20 min</small></div></div>
+            <div class="ev"><time>12:00</time><i></i><div>Noodles and Ramen<small>The old lake store · Sealed</small></div></div>
+            <div class="ev"><time>14:30</time><i></i><div>Rinnoheki<small>Bus 25 min · Heavenly Well</small></div></div>
+            <div class="ev"><time>17:10</time><i></i><div>Lakefront Hot Springs Hotel<small>Check In · Dinner 18:30</small></div></div>
+          </div>
+          <span class="btn">Export todays schedule</span>
+        </section>
+      </div>
+    </div></div></div>
+    <div class="stand"></div><div class="base"></div>
+  </div>
+
+  <div class="dev d-tab">
+    <div class="frame"><div class="screen"><div class="ink" style="height:100%">
+      <div class="tb">
+        <div class="sbar"><span>4 month 9 day 21:40</span><span>Figure · Day 4</span></div>
+        <div class="print">
+          <svg viewBox="0 0 754 640" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="tsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3b73"/><stop offset=".55" stop-color="#8aa3c2"/><stop offset="1" stop-color="#efe3c8"/></linearGradient>
+              <pattern id="rip3" width="40" height="20" patternUnits="userSpaceOnUse"><path d="M0 20a20 20 0 0 1 40 0M8 20a12 12 0 0 1 24 0" fill="none" stroke="#a9bfd3" stroke-width="2"/></pattern>
+            </defs>
+            <rect width="754" height="640" fill="#efe3c8"/>
+            <rect width="754" height="300" fill="url(#tsky)"/>
+            <path d="M330 330l130-140c14-14 34-14 48 0l140 140z" fill="#c7d2dc" stroke="#2a2522" stroke-width="2.6"/>
+            <path d="M412 238l48-48c14-14 34-14 48 0l48 48-16-6-12 16-14-14-12 16-14-14-12 14-14-16z" fill="#fbf6ea" stroke="#2a2522" stroke-width="2"/>
+            <path d="M200 300h420c16 0 22 18 6 22 16 4 10 22-6 22H200c-16 0-22-18-6-22-16-4-10-22 6-22z" fill="#e3a896" opacity=".9"/>
+            <path d="M0 360C120 350 260 372 400 360S640 350 754 360V640H0Z" fill="#1f3b73"/>
+            <path d="M0 400C120 390 260 412 400 400S640 390 754 400V640H0Z" fill="url(#rip3)"/>
+            <path d="M0 360C120 350 260 372 400 360S640 350 754 360" fill="none" stroke="#2a2522" stroke-width="2.4"/>
+            <path d="M0 120C60 130 110 190 140 260 170 330 220 380 260 430 300 480 290 560 340 640H0Z" fill="#6d8a58" stroke="#2a2522" stroke-width="2.6"/>
+            <path d="M0 200C40 210 80 260 100 320 120 380 160 430 190 480 220 530 210 590 240 640H0Z" fill="#8a6a44" stroke="#2a2522" stroke-width="2"/>
+            <path d="M30 230c20 10 30 30 34 60M60 330c20 14 30 34 30 60M110 430c16 14 24 34 22 60" fill="none" stroke="#2a2522" stroke-width="2"/>
+            <g fill="#2a2522"><circle cx="128" cy="236" r="8"/><circle cx="142" cy="226" r="6"/><circle cx="118" cy="226" r="6"/><path d="M128 236v30" stroke="#2a2522" stroke-width="3"/></g>
+            <g stroke="#2a2522" stroke-width="2"><path d="M520 470l26-70 26 70z" fill="#f5ecd8"/><path d="M500 470h92l-10 14h-72z" fill="#8a6a44"/><path d="M640 520l18-50 18 50z" fill="#f5ecd8"/><path d="M626 520h66l-8 10h-50z" fill="#8a6a44"/></g>
+            <path d="M0 560h260c14 0 18 16 4 19 14 3 10 19-4 19H0z" fill="#d8b06a" opacity=".85"/>
+          </svg>
+          <div class="cart v">Sadampo Peak</div>
+          <span class="seal stamp">By the way</span>
+        </div>
+        <div class="tb-body">
+          <div class="eyebrow">Day 4 · Shizuoka</div>
+          <h2>By the way · Sadampo Peak</h2>
+          <p>The path follows the cliff, Step on the Kuroshio Bay, When its sunny, Mount Fuji is on the other side of the sea. </p>
+          <dl class="facts">
+            <dt>Best times</dt><dd>Good morning 6:00 — 8:00 · Winter spring is the most visible</dd>
+            <dt>Transportation</dt><dd>Tokaido Line By Bus Station · Walk 50 min</dd>
+            <dt>Nearby</dt><dd>By Bishan Port · Soy shrimp rice</dd>
+          </dl>
+          <span class="btn">Day 4 joined</span>
+        </div>
+      </div>
+    </div></div></div>
+  </div>
+
+  <div class="dev d-pho">
+    <div class="frame"><div class="screen"><div class="ink" style="height:100%">
+      <div class="ph">
+        <div class="sbar"><span>08:30</span><span>4G · 81%</span></div>
+        <div class="ph-h"><div><small>Day 3 · 4 month 9 day Thursday</small><b>River Mouth Lake</b></div><span class="seal">Brigade</span></div>
+        <div class="pcard">
+          <svg viewBox="0 0 320 210" preserveAspectRatio="xMidYMid slice">
+            <rect width="320" height="210" fill="#efe3c8"/>
+            <rect width="320" height="120" fill="#8aa3c2"/>
+            <path d="M70 140l70-70c10-10 26-10 36 0l70 70z" fill="#c7d2dc" stroke="#2a2522" stroke-width="2"/>
+            <path d="M118 92l22-22c10-10 26-10 36 0l22 22-10-4-8 10-10-10-8 10-10-10-8 8z" fill="#fbf6ea" stroke="#2a2522" stroke-width="1.6"/>
+            <path d="M0 140h320v70H0z" fill="#1f3b73"/>
+            <path d="M0 150h320" stroke="#a9bfd3" stroke-width="2" stroke-dasharray="20 10"/><path d="M10 166h300" stroke="#a9bfd3" stroke-width="2" stroke-dasharray="30 14"/><path d="M0 184h320" stroke="#a9bfd3" stroke-width="2" stroke-dasharray="16 12"/>
+            <path d="M0 140h320" stroke="#2a2522" stroke-width="2"/>
+            <path d="M20 108h160c10 0 14 12 3 14 11 2 7 14-3 14H20c-10 0-14-12-3-14-11-2-7-14 3-14z" fill="#e3a896" opacity=".85"/>
+            <g stroke="#2a2522" stroke-width="1.2" opacity=".55"><path d="M10 0l-14 210M40 0l-14 210M70 0l-14 210M100 0l-14 210M130 0l-14 210M160 0l-14 210M190 0l-14 210M220 0l-14 210M250 0l-14 210M280 0l-14 210M310 0l-14 210M340 0l-14 210"/></g>
+          </svg>
+          <span class="wx">Rain to Clear · 14°</span>
+          <span class="cart v">Mount Fuji</span>
+        </div>
+        <div class="next"><div><span class="t">08:42</span></div><div><b>Shinjuku Line</b><small>January → River Mouth Lake · 2 Platform 1</small></div><div class="left">andor<b>12</b>min</div></div>
+        <div class="tl">
+          <div class="ev now"><time>10:30</time><i></i><div>River cruise boat<small>Look at Fuji on the lake</small></div></div>
+          <div class="ev"><time>12:00</time><i></i><div>Noodles and Ramen<small>Sealed · 2 people</small></div></div>
+          <div class="ev"><time>14:30</time><i></i><div>Rinnoheki<small>Bus 25 min</small></div></div>
+        </div>
+        <div class="ptabs"><span class="on">Today</span><span>Trip</span><span>Map</span><span>Notes</span></div>
+      </div>
+    </div></div></div>
+  </div>
+
+  <div class="dev d-wat">
+    <div class="strap t"></div>
+    <div class="frame"><div class="screen"><div class="ink" style="height:100%">
+      <div class="wt">
+        <div class="m"><small>Next train · Fuji Express</small><div class="big">08:42</div><span class="left">andor 12 min</span><div class="pl">2 Platform 1</div></div>
+        <span class="cart v">River Mouth Lake</span>
+        <svg class="wv" viewBox="0 0 198 44" preserveAspectRatio="none"><path d="M0 18C30 8 60 26 99 16S170 8 198 16V44H0Z" fill="#1f3b73"/><path d="M0 30C30 22 60 38 99 30S170 22 198 30" fill="none" stroke="#a9bfd3" stroke-width="2"/></svg>
+      </div>
+    </div></div></div>
+    <div class="strap b"></div>
+  </div>
+
+  <div class="washi"></div>
+  <div class="edge"></div>
+  <button class="replay" id="replay" title="Replay" aria-label="Replay"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+</div>
+<script>
+(function(){
+  var sc=document.getElementById('scene');
+  function fit(){var s=Math.min(innerWidth/1200,innerHeight/750);sc.style.transform='translate(-50%,-50%) scale('+s+')'}
+  fit();addEventListener('resize',fit);
+  var NS='http://www.w3.org/2000/svg';
+  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
+
+  var ws=document.getElementById('wstripes');
+  ['M40 700C96 540 150 330 252 200','M140 720C188 590 228 430 292 300','M248 196C300 152 372 152 404 186','M210 740C246 640 266 520 300 410'].forEach(function(d){ws.appendChild(el('path',{d:d}))});
+  ['M86 700C136 560 188 370 272 246','M190 730C232 610 256 470 298 350','M262 214C310 182 362 182 392 204','M0 742C40 640 90 470 170 330'].forEach(function(d,i){
+    ws.appendChild(el('path',{d:d,stroke:'#f7f1e2','stroke-width':2.2,'stroke-dasharray':i%2?'40 8 6 8':'60 10'}))});
+  ws.appendChild(el('path',{d:'M372 228C342 236 316 268 314 320 312 380 330 440 354 500',stroke:'#f7f1e2','stroke-width':6}));
+  ['M214 214C250 172 300 150 352 150','M226 236C262 196 306 176 352 178','M200 262C226 226 252 206 282 194'].forEach(function(d,i){
+    ws.appendChild(el('path',{d:d,stroke:'#f7f1e2','stroke-width':1.8,'stroke-dasharray':(i===1?'4 6':'10 5 3 5')}))});
+
+  var foam=document.getElementById('foam'),spray=document.getElementById('spray');
+  var lip=el('path',{d:'M170 228C196 190 222 166 252 146 300 116 380 112 418 156 444 192 432 238 398 248'});
+  document.querySelector('svg.bg').appendChild(lip);lip.setAttribute('fill','none');
+  var L=lip.getTotalLength(),g='';
+  foam.appendChild(el('path',{d:'M170 228C196 190 222 166 252 146 300 116 380 112 418 156 444 192 432 238 398 248',fill:'none',stroke:'#2a2522','stroke-width':17,'stroke-linecap':'round'}));
+  foam.appendChild(el('path',{d:'M170 228C196 190 222 166 252 146 300 116 380 112 418 156 444 192 432 238 398 248',fill:'none',stroke:'#f7f1e2','stroke-width':13,'stroke-linecap':'round'}));
+
+  for(var i=0;i<18;i++){var t=i/17*0.62,p=lip.getPointAtLength(t*L),p2=lip.getPointAtLength(t*L+1),nx=(p2.y-p.y),ny=-(p2.x-p.x);
+    foam.insertAdjacentHTML('beforeend','<circle cx="'+(p.x+nx*7).toFixed(1)+'" cy="'+(p.y+ny*7).toFixed(1)+'" r="'+(6+(i%3)*2)+'" fill="#f7f1e2" stroke="#2a2522" stroke-width="1.6"/>')}
+
+  var claw='M0-6C12-12 28-10 38 2 34-1 29 0 27 5 22 1 15 0 10 4 6 1 3 1 0 6Z';
+  for(var c=0;c<14;c++){var t2=0.52+c/13*0.48,q=lip.getPointAtLength(Math.min(L-1,t2*L)),q2=lip.getPointAtLength(Math.min(L,t2*L+1)),
+      a=Math.atan2(q2.y-q.y,q2.x-q.x)*180/Math.PI-55,sc2=0.75+0.7*(c/13);
+    foam.insertAdjacentHTML('beforeend','<path d="'+claw+'" transform="translate('+q.x.toFixed(1)+' '+q.y.toFixed(1)+') rotate('+a.toFixed(1)+') scale('+sc2.toFixed(2)+')" fill="#f7f1e2" stroke="#2a2522" stroke-width="1.5"/>')}
+
+  var seed=5;function r(){seed=(seed*9301+49297)%233280;return seed/233280}
+  for(var j=0;j<40;j++){var x=300+r()*200,y=70+r()*260,rad=2+r()*4.5;
+    if(x<448&&y>100&&y<262)continue;
+    spray.appendChild(el('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:rad.toFixed(1),fill:'#f7f1e2',stroke:'#2a2522','stroke-width':1.2}))}
+
+  var foam2=document.getElementById('foam2');
+
+  [[10,560,7],[28,540,8],[48,526,9],[70,516,9],[92,510,8],[114,509,7],[134,514,6]].forEach(function(q){
+    foam2.insertAdjacentHTML('beforeend','<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+q[2]+'" fill="#f7f1e2" stroke="#2a2522" stroke-width="1.5"/>')});
+  [[146,522,30,.6],[156,534,62,.65],[160,548,95,.6],[150,556,130,.5]].forEach(function(c){
+    foam2.insertAdjacentHTML('beforeend','<path d="'+claw+'" transform="translate('+c[0]+' '+c[1]+') rotate('+c[2]+') scale('+c[3]+')" fill="#f7f1e2" stroke="#2a2522" stroke-width="1.5"/>')});
+  [[462,716],[480,694],[502,678],[528,668],[556,662],[584,662],[608,670]].forEach(function(q,i){
+    foam2.insertAdjacentHTML('beforeend','<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(6+i%3)+'" fill="#f7f1e2" stroke="#2a2522" stroke-width="1.6"/>')});
+  [[600,664,-20,.7],[612,672,10,.8],[620,682,40,.7]].forEach(function(c){
+    foam2.insertAdjacentHTML('beforeend','<path d="'+claw+'" transform="translate('+c[0]+' '+c[1]+') rotate('+c[2]+') scale('+c[3]+')" fill="#f7f1e2" stroke="#2a2522" stroke-width="1.5"/>')});
+  var t;function end(){sc.classList.remove('play')}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)end();else t=setTimeout(end,4500);
+  document.getElementById('replay').onclick=function(){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    sc.classList.remove('play');void sc.offsetWidth;sc.classList.add('play');clearTimeout(t);t=setTimeout(end,4500)};
+})();
+</script>
+</body>
+</html>

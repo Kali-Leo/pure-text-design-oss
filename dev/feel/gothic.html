@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The candle-night study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0e0a0c;--night2:#16101a;--blood:#5c0f16;--crimson:#8e1b22;--gold:#c2a15a;--gold2:#e2c98a;--bone:#e8dcc3;--bone2:#a89a84;--ink:#24160f;--vellum:#e6d6b4}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0a0708;overflow:hidden}
+body{font-family:"Noto Serif SC",serif;color:var(--bone)}
+#stage{position:absolute;left:50%;top:50%;width:1200px;height:750px;margin:-375px 0 0 -600px;transform:scale(var(--s,1));overflow:hidden;background:#141012}
+.bk{font-family:"Grenze Gotisch",serif;font-weight:600}
+.cg{font-family:"Cormorant Garamond","Noto Serif SC",serif}
+.b9{font-weight:900}
+svg{display:block}
+.abs{position:absolute}
+
+.wall{position:absolute;inset:0}
+.desk{position:absolute;left:0;right:0;top:598px;bottom:0;background:linear-gradient(#3a0d12,#24070b 60%,#160406)}
+.desk::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(#6b1a22,#3a0d12)}
+.desk::after{content:"";position:absolute;inset:0;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='160'><filter id='v' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.006 .05' numOctaves='3' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .12  0 0 0 0 .14  0 0 1.5 0 -.55'/></filter><rect width='100%' height='100%' filter='url(%23v)'/></svg>")}
+.glow{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen}
+.shadow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.7),rgba(0,0,0,0))}
+
+.dev{position:absolute}
+.vp{position:relative;overflow:hidden;isolation:isolate}
+.scr{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--k));overflow:hidden}
+.laptop{left:268px;top:140px}
+.laptop .lid{padding:12px 12px 15px;background:#0b0809;border-radius:14px 14px 6px 6px;box-shadow:0 0 0 1.5px #3a2e2a,0 30px 60px rgba(0,0,0,.7)}
+.laptop .vp{width:640px;height:400px;border-radius:4px}
+.laptop .base{position:absolute;left:-54px;right:-54px;top:100%;height:14px;background:linear-gradient(#5b4f4a,#2d2523 70%,#1a1413);border-radius:2px 2px 14px 14px}
+.laptop .base::before{content:"";position:absolute;left:50%;top:0;width:100px;height:5px;margin-left:-50px;background:#1f1817;border-radius:0 0 8px 8px}
+.tablet{left:842px;top:150px;padding:12px;border-radius:28px;background:#0b0809;box-shadow:0 0 0 1.5px #3a2e2a,0 30px 60px rgba(0,0,0,.7)}
+.tablet .vp{width:311.6px;height:448.4px;border-radius:14px}
+.phone{left:150px;top:212px;padding:9px;border-radius:38px;background:#0b0809;box-shadow:0 0 0 1.5px #3f322d,0 30px 60px rgba(0,0,0,.7)}
+.phone .vp{width:201.6px;height:414.4px;border-radius:30px}
+.watch{left:552px;top:574px}
+.watch .strap{position:absolute;left:22px;width:102px;background:linear-gradient(90deg,#1c1012,#2e1a1d 50%,#1c1012)}
+.watch .st1{top:-24px;height:34px;border-radius:10px 10px 0 0}
+.watch .st2{top:166px;height:40px}
+.watch .case{position:relative;padding:10px;background:linear-gradient(145deg,#4a3d38,#1a1413 60%);border-radius:42px;box-shadow:0 0 0 1px #5a4a42,0 18px 30px rgba(0,0,0,.7)}
+.watch .crown{position:absolute;right:-5px;top:42px;width:8px;height:26px;border-radius:3px;background:linear-gradient(90deg,#2a201e,#7a6a5e)}
+.watch .vp{width:126.7px;height:154.9px;border-radius:32px;background:#000}
+
+.sb{position:absolute;left:0;right:0;top:0;height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font:600 14px "Cormorant Garamond",serif;letter-spacing:.04em;z-index:3}
+.sb .r{display:flex;gap:5px;align-items:center}
+.bars{display:flex;gap:1.5px;align-items:flex-end;height:10px}.bars i{width:3px;background:currentColor;border-radius:1px}
+.bat{width:22px;height:10px;border:1.2px solid currentColor;border-radius:2px;padding:1px}.bat i{display:block;height:100%;width:62%;background:currentColor}
+.damask{position:absolute;inset:0}
+.lbl{font-size:12px;letter-spacing:.3em;color:#b8323a}
+.cover{position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),0 6px 14px rgba(0,0,0,.6)}
+.cover .vt{position:absolute;left:50%;top:22%;transform:translateX(-50%);writing-mode:vertical-rl;font-weight:900;color:var(--gold2);letter-spacing:.12em;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.btn{display:inline-flex;align-items:center;justify-content:center;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%)}
+.tabs{display:flex;justify-content:space-around}
+.tabs div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--bone2);letter-spacing:.1em}
+.tabs div.on{color:var(--gold2)}
+.tabs svg{width:22px;height:22px}
+
+.page{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#efe2c4 0%,#e3d1aa 55%,#c4a877 88%,#9c8155 100%)}
+.prose{font-size:21px;line-height:1.9;color:var(--ink);text-align:justify}
+.prose p{text-indent:2em;margin-bottom:14px}
+.prose p.first{text-indent:0}
+.ini{float:left;width:150px;height:150px;margin:8px 20px 4px 0;position:relative}
+.hl{background:linear-gradient(transparent 62%,rgba(142,27,34,.22) 62%);box-shadow:inset 0 -2px 0 #8e1b22}
+
+.nav div{display:flex;align-items:center;gap:14px;height:48px;padding:0 22px;font-size:16px;letter-spacing:.18em;color:var(--bone2);position:relative}
+.nav div.on{color:var(--gold2);background:linear-gradient(90deg,rgba(142,27,34,.35),rgba(142,27,34,0))}
+.nav div.on::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;background:var(--crimson)}
+.nav svg{width:20px;height:20px}
+.niche{position:absolute;width:140px}
+.niche .nm{font-size:16px;font-weight:700;margin-top:10px;letter-spacing:.06em}
+.niche .au{font-size:12px;color:var(--bone2);margin-top:2px}
+
+.replay{position:absolute;left:14px;bottom:12px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(194,161,90,.5);background:rgba(14,10,12,.6);color:var(--gold);display:grid;place-items:center;cursor:pointer;opacity:.5;z-index:40}
+.replay:hover{opacity:1}
+.replay svg{width:14px;height:14px}
+
+.dark{position:absolute;inset:0;background:#050304;opacity:0;pointer-events:none;z-index:30}
+.play .dark{animation:dark 3.4s ease-in-out both}
+@keyframes dark{0%{opacity:.96}14%{opacity:.96}22%{opacity:.8}36%{opacity:.66}50%{opacity:.5}75%{opacity:.18}100%{opacity:0}}
+.play .ign{animation:ignite .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--t)}
+@keyframes ignite{0%{transform:scale(0);opacity:0}30%{opacity:1}}
+.play .fl{animation:flick .42s ease-in-out 6 both;animation-delay:var(--t)}
+@keyframes flick{0%,100%{transform:none}30%{transform:scale(.88,1.12) skewX(5deg)}65%{transform:scale(1.06,.94) skewX(-4deg)}}
+.ign,.fl{transform-box:fill-box;transform-origin:50% 90%}
+.play .glow{animation:glowIn 1.2s ease-out both;animation-delay:var(--t)}
+@keyframes glowIn{from{opacity:0;transform:scale(.4)}}
+.play .cloud{animation:drift 3s cubic-bezier(.4,0,.2,1) .9s both}
+@keyframes drift{from{transform:translateX(var(--cx))}}
+.play .moon{animation:moon 2.6s ease-out 1.2s both}
+@keyframes moon{from{opacity:.25;filter:blur(3px)}}
+.flyer{position:absolute;left:0;top:0;opacity:0}
+.play .flyer{animation:bat 1.5s cubic-bezier(.45,.1,.55,.9) 2s both}
+@keyframes bat{0%{opacity:0;transform:translate(820px,60px) scale(.6)}6%{opacity:1}50%{transform:translate(640px,96px) scale(.9)}88%{opacity:1}100%{opacity:0;transform:translate(330px,30px) scale(.5)}}
+.play .wing{animation:flap .16s ease-in-out 9 alternate both;animation-delay:2s;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes flap{to{transform:scaleY(.35)}}
+.play .dev{animation:emerge 1.8s cubic-bezier(.3,.6,.3,1) both}
+.play .laptop{animation-delay:.9s}.play .tablet{animation-delay:1.15s}.play .phone{animation-delay:1.3s}.play .watch{animation-delay:1.5s}
+@keyframes emerge{from{opacity:0;filter:brightness(.2) blur(2px);transform:translateY(14px)}}
+.play .draw{animation:draw 1.6s cubic-bezier(.5,0,.3,1) both;animation-delay:var(--t,2.4s)}
+@keyframes draw{from{stroke-dashoffset:var(--len)}}
+.play .gilt{animation:gilt 1.2s ease-out both;animation-delay:var(--t,3s)}
+@keyframes gilt{from{opacity:0;filter:blur(4px)}}
+.play .ink{animation:ink 1.3s ease-out both;animation-delay:calc(2.7s + var(--i,0) * .18s)}
+@keyframes ink{from{opacity:0;filter:blur(3px)}}
+@media (prefers-reduced-motion:reduce){.play *,.play *::before,.play *::after{animation:none !important}}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="damask" width="96" height="140" patternUnits="userSpaceOnUse">
+      <g fill="#1d1418">
+        <path d="M48 6C58 22 66 36 60 52 56 62 52 66 48 74 44 66 40 62 36 52 30 36 38 22 48 6z"/>
+        <path d="M48 74C62 70 76 76 80 90 82 100 76 108 68 108 74 100 70 90 60 90 54 90 50 96 48 104 46 96 42 90 36 90 26 90 22 100 28 108 20 108 14 100 16 90 20 76 34 70 48 74z"/>
+        <path d="M48 104C52 116 50 126 48 134 46 126 44 116 48 104z"/>
+        <path d="M0 40C8 50 10 62 4 70 2 64 0 60 0 60zM96 40C88 50 86 62 92 70 94 64 96 60 96 60z"/>
+        <circle cx="0" cy="110" r="5"/><circle cx="96" cy="110" r="5"/><circle cx="48" cy="140" r="3"/><circle cx="48" cy="0" r="3"/>
+      </g>
+    </pattern>
+    <pattern id="stone" width="160" height="80" patternUnits="userSpaceOnUse">
+      <rect width="160" height="80" fill="#1b1517"/>
+      <g fill="none" stroke="#0e0b0c" stroke-width="3"><path d="M0 1.5H160M0 41.5H160M60 0V40M140 0V40M20 40V80M100 40V80"/></g>
+      <g fill="#231c1e"><rect x="64" y="5" width="72" height="32" opacity=".5"/><rect x="24" y="45" width="72" height="32" opacity=".35"/></g>
+    </pattern>
+    <filter id="rough" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="4" seed="3" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.2 -.5" result="m"/><feComposite in="SourceGraphic" in2="m" operator="out"/></filter>
+    <radialGradient id="flameG" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#fffbe6"/><stop offset=".35" stop-color="#ffe08a"/><stop offset=".75" stop-color="#f59a2e"/><stop offset="1" stop-color="#c2410c" stop-opacity="0"/></radialGradient>
+    <radialGradient id="haloG"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".55"/><stop offset=".4" stop-color="#f59a2e" stop-opacity=".18"/><stop offset="1" stop-color="#f59a2e" stop-opacity="0"/></radialGradient>
+    <linearGradient id="waxG" x1="0" x2="1"><stop offset="0" stop-color="#bfae92"/><stop offset=".45" stop-color="#efe4cc"/><stop offset="1" stop-color="#a8977c"/></linearGradient>
+    <linearGradient id="ironG" x1="0" x2="1"><stop offset="0" stop-color="#1a1414"/><stop offset=".5" stop-color="#4a3d38"/><stop offset="1" stop-color="#1a1414"/></linearGradient>
+    <linearGradient id="nightG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1226"/><stop offset=".6" stop-color="#1e2546"/><stop offset="1" stop-color="#2c3157"/></linearGradient>
+    <radialGradient id="moonG" cx=".42" cy=".4" r=".6"><stop offset="0" stop-color="#fbf5e3"/><stop offset=".8" stop-color="#e8dcbc"/><stop offset="1" stop-color="#d4c59d"/></radialGradient>
+    <radialGradient id="moonHalo"><stop offset="0" stop-color="#cfd8ff" stop-opacity=".45"/><stop offset="1" stop-color="#cfd8ff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <symbol id="flame" viewBox="-12 -34 24 40"><path d="M0-32C6-18 10-9 7 0 5 5-5 5-7 0-10-9-6-18 0-32z" fill="url(#flameG)"/><path d="M0-14C2-9 3-5 2-1 1 2-1 2-2-1-3-5-2-9 0-14z" fill="#fff"/></symbol>
+  <symbol id="emblem" viewBox="0 0 40 52">
+    <path d="M4 50V24A16 16 0 0 1 20 3 16 16 0 0 1 36 24V50z" fill="none" stroke="#c2a15a" stroke-width="2"/>
+    <path d="M9 50V26A11 11 0 0 1 20 9 11 11 0 0 1 31 26V50" fill="none" stroke="#c2a15a" stroke-width="1"/>
+    <rect x="16" y="28" width="8" height="18" fill="#e8dcc3"/><path d="M14 46h12" stroke="#c2a15a" stroke-width="2"/>
+    <path d="M20 14C23 19 24 23 22 26 21 28 19 28 18 26 16 23 17 19 20 14z" fill="#f4c26b"/>
+  </symbol>
+  <symbol id="fleuron" viewBox="0 0 200 24">
+    <path d="M0 12H76M124 12H200" stroke="#c2a15a" stroke-width="1.2"/>
+    <path d="M76 12C84 4 90 4 94 10 90 8 86 10 84 12 86 14 90 16 94 14 90 20 84 20 76 12z" fill="#c2a15a"/>
+    <path d="M124 12C116 4 110 4 106 10 110 8 114 10 116 12 114 14 110 16 106 14 110 20 116 20 124 12z" fill="#c2a15a"/>
+    <path d="M100 2L106 12 100 22 94 12z" fill="#8e1b22" stroke="#c2a15a" stroke-width="1.2"/>
+    <circle cx="66" cy="12" r="2" fill="#c2a15a"/><circle cx="134" cy="12" r="2" fill="#c2a15a"/>
+  </symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M5 21V11a7 7 0 0 1 14 0v10zM9 21v-6a3 3 0 0 1 6 0v6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-shelf" viewBox="0 0 24 24"><path d="M4 20h16M6 20V5h3v15M10 20V7h3v13M14.5 20l2.5-12 3 .6-2.5 11.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M5 5h14v11h-7l-4 4v-4H5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 9.5h6M9 12.5h4" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 20.5c1.2-4 4-5.8 7.5-5.8s6.3 1.8 7.5 5.8" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-voice" viewBox="0 0 24 24"><path d="M4 9.5h3l5-4v13l-5-4H4zM15.5 9c1.4 1.6 1.4 4.4 0 6M18 6.5c2.8 3 2.8 8 0 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M15.5 3.5A8.5 8.5 0 1 0 20.5 15 7 7 0 0 1 15.5 3.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div id="stage" class="play">
+
+  <svg class="wall" viewBox="0 0 1200 750">
+    <rect width="1200" height="750" fill="url(#stone)"/>
+    <rect width="1200" height="750" fill="#000" opacity=".25" filter="url(#rough)"/>
+    <defs><clipPath id="winClip"><path id="winPath" d="M450 600V300A300 300 0 0 1 600 40 300 300 0 0 1 750 300V600z"/></clipPath></defs>
+    <path d="M422 600V300A356 356 0 0 1 600 -8 356 356 0 0 1 778 300V600z" fill="#2a2124" stroke="#0e0b0c" stroke-width="4"/>
+    <path d="M436 600V300A328 328 0 0 1 600 16 328 328 0 0 1 764 300V600z" fill="#3a2f31"/>
+    <g clip-path="url(#winClip)">
+      <rect x="440" y="20" width="320" height="600" fill="url(#nightG)"/>
+      <circle cx="652" cy="92" r="110" fill="url(#moonHalo)"/>
+      <g class="moon"><circle cx="652" cy="92" r="36" fill="url(#moonG)"/>
+      <g fill="#8a7f68" opacity=".35"><circle cx="640" cy="84" r="6"/><circle cx="664" cy="104" r="4.5"/><circle cx="660" cy="78" r="3"/></g></g>
+      <g class="cloud" style="--cx:-150px"><path d="M450 150c20-16 50-18 70-6 16-14 44-14 60 0 18-6 40 0 46 14H450z" fill="#2b3150" opacity=".95"/></g>
+      <g class="cloud" style="--cx:-90px"><path d="M560 196c16-12 42-12 56 0 14-10 36-8 46 4 12-2 26 4 30 14H556z" fill="#252a47" opacity=".9"/></g>
+      <g class="cloud" style="--cx:120px"><path d="M680 70c12-10 34-12 48-2 14-6 30 0 34 10H676z" fill="#2b3150" opacity=".85"/></g>
+      <path d="M440 520L520 470 560 490 640 440 700 470 760 450V620H440z" fill="#0a0b14"/>
+
+      <g stroke="#120d0f" stroke-width="2.4" opacity=".9">
+        <path id="lattice"/>
+      </g>
+    </g>
+    <path d="M600 128V600" stroke="#3a2f31" stroke-width="12"/>
+    <path d="M450 258A150 150 0 0 1 525 128 150 150 0 0 1 600 258M600 258A150 150 0 0 1 675 128 150 150 0 0 1 750 258" fill="none" stroke="#3a2f31" stroke-width="9"/>
+    <path d="M450 600V300A300 300 0 0 1 600 40 300 300 0 0 1 750 300V600" fill="none" stroke="#4a3d3e" stroke-width="5"/>
+  </svg>
+
+  <div class="abs" style="inset:0;clip-path:path('M450 600V300A300 300 0 0 1 600 40 300 300 0 0 1 750 300V600z')"><svg class="flyer" width="84" height="42" viewBox="0 0 60 30"><g fill="#07060a"><path class="wing" d="M30 14C24 4 14 2 2 6 8 8 10 12 8 16 14 13 18 16 18 20 22 16 26 16 30 18z"/><path class="wing" d="M30 14C36 4 46 2 58 6 52 8 50 12 52 16 46 13 42 16 42 20 38 16 34 16 30 18z"/><ellipse cx="30" cy="16" rx="3.4" ry="5"/><path d="M27.5 11l1-3 1.5 3M30 11l1.5-3 1 3"/></g></svg></div>
+
+  <div class="desk"></div>
+
+  <svg class="abs" style="left:14px;top:250px" width="140" height="360" viewBox="0 0 140 360">
+    <g fill="url(#ironG)" stroke="#0a0708" stroke-width="1.5">
+      <path d="M66 140h8v190h-8z"/>
+      <path d="M40 350c0-14 14-22 30-22s30 8 30 22z"/>
+      <path d="M70 200C40 200 22 180 22 150h6c0 24 16 40 42 40zM70 200c30 0 48-20 48-50h-6c0 24-16 40-42 40z"/>
+      <path d="M56 260c6-8 22-8 28 0-6 6-22 6-28 0z"/>
+      <path d="M12 146h26l-4 6H16zM102 146h26l-4 6h-18zM56 132h28l-4 7H60z"/>
+    </g>
+    <g><rect x="17" y="84" width="16" height="62" fill="url(#waxG)"/><path d="M17 86c4 0 4 10 7 10s2-8 9-10" fill="#efe4cc"/>
+       <rect x="107" y="96" width="16" height="50" fill="url(#waxG)"/><path d="M107 98c3 0 3 6 6 6s4-6 10-6" fill="#efe4cc"/>
+       <rect x="61" y="60" width="18" height="72" fill="url(#waxG)"/><path d="M61 62c5 0 3 12 7 12s3-10 11-12" fill="#efe4cc"/></g>
+    <g stroke="#2a1a10" stroke-width="1.6"><path d="M25 84v-6M115 96v-6M70 60v-6"/></g>
+    <g class="ign" style="--t:.45s"><g class="fl" style="--t:1.15s"><use href="#flame" x="13" y="40" width="24" height="40"/></g></g>
+    <g class="ign" style="--t:.95s"><g class="fl" style="--t:1.65s"><use href="#flame" x="58" y="16" width="24" height="40"/></g></g>
+    <g class="ign" style="--t:1.4s"><g class="fl" style="--t:2.1s"><use href="#flame" x="103" y="52" width="24" height="40"/></g></g>
+  </svg>
+  <i class="glow" style="--t:.45s;left:-110px;top:180px;width:280px;height:280px;background:radial-gradient(closest-side,rgba(255,190,100,.38),rgba(255,150,60,0))"></i>
+  <i class="glow" style="--t:.95s;left:-50px;top:140px;width:300px;height:300px;background:radial-gradient(closest-side,rgba(255,190,100,.32),rgba(255,150,60,0))"></i>
+  <i class="glow" style="--t:1.4s;left:-10px;top:200px;width:270px;height:270px;background:radial-gradient(closest-side,rgba(255,190,100,.3),rgba(255,150,60,0))"></i>
+
+  <i class="shadow" style="left:200px;top:572px;width:800px;height:40px"></i>
+  <i class="shadow" style="left:820px;top:606px;width:380px;height:36px"></i>
+  <i class="shadow" style="left:120px;top:628px;width:280px;height:36px"></i>
+
+  <div class="dev laptop">
+    <div class="lid"><div class="vp">
+      <div class="scr d" style="--k:.5;width:1280px;height:800px;background:var(--night)">
+        <svg class="damask"><rect width="1280" height="800" fill="url(#damask)"/></svg>
+        <div class="abs" style="left:0;top:0;bottom:0;width:240px;background:linear-gradient(#120d10,#0a0708);border-right:1px solid rgba(194,161,90,.3)">
+          <div style="display:flex;align-items:center;gap:12px;padding:30px 24px 26px"><svg width="34" height="44"><use href="#emblem"/></svg><span class="b9" style="font-size:22px;letter-spacing:.24em;color:var(--bone)">The candle-night study</span></div>
+          <svg width="200" height="24" style="margin:0 20px 14px"><use href="#fleuron"/></svg>
+          <div class="nav">
+            <div class="on"><svg><use href="#i-home"/></svg>The study</div>
+            <div><svg><use href="#i-shelf"/></svg>Library</div>
+            <div><svg><use href="#i-quote"/></svg>Quote</div>
+            <div><svg><use href="#i-voice"/></svg>Read</div>
+            <div><svg><use href="#i-moon"/></svg>Night Reading Plan</div>
+          </div>
+          <div class="abs" style="left:22px;right:22px;bottom:28px;padding:18px;border:1px solid rgba(194,161,90,.35)">
+            <div class="lbl" style="font-size:11px">Read tonight</div>
+            <div style="display:flex;align-items:flex-end;gap:14px;margin-top:8px">
+              <svg width="30" height="70" viewBox="0 0 30 70"><use href="#flame" x="5" y="0" width="20" height="30"/><rect x="8" y="30" width="14" height="34" fill="url(#waxG)"/><path d="M8 32c3 0 3 6 5 6s2-5 9-6" fill="#efe4cc"/><path d="M2 66h26" stroke="#c2a15a" stroke-width="3"/></svg>
+              <div><span class="cg" style="font-size:44px;line-height:1;color:var(--gold2)">42</span><span style="font-size:13px;color:var(--bone2)"> / 60 min</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="abs" style="left:280px;top:28px;width:560px;height:44px;border:1px solid rgba(194,161,90,.4);display:flex;align-items:center;gap:12px;padding:0 16px;color:var(--bone2);font-size:14px;background:rgba(10,7,8,.7)"><svg width="18" height="18"><use href="#i-search"/></svg>Search book title, Author, Remember a phrase</div>
+        <div class="abs" style="right:36px;top:28px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--bone2)"><i style="width:36px;height:36px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font-style:normal;color:var(--gold2)" class="b9">Clear</i>Evening Dew</div>
+
+        <div class="abs" style="left:280px;top:100px;width:620px">
+          <div style="display:flex;align-items:baseline;gap:14px"><span class="b9" style="font-size:30px;letter-spacing:.16em">Library</span><span style="font-size:14px;color:var(--bone2);letter-spacing:.2em">Gothic novels · 24 volumes</span></div>
+          <div style="display:flex;gap:26px;margin-top:16px;font-size:14px;letter-spacing:.2em;color:var(--bone2)"><span style="color:var(--gold2);border-bottom:1px solid var(--gold);padding-bottom:6px">All</span><span>Reading</span><span>Read it</span><span>Read now</span></div>
+        </div>
+        <div id="dgrid" class="abs" style="left:280px;top:206px;width:620px;height:580px"></div>
+
+        <div class="abs" style="left:930px;top:100px;width:320px;bottom:28px;border:1px solid rgba(194,161,90,.35);background:linear-gradient(rgba(92,15,22,.25),rgba(14,10,12,.8));padding:26px 26px">
+          <div id="dcover" style="margin:0 auto;width:150px;height:210px"></div>
+          <div class="b9" style="text-align:center;font-size:26px;letter-spacing:.14em;margin-top:18px">Frankenstein</div>
+          <div style="text-align:center;font-size:13px;color:var(--bone2);margin-top:4px;letter-spacing:.1em">Mary·Shelley <span class="cg" style="font-size:16px">1818</span></div>
+          <svg width="200" height="24" style="margin:12px auto 10px"><use href="#fleuron"/></svg>
+          <p style="font-size:14px;line-height:1.9;color:#cfc2a8;text-align:justify">A young scholar working in a lab at night, Using lightning and old bones to create a life, It flees at its moment of opening eyes. Each subsequent page, All about chasing between creation and creator. </p>
+          <div style="display:flex;gap:8px;margin-top:14px;font-size:12px;color:var(--gold2)"><span style="border:1px solid rgba(194,161,90,.5);padding:3px 10px">Letter format</span><span style="border:1px solid rgba(194,161,90,.5);padding:3px 10px">NYO 9 hours</span></div>
+          <div class="btn" style="width:100%;height:46px;margin-top:18px;background:var(--crimson);color:var(--bone);font-size:16px;letter-spacing:.3em">Join tonights book list</div>
+        </div>
+      </div>
+    </div></div>
+    <div class="base"></div>
+  </div>
+
+  <div class="dev tablet">
+    <div class="vp">
+      <div class="scr t" style="--k:.38;width:820px;height:1180px">
+        <div class="page"></div>
+        <svg class="abs" style="left:0;top:0" width="820" height="1180"><rect width="820" height="1180" fill="#5a3a1a" opacity=".22" filter="url(#rough)"/></svg>
+        <div class="sb" style="color:#5a4330;padding:0 30px"><span>22:47</span><span class="r"><span class="bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span class="bat"><i></i></span></span></div>
+        <div class="abs" style="left:56px;right:56px;top:46px;height:44px;display:flex;align-items:center;justify-content:space-between;color:#5a4330;font-size:16px;letter-spacing:.2em">
+          <span>‹ Library</span><span>Dracula · Chapter 7</span><span style="display:flex;gap:20px;align-items:center"><span class="cg" style="font-size:22px;letter-spacing:0">Aa</span><svg width="20" height="20"><use href="#i-mark"/></svg></span>
+        </div>
+        <div class="abs" style="left:0;right:0;top:128px;text-align:center">
+          <svg width="420" height="40" viewBox="0 0 200 24" style="margin:0 auto"><use href="#fleuron"/></svg>
+          <div style="margin-top:8px;color:var(--ink)"><span style="font-size:22px;letter-spacing:.3em">Rule</span><span class="bk" style="font-size:70px;color:var(--crimson);margin:0 14px;line-height:1">VII</span><span style="font-size:22px;letter-spacing:.3em">Chapter</span></div>
+          <div class="b9" style="font-size:40px;letter-spacing:.2em;color:var(--ink);margin-top:6px">Storm Night, Empty ships in port</div>
+        </div>
+        <div class="abs prose" style="left:64px;right:64px;top:350px">
+          <div class="ini">
+            <svg width="150" height="150" viewBox="0 0 150 150">
+              <rect x="4" y="4" width="142" height="142" fill="#6e1219"/>
+              <rect class="draw" style="--t:2.4s" x="4" y="4" width="142" height="142" fill="none" stroke="#c2a15a" stroke-width="4"/>
+              <rect class="draw" style="--t:2.6s" x="12" y="12" width="126" height="126" fill="none" stroke="#e2c98a" stroke-width="1.2"/>
+              <g class="draw" style="--t:2.8s" fill="none" stroke="#c2a15a" stroke-width="2" stroke-linecap="round">
+                <path d="M16 134C30 120 22 100 36 92S56 98 52 110 40 116 38 108"/>
+                <path d="M134 16C120 30 128 50 114 58S94 52 98 40 110 34 112 42"/>
+                <path d="M16 70C24 64 22 54 30 50M134 80C126 86 128 96 120 100"/>
+              </g>
+              <g class="gilt" style="--t:3s" fill="#c2a15a"><path d="M30 50l3-5 2 5-2.5 2zM120 100l-3 5-2-5 2.5-2zM36 92l-4-3 5-1zM114 58l4 3-5 1z"/><circle cx="16" cy="134" r="3"/><circle cx="134" cy="16" r="3"/></g>
+            </svg>
+            <div class="abs b9 gilt" style="--t:3.1s;left:0;top:0;width:150px;height:150px;display:grid;place-items:center;font-size:96px;color:#e8cf8e;text-shadow:0 2px 0 #3a0a0e,0 0 1px #3a0a0e">There</div>
+          </div>
+          <p class="first ink" style="--i:0">One night the storm came without warning. Evening time, The sea is calm as a milled black rock, Fishers return to port in small groups, Old seafarers on the dock say, Such vibrant sunset, He saw two things in his seventy years of life. Its ten oclock, Air suddenly became heavy, The gulls are silent too. </p>
+          <p class="ink" style="--i:1">After midnight, First lightning split the sky. With that moment of white light, People on land see a strange sailboat heading full speed towards the port——<span class="hl">All sails are unfurled, You cannot see a sailor. </span>Wave lifts it high, And he fell on the beach, The mast groans like a broken reed. </p>
+          <div class="ink" style="--i:1.5;margin:4px 0 22px;padding:12px 18px;border-left:3px solid var(--crimson);background:rgba(142,27,34,.07);font-size:16px;line-height:1.7;color:#5a3a2a"><span style="font-size:13px;letter-spacing:.2em;color:var(--crimson)">Your notes · 10 month 18 day</span><br>The coldest sentence in the whole chapter: The sails are full, Theres no one on board. </div>
+          <p class="ink" style="--i:2">Just as the ship was about to be stranded, A huge black dog leaps out of the hatch, fall on wet sand, Follow the steep steps to the east cliff, Youve disappeared into the fog. </p>
+          <p class="ink" style="--i:3">People hold lanterns and approach, Ive discovered that the captain has already died, Your hands are securely tied to the rudder wheel, In your hand, theres something else. </p>
+          <p class="ink" style="--i:4">The next morning, The port clerk found a log in the captains room. Last few pages have messy handwriting, The ink is half open, I barely recognize a few words: Fog, Cargo hold, Fifty crates, Repeat a phrase three times——“Its on the ship. ”</p>
+        </div>
+        <div class="abs" style="left:64px;right:64px;top:1088px;color:#5a4330">
+          <div style="position:relative;height:2px;background:rgba(90,67,48,.3)"><i style="position:absolute;left:0;top:0;bottom:0;width:37%;background:var(--crimson)"></i><i style="position:absolute;left:37%;top:-5px;width:12px;height:12px;margin-left:-6px;transform:rotate(45deg);background:var(--crimson);border:1.5px solid #e9dcbf"></i></div>
+          <div style="display:flex;justify-content:space-between;margin-top:14px;font-size:15px;letter-spacing:.12em"><span class="cg" style="font-size:19px">37%</span><span class="cg" style="font-size:18px;letter-spacing:.3em">— 142 —</span><span>Theres still this chapter 18 min</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dev phone">
+    <div class="vp">
+      <div class="scr ph" style="--k:.56;width:360px;height:740px;background:var(--night)">
+        <svg class="damask"><rect width="360" height="740" fill="url(#damask)"/></svg>
+        <div class="sb" style="color:var(--bone)"><span class="cg" style="font-size:16px">22:47</span><i style="position:absolute;left:50%;top:10px;width:96px;height:28px;margin-left:-48px;border-radius:14px;background:#000"></i><span class="r"><span class="bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span class="bat"><i></i></span></span></div>
+        <div class="abs" style="left:20px;right:20px;top:52px;display:flex;align-items:center;gap:10px"><svg width="26" height="34"><use href="#emblem"/></svg><span class="b9" style="font-size:20px;letter-spacing:.24em">The candle-night study</span><span style="flex:1"></span><svg width="22" height="22" style="color:var(--bone2)"><use href="#i-search"/></svg></div>
+        <div class="abs" style="left:20px;top:98px;font-size:13px;color:var(--bone2);letter-spacing:.16em">Its late, Evening Dew</div>
+
+        <div class="abs" style="left:16px;top:126px;width:328px;height:262px">
+          <svg class="abs" style="left:0;top:0" width="328" height="262" viewBox="0 0 328 262"><path d="M2 260V70Q2 40 30 32L164 2 298 32Q326 40 326 70V260z" fill="rgba(92,15,22,.28)" stroke="#c2a15a" stroke-width="1.2"/><path d="M8 254V72Q8 46 32 38L164 9 296 38Q320 46 320 72V254z" fill="none" stroke="#c2a15a" stroke-width=".6" opacity=".7"/></svg>
+          <div id="pcover" class="abs" style="left:24px;top:62px;width:112px;height:168px"></div>
+          <div class="abs" style="left:152px;top:62px;right:18px">
+            <div class="lbl">Continue reading</div>
+            <div class="b9" style="font-size:26px;letter-spacing:.12em;margin-top:6px">Dracula</div>
+            <div style="font-size:12px;color:var(--bone2);margin-top:2px">Bram·Stock <span class="cg" style="font-size:14px">1897</span></div>
+            <div style="font-size:13px;margin-top:14px;color:#d8cbb0">Chapter 7 · Storm Night</div>
+            <div style="position:relative;height:2px;background:rgba(194,161,90,.25);margin-top:8px"><i style="position:absolute;left:0;top:0;bottom:0;width:37%;background:var(--gold)"></i><i style="position:absolute;left:37%;top:-4px;width:9px;height:9px;margin-left:-4.5px;transform:rotate(45deg);background:var(--crimson);border:1px solid var(--gold)"></i></div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--bone2);margin-top:6px"><span class="cg" style="font-size:13px">37%</span><span>Theres still one left 18 min</span></div>
+            <div class="btn" style="width:150px;height:38px;margin-top:9px;background:var(--crimson);color:var(--bone);font-size:14px;letter-spacing:.3em">Read next</div>
+          </div>
+        </div>
+
+        <div class="abs" style="left:16px;right:16px;top:404px;padding:16px 18px 14px;border-top:1px solid rgba(194,161,90,.35);border-bottom:1px solid rgba(194,161,90,.35)">
+          <div class="lbl">Tonights verse</div>
+          <div style="display:flex;gap:8px;margin-top:8px"><span class="cg" style="font-size:52px;line-height:.8;color:var(--crimson)">“</span><p style="font-size:16px;line-height:1.75;color:var(--bone)">Listen, The Nights Children——They play, What kind of music! </p></div>
+          <div style="text-align:right;font-size:11px;color:var(--bone2);margin-top:6px;letter-spacing:.1em">——“Dracula”Chapter 2</div>
+        </div>
+
+        <div class="abs" style="left:16px;right:16px;top:548px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="b9" style="font-size:16px;letter-spacing:.2em">Todays Book List</span><span style="font-size:11px;color:var(--bone2)">four volumes</span></div>
+          <div id="pshelf" style="position:relative;height:110px;margin-top:10px"></div>
+        </div>
+        <div class="abs tabs" style="left:0;right:0;top:686px;height:54px;padding-top:6px;border-top:1px solid rgba(194,161,90,.25);background:#0a0708">
+          <div class="on"><svg><use href="#i-home"/></svg>The study</div><div><svg><use href="#i-shelf"/></svg>Library</div><div><svg><use href="#i-quote"/></svg>Quote</div><div><svg><use href="#i-user"/></svg>Profile</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dev watch">
+    <i class="strap st1"></i><i class="strap st2"></i>
+    <div class="case"><i class="crown"></i>
+      <div class="vp">
+        <div class="scr" style="--k:.64;width:198px;height:242px;border-radius:44px;background:#000">
+          <div class="abs" style="left:24px;right:24px;top:14px;display:flex;justify-content:space-between;align-items:baseline"><span class="b9" style="font-size:14px;color:#b8323a;letter-spacing:.2em">Candle Night</span><span class="cg" style="font-size:18px;color:var(--bone)">22:47</span></div>
+          <svg class="abs" style="left:22px;top:52px" width="56" height="150" viewBox="0 0 56 150">
+            <circle cx="28" cy="34" r="26" fill="url(#haloG)"/>
+            <use href="#flame" x="16" y="8" width="24" height="40"/>
+            <path d="M28 44v-6" stroke="#2a1a10" stroke-width="1.6"/>
+            <rect x="18" y="46" width="20" height="88" fill="url(#waxG)"/>
+            <path d="M18 48c4 0 4 14 7 14s3-12 13-14" fill="#efe4cc"/>
+            <path d="M8 138h40l-6 8H14z" fill="url(#ironG)"/>
+          </svg>
+          <div class="abs" style="left:88px;top:56px;right:16px">
+            <div style="font-size:13px;color:var(--bone2);letter-spacing:.1em">Dracula</div>
+            <div style="font-size:13px;color:var(--bone)">Rule <span class="bk" style="font-size:22px;color:#c23a42">VII</span> Chapter</div>
+            <div style="margin-top:12px;font-size:12px;color:var(--bone2)">Theres still one left</div>
+            <div><span class="cg" style="font-size:52px;line-height:.9;color:var(--gold2)">18</span><span style="font-size:13px;color:var(--bone2)"> min</span></div>
+          </div>
+          <div class="abs" style="left:88px;right:18px;top:178px;height:2px;background:rgba(194,161,90,.25)"><i style="display:block;width:37%;height:100%;background:#c23a42"></i></div>
+          <div class="abs" style="left:88px;top:190px;font-size:11px;color:var(--bone2)">Tonight 42 / 60 min</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <svg class="abs" style="left:1078px;top:574px" width="150" height="200" viewBox="0 0 150 200">
+    <rect x="18" y="74" width="34" height="130" fill="url(#waxG)"/><path d="M18 76c6 0 4 22 9 22s5-18 25-22" fill="#f3ead6"/>
+    <rect x="60" y="40" width="38" height="170" fill="url(#waxG)"/><path d="M60 42c6 0 6 30 11 30s4-24 9-24 4 10 8 10 6-14 10-16" fill="#f3ead6"/>
+    <rect x="106" y="96" width="32" height="110" fill="url(#waxG)"/><path d="M106 98c4 0 6 12 10 12s6-10 22-12" fill="#f3ead6"/>
+    <g class="glow" style="--t:1.7s;mix-blend-mode:normal"><ellipse cx="35" cy="82" rx="18" ry="14" fill="url(#haloG)"/><ellipse cx="79" cy="48" rx="20" ry="16" fill="url(#haloG)"/><ellipse cx="122" cy="104" rx="17" ry="13" fill="url(#haloG)"/></g>
+    <g stroke="#2a1a10" stroke-width="1.6"><path d="M35 74v-6M79 40v-6M122 96v-6"/></g>
+    <g class="ign" style="--t:1.65s"><g class="fl" style="--t:2.35s"><use href="#flame" x="23" y="30" width="24" height="40"/></g></g>
+    <g class="ign" style="--t:1.85s"><g class="fl" style="--t:2.55s"><use href="#flame" x="67" y="-4" width="24" height="40"/></g></g>
+    <g class="ign" style="--t:2.05s"><g class="fl" style="--t:2.75s"><use href="#flame" x="110" y="52" width="24" height="40"/></g></g>
+  </svg>
+  <i class="glow" style="--t:1.7s;left:980px;top:440px;width:340px;height:340px;background:radial-gradient(closest-side,rgba(255,190,100,.34),rgba(255,150,60,0))"></i>
+
+  <div class="dark"></div>
+  <button class="replay" aria-label="Replay" title="Replay"><svg viewBox="0 0 16 16"><path d="M13.5 8A5.5 5.5 0 1 1 11.6 3.8M13.5 2.5v3.2h-3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+
+<script>
+(function(){
+  const stage=document.getElementById('stage');
+  function fit(){stage.style.setProperty('--s',Math.min(innerWidth/1200,innerHeight/750))}
+  addEventListener('resize',fit);fit();
+
+  let d='';for(let k=-20;k<30;k++){const x=440+k*28;d+=`M${x} 20L${x+600} 620M${x+600} 20L${x} 620`}
+  document.getElementById('lattice').setAttribute('d',d);
+
+  function cover(w,h,c1,c2,title,fs){
+    const r=w*.42;
+    return `<div class="cover" style="width:${w}px;height:${h}px;background:linear-gradient(135deg,${c1},${c2})">
+      <svg class="abs" style="left:0;top:0" width="${w}" height="${h}"><rect x="${w*.06}" y="${w*.06}" width="${w*.88}" height="${h-w*.12}" fill="none" stroke="#c2a15a" stroke-width="1.2"/>
+      <path d="M${w*.16} ${h*.9}V${h*.3}A${r} ${r} 0 0 1 ${w*.5} ${h*.11}A${r} ${r} 0 0 1 ${w*.84} ${h*.3}V${h*.9}" fill="none" stroke="#c2a15a" stroke-width=".9" opacity=".8"/>
+      <path d="M${w*.5-4} ${h*.95}l4-5 4 5-4 5z" fill="#c2a15a"/></svg>
+      <div class="vt" style="font-size:${fs}px">${title}</div></div>`}
+  const BK=[['Dracula','Bram·Stock','#5c0f16','#2a0508',37],['Frankenstein','Mary·Shelley','#1f2a24','#0b120f',0],['Wuthering Heights','Emily·Bronte','#2a1f33','#120c18',100],['Drive Lane·Gray','Oscar·Wilde','#3a2a14','#160f06',0],['Dr. Who','Stevenine','#20242e','#0b0d12',100],['Esher Manor','Ellen·The slope','#3b1418','#160608',0],['Otranto Castle','Horace·Woolworths','#262222','#0c0a0a',0],['Camila','Lefanu','#331a2a','#14080f',12]];
+  document.getElementById('pcover').innerHTML=cover(112,168,'#6b141c','#2a0508','Dracula',22);
+  document.getElementById('dcover').innerHTML=cover(150,210,'#1f2a24','#0b120f','Frankenstein',24);
+  document.getElementById('pshelf').innerHTML=[1,2,3,5].map((i,n)=>`<div class="abs" style="left:${n*84}px;top:0">${cover(72,108,BK[i][2],BK[i][3],BK[i][0],13)}</div>`).join('');
+  document.getElementById('dgrid').innerHTML=BK.map((b,i)=>{const x=(i%4)*160,y=Math.floor(i/4)*290;
+    const st=b[4]===100?'Read it':b[4]>0?`Reading · ${b[4]}%`:'Read now';
+    return `<div class="niche" style="left:${x}px;top:${y}px">
+      <svg class="abs" style="left:-8px;top:-30px" width="156" height="244" viewBox="0 0 156 244"><path d="M4 242V96A70 70 0 0 1 78 4 70 70 0 0 1 152 96V242" fill="${i==1?'rgba(142,27,34,.18)':'none'}" stroke="${i==1?'#e2c98a':'rgba(194,161,90,.45)'}" stroke-width="${i==1?1.6:1}"/></svg>
+      <div style="padding-top:22px;padding-left:10px">${cover(120,176,b[2],b[3],b[0],b[0].length>4?16:19)}</div>
+      <div class="nm">${b[0]}</div><div class="au">${b[1]} · <span style="color:${b[4]>0&&b[4]<100?'#c23a42':'inherit'}">${st}</span></div></div>`}).join('');
+
+  document.querySelectorAll('.draw').forEach(g=>{(g.tagName==='g'?[...g.children]:[g]).forEach(p=>{const L=p.getTotalLength?p.getTotalLength():600;p.style.strokeDasharray=L;p.style.setProperty('--len',L);if(g.tagName==='g'){p.classList.add('draw');p.style.setProperty('--t',getComputedStyle(g).getPropertyValue('--t'))}});if(g.tagName==='g')g.classList.remove('draw')});
+
+  const zh=[...new Set(stage.textContent.replace(/\s+/g,''))].join('');
+  const lk=document.createElement('link');lk.rel='stylesheet';
+  lk.href='https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&display=swap&text='+encodeURIComponent(zh);
+  document.head.appendChild(lk);
+
+  const END=4800;let tm=setTimeout(()=>stage.classList.remove('play'),END);
+  document.querySelector('.replay').addEventListener('click',()=>{clearTimeout(tm);stage.classList.remove('play');void stage.offsetWidth;stage.classList.add('play');tm=setTimeout(()=>stage.classList.remove('play'),END)});
+})();
+</script>
+</body>
+</html>

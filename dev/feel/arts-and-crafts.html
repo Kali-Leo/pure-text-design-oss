@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Craftsman Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=block" rel="stylesheet">
+<link id="cjk" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&display=block" rel="stylesheet">
+<style>
+:root{
+  --paper:#f0e6cf; --paper2:#e8dcc0; --ink:#221d17; --red:#a3392a; --indigo:#22324f; --indigo2:#3b5378; --green:#58723c; --olive:#7d8a4a;
+  --weld:#d5a43f; --oak:#9a6b3c; --oak2:#7a5230; --oak3:#5a3a20; --copper:#b5683a;
+  --serif:'Noto Serif SC',serif; --fell:'IM Fell English','Noto Serif SC',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#2a2118;overflow:hidden}
+.scene{position:absolute;left:50%;top:50%;width:1200px;height:750px;transform:translate(-50%,-50%);overflow:hidden;font-family:var(--serif);color:var(--ink);background:#e9dfc6}
+.layer{position:absolute;inset:0}
+svg{display:block}
+
+/* devices */
+.dev{position:absolute}
+.vp{position:absolute;overflow:hidden;background:#141210}
+.scr{position:absolute;left:0;top:0;transform-origin:0 0}
+.mon{left:371px;top:140px;width:458px;height:296px;border-radius:6px;padding:11px;background:linear-gradient(180deg,#2f2a24,#16130f);box-shadow:0 0 0 1px #0c0a08,0 18px 30px rgba(30,18,8,.45)}
+.mon .vp{left:11px;top:11px;width:436px;height:274px;border-radius:2px}
+.mon .scr{width:1280px;height:800px;transform:scale(.3406)}
+.tab{left:68px;top:216px;width:237px;height:331px;border-radius:18px;background:linear-gradient(160deg,#3a332b,#16130f);box-shadow:0 0 0 1px #0c0a08,0 16px 26px rgba(30,18,8,.45)}
+.tab .vp{left:12px;top:12px;width:213px;height:307px;border-radius:6px}
+.tab .scr{width:820px;height:1180px;transform:scale(.2598)}
+.pho{left:930px;top:236px;width:162px;height:314px;border-radius:24px;background:linear-gradient(160deg,#3a332b,#16130f);box-shadow:0 0 0 1px #0c0a08,0 16px 26px rgba(30,18,8,.45)}
+.pho .vp{left:9px;top:9px;width:144px;height:296px;border-radius:16px}
+.pho .scr{width:360px;height:740px;transform:scale(.4)}
+.watch{left:790px;top:486px;width:112px;height:134px;border-radius:30px;background:linear-gradient(150deg,#d39a6c,#8c4f2a 45%,#c27a4a);box-shadow:0 12px 18px rgba(30,18,8,.45)}
+.watch:before{content:"";position:absolute;inset:3px;border-radius:27px;background:#141210}
+.watch .vp{left:10.5px;top:11.5px;width:91px;height:111px;border-radius:21px}
+.watch .scr{width:198px;height:242px;transform:scale(.46)}
+.strap{position:absolute;left:808px;width:76px;background:linear-gradient(90deg,#5a3a20,#7a5230 50%,#5a3a20)}
+.strap:after{content:"";position:absolute;left:6px;right:6px;top:4px;bottom:4px;border-left:1px dashed rgba(240,230,207,.5);border-right:1px dashed rgba(240,230,207,.5)}
+.strap.top{top:452px;height:38px;border-radius:5px 5px 0 0}
+.strap.bot{top:616px;height:20px}
+.wcrown{position:absolute;left:900px;top:532px;width:6px;height:20px;border-radius:2px;background:linear-gradient(90deg,#8c4f2a,#e6b48a,#8c4f2a)}
+.replay{position:absolute;right:14px;bottom:10px;z-index:9;font:14px/1 var(--serif);letter-spacing:.2em;color:rgba(240,230,207,.5);background:none;border:0;cursor:pointer;padding:6px 8px}
+.replay:hover{color:#f0e6cf}
+
+/* shared: woodcut band, initials */
+.band{display:block}
+.rub{color:var(--red)}
+.cr{fill:var(--cr,#efe3c6)}.sp{fill:var(--sp,#22324f)}.crs{stroke:var(--cr,#efe3c6);fill:none}
+.init{position:relative;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-weight:900;flex:none}
+.init svg{position:absolute;inset:0}
+.init span{position:relative}
+
+/* ---------- phone ---------- */
+.p{background:var(--paper)}
+.p-st{display:flex;justify-content:space-between;padding:14px 22px 0;height:38px;font:15px/1 var(--fell);color:var(--ink)}
+.p-ti{display:flex;align-items:baseline;justify-content:space-between;margin:12px 22px 0}
+.p-ti b{font-size:24px;font-weight:900;letter-spacing:.2em}
+.p-ti span{font:16px/1 var(--fell);color:var(--red)}
+.p-it{display:flex;gap:14px;margin:14px 22px 0;align-items:center}
+.p-it .init{width:66px;height:66px;font-size:40px}
+.p-it b{display:block;font-size:22px;font-weight:600;letter-spacing:.12em}
+.p-it small{display:block;font-size:13px;color:#6a5d4a;margin-top:6px;letter-spacing:.1em}
+.p-ill{margin:14px 22px 0;height:212px;border:1.5px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;background:var(--paper2);position:relative}
+.p-step{margin:18px 22px 0}
+.p-step .h{font-size:15px;letter-spacing:.2em}
+.p-step .h b{color:var(--red);font-weight:600}
+.dots{display:flex;justify-content:space-between;margin-top:12px;position:relative}
+.dots:before{content:"";position:absolute;left:8px;right:8px;top:8px;height:1.5px;background:var(--ink)}
+.dots div{position:relative;text-align:center;width:42px;font-size:12px;letter-spacing:.05em;color:#6a5d4a}
+.dots i{display:block;width:17px;height:17px;margin:0 auto 6px;border:1.5px solid var(--ink);background:var(--paper);transform:rotate(45deg)}
+.dots .ok i{background:var(--ink)}
+.dots .now i{background:var(--red);border-color:var(--red)}
+.dots .now{color:var(--red);font-weight:600}
+.p-note{margin:14px 22px 0;font-size:14px;line-height:1.7;color:#3b3226;letter-spacing:.04em}
+.p-note:before{content:"❦ ";color:var(--red)}
+.p-btn{position:absolute;left:22px;right:22px;bottom:78px;height:48px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-size:16px;letter-spacing:.35em}
+.p-tabs{position:absolute;left:0;right:0;bottom:0;height:62px;display:flex;justify-content:space-around;align-items:center;border-top:1.5px solid var(--ink);font-size:12px;letter-spacing:.2em;color:#7a6c56}
+.p-tabs div{text-align:center}
+.p-tabs i{display:block;width:6px;height:6px;margin:0 auto 7px;background:currentColor;transform:rotate(45deg)}
+.p-tabs .on{color:var(--red)}
+
+/* ---------- tablet ---------- */
+.t{background:var(--paper)}
+.t-in{position:absolute;left:58px;right:58px;top:58px;bottom:58px}
+.t-hd{display:flex;gap:22px;align-items:flex-end;padding-top:10px}
+.t-hd .init{width:124px;height:124px;font-size:84px}
+.t-hd h1{font-size:66px;font-weight:900;letter-spacing:.14em;line-height:1}
+.t-hd p{font-size:19px;letter-spacing:.2em;margin-top:14px;color:var(--red)}
+.t-rule{height:7px;margin:24px 0 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+.t-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 26px;margin-top:26px}
+.sw{position:relative}
+.sw .pat{height:262px;border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:4px;overflow:hidden}
+.sw .nm{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+.sw .nm b{font-size:23px;font-weight:600;letter-spacing:.14em}
+.sw .nm span{font:21px/1 var(--fell)}
+.sw small{display:block;font-size:14px;color:#6a5d4a;margin-top:6px;letter-spacing:.12em}
+.sw.on .pat{outline:3px solid var(--red);outline-offset:5px}
+.t-print{margin-top:26px;border:2px solid var(--ink);padding:20px 24px;display:flex;gap:22px;align-items:center;background:#ebdfc4}
+.t-print .tx{flex:1}
+.t-print .tx b{display:block;font-size:20px;font-weight:600;letter-spacing:.14em}
+.t-print .tx span{display:block;font-size:14px;color:#6a5d4a;margin-top:8px;letter-spacing:.1em}
+.blocks{display:flex;gap:7px;margin-top:14px}
+.blocks i{width:30px;height:30px;border:1.5px solid var(--ink);position:relative}
+.blocks i.todo{opacity:.35}
+.blocks i.cur{outline:2px solid var(--red);outline-offset:2px}
+.t-print .n{font:56px/1 var(--fell);text-align:center}
+.t-print .n small{display:block;font:13px/1 var(--serif);letter-spacing:.2em;color:#6a5d4a;margin-top:6px}
+
+/* ---------- desktop ---------- */
+.d{background:var(--paper)}
+.d-hd{position:absolute;left:0;right:0;top:44px;height:76px;display:flex;align-items:center;padding:0 36px;border-bottom:2px solid var(--ink)}
+.d-hd:after{content:"";position:absolute;left:0;right:0;bottom:-6px;border-bottom:1px solid var(--ink)}
+.d-logo{display:flex;align-items:center;gap:14px;width:250px}
+.d-logo .init{width:46px;height:46px;font-size:28px}
+.d-logo b{font-size:24px;font-weight:900;letter-spacing:.24em}
+.d-ttl{flex:1;font-size:22px;font-weight:600;letter-spacing:.16em}
+.d-ttl small{font:19px/1 var(--fell);color:var(--red);margin-left:14px;letter-spacing:.05em}
+.d-new{height:42px;padding:0 22px;background:var(--red);color:var(--paper);display:flex;align-items:center;font-size:16px;letter-spacing:.25em}
+.d-nav{position:absolute;left:36px;top:150px;width:200px}
+.d-nav h6{font-size:13px;letter-spacing:.3em;color:#6a5d4a;font-weight:400;margin-bottom:10px}
+.d-nav div{display:flex;align-items:center;gap:12px;height:52px;border-bottom:1px solid rgba(34,29,23,.25);font-size:17px;letter-spacing:.12em}
+.d-nav div em{margin-left:auto;font:18px/1 var(--fell);font-style:normal;color:#6a5d4a}
+.d-nav div.on{color:var(--red);font-weight:600}
+.d-nav div.on em{color:var(--red)}
+.d-nav svg{flex:none}
+.d-board{position:absolute;left:262px;top:150px;width:740px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.col h5{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;font-weight:600;letter-spacing:.2em;border-bottom:2px solid var(--ink);padding-bottom:9px}
+.col h5 em{font:18px/1 var(--fell);font-style:normal;color:var(--red)}
+.cd{margin-top:14px;border:1.5px solid var(--ink);background:#f6eedb;padding:14px 14px 12px;position:relative}
+.cd b{display:block;font-size:17px;font-weight:600;letter-spacing:.08em}
+.cd span{display:block;font-size:13.5px;color:#6a5d4a;margin-top:6px;letter-spacing:.04em}
+.cd .ft{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px dotted rgba(34,29,23,.5);font-size:12px;color:#3b3226}
+.cd .ft em{font:15px/1 var(--fell);font-style:normal}
+.cd.hot{border-left:5px solid var(--red)}
+.cd .ill{height:84px;margin:-2px -2px 10px;background:var(--paper2);border:1px solid rgba(34,29,23,.5)}
+.d-side{position:absolute;right:36px;top:150px;width:220px}
+.d-side h5{font-size:17px;font-weight:600;letter-spacing:.2em;border-bottom:2px solid var(--ink);padding-bottom:9px}
+.led{display:flex;justify-content:space-between;align-items:baseline;height:42px;align-items:center;border-bottom:1px solid rgba(34,29,23,.25);font-size:14.5px;letter-spacing:.06em}
+.led em{font:18px/1 var(--fell);font-style:normal}
+.led.low em{color:var(--red)}
+.d-quote{margin-top:22px;padding:16px 16px;border:1.5px solid var(--ink);font-size:14px;line-height:1.75;background:#ebdfc4;letter-spacing:.04em}
+.d-quote b{display:block;color:var(--red);font-weight:600;font-size:13px;letter-spacing:.2em;margin-bottom:6px}
+
+/* ---------- watch ---------- */
+.w{background:var(--indigo);color:var(--paper);text-align:center}
+.w .a{position:absolute;left:0;right:0;top:56px;font-size:14px;letter-spacing:.3em;color:#c9d2df}
+.w .b{position:absolute;left:0;right:0;top:80px;font:66px/1 var(--fell);letter-spacing:.02em}
+.w .c{position:absolute;left:0;right:0;top:152px;font-size:15px;letter-spacing:.16em;color:#efc96b}
+.w .d2{position:absolute;left:0;right:0;top:182px;font-size:12px;letter-spacing:.2em;color:#9fb0c8}
+
+/* ---------- animation: block printing, one colour at a time ---------- */
+.run .blk{animation:stamp .5s cubic-bezier(.2,.7,.2,1) var(--sd) both}
+@keyframes stamp{0%{opacity:0;transform:translate(4px,-3px)}35%{opacity:1;transform:translate(1.5px,-1px)}100%{opacity:1;transform:none}}
+.run .press{animation:press .5s ease-out var(--sd) both}
+@keyframes press{0%{opacity:0}30%{opacity:.18}100%{opacity:0}}
+.press{opacity:0;pointer-events:none}
+.run .ink1{animation:ink .55s cubic-bezier(.2,.7,.2,1) var(--id) both}
+.run .ink2{animation:ink .55s cubic-bezier(.2,.7,.2,1) calc(var(--id) + .45s) both}
+@keyframes ink{0%{opacity:0;transform:translate(3px,-2px)}40%{opacity:1}100%{opacity:1;transform:none}}
+.run .off{animation:off .6s ease var(--id) both}
+@keyframes off{from{opacity:1}to{opacity:0}}
+.off{opacity:0;pointer-events:none;position:absolute;inset:0;background:#141210;z-index:5}
+@media (prefers-reduced-motion:reduce){
+  .run *,.run *:before,.run *:after{animation:none!important}
+  .replay{display:none}
+}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- leaf -->
+    <path id="lf" d="M0 0C6 -6 16 -7 24 0C16 7 6 6 0 0Z"/>
+    <path id="lfv" d="M2 0H21" fill="none"/>
+    <!-- ===== strawberry & thrush repeat, split into printing blocks ===== -->
+    <g id="sGreen">
+      <g fill="none" stroke="#58723c" stroke-width="3.2" stroke-linecap="round">
+        <path d="M100 200V112"/>
+        <path d="M100 178C80 170 60 172 40 168C24 165 14 172 10 182"/>
+        <path d="M100 196C80 186 52 198 30 190C18 186 12 192 14 200"/>
+        <path d="M100 112C88 104 70 108 56 94C44 82 46 60 62 54C74 50 82 60 76 68"/>
+        <path d="M100 0C98 10 92 16 82 18C66 22 50 14 40 22C32 28 34 40 44 40"/>
+        <path d="M100 112V124" stroke-width="2"/>
+      </g>
+      <g fill="#58723c">
+        <use href="#lf" transform="translate(100 186) rotate(-150) scale(1.1)"/>
+        <use href="#lf" transform="translate(100 150) rotate(-160) scale(1.15)"/>
+        <use href="#lf" transform="translate(30 166) rotate(-150)"/>
+        <use href="#lf" transform="translate(70 172) rotate(160) scale(.9)"/>
+        <use href="#lf" transform="translate(16 178) rotate(120) scale(.85)"/>
+        <use href="#lf" transform="translate(80 190) rotate(170)"/>
+        <use href="#lf" transform="translate(52 196) rotate(-170) scale(.9)"/>
+        <use href="#lf" transform="translate(86 104) rotate(-165) scale(1.1)"/>
+        <use href="#lf" transform="translate(62 100) rotate(150) scale(1.1)"/>
+        <use href="#lf" transform="translate(48 80) rotate(-110) scale(1.05)"/>
+        <use href="#lf" transform="translate(54 60) rotate(-60)"/>
+        <use href="#lf" transform="translate(70 52) rotate(-20) scale(.9)"/>
+        <use href="#lf" transform="translate(76 20) rotate(-170) scale(1.05)"/>
+        <use href="#lf" transform="translate(52 16) rotate(160)"/>
+        <use href="#lf" transform="translate(36 30) rotate(-120) scale(.9)"/>
+      </g>
+      <g fill="#7d8a4a">
+        <use href="#lf" transform="translate(24 120) rotate(-100) scale(.85)"/>
+        <use href="#lf" transform="translate(30 62) rotate(-80) scale(.85)"/>
+        <use href="#lf" transform="translate(12 98) rotate(-60) scale(.8)"/>
+        <use href="#lf" transform="translate(14 44) rotate(-50) scale(.8)"/>
+        <use href="#lf" transform="translate(62 36) rotate(-140) scale(.8)"/>
+        <use href="#lf" transform="translate(90 84) rotate(-120) scale(.7)"/>
+        <use href="#lf" transform="translate(40 150) rotate(-150) scale(.7)"/>
+      </g>
+      <path d="M94 26L100 21L106 26L100 29Z M94 126L100 121L106 126L100 129Z M38 42L44 37L50 42L44 45Z M70 70L76 65L82 70L76 73Z" fill="#58723c"/>
+    </g>
+    <g id="sRed">
+      <path d="M100 112C80 108 72 88 80 72C88 82 94 88 100 90C106 88 112 82 120 72C128 88 120 108 100 112Z" fill="#a3392a"/>
+      <g fill="#a3392a">
+        <path d="M100 28C92 30 91 40 100 48C109 40 108 30 100 28Z"/>
+        <path d="M100 128C92 130 91 140 100 148C109 140 108 130 100 128Z"/>
+        <path d="M44 44C38 46 37 54 44 60C51 54 50 46 44 44Z"/>
+        <path d="M76 72C70 74 69 82 76 88C83 82 82 74 76 72Z"/>
+        <circle cx="20" cy="106" r="4"/><circle cx="58" cy="84" r="3.5"/><circle cx="26" cy="10" r="3.5"/><circle cx="88" cy="50" r="3.2"/><circle cx="60" cy="190" r="3.4"/>
+      </g>
+      <g transform="translate(52 130)" fill="#8c3b25">
+        <path d="M-22 28C-30 38 -38 48 -46 58C-36 58 -28 50 -16 36Z"/>
+        <path d="M-22 18C-14 4 4 2 12 12C4 22 -10 26 -22 18Z"/>
+        <path d="M12 -12C16 -19 26 -19 30 -10C24 -12 18 -12 12 -8Z"/>
+      </g>
+    </g>
+    <g id="sYellow">
+      <path d="M100 104C94 96 94 82 100 72C106 82 106 96 100 104Z" fill="#d5a43f"/>
+      <g fill="#d5a43f">
+        <g transform="translate(20 192)"><circle r="3.4" cx="0" cy="-5"/><circle r="3.4" cx="4.8" cy="-1.5"/><circle r="3.4" cx="3" cy="4"/><circle r="3.4" cx="-3" cy="4"/><circle r="3.4" cx="-4.8" cy="-1.5"/></g>
+        <g transform="translate(26 86)"><circle r="3" cx="0" cy="-4.4"/><circle r="3" cx="4.2" cy="-1.3"/><circle r="3" cx="2.6" cy="3.6"/><circle r="3" cx="-2.6" cy="3.6"/><circle r="3" cx="-4.2" cy="-1.3"/></g>
+        <g transform="translate(78 38)"><circle r="3" cx="0" cy="-4.4"/><circle r="3" cx="4.2" cy="-1.3"/><circle r="3" cx="2.6" cy="3.6"/><circle r="3" cx="-2.6" cy="3.6"/><circle r="3" cx="-4.2" cy="-1.3"/></g>
+        <g transform="translate(10 132)"><circle r="2.6" cx="0" cy="-3.8"/><circle r="2.6" cx="3.6" cy="-1.1"/><circle r="2.6" cx="2.2" cy="3.1"/><circle r="2.6" cx="-2.2" cy="3.1"/><circle r="2.6" cx="-3.6" cy="-1.1"/></g>
+        <circle cx="100" cy="196" r="3"/>
+        <circle cx="97" cy="34" r="1"/><circle cx="102" cy="38" r="1"/><circle cx="98" cy="42" r="1"/><circle cx="97" cy="134" r="1"/><circle cx="102" cy="138" r="1"/><circle cx="98" cy="142" r="1"/><circle cx="44" cy="50" r=".9"/><circle cx="76" cy="78" r=".9"/>
+      </g>
+      <g transform="translate(52 130)">
+        <path d="M28 -9L41 -5L28 -2Z" fill="#d5a43f"/>
+        <path d="M-2 36L-4 40M6 36L6 40" stroke="#d5a43f" stroke-width="2.4"/>
+      </g>
+    </g>
+    <g id="sVein" fill="none" stroke="#9fb06a" stroke-width="1.1"></g>
+    <g id="sCream">
+      <g transform="translate(52 130)">
+        <path class="cr" d="M-26 30C-30 14 -18 -2 0 -4C4 -12 10 -17 20 -17C28 -17 32 -11 31 -5C29 3 24 6 24 10C26 18 24 26 18 31C10 39 -10 41 -26 30Z"/>
+        <g class="sp"><circle cx="22" cy="-8" r="1.9"/><circle cx="16" cy="8" r="1.5"/><circle cx="20" cy="15" r="1.5"/><circle cx="12" cy="20" r="1.5"/><circle cx="18" cy="24" r="1.4"/><circle cx="8" cy="28" r="1.4"/><circle cx="14" cy="31" r="1.3"/></g>
+        <path d="M-16 14C-10 10 -2 10 4 14M-14 19C-8 16 -2 16 2 19" fill="none" class="crs" stroke-width="1.2"/>
+      </g>
+      <g class="cr">
+        <circle cx="12" cy="30" r="2.6"/><circle cx="16" cy="36" r="2.2"/><circle cx="8" cy="36" r="2.2"/>
+        <circle cx="84" cy="196" r="2.6"/><circle cx="88" cy="190" r="2"/>
+        <circle cx="66" cy="44" r="2.2"/><circle cx="40" cy="110" r="2"/><circle cx="34" cy="104" r="1.6"/>
+      </g>
+
+    </g>
+    <pattern id="pInd" width="200" height="200" patternUnits="userSpaceOnUse"><rect width="200" height="200" fill="#22324f"/></pattern>
+    <pattern id="pGreen" width="200" height="200" patternUnits="userSpaceOnUse"><use href="#sGreen"/><use href="#sGreen" transform="matrix(-1 0 0 1 200 0)"/></pattern>
+    <pattern id="pVein" width="200" height="200" patternUnits="userSpaceOnUse"><use href="#sVein"/><use href="#sVein" transform="matrix(-1 0 0 1 200 0)"/></pattern>
+    <pattern id="pRed" width="200" height="200" patternUnits="userSpaceOnUse"><use href="#sRed"/><use href="#sRed" transform="matrix(-1 0 0 1 200 0)"/></pattern>
+    <pattern id="pYellow" width="200" height="200" patternUnits="userSpaceOnUse"><use href="#sYellow"/><use href="#sYellow" transform="matrix(-1 0 0 1 200 0)"/></pattern>
+    <pattern id="pCream" width="200" height="200" patternUnits="userSpaceOnUse"><use href="#sCream"/><use href="#sCream" transform="matrix(-1 0 0 1 200 0)"/></pattern>
+    <!-- the same repeat, scaled for swatches -->
+    <pattern id="sw1" width="200" height="200" patternUnits="userSpaceOnUse" patternTransform="scale(.62)"><rect width="200" height="200" fill="#22324f"/><use href="#sGreen"/><use href="#sGreen" transform="matrix(-1 0 0 1 200 0)"/><use href="#sVein"/><use href="#sVein" transform="matrix(-1 0 0 1 200 0)"/><use href="#sCream"/><use href="#sCream" transform="matrix(-1 0 0 1 200 0)"/><use href="#sRed"/><use href="#sRed" transform="matrix(-1 0 0 1 200 0)"/><use href="#sYellow"/><use href="#sYellow" transform="matrix(-1 0 0 1 200 0)"/></pattern>
+    <pattern id="sw3" width="200" height="200" patternUnits="userSpaceOnUse" patternTransform="scale(.62)"><rect width="200" height="200" fill="#e9dcbc"/><use href="#sGreen"/><use href="#sGreen" transform="matrix(-1 0 0 1 200 0)"/><use href="#sVein"/><use href="#sVein" transform="matrix(-1 0 0 1 200 0)"/><use href="#sCream" style="--cr:#22324f;--sp:#e9dcbc"/><use href="#sCream" transform="matrix(-1 0 0 1 200 0)" style="--cr:#22324f;--sp:#e9dcbc"/><use href="#sRed"/><use href="#sRed" transform="matrix(-1 0 0 1 200 0)"/><use href="#sYellow"/><use href="#sYellow" transform="matrix(-1 0 0 1 200 0)"/></pattern>
+    <!-- willow bough (leaves added by script) -->
+    <g id="willow"><g id="willowB" fill="none" stroke-linecap="round"></g><g id="willowL"></g></g>
+    <pattern id="sw2" width="160" height="160" patternUnits="userSpaceOnUse" patternTransform="scale(.9)"><rect width="160" height="160" fill="#ece2c8"/><use href="#willow"/></pattern>
+    <pattern id="sw4" width="160" height="160" patternUnits="userSpaceOnUse" patternTransform="scale(.9)"><rect width="160" height="160" fill="#5d6b3a"/><use href="#willow" style="--w1:#d8c48a;--w2:#efe3c6;--wb:#2f3a1c"/></pattern>
+    <!-- woodcut vine band: white vine on black -->
+    <pattern id="vineBand" width="64" height="40" patternUnits="userSpaceOnUse">
+      <rect width="64" height="40" fill="#221d17"/>
+      <path d="M0 20C10 8 22 8 32 20C42 32 54 32 64 20" fill="none" stroke="#f0e6cf" stroke-width="2.2"/>
+      <g fill="#f0e6cf"><use href="#lf" transform="translate(14 12) rotate(-140) scale(.55)"/><use href="#lf" transform="translate(48 28) rotate(40) scale(.55)"/><use href="#lf" transform="translate(30 18) rotate(-40) scale(.45)"/><use href="#lf" transform="translate(62 22) rotate(140) scale(.45)"/></g>
+      <circle cx="22" cy="30" r="2.6" fill="#f0e6cf"/><circle cx="42" cy="9" r="2.6" fill="#f0e6cf"/>
+    </pattern>
+    <pattern id="vineV" width="40" height="64" patternUnits="userSpaceOnUse">
+      <rect width="40" height="64" fill="#221d17"/>
+      <path d="M20 0C8 10 8 22 20 32C32 42 32 54 20 64" fill="none" stroke="#f0e6cf" stroke-width="2.2"/>
+      <g fill="#f0e6cf"><use href="#lf" transform="translate(12 14) rotate(-120) scale(.55)"/><use href="#lf" transform="translate(28 48) rotate(60) scale(.55)"/></g>
+      <circle cx="30" cy="22" r="2.6" fill="#f0e6cf"/><circle cx="9" cy="42" r="2.6" fill="#f0e6cf"/>
+    </pattern>
+    <!-- initial-box foliage -->
+    <g id="initVine" fill="none" stroke="#f0e6cf" stroke-width="1.6" opacity=".9">
+      <path d="M4 96C20 80 10 60 26 50C40 42 30 22 46 10"/>
+      <path d="M96 4C80 20 90 40 74 50C60 58 70 78 54 90"/>
+      <g fill="#f0e6cf" stroke="none"><use href="#lf" transform="translate(12 74) rotate(-60) scale(.5)"/><use href="#lf" transform="translate(30 36) rotate(-90) scale(.5)"/><use href="#lf" transform="translate(88 26) rotate(120) scale(.5)"/><use href="#lf" transform="translate(70 64) rotate(90) scale(.5)"/></g>
+    </g>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V5" stroke="#221d17" stroke-width="1.2"/></pattern>
+    <pattern id="hatch2" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-50)"><path d="M0 0V4" stroke="#221d17" stroke-width=".9"/></pattern>
+    <pattern id="grain" width="300" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 8C60 4 120 12 180 7S260 10 300 6M0 20C70 16 130 25 200 18S270 22 300 19M0 32C50 30 110 36 170 31S260 34 300 30" fill="none" stroke="#3e2714" stroke-width="1" opacity=".35"/>
+    </pattern>
+  </defs>
+</svg>
+
+<div class="scene run" id="scene">
+  <!-- ===== wall: hand block-printed paper ===== -->
+  <svg class="layer" viewBox="0 0 1200 750" aria-hidden="true">
+    <defs>
+      <filter id="paperTex" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .25  0 0 0 0 .18  0 0 0 .22 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+      <filter id="inkTex" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -5 4.2" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+      <linearGradient id="wallShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+    </defs>
+    <rect width="1200" height="470" fill="#e9dfc6"/>
+    <g transform="translate(-10 -40) scale(.95)" filter="url(#inkTex)">
+      <rect class="blk" style="--sd:.25s" width="1300" height="560" fill="url(#pInd)"/>
+      <rect class="blk" style="--sd:.7s" width="1300" height="560" fill="url(#pGreen)"/>
+      <rect class="blk" style="--sd:1.15s" width="1300" height="560" fill="url(#pVein)"/>
+      <rect class="blk" style="--sd:1.6s" width="1300" height="560" fill="url(#pCream)"/>
+      <rect class="blk" style="--sd:2.05s" width="1300" height="560" fill="url(#pRed)"/>
+      <rect class="blk" style="--sd:2.5s" width="1300" height="560" fill="url(#pYellow)"/>
+    </g>
+    <rect width="1200" height="470" filter="url(#paperTex)" fill="#fff"/>
+    <rect width="1200" height="470" fill="url(#wallShade)"/>
+    <!-- a faint flash of the press for each block -->
+    <rect class="press" style="--sd:.25s" width="1200" height="470" fill="#f6eedb"/>
+    <rect class="press" style="--sd:.7s" width="1200" height="470" fill="#f6eedb"/>
+    <rect class="press" style="--sd:1.15s" width="1200" height="470" fill="#f6eedb"/>
+    <rect class="press" style="--sd:1.6s" width="1200" height="470" fill="#f6eedb"/>
+    <rect class="press" style="--sd:2.05s" width="1200" height="470" fill="#f6eedb"/>
+    <rect class="press" style="--sd:2.5s" width="1200" height="470" fill="#f6eedb"/>
+    </svg>
+
+  <!-- ===== oak: plate rail, wainscot, table ===== -->
+  <svg class="layer" viewBox="0 0 1200 750" aria-hidden="true">
+    <defs>
+      <linearGradient id="oakA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a87743"/><stop offset="1" stop-color="#7f552f"/></linearGradient>
+      <linearGradient id="oakTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d6136"/><stop offset="1" stop-color="#b38450"/></linearGradient>
+      <linearGradient id="oakF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5230"/><stop offset="1" stop-color="#4c301a"/></linearGradient>
+      <linearGradient id="cop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3a074"/><stop offset=".5" stop-color="#a95b30"/><stop offset="1" stop-color="#d48b5c"/></linearGradient>
+    </defs>
+    <!-- plate rail -->
+    <rect y="452" width="1200" height="22" fill="url(#oakA)"/>
+    <rect y="452" width="1200" height="22" fill="url(#grain)"/>
+    <rect y="448" width="1200" height="6" fill="#b88a55"/>
+    <path d="M0 474H1200" stroke="#3e2714" stroke-width="2"/>
+    <!-- wainscot boards -->
+    <rect y="474" width="1200" height="90" fill="#8a5f35"/>
+    <g id="boards"></g>
+    <!-- table top seen from a little above -->
+    <path d="M0 548H1200V632H0Z" fill="url(#oakTop)"/>
+    <rect y="548" width="1200" height="84" fill="url(#grain)" opacity=".8"/>
+    <path d="M0 632H1200" stroke="#e0b47c" stroke-width="2"/>
+    <!-- table front apron -->
+    <rect y="634" width="1200" height="116" fill="url(#oakF)"/>
+    <rect y="634" width="1200" height="116" fill="url(#grain)"/>
+    <path d="M0 646H1200M0 738H1200" stroke="#3e2714" stroke-width="1.5" opacity=".6"/>
+    <!-- drawers with hammered copper pulls -->
+    <g stroke="#2f1d0f" stroke-width="2" fill="none">
+      <rect x="120" y="656" width="400" height="74"/><rect x="680" y="656" width="400" height="74"/>
+    </g>
+    <g>
+      <rect x="296" y="684" width="48" height="18" rx="3" fill="url(#cop)" stroke="#5a2e14" stroke-width="1.5"/>
+      <circle cx="302" cy="693" r="2" fill="#5a2e14"/><circle cx="338" cy="693" r="2" fill="#5a2e14"/>
+      <rect x="856" y="684" width="48" height="18" rx="3" fill="url(#cop)" stroke="#5a2e14" stroke-width="1.5"/>
+      <circle cx="862" cy="693" r="2" fill="#5a2e14"/><circle cx="898" cy="693" r="2" fill="#5a2e14"/>
+    </g>
+    <!-- through-tenons with pegs on the legs -->
+    <g>
+      <rect x="22" y="640" width="58" height="110" fill="#6a4426"/><rect x="1120" y="640" width="58" height="110" fill="#6a4426"/>
+      <rect x="34" y="660" width="34" height="22" fill="#9b6b3c" stroke="#2f1d0f" stroke-width="1.5"/>
+      <rect x="1132" y="660" width="34" height="22" fill="#9b6b3c" stroke="#2f1d0f" stroke-width="1.5"/>
+      <rect x="47" y="700" width="8" height="8" fill="#3e2714"/><rect x="1145" y="700" width="8" height="8" fill="#3e2714"/>
+    </g>
+
+    <!-- hand plane on the table -->
+    <g transform="translate(120 584)">
+      <ellipse cx="90" cy="44" rx="96" ry="6" fill="#3e2714" opacity=".35"/>
+      <path d="M0 40V22C0 16 6 12 14 12H170C176 12 180 16 180 22V40Z" fill="#a8763f" stroke="#2f1d0f" stroke-width="2"/>
+      <rect y="12" width="180" height="28" fill="url(#grain)" opacity=".9"/>
+      <path d="M78 12L92 -14L100 -14L90 12Z" fill="#6f6a62" stroke="#2f1d0f" stroke-width="2"/>
+      <path d="M118 12C118 -6 128 -18 146 -18C160 -18 166 -8 162 0C158 6 150 2 148 -4C144 -10 134 -4 134 12Z" fill="#7a4b26" stroke="#2f1d0f" stroke-width="2"/>
+      <circle cx="30" cy="4" r="9" fill="#7a4b26" stroke="#2f1d0f" stroke-width="2"/>
+      <path d="M0 40H180" stroke="#2f1d0f" stroke-width="2"/>
+    </g>
+    <!-- green-glaze jug with a willow sprig -->
+    <g transform="translate(1100 448)">
+      <ellipse cx="44" cy="134" rx="46" ry="6" fill="#3e2714" opacity=".35"/>
+      <path d="M44 -26C40 -60 30 -80 10 -96M44 -26C52 -56 66 -74 86 -84" fill="none" stroke="#5a3a20" stroke-width="2"/>
+      <g fill="#6f8a4a" id="sprig"></g>
+      <path d="M18 18C18 4 26 -2 30 -10H58C62 -2 70 4 70 18C78 40 84 70 80 100C78 120 66 134 44 134C22 134 10 120 8 100C4 70 10 40 18 18Z" fill="#5f7a4e" stroke="#2f1d0f" stroke-width="2"/>
+      <path d="M22 30C30 26 58 26 66 30M14 70C30 64 58 64 76 70" fill="none" stroke="#86a06a" stroke-width="2" opacity=".7"/>
+      <path d="M70 26C92 26 96 60 76 76" fill="none" stroke="#2f1d0f" stroke-width="7"/><path d="M70 26C92 26 96 60 76 76" fill="none" stroke="#5f7a4e" stroke-width="4"/>
+      <path d="M28 -10C22 -14 22 -18 30 -18H58C64 -18 64 -12 58 -10Z" fill="#6f8a5a" stroke="#2f1d0f" stroke-width="2"/>
+    </g>
+  </svg>
+
+  <!-- ===== devices ===== -->
+  <!-- monitor post: oak with through-tenon -->
+  <svg class="layer" viewBox="0 0 1200 750" aria-hidden="true">
+    <rect x="582" y="434" width="36" height="128" fill="#8d6136" stroke="#2f1d0f" stroke-width="2"/>
+    <rect x="582" y="434" width="36" height="128" fill="url(#grain)"/>
+    <path d="M520 560H680V580H520Z" fill="#9b6b3c" stroke="#2f1d0f" stroke-width="2"/>
+    <rect x="590" y="562" width="20" height="12" fill="#b8884e" stroke="#2f1d0f" stroke-width="1.5"/>
+    <rect x="597" y="540" width="6" height="6" fill="#3e2714"/>
+    <!-- tablet lectern ledge -->
+    <path d="M58 540H316L326 560H48Z" fill="#9b6b3c" stroke="#2f1d0f" stroke-width="2"/>
+    <rect x="80" y="560" width="16" height="22" fill="#7a5230" stroke="#2f1d0f" stroke-width="1.5"/><rect x="278" y="560" width="16" height="22" fill="#7a5230" stroke="#2f1d0f" stroke-width="1.5"/>
+    <!-- phone stand -->
+    <path d="M920 544H1102L1110 562H912Z" fill="#9b6b3c" stroke="#2f1d0f" stroke-width="2"/>
+    <rect x="930" y="562" width="162" height="12" fill="#7a5230" stroke="#2f1d0f" stroke-width="1.5"/>
+  </svg>
+
+  <div class="dev mon">
+    <div class="vp">
+      <div class="scr d">
+        <div class="ink1" style="--id:2.95s">
+          <svg class="band" width="1280" height="40" style="position:absolute;left:0;top:0"><rect width="1280" height="40" fill="url(#vineBand)"/></svg>
+          <svg class="band" width="1280" height="40" style="position:absolute;left:0;top:760px"><rect width="1280" height="40" fill="url(#vineBand)"/></svg>
+          <header class="d-hd">
+            <div class="d-logo"><div class="init"><svg viewBox="0 0 100 100"><use href="#initVine"/></svg><span>Crafts</span></div><b>Craftsman Shop</b></div>
+            <div class="d-ttl">Wood workshop · Workstation Board<small>Nov. · Week III</small></div>
+            <div class="d-new ink2" style="--id:2.95s">New Commission</div>
+          </header>
+          <nav class="d-nav">
+            <h6>Each Xiao Xing</h6>
+            <div class="on"><svg width="26" height="20" viewBox="0 0 26 20"><path d="M2 16H24V10H18L15 4H10L8 10H2Z" fill="none" stroke="#a3392a" stroke-width="1.6"/></svg>Wood workshop<em>12</em></div>
+            <div><svg width="26" height="20" viewBox="0 0 26 20"><path d="M2 10C6 4 20 4 24 10C20 16 6 16 2 10Z M8 10H18" fill="none" stroke="#221d17" stroke-width="1.6"/></svg>Weaving shop<em>8</em></div>
+            <div><svg width="26" height="20" viewBox="0 0 26 20"><path d="M3 4H12V17H3Z M14 4H23V17H14Z" fill="none" stroke="#221d17" stroke-width="1.6"/></svg>Bookbinding Shop<em>5</em></div>
+            <div><svg width="26" height="20" viewBox="0 0 26 20"><path d="M8 3H18M9 3C9 7 4 9 4 13C4 17 8 18 13 18C18 18 22 17 22 13C22 9 17 7 17 3" fill="none" stroke="#221d17" stroke-width="1.6"/></svg>Tao Fang<em>6</em></div>
+            <div><svg width="26" height="20" viewBox="0 0 26 20"><path d="M4 16L14 6M12 4L18 10M16 2L22 8L18 12L12 6Z" fill="none" stroke="#221d17" stroke-width="1.6"/></svg>Copper workshop<em>3</em></div>
+            <div style="margin-top:26px;border:0;display:block;height:auto">
+              <svg width="200" height="140" viewBox="0 0 200 140"><rect x="1" y="1" width="198" height="138" fill="none" stroke="#221d17" stroke-width="1.5"/><text x="100" y="40" text-anchor="middle" font-family="IM Fell English,serif" font-size="30" fill="#a3392a">12</text><text x="100" y="66" text-anchor="middle" font-size="13" fill="#6a5d4a" letter-spacing="3" font-family="Noto Serif SC,serif">Were doing it this month</text><path d="M30 86H170" stroke="#221d17"/><text x="100" y="116" text-anchor="middle" font-family="IM Fell English,serif" font-size="22" fill="#221d17">9 / 11</text><text x="100" y="134" text-anchor="middle" font-size="11" fill="#6a5d4a" font-family="Noto Serif SC,serif" letter-spacing="2">Delivery on time</text></svg>
+            </div>
+          </nav>
+          <section class="d-board">
+            <div class="col">
+              <h5>Select ingredients<em>3</em></h5>
+              <div class="cd"><b>Hemp wood coffee table</b><span>Donor Ms. Lin</span><div class="ft"><span>Mr. Zhou</span><em>Nov 30</em></div></div>
+              <div class="cd"><b>Cherry wooden rock chair</b><span>Donor Mr. He</span><div class="ft"><span>Square</span><em>Dec 12</em></div></div>
+              <div class="cd"><b>Oak dining chair × 4</b><span>Donor A tea room</span><div class="ft"><span>Mr. Zhou</span><em>Dec 20</em></div></div>
+            </div>
+            <div class="col">
+              <h5>Open joint assembly<em>4</em></h5>
+              <div class="cd"><div class="ill"><svg width="100%" height="84" viewBox="0 0 160 70"><path d="M40 62V14H120V62M40 30H120M40 46H120M36 14H124" fill="none" stroke="#221d17" stroke-width="2"/><rect x="34" y="8" width="8" height="6" fill="#221d17"/><rect x="118" y="8" width="8" height="6" fill="#221d17"/><rect x="40" y="14" width="10" height="48" fill="url(#hatch)"/></svg></div><b>Oak bookshelf</b><span>Donor Mr. Shen</span><div class="ft"><span>Mr. Zhou</span><em>Nov 28</em></div></div>
+              <div class="cd"><b>White oak bedside table</b><span>Donor Ms. Chen</span><div class="ft"><span>Ajay</span><em>Dec 03</em></div></div>
+            </div>
+            <div class="col">
+              <h5>Polish and wax<em>3</em></h5>
+              <div class="cd hot"><b>Oak bookshelf · Side panel</b><span class="rub">Today · go to 18 millimeters</span><div class="ft"><span>Mr. Zhou</span><em>Nov 28</em></div></div>
+              <div class="cd"><b>Mahogany long table</b><span>Donor A tea room</span><div class="ft"><span>Ajay</span><em>Nov 24</em></div></div>
+              <div class="cd"><b>Cherry wood wardrobe</b><span>Donor Mr. Xu</span><div class="ft"><span>Square</span><em>Nov 22</em></div></div>
+            </div>
+            <div class="col">
+              <h5>Pending Delivery<em>2</em></h5>
+              <div class="cd"><div class="ill"><svg width="100%" height="84" viewBox="0 0 160 70"><path d="M50 62V20H110V62M44 20H116M56 40H104" fill="none" stroke="#221d17" stroke-width="2"/><path d="M60 20C60 8 100 8 100 20" fill="none" stroke="#221d17" stroke-width="2"/><rect x="50" y="40" width="60" height="22" fill="url(#hatch2)"/></svg></div><b>Oak armchair</b><span>Donor Mrs. Zhou</span><div class="ft"><span>Mr. Zhou</span><em>Nov 21</em></div></div>
+              <div class="cd"><b>Copper-clad wood box</b><span>Im working with the bronze factory</span><div class="ft"><span>Square</span><em>Nov 21</em></div></div>
+            </div>
+          </section>
+          <aside class="d-side">
+            <h5>Warehouse</h5>
+            <div class="led"><span>White oak board · 25 millimeters</span><em>34</em></div>
+            <div class="led"><span>Hawthorn wood panel · 30 millimeters</span><em>12</em></div>
+            <div class="led low"><span>Flaxseed oil · IL</span><em>3</em></div>
+            <div class="led"><span>Beeswax · Blocks</span><em>18</em></div>
+            <div class="led"><span>Nail · Box</span><em>7</em></div>
+            <div class="d-quote ink2" style="--id:2.95s"><b>Xiao Xing Rule</b>No rush, You dont have to do that. The name of the person who engraved it under every piece of furniture. </div>
+          </aside>
+        </div>
+        <div class="off" style="--id:2.85s"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dev tab">
+    <div class="vp">
+      <div class="scr t">
+        <div class="ink1" style="--id:3.1s">
+          <svg width="820" height="1180" style="position:absolute;left:0;top:0">
+            <rect x="0" y="0" width="820" height="36" fill="url(#vineBand)"/>
+            <rect x="0" y="1144" width="820" height="36" fill="url(#vineBand)"/>
+            <rect x="0" y="36" width="36" height="1108" fill="url(#vineV)"/>
+            <rect x="784" y="36" width="36" height="1108" fill="url(#vineV)"/>
+          </svg>
+          <div class="t-in">
+            <div class="t-hd">
+              <div class="init"><svg viewBox="0 0 100 100"><use href="#initVine"/></svg><span>Text</span></div>
+              <div><h1>Sample set</h1><p class="ink2" style="--id:3.1s">Manual woodblock printing · One color, one edition</p></div>
+            </div>
+            <div class="t-rule"></div>
+            <div class="t-grid">
+              <div class="sw on"><div class="pat"><svg width="100%" height="100%"><rect width="100%" height="100%" fill="url(#sw1)"/></svg></div><div class="nm"><b>Raspberry and Dove · Indigo</b><span>¥680</span></div><small>Version 7 · 100% Cotton · per meter</small></div>
+              <div class="sw"><div class="pat"><svg width="100%" height="100%"><rect width="100%" height="100%" fill="url(#sw2)"/></svg></div><div class="nm"><b>Willow branch · This is white</b><span>¥460</span></div><small>Version 3 · flax · per meter</small></div>
+              <div class="sw"><div class="pat"><svg width="100%" height="100%"><rect width="100%" height="100%" fill="url(#sw3)"/></svg></div><div class="nm"><b>Raspberry and Dove · This is white</b><span>¥640</span></div><small>Version 6 · 100% Cotton · per meter</small></div>
+              <div class="sw"><div class="pat"><svg width="100%" height="100%"><rect width="100%" height="100%" fill="url(#sw4)"/></svg></div><div class="nm"><b>Willow branch · Olives</b><span>¥460</span></div><small>Version 3 · flax · per meter</small></div>
+            </div>
+            <div class="t-print">
+              <div class="tx"><b>Printing · Raspberry and Dove · Indigo</b><span>Master Chen · Weaving shop · 24 meters · Completed on November 26th</span>
+                <div class="blocks"><i style="background:#22324f"></i><i style="background:#3b5378"></i><i style="background:#58723c"></i><i style="background:#7d8a4a"></i><i class="cur" style="background:#a3392a"></i><i class="todo" style="background:#d5a43f"></i><i class="todo" style="background:#efe3c6"></i></div>
+              </div>
+              <div class="n">5<span style="font-size:28px">/7</span><small>Version 5</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="off" style="--id:3s"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dev pho">
+    <div class="vp">
+      <div class="scr p">
+        <div class="ink1" style="--id:3.25s">
+          <div class="p-st"><span>9:41</span><span>●●● ▮</span></div>
+          <svg class="band" width="360" height="30"><rect width="360" height="30" fill="url(#vineBand)"/></svg>
+          <div class="p-ti"><b>My commission</b><span class="ink2" style="--id:3.25s">No. 0417</span></div>
+          <div class="p-it">
+            <div class="init"><svg viewBox="0 0 100 100"><use href="#initVine"/></svg><span>Acorn</span></div>
+            <div><b>Oak bookshelf</b><small>Master Zhou · Wood workshop · Starting from October 28th</small></div>
+          </div>
+          <div class="p-ill">
+            <svg width="316" height="212" viewBox="0 0 316 212">
+              <!-- woodcut bookcase -->
+              <rect x="0" y="0" width="316" height="212" fill="url(#hatch2)" opacity=".18"/>
+              <g stroke="#221d17" stroke-width="2.4" fill="#ede2c8">
+                <path d="M98 196V26H218V196Z"/>
+                <path d="M90 26H226V16H90Z"/>
+              </g>
+              <rect x="86" y="10" width="14" height="10" fill="#221d17"/><rect x="216" y="10" width="14" height="10" fill="#221d17"/>
+              <rect x="104" y="30" width="10" height="160" fill="url(#hatch)"/>
+              <rect x="202" y="30" width="10" height="160" fill="url(#hatch)"/>
+              <g stroke="#221d17" stroke-width="2.2"><path d="M98 70H218M98 114H218M98 158H218"/></g>
+              <!-- books -->
+              <g stroke="#221d17" stroke-width="1.6">
+                <rect x="118" y="40" width="10" height="30" fill="#221d17"/><rect x="128" y="44" width="9" height="26" fill="#ede2c8"/><rect x="137" y="38" width="12" height="32" fill="#a3392a"/><rect x="149" y="46" width="8" height="24" fill="#ede2c8"/>
+                <rect x="160" y="80" width="12" height="34" fill="#22324f"/><rect x="172" y="84" width="9" height="30" fill="#ede2c8"/><rect x="181" y="78" width="11" height="36" fill="#221d17"/>
+                <rect x="118" y="126" width="11" height="32" fill="#ede2c8"/><rect x="129" y="122" width="12" height="36" fill="#221d17"/><path d="M146 158L158 126L168 130L156 158Z" fill="#a3392a"/>
+              </g>
+              <!-- arched apron & pegs -->
+              <path d="M98 196V182C120 172 196 172 218 182V196" fill="none" stroke="#221d17" stroke-width="2.2"/>
+              <circle cx="106" cy="24" r="1.8" fill="#ede2c8"/><circle cx="210" cy="24" r="1.8" fill="#ede2c8"/>
+              <!-- plane shavings -->
+              <path d="M236 196C246 186 262 190 258 198M248 200C256 190 274 194 268 202M40 200C50 190 66 194 62 202" fill="none" stroke="#221d17" stroke-width="1.6"/>
+              <path d="M10 204H306" stroke="#221d17" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="p-step">
+            <div class="h">Fourth process · <b class="ink2" style="--id:3.25s">Polish</b></div>
+            <div class="dots">
+              <div class="ok"><i></i>Select ingredients</div><div class="ok"><i></i>Open the door</div><div class="ok"><i></i>assemble</div><div class="now"><i></i>Polish</div><div><i></i>Apply wax</div><div><i></i>Delivery</div>
+            </div>
+          </div>
+          <p class="p-note">The side panel has been cut to 18mm, The silver lines of oak appear. Tomorrow, first pass wax. —— Master Zhou</p>
+          <div class="p-btn">Reply to Mr. Zhou</div>
+          <div class="p-tabs"><div class="on"><i></i>Delegate</div><div><i></i>patterns</div><div><i></i>Crafts Workshop</div><div><i></i>Profile</div></div>
+        </div>
+        <div class="off" style="--id:3.15s"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strap top"></div><div class="strap bot"></div>
+  <div class="dev watch">
+    <div class="vp">
+      <div class="scr w">
+        <div class="ink1" style="--id:3.4s">
+          <svg width="198" height="242" viewBox="0 0 198 242" style="position:absolute;left:0;top:0">
+            <g fill="none" stroke="#3b5378" stroke-width="3"><path d="M24 40C40 20 70 12 99 12C128 12 158 20 174 40"/></g>
+            <g fill="#58723c"><use href="#lf" transform="translate(99 22) rotate(-90) scale(.7)"/><use href="#lf" transform="translate(64 20) rotate(-150) scale(.6)"/><use href="#lf" transform="translate(134 20) rotate(-30) scale(.6)"/></g>
+            <circle cx="99" cy="12" r="3.5" fill="#a3392a"/>
+          </svg>
+          <div class="a">Number 3 dye vat</div>
+          <div class="b">18:24</div>
+          <div class="c ink2" style="--id:3.4s">Third immersion</div>
+          <div class="d2">Ill be out of the tank for a minute</div>
+        </div>
+        <div class="off" style="--id:3.3s"></div>
+      </div>
+    </div>
+  </div>
+  <div class="wcrown"></div>
+
+  <button class="replay" id="replay" aria-label="Replay">Replay</button>
+</div>
+
+<script>
+(function(){
+  var sc=document.getElementById('scene');
+  function fit(){var s=Math.min(innerWidth/1200,innerHeight/750);sc.style.transform='translate(-50%,-50%) scale('+s+')'}
+  addEventListener('resize',fit);fit();
+  // the sequence ends by ~4.3s; drop the animation class afterwards (end frames equal the static styles)
+  var tm;function done(){clearTimeout(tm);tm=setTimeout(function(){sc.classList.remove('run')},5000)}
+  done();
+  document.getElementById('replay').onclick=function(){sc.classList.remove('run');void sc.offsetWidth;sc.classList.add('run');done()};
+  var NS='http://www.w3.org/2000/svg';
+  function el(tag,a,p){var e=document.createElementNS(NS,tag);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+
+  // leaf veins: one more block, registered on the leaves of the green block
+  var sv=document.getElementById('sVein');
+  document.querySelectorAll('#sGreen use').forEach(function(u){el('use',{href:'#lfv',transform:u.getAttribute('transform')},sv)});
+  // wainscot boards
+  var b=document.getElementById('boards');
+  for(var x=0;x<1200;x+=60){el('path',{d:'M'+x+' 474V548',stroke:'#4c301a','stroke-width':2},b);el('path',{d:'M'+(x+2)+' 474V548',stroke:'#b8884e','stroke-width':1,opacity:.6},b)}
+
+  // willow bough: slender leaves along curving branches
+  var WB=document.getElementById('willowB'),WL=document.getElementById('willowL');
+  var branches=['M-10 150C30 120 50 70 120 40C140 32 160 30 175 22','M-10 70C20 60 40 30 70 -10','M90 175C100 140 130 110 175 100','M20 175C30 150 60 140 80 120'];
+  branches.forEach(function(d,bi){
+    var pth=el('path',{d:d,'class':'wb','stroke-width':2.2},WB);
+    var L=pth.getTotalLength();
+    for(var s=8,i=0;s<L-4;s+=9,i++){
+      var p=pth.getPointAtLength(s),q=pth.getPointAtLength(Math.min(L,s+1));
+      var ang=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI,side=i%2?1:-1;
+      var a=ang+side*(38+(i*13)%18),len=26+(i*7)%12;
+      el('path',{d:'M0 0C'+(len*.3)+' -3.2 '+(len*.7)+' -3.2 '+len+' 0C'+(len*.7)+' 3.2 '+(len*.3)+' 3.2 0 0Z',transform:'translate('+p.x.toFixed(1)+' '+p.y.toFixed(1)+') rotate('+a.toFixed(1)+')','class':(i%3?'w1':'w2')},WL);
+    }
+  });
+  var st=document.createElement('style');
+  st.textContent='.w1{fill:var(--w1,#5f7a42)}.w2{fill:var(--w2,#8a9a55)}.wb{stroke:var(--wb,#6b4a2a)}';
+  document.head.appendChild(st);
+
+  // willow sprig in the jug
+  var sp=document.getElementById('sprig');
+  [[36,-48,-160],[30,-60,-80],[22,-74,-150],[14,-88,-70],[54,-50,-100],[62,-62,-15],[74,-74,-95],[84,-84,-20]].forEach(function(l){
+    el('path',{d:'M0 0C6 -3 16 -3 24 0C16 3 6 3 0 0Z',transform:'translate('+l[0]+' '+l[1]+') rotate('+l[2]+')'},sp);
+  });
+})();
+</script>
+</body>
+</html>

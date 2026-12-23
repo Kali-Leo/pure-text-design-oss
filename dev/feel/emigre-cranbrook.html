@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noise Records</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="cjk" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;400;900&amp;family=Noto+Sans+SC:wght@100;300;900&amp;family=ZCOOL+QingKe+HuangYou&amp;display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400;1,6..96,800&family=Space+Mono:wght@400;700&display=block" rel="stylesheet">
+<style>
+:root{
+  --paper:#eceae2; --paper2:#f3f1ea; --ink:#121110; --red:#ef4419; --ghost:#dad7cc; --mid:#8e8b81;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#dedbd1;overflow:hidden}
+#fit{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1200px;height:750px;flex:none;background:var(--paper);overflow:hidden;color:var(--ink);font-family:'Noto Sans SC',sans-serif}
+.a{position:absolute}
+.sf9{font-family:'Noto Serif SC',serif;font-weight:900}
+.sf4{font-family:'Noto Serif SC',serif;font-weight:400}
+.sf2{font-family:'Noto Serif SC',serif;font-weight:200}
+.ss1{font-family:'Noto Sans SC',sans-serif;font-weight:100}
+.ss3{font-family:'Noto Sans SC',sans-serif;font-weight:300}
+.ss9{font-family:'Noto Sans SC',sans-serif;font-weight:900}
+.qk{font-family:'ZCOOL QingKe HuangYou',sans-serif}
+.vt{font-family:'VT323',monospace}
+.bd{font-family:'Bodoni Moda',serif;font-style:italic}
+.mo{font-family:'Space Mono',monospace}
+.out{color:var(--paper2);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+.mul{mix-blend-mode:multiply}
+.red{color:var(--red)}
+.lh1{line-height:1}
+.vr{writing-mode:vertical-rl}
+.hr{position:absolute;background:var(--ink);display:block}
+
+/* ---------- background ---------- */
+#grain{position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;pointer-events:none}
+.reg{position:absolute;width:22px;height:22px}
+.reg::before,.reg::after{content:"";position:absolute;background:var(--ink)}
+.reg::before{left:10.5px;top:0;width:1px;height:22px}
+.reg::after{top:10.5px;left:0;height:1px;width:22px}
+.reg i{position:absolute;inset:4px;border:1px solid var(--ink);border-radius:50%}
+.note{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.04em;color:var(--ink)}
+
+/* ---------- devices ---------- */
+.dev{position:absolute;transform:rotate(var(--rot,0deg));transform-origin:50% 50%}
+.bez{position:relative;background:var(--ink)}
+.vp{position:relative;overflow:hidden;background:var(--paper2)}
+.scr{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:var(--paper2)}
+.ghostline{position:absolute;inset:0;border:1px solid var(--red);mix-blend-mode:multiply;transform:translate(var(--gx,6px),var(--gy,5px));pointer-events:none}
+
+#desk .bez{padding:9px;border-radius:9px 9px 2px 2px}
+#desk .vp{width:537.6px;height:336px}
+#desk .scr{width:1280px;height:800px;transform:scale(.42)}
+#desk .base{height:11px;margin:0 -46px;background:var(--ink);border-radius:0 0 12px 12px;position:relative}
+#desk .base::after{content:"";position:absolute;left:50%;top:0;width:90px;height:4px;margin-left:-45px;background:#3a3835;border-radius:0 0 6px 6px}
+
+#tab .bez{padding:13px;border-radius:24px}
+#tab .vp{width:278.8px;height:401.2px;border-radius:6px}
+#tab .scr{width:820px;height:1180px;transform:scale(.34)}
+
+#pho .bez{padding:7px;border-radius:26px}
+#pho .vp{width:162px;height:333px;border-radius:18px}
+#pho .scr{width:360px;height:740px;transform:scale(.45)}
+
+#wat .bez{padding:9px;border-radius:36px}
+#wat .vp{width:118.8px;height:145.2px;border-radius:27px}
+#wat .scr{width:198px;height:242px;transform:scale(.6)}
+#wat .strap{position:absolute;left:22px;right:22px;height:44px;background:#2a2826}
+#wat .strap.t{top:-38px;border-radius:10px 10px 0 0}
+#wat .strap.b{bottom:-38px;border-radius:0 0 10px 10px}
+#wat .crown{position:absolute;right:-6px;top:52px;width:7px;height:26px;background:var(--ink);border-radius:2px}
+
+/* ---------- desktop screen ---------- */
+.d .nav span{margin-right:30px;vertical-align:baseline}
+.row{position:absolute;left:440px;width:450px;display:grid;grid-template-columns:86px 1fr 62px;align-items:end}
+.row .cat{font-size:12px;padding-bottom:6px}
+.row .art{display:block;font-family:'Noto Sans SC';font-weight:300;font-size:12px;letter-spacing:.18em;color:#55524b;margin-top:2px}
+.row .dur{font-family:'Space Mono',monospace;font-size:12px;text-align:right;padding-bottom:6px}
+.row .ttl{line-height:1.05;display:block}
+.ctl{display:flex;align-items:center;gap:26px}
+
+/* ---------- replay ---------- */
+.pre{visibility:hidden}
+#replay{position:absolute;right:14px;bottom:10px;z-index:50;font:400 10px 'Space Mono',monospace;letter-spacing:.12em;color:var(--mid);background:none;border:0;border-bottom:1px solid transparent;cursor:pointer;padding:2px 0}
+#replay:hover{color:var(--ink);border-bottom-color:var(--ink)}
+
+/* ---------- motion ---------- */
+.play .rl{animation:rl .55s cubic-bezier(.8,0,.2,1) var(--d,0s) both}
+.play .rlv{animation:rlv .55s cubic-bezier(.8,0,.2,1) var(--d,0s) both}
+@keyframes rl{from{transform:scaleX(0)}}
+@keyframes rlv{from{transform:scaleY(0)}}
+.rl{transform-origin:var(--o,0) 50%}
+.rlv{transform-origin:50% var(--o,0)}
+
+.play .fr{animation:fr .8s steps(5,end) var(--d,0s) both}
+@keyframes fr{from{transform:translate(var(--fx,0),var(--fy,0));opacity:0}20%{opacity:1}}
+
+.play .dev{animation:drop .95s cubic-bezier(.2,.9,.25,1) var(--d,0s) both}
+@keyframes drop{from{transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--r0,0deg));opacity:0}25%{opacity:1}}
+.play .ghostline{animation:mis 1.1s steps(4,end) calc(var(--d,0s) + .7s) both}
+@keyframes mis{from{transform:translate(calc(var(--gx,6px) * 5),calc(var(--gy,5px) * -4))}}
+
+.play .mr{animation:mr .9s steps(3,end) var(--d,1.6s) both}
+@keyframes mr{from{transform:translate(var(--mx,18px),var(--my,-10px));opacity:.2}}
+
+.play .pop{animation:pop .45s steps(2,end) var(--d,2s) both}
+@keyframes pop{from{opacity:0}}
+
+.play .wv rect{animation:wv .5s cubic-bezier(.3,0,.2,1) both;animation-delay:calc(1.9s + var(--i) * 8ms)}
+@keyframes wv{from{transform:scaleY(0)}}
+.wv rect{transform-box:fill-box;transform-origin:50% 50%}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<div id="fit"><div id="stage" class="pre">
+
+<!-- =================== BACKGROUND =================== -->
+
+<div class="a sf9 lh1 fr" style="left:-70px;top:-150px;font-size:780px;color:var(--ghost);--fx:-120px;--fy:0;--d:.15s">Details</div>
+<div class="a sf9 lh1 out fr" style="left:760px;top:250px;font-size:620px;color:var(--paper);-webkit-text-stroke:2.5px #bdb9ad;--fx:0;--fy:160px;--d:.3s">Communications</div>
+
+<div class="a vt lh1 red mul fr" style="left:388px;top:452px;font-size:250px;letter-spacing:-6px;--fx:0;--fy:-90px;--d:.45s">07</div>
+
+<i class="hr rlv" style="left:62px;top:0;width:1px;height:750px;--d:.05s"></i>
+<i class="hr rlv" style="left:452px;top:0;width:1px;height:750px;--d:.12s;--o:100%"></i>
+<i class="hr rl" style="left:0;top:76px;width:1200px;height:1px;--d:.0s"></i>
+<i class="hr rl" style="left:0;top:80px;width:470px;height:3px;--d:.08s"></i>
+<i class="hr rl" style="left:0;top:690px;width:1200px;height:1px;--d:.2s;--o:100%"></i>
+<i class="hr rlv" style="left:1148px;top:0;width:1px;height:750px;--d:.25s"></i>
+<i class="a rl" style="left:-40px;top:612px;width:1300px;height:16px;background:var(--red);mix-blend-mode:multiply;transform:rotate(-8deg);--d:.6s;display:block"></i>
+
+<!-- Shannon diagram -->
+<svg class="a pop" style="left:62px;top:690px;--d:.9s" width="1086" height="60" aria-hidden="true" font-family="Noto Sans SC" font-size="11" fill="#121110">
+  <g stroke="#121110" fill="none" stroke-width="1">
+    <rect x="18" y="20" width="62" height="24"/><rect x="190" y="20" width="62" height="24"/>
+    <circle cx="470" cy="32" r="12"/><path d="M462 32h16M470 24v16"/>
+    <rect x="688" y="20" width="62" height="24"/><rect x="860" y="20" width="62" height="24"/>
+    <path d="M80 32h104M252 32h204M484 32h198M750 32h104"/>
+    <path d="M178 28l6 4-6 4M450 28l6 4-6 4M676 28l6 4-6 4M848 28l6 4-6 4"/>
+    <path d="M470 2v16" stroke="#ef4419" stroke-width="2"/>
+  </g>
+  <g stroke="none"><text x="31" y="36">Source</text><text x="200" y="36">Send Button</text><text x="698" y="36">Receive</text><text x="878" y="36">Message recipient</text>
+  <text x="488" y="14" fill="#ef4419">Noise</text></g>
+  <text x="980" y="36" font-family="Space Mono" font-size="10" stroke="none">fig.07 / 33⅓</text>
+</svg>
+
+<div class="reg pop" style="left:18px;top:18px;--d:.3s"><i></i></div>
+<div class="reg pop" style="right:18px;top:18px;--d:.35s"><i></i></div>
+<div class="reg pop" style="left:18px;bottom:22px;--d:.4s"><i></i></div>
+
+<div class="a note pop" style="left:72px;top:90px;--d:.7s" data-scr>N°07 — 2026·Autumn</div>
+<div class="a note pop" style="left:72px;top:104px;--d:.75s;color:var(--mid)" data-scr>ZX-048 / 41:07 / A6·B5</div>
+<div class="a note vr pop" style="left:1160px;top:96px;--d:.8s;letter-spacing:.3em" data-scr>45 — 33⅓ — 78 RPM</div>
+<div class="a sf2 lh1 fr" style="left:468px;top:20px;font-size:42px;letter-spacing:.32em;--fx:80px;--fy:0;--d:.35s">Read it and Look</div>
+<div class="a bd lh1 fr" style="left:830px;top:14px;font-size:52px;font-weight:800;--fx:0;--fy:-40px;--d:.5s">Static</div>
+<div class="a ss1 pop" style="left:72px;top:124px;font-size:12px;letter-spacing:.42em;--d:.8s">Independent Record · Journal · Radio</div>
+
+<svg id="grain" width="1200" height="750" aria-hidden="true">
+  <filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .43  0 0 0 0 .4  0 0 0 .55 0"/></filter>
+  <rect width="1200" height="750" filter="url(#gr)"/>
+</svg>
+
+<!-- =================== DEVICES =================== -->
+
+<!-- TABLET -->
+<div class="dev" id="tab" style="left:100px;top:206px;--rot:-4deg;--r0:-14deg;--dx:-160px;--dy:40px;--d:.55s">
+  <div class="bez"><div class="vp">
+  <div class="scr t">
+    <div class="a sf9" style="left:40px;top:34px;font-size:26px">Journal of Noise</div>
+    <div class="a ss1" style="left:40px;top:76px;font-size:13px;letter-spacing:.42em">Rule 07 Period · Read and Watch · 2026 Autumn</div>
+    <div class="a bd red mul lh1" style="left:600px;top:20px;font-size:84px;font-weight:800">N°07</div>
+    <i class="hr" style="left:40px;top:108px;width:740px;height:1px"></i>
+    <i class="hr" style="left:40px;top:112px;width:300px;height:4px"></i>
+
+    <!-- halftone image -->
+    <svg class="a" id="ht1" style="left:500px;top:150px" width="280" height="420" aria-hidden="true"></svg>
+    <div class="a" style="left:470px;top:470px;width:150px;height:150px;background:var(--ink)"></div>
+    <div class="a mul mr" style="left:520px;top:300px;width:44px;height:330px;background:var(--red);--d:1.7s"></div>
+
+    <div class="a sf9 lh1" style="left:18px;top:120px;font-size:470px">Read it</div>
+    <div class="a ss9 red mul lh1 mr" style="left:120px;top:610px;font-size:120px;--d:1.75s">and</div>
+    <div class="a sf9 lh1 out" style="left:236px;top:572px;font-size:300px;-webkit-text-stroke:6px var(--ink)">Look</div>
+
+    <div class="a sf4" style="left:40px;top:770px;width:210px;font-size:15px;line-height:1.8;text-align:justify">Album cover text, First seen, Then they read it. This issue is assigned to those who refuse to queue properly: They are packed together, Cover each other up, Suddenly became clearer from a certain angle. Listen to a noise record like this——Initially, it was just noise, Repeat three times, Youll find a melody inside. </div>
+    <div class="a ss3" style="left:290px;top:900px;width:180px;font-size:13px;line-height:1.85;text-align:justify"><span class="sf9 red" style="float:left;font-size:46px;line-height:1;margin:2px 6px 0 0">Woo</span>Sound is something to be eliminated in the engineers drawings. Signal received from source, Noise in the channel, Receiver tries to restore it. In this recording studio, Noise is left behind: The hiss of electricity, The hiss of tape, Next doors footsteps, Recordings feature instruments together. </div>
+    <div class="a sf9 vr" style="left:550px;top:630px;height:470px;font-size:26px;line-height:1.25;letter-spacing:.04em">Noise is not the opposite of a signal, <span class="red">is its other half. </span></div>
+
+    <div class="a mo" style="left:614px;top:660px;width:170px;font-size:12px;line-height:2.15">
+      <div style="border-bottom:1px solid var(--ink);font-weight:700">Digital albums ZX-048</div>
+      <div>A1 Signal and Noise <span style="float:right">06:12</span></div>
+      <div>A2 Read it/Look <span style="float:right">06:48</span></div>
+      <div>A3 unreadable <span style="float:right">04:31</span></div>
+      <div>B1 Room within a room <span style="float:right">09:20</span></div>
+      <div>B2 Feedback <span style="float:right">07:02</span></div>
+    </div>
+    <div class="a" style="left:614px;top:930px;width:170px;height:52px;background:var(--ink);color:var(--paper2);display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:15px;font-weight:300;letter-spacing:.3em">Listen<svg width="18" height="18"><path d="M3 2l13 7-13 7z" fill="#f3f1ea"/></svg></div>
+    <div class="a qk" style="left:614px;top:996px;font-size:15px;border-bottom:2px solid var(--red)">Add to Favorites +</div>
+
+    <i class="hr" style="left:40px;top:1110px;width:740px;height:1px"></i>
+    <div class="a bd" style="left:390px;top:1120px;font-size:20px">— 23 —</div>
+    <div class="a ss1" style="left:40px;top:1124px;font-size:12px;letter-spacing:.4em">Continue reading → Rule 24 page</div>
+  </div>
+  </div><i class="ghostline" style="--gx:-7px;--gy:6px"></i></div>
+</div>
+
+<!-- DESKTOP -->
+<div class="dev" id="desk" style="left:478px;top:104px;--rot:0deg;--r0:6deg;--dx:0;--dy:-140px;--d:.35s">
+  <div class="bez"><div class="vp">
+  <div class="scr d">
+    <i class="hr" style="top:64px;left:0;width:1280px;height:1px"></i>
+    <i class="hr" style="top:68px;left:0;width:1280px;height:3px"></i>
+    <div class="a lh1" style="left:32px;top:12px;display:flex;align-items:flex-start">
+      <span class="sf9" style="font-size:38px">Details</span><span class="ss1" style="font-size:38px;margin-top:10px;margin-left:-6px">Communications</span>
+      <span class="vt" style="font-size:16px;writing-mode:vertical-rl;margin-left:6px;line-height:1">ZA·XUN</span>
+    </div>
+    <div class="a nav" style="left:230px;top:22px;font-size:16px;white-space:nowrap">
+      <span class="ss9" style="border-bottom:4px solid var(--red);padding-bottom:2px">Table of Contents</span>
+      <span class="sf2" style="font-size:19px">Radio</span>
+      <span class="qk" style="font-size:18px">Journal</span>
+      <span class="ss1" style="letter-spacing:.5em">Records</span>
+    </div>
+    <div class="a" style="left:700px;top:24px;width:260px;border-bottom:1px solid var(--ink);font-size:13px;color:var(--mid);padding-bottom:4px"><span class="ss3" style="letter-spacing:.3em">Search</span><span class="mo" style="color:var(--ink);margin-left:8px">_</span></div>
+    <div class="a bd" style="left:1060px;top:8px;font-size:40px;font-weight:800">N°07</div>
+    <div class="a ss1" style="left:1170px;top:24px;font-size:12px;letter-spacing:.2em;line-height:1.3">2026<br>Autumn</div>
+
+    <!-- left column -->
+    <div class="a sf9 lh1" style="left:14px;top:84px;font-size:300px">Read it</div>
+    <div class="a vt red mul lh1 mr" style="left:-10px;top:250px;font-size:400px;letter-spacing:-10px;--d:1.8s">07</div>
+    <div class="a sf9 lh1 out" style="left:110px;top:430px;font-size:300px;-webkit-text-stroke:5px var(--ink)">Look</div>
+    <div class="a ss1 vr" style="left:400px;top:94px;font-size:13px;letter-spacing:.5em">All releases · Forty-eight · Sort by year descending</div>
+
+    <!-- list -->
+    <div class="a sf9 lh1" style="left:420px;top:330px;font-size:120px;color:rgba(18,17,16,.055);transform:rotate(-11deg);white-space:nowrap">Noise is also information</div>
+    <div class="a mo" style="left:440px;top:90px;width:450px;display:grid;grid-template-columns:86px 1fr 62px;font-size:10px;letter-spacing:.14em;color:var(--mid)"><span>Number</span><span>Name / Artist</span><span style="text-align:right">Duration</span></div>
+
+    <div class="row" style="top:110px">
+      <span class="cat mo" data-scr>ZX-048</span>
+      <span><span class="a mul mr" style="left:78px;top:2px;width:250px;height:34px;background:var(--red);--d:1.9s"></span><span class="ttl sf9" style="font-size:36px;position:relative">Room within a room</span><span class="art">Unnamed Room</span></span>
+      <span class="dur">41:07</span>
+    </div>
+    <i class="hr" style="left:440px;top:178px;width:450px;height:3px"></i>
+    <div class="row" style="top:190px;left:470px;width:420px">
+      <span class="cat mo" data-scr>ZX-047</span>
+      <span><span class="ttl ss1" style="font-size:28px;letter-spacing:.42em">Basic audio quality</span><span class="art">Forest sounds</span></span>
+      <span class="dur">38:12</span>
+    </div>
+    <i class="hr" style="left:440px;top:256px;width:420px;height:1px"></i>
+    <div class="row" style="top:266px;left:430px;width:460px">
+      <span class="cat mo" data-scr>ZX-046</span>
+      <span><span class="ttl qk" style="font-size:32px">The Seventh Silent One</span><span class="art">Weekend</span></span>
+      <span class="dur">52:40</span>
+    </div>
+    <i class="hr" style="left:470px;top:336px;width:420px;height:1px"></i>
+    <div class="row" style="top:344px">
+      <span class="cat mo" data-scr>ZX-045</span>
+      <span><span class="ttl sf2" style="font-size:44px;transform:skewX(-12deg);transform-origin:0 100%">Feedback</span><span class="art">Feedback Band</span></span>
+      <span class="dur">29:55</span>
+    </div>
+    <i class="hr" style="left:440px;top:420px;width:450px;height:1px;background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 8px)"></i>
+    <div class="row" style="top:430px;left:500px;width:390px;grid-template-columns:86px 1fr 62px">
+      <span class="cat mo" data-scr>ZX-044</span>
+      <span><span class="ttl ss9" style="font-size:30px">Read it/Look</span><span class="art">Noise</span></span>
+      <span class="dur">44:18</span>
+    </div>
+    <i class="hr" style="left:440px;top:496px;width:450px;height:1px"></i>
+    <div class="row" style="top:506px">
+      <span class="cat mo" data-scr>ZX-043</span>
+      <span><span class="ttl sf4" style="font-size:26px">Oh, no<span style="text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:4px">Yeah</span>Read it</span><span class="art">Font Group</span></span>
+      <span class="dur">36:02</span>
+    </div>
+    <i class="hr" style="left:440px;top:566px;width:380px;height:2px"></i>
+    <div class="row" style="top:576px;left:456px;width:434px">
+      <span class="cat mo" data-scr>ZX-042</span>
+      <span><span class="ttl" style="font-size:34px"><span class="sf9">signal</span><span class="ss1" style="font-size:16px;vertical-align:super;margin:0 2px">and</span><span class="ss1" style="font-size:34px">Noise</span></span><span class="art">Unnamed Room</span></span>
+      <span class="dur">47:31</span>
+    </div>
+    <i class="hr" style="left:440px;top:648px;width:450px;height:1px"></i>
+    <div class="a mo" style="left:440px;top:664px;font-size:12px;letter-spacing:.1em">1 — 7 / 48 <span style="margin-left:30px;border-bottom:2px solid var(--ink)">Earlier release →</span></div>
+
+    <!-- callout -->
+    <svg class="a" style="left:690px;top:120px" width="240" height="40" aria-hidden="true"><path d="M0 8h200l30 22" stroke="#121110" fill="none"/><circle cx="230" cy="30" r="3" fill="#ef4419"/></svg>
+
+    <!-- right panel -->
+    <i class="hr" style="left:910px;top:72px;width:1px;height:728px"></i>
+    <div class="a mo" style="left:934px;top:92px;font-size:11px;letter-spacing:.2em"><span style="display:inline-block;width:9px;height:9px;background:var(--red);margin-right:8px"></span>Playing · B1</div>
+    <div class="a" style="left:934px;top:120px;width:312px;height:312px;background:var(--ink);overflow:hidden">
+      <svg id="ht2" class="a" style="left:0;top:0" width="312" height="312" aria-hidden="true"></svg>
+      <div class="a mul" style="left:200px;top:-20px;width:40px;height:360px;background:var(--red);transform:rotate(14deg)"></div>
+      <div class="a sf9 vr" style="left:20px;top:20px;color:var(--paper2);font-size:22px;letter-spacing:.2em">Room within a room</div>
+      <div class="a vt" style="right:12px;bottom:6px;color:var(--paper2);font-size:28px">ZX-048</div>
+    </div>
+    <div class="a lh1" style="left:934px;top:448px;white-space:nowrap">
+      <span class="sf9" style="font-size:44px">Room</span><span class="ss1" style="font-size:18px;vertical-align:top;margin:0 4px">Its</span>
+    </div>
+    <div class="a sf9 lh1 out" style="left:1040px;top:480px;font-size:64px">Room</div>
+    <div class="a ss3" style="left:934px;top:520px;font-size:12px;letter-spacing:.32em">Unnamed Room</div>
+    <svg class="a wv" id="wv1" style="left:934px;top:560px" width="312" height="54" aria-hidden="true"></svg>
+    <div class="a mo" style="left:934px;top:620px;width:312px;font-size:12px;display:flex;justify-content:space-between"><span>04:51</span><span style="color:var(--mid)">09:20</span></div>
+    <div class="a ctl" style="left:960px;top:654px">
+      <svg width="30" height="22"><path d="M15 2L3 11l12 9zM28 2L16 11l12 9z" fill="#121110"/></svg>
+      <svg width="66" height="66"><circle cx="33" cy="33" r="32" fill="#121110"/><rect x="24" y="21" width="6" height="24" fill="#f3f1ea"/><rect x="36" y="21" width="6" height="24" fill="#f3f1ea"/></svg>
+      <svg width="30" height="22"><path d="M2 2l12 9-12 9zM15 2l12 9-12 9z" fill="#121110"/></svg>
+      <span class="vt" style="font-size:22px;margin-left:8px">VOL ▮▮▮▮▯▯</span>
+    </div>
+    <div class="a ss1" style="left:934px;top:748px;font-size:12px;letter-spacing:.3em">Next song → Feedback <span class="mo" style="letter-spacing:0">07:02</span></div>
+  </div>
+  </div><i class="ghostline" style="--gx:7px;--gy:-6px"></i></div>
+  <div class="base"></div>
+</div>
+
+<!-- WATCH -->
+<div class="dev" id="wat" style="left:676px;top:524px;--rot:-7deg;--r0:20deg;--dx:0;--dy:200px;--d:1.0s">
+  <i class="strap t"></i><i class="strap b"></i><i class="crown"></i>
+  <div class="bez"><div class="vp">
+  <div class="scr w">
+    <div class="a mo" style="left:22px;top:14px;font-size:13px">09:41</div>
+    <div class="a" style="right:22px;top:18px;width:10px;height:10px;background:var(--red)"></div>
+    <div class="a vt lh1" style="left:10px;top:34px;font-size:150px;letter-spacing:-4px">03</div>
+    <div class="a ss9 vr" style="left:150px;top:44px;font-size:17px;letter-spacing:.06em">Signal and Noise</div>
+    <div class="a vt red mul lh1 mr" style="left:22px;top:46px;font-size:150px;letter-spacing:-4px;--mx:-12px;--my:8px;--d:2.0s">03</div>
+    <svg class="a" style="left:18px;top:176px" width="162" height="14" aria-hidden="true" id="tk"></svg>
+    <div class="a mo" style="left:18px;top:194px;font-size:11px">02:17</div>
+    <svg class="a" style="left:136px;top:192px" width="44" height="36"><circle cx="22" cy="18" r="17" fill="#121110"/><rect x="15" y="10" width="5" height="16" fill="#f3f1ea"/><rect x="24" y="10" width="5" height="16" fill="#f3f1ea"/></svg>
+  </div>
+  </div><i class="ghostline" style="--gx:5px;--gy:5px"></i></div>
+</div>
+
+<!-- PHONE -->
+<div class="dev" id="pho" style="left:1002px;top:338px;--rot:5deg;--r0:-16deg;--dx:180px;--dy:30px;--d:.75s">
+  <div class="bez"><div class="vp">
+  <div class="scr p">
+    <div class="a mo" style="left:24px;top:14px;font-size:13px;font-weight:700">09:41</div>
+    <div class="a" style="right:24px;top:17px;display:flex;gap:3px;align-items:flex-end"><i style="width:3px;height:5px;background:#121110"></i><i style="width:3px;height:8px;background:#121110"></i><i style="width:3px;height:11px;background:#121110"></i><i style="width:20px;height:10px;border:1.5px solid #121110;margin-left:6px;background:linear-gradient(90deg,#121110 70%,transparent 70%) content-box;padding:1px"></i></div>
+    <div class="a ss1" style="left:24px;top:54px;font-size:13px;letter-spacing:.3em">← Radio</div>
+    <div class="a mo" style="right:24px;top:56px;font-size:11px" data-scr>ZX-042 / A1</div>
+    <i class="hr" style="left:24px;top:82px;width:312px;height:1px"></i>
+
+    <div class="a vt red mul lh1 mr" style="left:-16px;top:70px;font-size:300px;letter-spacing:-8px;--d:1.9s">03</div>
+    <div class="a" style="left:196px;top:104px;width:140px;height:140px;background:var(--ink);transform:rotate(4deg);overflow:hidden">
+      <svg id="ht3" width="140" height="140" aria-hidden="true"></svg>
+      <div class="a vt" style="left:8px;bottom:4px;color:var(--paper2);font-size:18px">ZX-042</div>
+    </div>
+
+    <div class="a sf9 lh1" style="left:22px;top:300px;font-size:92px">signal</div>
+    <div class="a ss1 lh1" style="left:226px;top:316px;font-size:24px;transform:rotate(90deg)">and</div>
+    <div class="a sf9 lh1 out" style="left:84px;top:384px;font-size:104px;-webkit-text-stroke:4px var(--ink)">Noise</div>
+    <div class="a ss3" style="left:24px;top:510px;font-size:12px;letter-spacing:.5em">Unnamed Room</div>
+
+    <svg class="a" id="ruler" style="left:24px;top:548px" width="312" height="26" aria-hidden="true"></svg>
+    <div class="a mo" style="left:24px;top:578px;width:312px;font-size:12px;display:flex;justify-content:space-between"><span>02:17</span><span style="color:var(--mid)">06:12</span></div>
+
+    <div class="a ctl" style="left:54px;top:614px">
+      <svg width="34" height="24"><path d="M17 2L3 12l14 10zM31 2L18 12l13 10z" fill="#121110"/></svg>
+      <svg width="76" height="76"><circle cx="38" cy="38" r="37" fill="#121110"/><rect x="28" y="25" width="7" height="26" fill="#f3f1ea"/><rect x="41" y="25" width="7" height="26" fill="#f3f1ea"/></svg>
+      <svg width="34" height="24"><path d="M3 2l14 10L3 22zM16 2l14 10-14 10z" fill="#121110"/></svg>
+    </div>
+    <i class="hr" style="left:24px;top:704px;width:312px;height:1px"></i>
+    <div class="a sf2" style="left:24px;top:710px;font-size:14px;width:312px;display:flex;justify-content:space-between"><span>Next song / Read and Watch</span><span class="mo" style="font-size:11px;padding-top:3px">06:48</span></div>
+  </div>
+  </div><i class="ghostline" style="--gx:-6px;--gy:-5px"></i></div>
+</div>
+
+<!-- over-layer: overprint fragment crossing devices -->
+<div class="a sf9 red mul lh1 fr" style="left:404px;top:150px;font-size:58px;writing-mode:vertical-rl;letter-spacing:.1em;--fx:0;--fy:-200px;--d:1.25s;z-index:5">unreadable</div>
+<svg class="a pop" style="left:420px;top:368px;z-index:5;--d:1.5s" width="90" height="60" aria-hidden="true"><path d="M2 2v40h84" stroke="#121110" fill="none"/><circle cx="86" cy="42" r="3" fill="#121110"/></svg>
+
+<button id="replay" type="button">Replay</button>
+</div></div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  function fit(){var s=Math.min(innerWidth/1200,innerHeight/750);stage.style.transform='scale('+s+')';}
+  fit();addEventListener('resize',fit);
+
+  // seeded random
+  function rng(seed){return function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};}
+  var NS='http://www.w3.org/2000/svg';
+  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
+
+  // halftone: dot size from a shading function
+  function halftone(id,w,h,step,col,fn){
+    var s=document.getElementById(id);
+    for(var y=step/2;y<h;y+=step)for(var x=step/2;x<w;x+=step){
+      var v=fn(x/w,y/h);if(v<=0.04)continue;
+      s.appendChild(el('circle',{cx:x,cy:y,r:(Math.min(v,1)*step*0.62).toFixed(2),fill:col}));
+    }
+  }
+  // tablet image: a lit sphere crossing a band
+  halftone('ht1',280,420,9,'#121110',function(u,v){
+    var dx=u-0.48,dy=v-0.36,d=Math.sqrt(dx*dx+dy*dy);
+    var sph=d<0.34?(0.25+((dx+0.2)*1.2+(dy+0.15)*0.9)):0;
+    var band=v>0.72?0.8-(v-0.72)*1.5:0;
+    return Math.max(sph,band*0.9,0.08+u*0.12);
+  });
+  halftone('ht2',312,312,10,'#f3f1ea',function(u,v){
+    var dx=u-0.58,dy=v-0.5,d=Math.sqrt(dx*dx+dy*dy);
+    return d<0.36?0.95-d*1.9+(u-0.5)*0.4:0.06;
+  });
+  halftone('ht3',140,140,7,'#f3f1ea',function(u,v){return Math.max(0,0.9-Math.abs(v-u)*2.2);});
+
+  // waveform
+  var r=rng(48),wv=document.getElementById('wv1');
+  for(var i=0;i<78;i++){
+    var amp=(0.25+0.75*Math.abs(Math.sin(i*0.21)*Math.cos(i*0.07)))*(0.55+r()*0.45);
+    var hh=Math.max(2,amp*52);
+    var rc=el('rect',{x:i*4,y:(27-hh/2).toFixed(1),width:2,height:hh.toFixed(1),fill:i<41?'#121110':'#a9a69c'});
+    rc.style.setProperty('--i',i);wv.appendChild(rc);
+  }
+  wv.appendChild(el('rect',{x:163,y:0,width:2,height:54,fill:'#ef4419'}));
+
+  // phone ruler
+  var ru=document.getElementById('ruler');
+  for(var j=0;j<=78;j++){
+    var x=j*4,big=j%10===0;
+    ru.appendChild(el('rect',{x:x,y:big?2:10,width:1,height:big?22:10,fill:j<=29?'#121110':'#a9a69c'}));
+  }
+  ru.appendChild(el('rect',{x:114,y:0,width:4,height:26,fill:'#ef4419'}));
+
+  // watch ticks
+  var tk=document.getElementById('tk');
+  for(var k=0;k<27;k++){tk.appendChild(el('rect',{x:k*6,y:k%5===0?0:5,width:2,height:k%5===0?14:9,fill:k<10?'#121110':'#b5b2a8'}));}
+
+  // scramble labels
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  var scr=[].slice.call(document.querySelectorAll('[data-scr]'));
+  scr.forEach(function(e){e.dataset.txt=e.textContent;});
+  var timers=[];
+  function scramble(){
+    timers.forEach(clearTimeout);timers=[];
+    scr.forEach(function(e,n){
+      var t=e.dataset.txt;if(reduce.matches){e.textContent=t;return;}
+      var pool='0123456789#%/<>_=+ZX',start=900+n*60,dur=1200;
+      var t0=null;
+      function tick(ts){
+        if(t0===null)t0=ts;var p=(ts-t0-start)/dur;
+        if(p<0){requestAnimationFrame(tick);return;}
+        if(p>=1){e.textContent=t;return;}
+        var keep=Math.floor(p*t.length),out='';
+        for(var c=0;c<t.length;c++)out+=(c<keep||t[c]===' '||t[c]==='—')?t[c]:pool[Math.floor(Math.random()*pool.length)];
+        e.textContent=out;requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+  var endT;
+  function play(){
+    clearTimeout(endT);endT=setTimeout(function(){stage.classList.remove('play');},4600);
+    stage.classList.remove('play','pre');void stage.offsetWidth;stage.classList.add('play');
+    var m=location.hash.match(/t=(\d+)/);
+    if(m){clearTimeout(endT);var t=+m[1];document.getAnimations().forEach(function(a){a.pause();a.currentTime=t;});return;}
+    scramble();
+  }
+  document.getElementById('replay').addEventListener('click',play);
+  var started=false;function go(){if(!started){started=true;play();}}
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go);setTimeout(go,3000);
+})();
+</script>
+</body>
+</html>

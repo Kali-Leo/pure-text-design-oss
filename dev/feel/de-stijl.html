@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geliebte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="cjk" href="https://fonts.googleapis.com/css2?family=ZCOOL+QingKe+HuangYou&family=Noto+Sans+SC:wght@400;500;700;900&display=block" rel="stylesheet">
+<style>
+:root{
+  --r:#D42F22; --y:#F2C418; --b:#1F4FA0; --k:#111111; --w:#F5F2EA; --w2:#FFFFFF; --g:#E7E3DA;
+  --blk:'ZCOOL QingKe HuangYou','Noto Sans SC',sans-serif;
+  --e:cubic-bezier(.77,0,.18,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#E9E5DC}
+body{font-family:'Noto Sans SC',system-ui,sans-serif;color:var(--k)}
+#stage{position:absolute;left:50%;top:50%;width:1200px;height:750px;margin:-375px 0 0 -600px;overflow:hidden;transform:scale(var(--k2,1));background:var(--w)}
+
+.c{position:absolute;background:var(--k)}
+.pl.r{background:var(--r)}.pl.y{background:var(--y)}.pl.b{background:var(--b)}
+.canvas-tex{position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.dev{position:absolute;background:var(--k)}
+.vp{position:absolute;overflow:hidden;background:var(--w)}
+.scr{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--w);overflow:hidden}
+.monitor{left:262px;top:48px;width:608px;height:389px}
+.monitor .vp{left:12px;top:12px;width:584px;height:365px}
+.phone{left:40px;top:340px;width:182px;height:349px}
+.phone .vp{left:12px;top:12px;width:158px;height:325px}
+.phone .cam{position:absolute;left:87px;top:4px;width:8px;height:4px;background:#3a3a3a}
+.tablet{left:906px;top:200px;width:274px;height:384px}
+.tablet .vp{left:12px;top:12px;width:250px;height:360px}
+.tablet .cam{position:absolute;left:133px;top:4px;width:8px;height:4px;background:#3a3a3a}
+.watch{left:300px;top:494px;width:144px;height:171px}
+.watch .vp{left:12px;top:12px;width:120px;height:147px}
+.watch .crown{position:absolute;left:144px;top:48px;width:10px;height:26px;background:var(--k)}
+.stand{position:absolute;background:var(--k)}
+.stand.cap{background:var(--y)}
+
+.desk{width:1280px;height:800px;transform:scale(.45625)}
+.side{position:absolute;left:0;top:0;width:260px;height:800px;border-right:6px solid var(--k);background:var(--w)}
+.logo{height:112px;display:flex;align-items:center;gap:16px;padding-left:26px;border-bottom:6px solid var(--k)}
+.mark{position:relative;width:48px;height:48px;background:var(--k)}
+.mark i{position:absolute;display:block}
+.logo b{font-family:var(--blk);font-weight:400;font-size:56px;line-height:1;letter-spacing:2px}
+.mini{padding:20px 22px 18px;border-bottom:6px solid var(--k)}
+.mini h5{font-family:var(--blk);font-weight:400;font-size:26px;display:flex;justify-content:space-between;margin-bottom:12px}
+.mini h5 span{font-size:20px}
+.mgrid{display:grid;grid-template-columns:repeat(7,1fr);border-top:3px solid var(--k);border-left:3px solid var(--k)}
+.mgrid i{font-style:normal;height:30px;border-right:3px solid var(--k);border-bottom:3px solid var(--k);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.mgrid i.h{font-weight:400;color:#555;font-size:12px}
+.mgrid i.o{color:#aaa;font-weight:400}
+.mgrid i.t{background:var(--k);color:#fff}
+.mgrid i.yy{background:var(--y)}
+.mgrid i.rr{background:var(--r);color:#fff}
+.cals{padding:20px 22px}
+.cals h6{font-size:14px;font-weight:700;letter-spacing:2px;color:#555;margin-bottom:10px}
+.cals li{list-style:none;display:flex;align-items:center;gap:14px;height:40px;font-size:18px;font-weight:700}
+.cals li i{width:24px;height:24px;border:4px solid var(--k)}
+.new{position:absolute;left:22px;right:22px;bottom:24px;height:64px;background:var(--k);color:#fff;display:flex;align-items:center;gap:16px;padding-left:20px;font-size:20px;font-weight:700;letter-spacing:2px}
+.new i{width:28px;height:28px;position:relative;background:var(--r)}
+.new i::before,.new i::after{content:"";position:absolute;left:12px;top:5px;width:4px;height:18px;background:#fff}
+.new i::after{transform:rotate(90deg)}
+.top{position:absolute;left:266px;top:0;right:0;height:96px;display:flex;align-items:center;padding:0 28px;gap:22px}
+.top h1{font-family:var(--blk);font-weight:400;font-size:52px;line-height:1}
+.top .wk{font-size:20px;font-weight:700;letter-spacing:1px;margin-top:10px}
+.top .sp{flex:1}
+.seg{display:flex;border:4px solid var(--k)}
+.seg b{width:58px;height:44px;display:grid;place-items:center;font-size:19px;border-left:4px solid var(--k)}
+.seg b:first-child{border-left:0}
+.seg b.on{background:var(--k);color:#fff}
+.sq{width:48px;height:52px;border:4px solid var(--k);display:grid;place-items:center}
+.today{height:52px;border:4px solid var(--k);padding:0 18px;display:grid;place-items:center;font-size:19px;font-weight:700}
+.hline{position:absolute;left:266px;right:0;height:6px;background:var(--k)}
+.days{position:absolute;left:266px;top:102px;right:0;height:58px;display:grid;grid-template-columns:56px repeat(7,1fr);background:var(--k);gap:0 6px}
+.days > div{background:var(--w);display:flex;align-items:baseline;justify-content:center;gap:8px;padding-top:12px;font-size:17px;font-weight:700}
+.days > div b{font-family:var(--blk);font-weight:400;font-size:30px;line-height:1}
+.days > div.t{background:var(--k);color:#fff}
+.days > div.we{color:#666}
+.grid{position:absolute;left:266px;top:166px;right:0;bottom:0;display:grid;grid-template-columns:56px repeat(7,1fr);background:var(--k);gap:0 6px}
+.grid > div{position:relative;background:var(--w)}
+.hours span{position:absolute;left:0;right:8px;text-align:right;font-size:12px;font-weight:700;color:#555;transform:translateY(-1px)}
+.ev{position:absolute;left:0;right:0;border-top:6px solid var(--k);border-bottom:6px solid var(--k);padding:6px 9px;background:var(--w2);overflow:hidden}
+.ev b{display:block;font-size:15px;font-weight:700;line-height:20px}
+.ev s{text-decoration:none;font-size:12px;font-weight:500;opacity:.85}
+.ev.r{background:var(--r);color:#fff}.ev.b{background:var(--b);color:#fff}.ev.y{background:var(--y)}
+.now{position:absolute;left:0;width:7px;height:16px;margin-top:-8px;background:var(--k);z-index:2;box-shadow:2px 0 0 var(--w2)}
+.nowtag{position:absolute;left:0;width:56px;height:24px;line-height:24px;background:var(--k);color:#fff;font-size:12px;font-weight:700;text-align:center;z-index:2}
+
+.pad{width:820px;height:1180px;transform:scale(.30488)}
+.sbar{display:flex;justify-content:space-between;padding:0 30px;height:40px;line-height:40px;font-size:16px;font-weight:700}
+.phd{height:168px;display:flex;align-items:flex-end;gap:20px;padding:0 30px 22px}
+.phd h1{font-family:var(--blk);font-weight:400;font-size:132px;line-height:.82}
+.phd .yr{font-family:var(--blk);font-size:40px;margin-bottom:4px}
+.phd .sp{flex:1}
+.phd .seg b{width:70px;height:54px;font-size:22px}
+.bar8{height:8px;background:var(--k)}
+.wk7{display:grid;grid-template-columns:repeat(7,1fr);gap:0 6px;background:var(--k);height:46px}
+.wk7 i{font-style:normal;background:var(--w);display:grid;place-items:center;font-size:18px;font-weight:700}
+.wk7 i.we{color:#777}
+.mon{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:88px;gap:6px;background:var(--k);border-top:6px solid var(--k);border-bottom:6px solid var(--k)}
+.mon > div{position:relative;background:var(--w);padding:8px 10px}
+.mon > div b{font-family:var(--blk);font-weight:400;font-size:30px;line-height:1}
+.mon > div.o b{color:#b5b0a6}
+.mon > div.y{background:var(--y)}
+.mon > div.r{background:var(--r);color:#fff}
+.mon > div.bb{background:var(--b);color:#fff}
+.mon > div.t b{display:inline-block;background:var(--k);color:#fff;padding:3px 6px 1px}
+.mon > div small{position:absolute;left:10px;bottom:8px;font-size:15px;font-weight:700}
+.mon .dots{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:5px}
+.mon .dots i{height:12px;flex:0 0 auto;border:3px solid var(--k);background:var(--w2)}
+.mon .dots i.b{background:var(--b)}.mon .dots i.r{background:var(--r)}.mon .dots i.y{background:var(--y)}
+.th{display:flex;align-items:baseline;justify-content:space-between;padding:20px 30px 16px}
+.th h2{font-family:var(--blk);font-weight:400;font-size:42px}
+.th span{font-size:18px;font-weight:700}
+.tree{position:relative;height:340px;margin:0;background:var(--k);border-top:8px solid var(--k)}
+.tree > div{position:absolute;padding:16px 18px}
+.tree h3{font-family:var(--blk);font-weight:400;font-size:40px;line-height:1}
+.tree p{font-size:18px;font-weight:700;margin-top:8px}
+
+.ph{width:360px;height:740px;transform:scale(.43889)}
+.ph .sbar{height:34px;line-height:34px;padding:0 20px;font-size:14px}
+.phh{height:96px;padding:6px 20px 0;display:flex;justify-content:space-between}
+.phh h1{font-family:var(--blk);font-weight:400;font-size:52px;line-height:1}
+.phh p{font-size:14px;font-weight:700;margin-top:8px;letter-spacing:1px}
+.ava{position:relative;width:44px;height:44px;background:var(--k);margin-top:6px}
+.ava i{position:absolute;display:block}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;background:var(--k);border-top:6px solid var(--k);border-bottom:6px solid var(--k)}
+.strip i{font-style:normal;background:var(--w);height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#555}
+.strip i b{font-family:var(--blk);font-weight:400;font-size:22px;color:var(--k);line-height:1.05}
+.strip i.t{background:var(--k);color:#ccc}.strip i.t b{color:#fff}
+.tl{position:absolute;left:0;right:0;top:204px;height:470px;display:grid;grid-template-columns:44px 1fr;gap:0 5px;background:var(--k)}
+.tl > div{position:relative;background:var(--w)}
+.tl .hours span{right:6px;font-size:11px}
+.tl .nowtag{width:44px;height:18px;line-height:18px;font-size:10px}
+.tl .ev{padding:6px 10px}
+.tl .ev b{font-size:15px}
+.tl .ev s{font-size:12px}
+.tabb{position:absolute;left:0;right:0;bottom:0;height:66px;border-top:6px solid var(--k);display:grid;grid-template-columns:1fr 1fr 66px 1fr 1fr;background:var(--w)}
+.tabb > i{font-style:normal;display:grid;place-items:center;font-size:13px;font-weight:700;color:#666}
+.tabb > i.on{color:var(--k);box-shadow:inset 0 -6px 0 var(--k)}
+.tabb .plus{background:var(--r);position:relative;border-left:6px solid var(--k);border-right:6px solid var(--k)}
+.tabb .plus::before,.tabb .plus::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:24px;margin:-12px 0 0 -2.5px;background:#fff}
+.tabb .plus::after{transform:rotate(90deg)}
+
+.wt{width:198px;height:242px;transform:scale(.60606)}
+.wt .wtime{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.wt .wtime b{font-family:var(--blk);font-weight:400;font-size:40px;line-height:1}
+.wt .wtime i{width:22px;height:22px;background:var(--b)}
+.wt .cur{height:116px;background:var(--r);color:#fff;border-top:6px solid var(--k);border-bottom:6px solid var(--k);padding:10px 14px}
+.wt .cur b{display:block;font-size:22px;font-weight:900;line-height:28px}
+.wt .cur s{text-decoration:none;font-size:13px;font-weight:700;opacity:.9}
+.wt .cur p{font-family:var(--blk);font-size:34px;line-height:1;margin-top:10px}
+.wt .cur p span{font-family:'Noto Sans SC';font-size:14px;font-weight:700;margin-left:4px}
+.wt .nx{display:flex;align-items:center;gap:0;height:60px}
+.wt .nx i{width:56px;height:60px;background:var(--y);border-right:6px solid var(--k)}
+.wt .nx p{padding-left:10px;font-size:15px;font-weight:700;line-height:19px}
+.wt .nx p s{text-decoration:none;display:block;font-family:var(--blk);font-size:20px;font-weight:400}
+
+.replay{position:absolute;left:14px;bottom:14px;width:26px;height:26px;border:3px solid rgba(17,17,17,.28);background:transparent;color:rgba(17,17,17,.4);display:grid;place-items:center;cursor:pointer;z-index:20}
+.replay:hover{border-color:var(--k);color:var(--k)}
+
+.play .gx{animation:gx .5s var(--e) both;animation-delay:var(--t,0s)}
+.play .gy{animation:gy .5s var(--e) both;animation-delay:var(--t,0s)}
+.play .gxr{animation:gx .5s var(--e) both;animation-delay:var(--t,0s);transform-origin:100% 50%}
+.play .gyb{animation:gy .5s var(--e) both;animation-delay:var(--t,0s);transform-origin:50% 100%}
+.gx{transform-origin:0 50%}.gy{transform-origin:50% 0}
+@keyframes gx{from{transform:scaleX(0)}to{transform:none}}
+@keyframes gy{from{transform:scaleY(0)}to{transform:none}}
+.play .wl{animation:wl .42s var(--e) both;animation-delay:var(--t,0s)}
+.play .wt2{animation:wt2 .42s var(--e) both;animation-delay:var(--t,0s)}
+.play .wr{animation:wr .42s var(--e) both;animation-delay:var(--t,0s)}
+.play .wb{animation:wb .42s var(--e) both;animation-delay:var(--t,0s)}
+@keyframes wl{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes wr{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes wt2{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes wb{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+.play .on1{animation:on1 .01s linear both;animation-delay:var(--t,0s)}
+@keyframes on1{from{opacity:0}to{opacity:1}}
+
+@media (prefers-reduced-motion:reduce){
+  #stage *,#stage *::before,#stage *::after{animation:none!important;transition:none!important}
+}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<div id="stage" class="play">
+
+  <div class="c pl r wt2" style="left:0;top:0;width:210px;height:340px;--t:.95s"></div>
+  <div class="c pl y wl" style="left:870px;top:60px;width:330px;height:140px;--t:1.15s"></div>
+  <div class="c pl b wb" style="left:1060px;top:584px;width:140px;height:166px;--t:1.35s"></div>
+  <div class="c pl b wt2" style="left:326px;top:437px;width:92px;height:57px;--t:1.25s"></div>
+  <div class="c pl b wt2" style="left:326px;top:665px;width:92px;height:85px;--t:1.3s"></div>
+  <div class="c pl y wl" style="left:1060px;top:212px;width:0;height:0"></div>
+
+  <div class="c gy" style="left:210px;top:0;width:12px;height:750px;--t:.10s"></div>
+  <div class="c gx" style="left:210px;top:48px;width:990px;height:12px;--t:0s"></div>
+  <div class="c gx" style="left:0;top:340px;width:262px;height:12px;--t:.30s"></div>
+  <div class="c gx" style="left:870px;top:200px;width:330px;height:12px;--t:.40s"></div>
+  <div class="c gy" style="left:858px;top:48px;width:12px;height:702px;--t:.20s"></div>
+  <div class="c gx" style="left:858px;top:572px;width:342px;height:12px;--t:.50s"></div>
+  <div class="c gy" style="left:1048px;top:572px;width:12px;height:178px;--t:.60s"></div>
+  <div class="c gx" style="left:870px;top:656px;width:178px;height:8px;--t:.70s"></div>
+  <div class="c gx" style="left:418px;top:610px;width:440px;height:8px;--t:.65s"></div>
+  <div class="canvas-tex"></div>
+
+  <div class="stand gy" style="left:560px;top:437px;width:12px;height:161px;--t:.55s"></div>
+  <div class="stand gx" style="left:484px;top:598px;width:164px;height:12px;--t:.8s"></div>
+  <div class="stand cap on1" style="left:472px;top:598px;width:12px;height:12px;--t:1.45s"></div>
+  <div class="stand cap on1" style="left:648px;top:598px;width:12px;height:12px;--t:1.55s"></div>
+  <div class="dev monitor wl" style="--t:.15s">
+    <div class="vp"><div class="scr desk">
+      <aside class="side">
+        <div class="logo"><span class="mark"><i style="left:0;top:0;width:28px;height:30px;background:var(--r)"></i><i style="left:32px;top:0;width:16px;height:30px;background:var(--w)"></i><i style="left:0;top:34px;width:28px;height:14px;background:var(--w)"></i><i style="left:32px;top:34px;width:16px;height:14px;background:var(--b)"></i></span><b>Geliebte</b></div>
+        <div class="mini">
+          <h5>October<span>2026</span></h5>
+          <div class="mgrid">
+            <i class="h">One</i><i class="h">Two</i><i class="h">Three</i><i class="h">Four</i><i class="h">Five</i><i class="h">Six</i><i class="h">day</i>
+            <i class="o">28</i><i class="o">29</i><i class="o">30</i><i class="yy">1</i><i class="yy">2</i><i class="yy">3</i><i class="yy">4</i>
+            <i class="yy">5</i><i class="yy">6</i><i class="yy">7</i><i>8</i><i>9</i><i>10</i><i>11</i>
+            <i>12</i><i>13</i><i>14</i><i>15</i><i>16</i><i>17</i><i>18</i>
+            <i>19</i><i class="t">20</i><i class="rr">21</i><i>22</i><i>23</i><i>24</i><i>25</i>
+            <i>26</i><i>27</i><i>28</i><i>29</i><i>30</i><i>31</i><i class="o">1</i>
+          </div>
+        </div>
+        <div class="cals">
+          <h6>Calendar</h6>
+          <ul>
+            <li><i style="background:var(--r)"></i>Important</li>
+            <li><i style="background:var(--b)"></i>Focus</li>
+            <li><i style="background:var(--y)"></i>Life</li>
+            <li><i style="background:var(--w2)"></i>Daily</li>
+          </ul>
+        </div>
+        <div class="new"><i></i>Add a new event</div>
+      </aside>
+      <div class="top">
+        <h1>October</h1><span class="wk">Rule 43 weeks 19—25 day</span><span class="sp"></span>
+        <span class="today">Today</span>
+        <span class="sq"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M12 2L5 9l7 7" fill="none" stroke="#111" stroke-width="4"/></svg></span>
+        <span class="sq"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M6 2l7 7-7 7" fill="none" stroke="#111" stroke-width="4"/></svg></span>
+        <span class="seg"><b>day</b><b class="on">weeks</b><b>month</b></span>
+      </div>
+      <div class="hline" style="top:96px"></div>
+      <div class="days"><div></div><div>One<b>19</b></div><div class="t">Two<b>20</b></div><div>Three<b>21</b></div><div>Four<b>22</b></div><div>Five<b>23</b></div><div class="we">Six<b>24</b></div><div class="we">day<b>25</b></div></div>
+      <div class="hline" style="top:160px"></div>
+      <div class="grid">
+        <div class="hours"><span style="top:4px">8:00</span><span style="top:110px">10:00</span><span style="top:216px">12:00</span><span style="top:322px">14:00</span><span style="top:428px">16:00</span><span style="top:534px">18:00</span>
+          <div class="nowtag" style="top:334px">14:32</div></div>
+        <div>
+          <div class="ev wt2" style="top:53px;height:59px;--t:1.30s"><b>Weekly meeting</b><s>9:00—10:00</s></div>
+          <div class="ev b wt2" style="top:318px;height:139px;--t:1.50s"><b>Focus · Interaction draft</b><s>14:00—16:30</s></div>
+          <div class="ev y wt2" style="top:583px;height:59px;--t:2.10s"><b>Swimming</b><s>19:00</s></div>
+        </div>
+        <div>
+          <div class="ev b wt2" style="top:79px;height:112px;--t:1.40s"><b>Focus · Scheme draft</b><s>9:30—11:30</s></div>
+          <div class="ev wt2" style="top:285px;height:39px;--t:1.60s;padding-top:3px"><b style="font-size:13px">Stand-up meeting 13:30</b></div>
+          <div class="ev r wt2" style="top:318px;height:85px;--t:1.70s"><b>Customer interviews</b><s>14:00—15:30</s></div>
+          <div class="ev y wt2" style="top:556px;height:86px;--t:2.20s"><b>Book Club</b><s>18:30—20:00</s></div>
+          <div class="now on1" style="top:346px;--t:2.5s"></div>
+        </div>
+        <div>
+          <div class="ev wt2" style="top:106px;height:59px;--t:1.35s"><b>One-on-one</b><s>10:00—11:00</s></div>
+          <div class="ev r wt2" style="top:265px;height:218px;--t:1.80s"><b>Brand Workshop</b><s>13:00—17:00</s></div>
+        </div>
+        <div>
+          <div class="ev b wt2" style="top:53px;height:165px;--t:1.45s"><b>Focus · Write</b><s>9:00—12:00</s></div>
+          <div class="ev wt2" style="top:371px;height:59px;--t:1.90s"><b>Budget will</b><s>15:00—16:00</s></div>
+          <div class="ev y wt2" style="top:503px;height:86px;--t:2.15s"><b>Run</b><s>17:30—19:00</s></div>
+        </div>
+        <div>
+          <div class="ev wt2" style="top:106px;height:85px;--t:1.55s"><b>Scheme Review</b><s>10:00—11:30</s></div>
+          <div class="ev wt2" style="top:318px;height:59px;--t:1.95s"><b>Write a weekly report</b><s>14:00—15:00</s></div>
+          <div class="ev wt2" style="top:424px;height:112px;--t:2.05s"><b>Team sharing</b><s>16:00—18:00</s></div>
+        </div>
+        <div>
+          <div class="ev y wt2" style="top:79px;height:85px;--t:1.65s"><b>Market</b><s>9:30—11:00</s></div>
+          <div class="ev wt2" style="top:371px;height:139px;--t:2.00s"><b>View Exhibition</b><s>15:00—17:30</s></div>
+        </div>
+        <div>
+          <div class="ev y wt2" style="top:106px;height:112px;--t:1.75s"><b>Family lunch</b><s>10:00—12:00</s></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="dev tablet wt2" style="--t:.40s">
+    <i class="cam"></i>
+    <div class="vp"><div class="scr pad">
+      <div class="sbar"><span>14:32</span><span>Tuesday 10 month 20 day</span></div>
+      <div class="phd"><h1>October</h1><span class="yr">2026</span><span class="sp"></span><span class="seg"><b>day</b><b>weeks</b><b class="on">month</b></span></div>
+      <div class="bar8"></div>
+      <div class="wk7"><i>One</i><i>Two</i><i>Three</i><i>Four</i><i>Five</i><i class="we">Six</i><i class="we">day</i></div>
+      <div class="mon">
+        <div class="o"><b>28</b></div><div class="o"><b>29</b></div><div class="o"><b>30</b></div>
+        <div class="y wt2" style="--t:1.55s"><b>1</b><small>National Day</small></div><div class="y wt2" style="--t:1.6s"><b>2</b></div><div class="y wt2" style="--t:1.65s"><b>3</b></div><div class="y wt2" style="--t:1.7s"><b>4</b></div>
+        <div class="y wt2" style="--t:1.75s"><b>5</b></div><div class="y wt2" style="--t:1.8s"><b>6</b></div><div class="y wt2" style="--t:1.85s"><b>7</b></div>
+        <div><b>8</b><span class="dots"><i style="width:44px"></i></span></div><div><b>9</b><span class="dots"><i class="b" style="width:60px"></i></span></div><div><b>10</b></div><div><b>11</b></div>
+        <div><b>12</b><span class="dots"><i style="width:30px"></i><i class="b" style="width:40px"></i></span></div><div><b>13</b><span class="dots"><i style="width:56px"></i></span></div><div><b>14</b><span class="dots"><i class="r" style="width:36px"></i></span></div><div><b>15</b><span class="dots"><i class="b" style="width:66px"></i></span></div><div><b>16</b><span class="dots"><i style="width:28px"></i></span></div><div><b>17</b><span class="dots"><i class="y" style="width:40px"></i></span></div><div><b>18</b></div>
+        <div><b>19</b><span class="dots"><i style="width:22px"></i><i class="b" style="width:46px"></i></span></div><div class="t"><b>20</b><span class="dots"><i class="b" style="width:30px"></i><i class="r" style="width:24px"></i><i class="y" style="width:20px"></i></span></div>
+        <div class="r wt2" style="--t:1.95s"><b>21</b><small>Brand Workshop</small></div>
+        <div><b>22</b><span class="dots"><i class="b" style="width:50px"></i><i class="y" style="width:20px"></i></span></div><div><b>23</b><span class="dots"><i style="width:60px"></i></span></div><div><b>24</b><span class="dots"><i class="y" style="width:30px"></i></span></div><div><b>25</b><span class="dots"><i class="y" style="width:40px"></i></span></div>
+        <div><b>26</b></div><div><b>27</b></div><div class="bb wt2" style="--t:2.05s"><b>28</b><small>Quarterly Review</small></div><div><b>29</b></div><div><b>30</b></div><div><b>31</b></div><div class="o"><b>1</b></div>
+      </div>
+      <div class="th"><h2>Time Management</h2><span>October · Total 186 hours</span></div>
+      <div class="tree">
+        <div class="wl" style="left:0;top:0;width:288px;height:340px;background:var(--w2);--t:2.10s"><h3>Daily</h3><p>70 hours · 38%</p></div>
+        <div class="wl" style="left:294px;top:0;width:526px;height:134px;background:var(--b);color:#fff;--t:2.20s"><h3>Focus</h3><p>46 hours · 25%</p></div>
+        <div class="wt2" style="left:294px;top:140px;width:281px;height:200px;background:var(--r);color:#fff;--t:2.30s"><h3>Important</h3><p>38 hours · 20%</p></div>
+        <div class="wt2" style="left:581px;top:140px;width:239px;height:200px;background:var(--y);--t:2.40s"><h3>Life</h3><p>32 hours · 17%</p></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="dev phone wt2" style="--t:.30s">
+    <i class="cam"></i>
+    <div class="vp"><div class="scr ph">
+      <div class="sbar"><span>14:32</span><span>▮▮▮ 82%</span></div>
+      <div class="phh"><div><h1>Today</h1><p>10 month 20 day Tuesday</p></div>
+        <span class="ava"><i style="left:0;top:0;width:26px;height:26px;background:var(--y)"></i><i style="left:30px;top:0;width:14px;height:26px;background:var(--w)"></i><i style="left:0;top:30px;width:26px;height:14px;background:var(--w)"></i><i style="left:30px;top:30px;width:14px;height:14px;background:var(--r)"></i></span></div>
+      <div class="strip"><i>One<b>19</b></i><i class="t">Two<b>20</b></i><i>Three<b>21</b></i><i>Four<b>22</b></i><i>Five<b>23</b></i><i>Six<b>24</b></i><i>day<b>25</b></i></div>
+      <div class="tl">
+        <div class="hours"><span style="top:4px">9:00</span><span style="top:86px">11:00</span><span style="top:168px">13:00</span><span style="top:250px">15:00</span><span style="top:332px">17:00</span><span style="top:414px">19:00</span><div class="nowtag" style="top:225px">14:32</div></div>
+        <div>
+          <div class="ev b wt2" style="top:22px;height:85px;--t:1.45s"><b>Focus · Scheme draft</b><s>9:30—11:30</s></div>
+          <div class="ev wt2" style="top:186px;height:29px;padding-top:1px;--t:1.6s"><b style="font-size:12px;line-height:16px">Stand-up meeting 13:30</b></div>
+          <div class="ev r wt2" style="top:209px;height:68px;--t:1.75s"><b>Customer interviews</b><s>14:00—15:30 · 3 Meeting Room</s></div>
+          <div class="ev y wt2" style="top:391px;height:68px;--t:1.9s"><b>Book Club</b><s>18:30—20:00</s></div>
+          <div class="now on1" style="top:233px;--t:2.4s"></div>
+        </div>
+      </div>
+      <div class="tabb"><i class="on">Today</i><i>weeks</i><i class="plus"></i><i>month</i><i>Profile</i></div>
+    </div></div>
+  </div>
+
+  <div class="dev watch wb" style="--t:.65s">
+    <i class="crown"></i>
+    <div class="vp"><div class="scr wt">
+      <div class="wtime"><b>14:32</b><i></i></div>
+      <div class="cur wl" style="--t:1.5s"><b>Customer interviews</b><s>14:00—15:30</s><p>58<span>After 1 minute ends</span></p></div>
+      <div class="nx"><i class="wt2" style="--t:1.7s"></i><p><s>18:30</s>Book Club</p></div>
+    </div></div>
+  </div>
+
+  <button class="replay" id="replay" aria-label="Replay" title="Replay"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M13.5 8A5.5 5.5 0 1 1 11.6 3.8"/><path d="M12 1v3.6H8.4"/></svg></button>
+</div>
+<script>
+(function(){
+  var st=document.getElementById('stage');
+  function fit(){st.style.setProperty('--k2',Math.min(innerWidth/1200,innerHeight/750));}
+  fit();addEventListener('resize',fit);
+  var done=0;
+  function settle(){clearTimeout(done);done=setTimeout(function(){st.classList.remove('play');},3600);}
+  document.getElementById('replay').addEventListener('click',function(){st.classList.remove('play');void st.offsetWidth;st.classList.add('play');settle();});
+  settle();
+})();
+</script>
+</body>
+</html>

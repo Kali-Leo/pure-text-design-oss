@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peacock tea shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&display=block" rel="stylesheet">
+<link id="cjk" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900&family=ZCOOL+QingKe+HuangYou&display=block" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1f5c; --blue:#1238a8; --pink:#ff2d87; --saf:#ff9f1a; --yel:#ffd400; --grn:#00a85a; --red:#e3172d;
+  --tq:#19c3c8; --cream:#fff3dc; --ink:#141014; --gold:#f2b705; --mag:#b5179e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#07123a;overflow:hidden}
+body{font-family:'Noto Sans SC',sans-serif;font-weight:500;color:var(--cream)}
+#scene{position:absolute;left:50%;top:50%;width:1200px;height:750px;overflow:hidden;transform:translate(-50%,-50%);background:var(--navy)}
+svg{display:block;overflow:visible}
+.zk{font-family:'ZCOOL QingKe HuangYou','Noto Sans SC',sans-serif;font-weight:400}
+.rz{font-family:'Rozha One',serif}
+
+.letter{font-family:'ZCOOL QingKe HuangYou',sans-serif;color:var(--yel);letter-spacing:.02em;
+  text-shadow:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),0 3px 0 var(--ink),
+    5px 5px 0 var(--red),7px 7px 0 var(--ink)}
+.letter.p{color:var(--cream);text-shadow:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),4px 4px 0 var(--pink),6px 6px 0 var(--ink)}
+
+.bgbase{position:absolute;inset:0;background:
+  radial-gradient(600px 300px at 50% 60%,rgba(40,90,220,.55),transparent 70%),
+  radial-gradient(circle at 25% 30%,rgba(255,255,255,.05) 1.5px,transparent 2px) 0 0/22px 22px,
+  linear-gradient(180deg,#123aa8 0%,#0e2c86 55%,#0a2066 100%)}
+.bgart{position:absolute;left:0;top:0;width:1200px;height:750px}
+.mosaic{background:
+  linear-gradient(135deg,var(--red) 25%,transparent 25%) 0 0/var(--m,22px) var(--m,22px),
+  linear-gradient(225deg,var(--grn) 25%,transparent 25%) 0 0/var(--m,22px) var(--m,22px),
+  linear-gradient(315deg,var(--yel) 25%,transparent 25%) 0 0/var(--m,22px) var(--m,22px),
+  linear-gradient(45deg,var(--pink) 25%,transparent 25%) 0 0/var(--m,22px) var(--m,22px),
+  linear-gradient(180deg,#f4f4f4,#b9c0c8)}
+.band{position:absolute;left:0;right:0;height:22px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.band.top{top:-3px}
+.side{position:absolute;top:0;bottom:0;width:16px;--m:16px;border-left:3px solid var(--ink);border-right:3px solid var(--ink)}
+.scal{position:absolute;left:0;right:0;height:16px;background:
+  radial-gradient(circle at 50% 0,var(--ink) 0 11px,transparent 11.5px) 0 0/26px 16px repeat-x}
+.scal::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0,var(--pink) 0 8.5px,transparent 9px) 0 0/26px 16px repeat-x}
+.shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 48%,rgba(255,255,255,.9) 50%,rgba(255,255,255,.45) 52%,transparent 70%);
+  mix-blend-mode:overlay;opacity:0}
+.rail{position:absolute;left:0;right:0;top:668px;height:20px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);
+  background:radial-gradient(circle,var(--red) 0 3px,transparent 3.5px) 0 0/20px 14px,linear-gradient(180deg,#ffd84d,#e8a400)}
+.chains{position:absolute;left:0;right:0;top:686px;height:70px}
+.chain{position:absolute;top:0;width:12px;transform-origin:50% 0}
+.chain .lk{width:12px;background:radial-gradient(ellipse 4.2px 5.6px at 50% 50%,transparent 58%,#ffe27a 62%,#c58c00 85%,transparent 90%) 0 0/12px 10px repeat-y}
+.chain svg{width:24px;height:26px;margin-left:-6px}
+.ribbon{position:absolute;left:330px;top:574px;width:300px;height:54px;display:grid;place-items:center;
+  background:var(--yel);clip-path:polygon(0 0,100% 0,92% 50%,100% 100%,0 100%,8% 50%);font-size:24px;color:var(--red)}
+.ribbon::before{content:'';position:absolute;inset:5px 18px;border-top:2px dashed var(--ink);border-bottom:2px dashed var(--ink)}
+.ribbon span{position:relative;font-family:'ZCOOL QingKe HuangYou';text-shadow:2px 2px 0 var(--ink)}
+
+.dev{position:absolute;transform-origin:0 0}
+.screen{position:relative;overflow:hidden}
+.d-desk{left:34px;top:56px;scale:.46}
+.d-desk .frame{padding:14px;border-radius:16px;background:#121212;box-shadow:0 0 0 4px var(--gold),0 0 0 8px var(--ink),0 26px 50px rgba(0,0,30,.6)}
+.d-desk .screen{width:1280px;height:800px;border-radius:4px}
+.d-tab{left:664px;top:56px;scale:.29}
+.d-tab .frame{padding:22px;border-radius:50px;background:#121212;box-shadow:0 0 0 7px var(--gold),0 0 0 14px var(--ink),0 40px 70px rgba(0,0,30,.6)}
+.d-tab .screen{width:820px;height:1180px;border-radius:28px}
+.d-pho{left:950px;top:96px;scale:.43}
+.d-pho .frame{padding:18px;border-radius:62px;--m:20px;box-shadow:0 0 0 5px var(--ink),0 30px 50px rgba(0,0,30,.6)}
+.d-pho .bez{padding:6px;border-radius:48px;background:#121212;box-shadow:0 0 0 4px var(--ink)}
+.d-pho .screen{width:360px;height:740px;border-radius:42px}
+.d-wat{left:1004px;top:462px;scale:.56}
+.w-case{position:relative;padding:14px;border-radius:60px;background:linear-gradient(145deg,#ffe58a,#d99a00 50%,#ffd84d);box-shadow:0 0 0 5px var(--ink),0 20px 30px rgba(0,0,30,.5)}
+.w-case .screen{width:198px;height:242px;border-radius:44px;box-shadow:0 0 0 4px var(--ink)}
+.strap{width:140px;height:70px;margin:0 auto;border:5px solid var(--ink);
+  background:radial-gradient(circle,var(--yel) 0 4px,var(--ink) 4.5px 6px,transparent 6.5px) 0 0/28px 28px,var(--pink)}
+.strap.t{border-bottom:0;border-radius:24px 24px 0 0}.strap.b{border-top:0;border-radius:0 0 24px 24px}
+.crown{position:absolute;right:-18px;top:80px;width:20px;height:48px;border-radius:6px;background:repeating-linear-gradient(180deg,#ffe58a 0 4px,#b07d00 4px 7px);box-shadow:0 0 0 4px var(--ink)}
+
+.pnl{position:relative;border:4px solid var(--yel);border-radius:16px;box-shadow:0 0 0 3px var(--ink),inset 0 0 0 3px var(--ink)}
+.cnr{position:absolute;width:34px;height:34px}
+.cnr.tl{left:-14px;top:-14px}.cnr.tr{right:-14px;top:-14px}.cnr.bl{left:-14px;bottom:-14px}.cnr.br{right:-14px;bottom:-14px}
+.plq{display:inline-block;padding:2px 12px;border-radius:8px;border:3px solid var(--ink);background:var(--yel);color:var(--ink);font-weight:900}
+.price{display:inline-block;font-family:'Rozha One',serif;color:#fff;background:var(--red);border:3px solid var(--ink);border-radius:10px;padding:0 10px;
+  box-shadow:3px 3px 0 var(--ink);transform:rotate(-4deg)}
+.add{display:grid;place-items:center;border-radius:50%;background:var(--pink);color:#fff;font-weight:900;border:3px solid var(--ink);box-shadow:2px 3px 0 var(--ink)}
+.cta{display:inline-flex;align-items:center;gap:8px;border-radius:999px;font-weight:900;color:var(--ink);border:3px solid var(--ink);
+  background:linear-gradient(180deg,#ffe35c,var(--saf));box-shadow:3px 4px 0 var(--ink),inset 0 3px 0 rgba(255,255,255,.6)}
+.scalb{position:absolute;left:0;right:0;height:14px;background:radial-gradient(circle at 50% 0,var(--ink) 0 9px,transparent 9.5px) 0 0/22px 14px repeat-x}
+.scalb::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0,var(--c,var(--pink)) 0 6.5px,transparent 7px) 0 0/22px 14px repeat-x}
+.dots{background:radial-gradient(circle,rgba(255,212,0,.16) 2px,transparent 2.5px) 0 0/26px 26px}
+
+.dk{height:100%;display:flex;flex-direction:column;background:radial-gradient(circle,rgba(255,212,0,.08) 2px,transparent 2.5px) 0 0/30px 30px,#0b1f5c}
+.nav{position:relative;display:flex;align-items:center;gap:30px;height:84px;padding:0 34px;background:var(--ink)}
+.nav .mosaic{position:absolute;left:0;right:0;bottom:-10px;height:10px;--m:10px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .letter{font-size:40px}
+.logo small{display:block;font-size:13px;color:var(--saf);letter-spacing:.2em;margin-top:2px}
+.nav a{font-size:17px;color:var(--cream);font-weight:700}
+.nav a.on{color:var(--yel);border-bottom:3px solid var(--pink);padding-bottom:4px}
+.cartbtn{margin-left:auto;display:flex;align-items:center;gap:10px;padding:9px 20px;border-radius:999px;background:var(--pink);border:3px solid var(--yel);font-weight:900;color:#fff}
+.cartbtn b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--yel);color:var(--ink)}
+.dk-main{flex:1;display:grid;grid-template-columns:1fr 330px;gap:30px;padding:30px 34px 22px}
+.hero{display:flex;align-items:center;height:228px;padding:0 30px 0 40px;background:
+  radial-gradient(circle at 80% 50%,rgba(255,159,26,.35),transparent 55%),linear-gradient(135deg,#c2002e,#7a0030)}
+.hero .scalb{top:0;--c:var(--yel)}
+.hero-t{flex:1}
+.hero-t .plq{font-size:15px;transform:rotate(-3deg)}
+.hero-t .letter{font-size:70px;line-height:1.1;margin:6px 0 2px}
+.hero-t p{font-size:17px;color:var(--cream);font-weight:700}
+.hero-t .hrow{display:flex;align-items:center;gap:22px;margin-top:16px}
+.hero-t .price{font-size:40px}
+.hero-t .cta{padding:10px 26px;font-size:19px}
+.hero svg.big{width:230px;height:212px}
+.cats{display:flex;gap:12px;margin:22px 0 18px}
+.cats span{padding:6px 20px;border-radius:10px;font-size:17px;font-weight:900;border:3px solid var(--ink);background:var(--cream);color:var(--ink)}
+.cats span.on{background:var(--yel);box-shadow:3px 3px 0 var(--pink)}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 22px}
+.item{border-radius:14px;overflow:hidden;background:var(--cream);color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.item .pic{position:relative;height:92px;display:grid;place-items:center}
+.item .pic svg{width:76px;height:76px}
+.item .pic .scalb{bottom:-1px;top:auto;transform:scaleY(-1);--c:var(--cream)}
+.item .info{display:flex;align-items:center;gap:10px;padding:8px 12px 10px}
+.item .info div{flex:1}
+.item b{display:block;font-size:18px;font-weight:900}
+.item small{font-size:13px;color:#6b4a3a}
+.item .price{font-size:22px}
+.item .add{width:34px;height:34px;font-size:22px}
+.cart{padding:24px 22px 22px;background:var(--ink)}
+.cart h4{font-size:30px;margin-bottom:16px}
+.ci{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:2px dashed rgba(255,212,0,.35);font-size:16px}
+.ci svg{width:44px;height:44px;flex:none}
+.ci div{flex:1}.ci small{display:block;font-size:13px;color:#d9b9a0}
+.ci em{font-style:normal;font-family:'Rozha One';font-size:21px;color:var(--yel)}
+.opt{display:flex;gap:10px;margin:18px 0}
+.opt span{flex:1;text-align:center;padding:8px 0;border-radius:10px;border:3px solid var(--cream);font-size:15px;font-weight:700}
+.opt span.on{background:var(--grn);border-color:var(--yel);color:#fff}
+.plate{display:flex;align-items:center;gap:10px;margin:-4px 0 14px;padding:8px 12px;border-radius:10px;background:#fff3dc;color:var(--ink);border:3px solid var(--yel)}
+.plate small{font-size:12px;color:#6b4a3a}.plate b{font-family:"Rozha One";font-weight:400;font-size:20px;letter-spacing:.04em}.plate span{margin-left:auto;font-size:13px;font-weight:900;color:var(--red)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;margin:8px 0 16px}
+.tot b{font-family:'Rozha One';font-size:38px;color:var(--yel);font-weight:400}
+.cart .cta{width:100%;justify-content:center;padding:12px 0;font-size:20px}
+
+.tb{height:100%;padding:0 40px;background:radial-gradient(circle,rgba(255,45,135,.14) 2.5px,transparent 3px) 0 0/34px 34px,#0e0b14}
+.tb .sbar{display:flex;justify-content:space-between;padding:18px 6px 0;font-size:16px;color:#cdb}
+.arch{position:relative;margin:22px 0 0;padding:40px 0 28px;text-align:center;border-radius:200px 200px 16px 16px;
+  background:linear-gradient(180deg,#0f8f52,#05603a)}
+.arch .letter{font-size:118px;line-height:1}
+.arch .rib{display:inline-block;margin-top:20px;padding:8px 36px;background:var(--yel);color:var(--red);font-size:24px;font-family:'ZCOOL QingKe HuangYou';
+  clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%);text-shadow:1px 1px 0 var(--ink)}
+.feat{display:flex;align-items:center;gap:26px;margin-top:30px;padding:28px 34px;background:linear-gradient(135deg,#ff2d87,#b5179e)}
+.feat svg{width:200px;height:200px;flex:none}
+.feat .letter{font-size:62px;line-height:1.1}
+.feat p{font-size:23px;font-weight:700;margin:8px 0 14px}
+.feat .price{font-size:52px}
+.menu2{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:30px}
+.menu2 h5{margin-bottom:10px}
+.menu2 h5 .plq{font-size:28px}
+.ml{display:flex;align-items:baseline;gap:8px;font-size:27px;font-weight:700;padding:6px 0}
+.ml i{flex:1;border-bottom:3px dotted rgba(255,212,0,.5);transform:translateY(-6px)}
+.ml em{font-style:normal;font-family:'Rozha One';font-size:31px;color:var(--yel)}
+.calls{display:flex;margin-top:30px;border:4px solid var(--yel);border-radius:16px;box-shadow:0 0 0 3px var(--ink);overflow:hidden}
+.calls div{flex:1;padding:20px 26px}
+.calls div:first-child{background:var(--grn)}
+.calls div:last-child{background:#2a1a2f}
+.calls small{font-size:22px;font-weight:700}
+.calls b{display:block;font-family:'Rozha One';font-weight:400;font-size:58px;line-height:1.2;color:#fff}
+.calls div:last-child b{color:var(--saf)}
+
+.ph{height:100%;padding:0 16px;background:radial-gradient(circle,rgba(255,212,0,.1) 2px,transparent 2.5px) 0 0/24px 24px,#0b1f5c}
+.ph .sbar{display:flex;justify-content:space-between;padding:14px 12px 0;font-size:13px;font-weight:700}
+.loc{display:flex;align-items:center;gap:10px;margin:14px 0 14px}
+.loc svg{width:40px;height:40px;flex:none}
+.loc b{display:block;font-size:22px;line-height:1.1}
+.loc small{font-size:12px;color:#cfd8ff}
+.promo{display:flex;align-items:center;gap:6px;padding:16px 12px 14px 16px;background:linear-gradient(135deg,#d6002f,#8a0035)}
+.promo .scalb{top:0;--c:var(--yel)}
+.promo .letter{font-size:28px;line-height:1.15}
+.promo p{font-size:12px;margin:6px 0 10px;font-weight:700}
+.promo .price{font-size:26px}
+.promo svg{width:110px;height:110px;flex:none}
+.chips{display:flex;gap:8px;margin:18px 0 12px}
+.chips span{padding:3px 12px;border-radius:9px;font-size:14px;font-weight:900;border:2.5px solid var(--ink);background:var(--cream);color:var(--ink)}
+.chips span.on{background:var(--yel);box-shadow:2px 2px 0 var(--pink)}
+.row{display:flex;align-items:center;gap:12px;padding:9px 10px;margin-bottom:9px;border-radius:14px;background:var(--cream);color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.row .tile{width:62px;height:62px;border-radius:10px;display:grid;place-items:center;border:2.5px solid var(--ink);flex:none}
+.row .tile svg{width:52px;height:52px}
+.row div.t{flex:1}
+.row b{display:block;font-size:16px;font-weight:900}
+.row small{font-size:12px;color:#6b4a3a}
+.row .price{font-size:18px;margin-top:2px}
+.row .add{width:30px;height:30px;font-size:19px}
+.cartbar{position:absolute;left:14px;right:14px;bottom:16px;height:58px;display:flex;align-items:center;gap:12px;padding:0 8px 0 16px;border-radius:18px;
+  background:var(--ink);border:3px solid var(--yel);box-shadow:0 0 0 3px var(--ink)}
+.cartbar b{font-family:'Rozha One';font-weight:400;font-size:26px;color:var(--yel)}
+.cartbar small{font-size:13px}
+.cartbar .cta{margin-left:auto;padding:7px 16px;font-size:16px}
+
+.wt{height:100%;background:#0e0b14;text-align:center;position:relative}
+.petals{position:absolute;inset:0}
+.wt .in{position:absolute;inset:40px 30px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.wt small{font-size:12px;font-weight:700;color:#e9d}
+.wt .letter{font-size:52px;line-height:1.05;margin:2px 0}
+.wt p{font-size:13px;font-weight:700}
+.wt p.s{color:var(--saf);font-size:12px}
+
+.replay{position:absolute;left:24px;top:26px;z-index:50;width:26px;height:26px;border-radius:50%;cursor:pointer;display:grid;place-items:center;
+  background:var(--yel);border:3px solid var(--ink);color:var(--ink);box-shadow:2px 2px 0 var(--ink);opacity:.55;transition:.2s}
+.replay:hover{opacity:1}
+.replay svg{width:14px;height:14px}
+
+.play .shine{animation:sweep 1.6s cubic-bezier(.4,0,.3,1) .1s both}
+@keyframes sweep{0%{opacity:1;transform:translateX(-110%)}80%{opacity:1}100%{opacity:0;transform:translateX(110%)}}
+.play .dev{animation:slap .75s cubic-bezier(.3,1.6,.55,1) both}
+.play .d-desk{animation-delay:.35s}.play .d-tab{animation-delay:.5s}.play .d-pho{animation-delay:.65s}.play .d-wat{animation-delay:.8s}
+@keyframes slap{0%{opacity:0;translate:0 -40px;rotate:-4deg}40%{opacity:1}}
+.play .fth{animation:fan 1.3s cubic-bezier(.3,1.35,.5,1) both}
+@keyframes fan{from{transform:rotate(0deg) scale(.6)}}
+.play .flw{animation:bloom .7s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes bloom{from{transform:scale(0) rotate(-90deg)}}
+.play .chain{animation:swing 3.2s cubic-bezier(.4,0,.6,1) both}
+@keyframes swing{0%{rotate:0deg}8%{rotate:var(--a)}24%{rotate:calc(var(--a) * -.75)}40%{rotate:calc(var(--a) * .5)}56%{rotate:calc(var(--a) * -.3)}72%{rotate:calc(var(--a) * .15)}86%{rotate:calc(var(--a) * -.05)}100%{rotate:0deg}}
+.play .ribbon{animation:rib .6s cubic-bezier(.3,1.6,.5,1) 1.5s both}
+@keyframes rib{from{transform:scale(.2) rotate(8deg);opacity:0}}
+.play .price{animation:stamp .5s cubic-bezier(.3,1.8,.5,1) 1.8s both}
+@keyframes stamp{from{transform:scale(2.2) rotate(-14deg);opacity:0}}
+.play .petal.on{animation:petal .3s ease-out both}
+@keyframes petal{from{opacity:.15}}
+
+@media (prefers-reduced-motion:reduce){
+  #scene *,#scene *::before,#scene *::after{animation:none!important}
+  .replay{display:none}
+}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="flower" viewBox="-50 -50 100 100">
+      <g stroke="#141014" stroke-width="2.4">
+        <g fill="var(--p1)"><ellipse cx="0" cy="-30" rx="13" ry="19"/><ellipse cx="0" cy="-30" rx="13" ry="19" transform="rotate(45)"/><ellipse cx="0" cy="-30" rx="13" ry="19" transform="rotate(90)"/><ellipse cx="0" cy="-30" rx="13" ry="19" transform="rotate(135)"/><ellipse cx="0" cy="-30" rx="13" ry="19" transform="rotate(180)"/><ellipse cx="0" cy="-30" rx="13" ry="19" transform="rotate(225)"/><ellipse cx="0" cy="-30" rx="13" ry="19" transform="rotate(270)"/><ellipse cx="0" cy="-30" rx="13" ry="19" transform="rotate(315)"/></g>
+        <g fill="var(--p2)"><ellipse cx="0" cy="-17" rx="8" ry="11" transform="rotate(22.5)"/><ellipse cx="0" cy="-17" rx="8" ry="11" transform="rotate(67.5)"/><ellipse cx="0" cy="-17" rx="8" ry="11" transform="rotate(112.5)"/><ellipse cx="0" cy="-17" rx="8" ry="11" transform="rotate(157.5)"/><ellipse cx="0" cy="-17" rx="8" ry="11" transform="rotate(202.5)"/><ellipse cx="0" cy="-17" rx="8" ry="11" transform="rotate(247.5)"/><ellipse cx="0" cy="-17" rx="8" ry="11" transform="rotate(292.5)"/><ellipse cx="0" cy="-17" rx="8" ry="11" transform="rotate(337.5)"/></g>
+        <circle r="9" fill="var(--c)"/>
+      </g>
+      <g fill="#fff"><circle cy="-40" r="2.6"/><circle cy="-40" r="2.6" transform="rotate(45)"/><circle cy="-40" r="2.6" transform="rotate(90)"/><circle cy="-40" r="2.6" transform="rotate(135)"/><circle cy="-40" r="2.6" transform="rotate(180)"/><circle cy="-40" r="2.6" transform="rotate(225)"/><circle cy="-40" r="2.6" transform="rotate(270)"/><circle cy="-40" r="2.6" transform="rotate(315)"/><circle cx="-3" cy="-3" r="2.6"/></g>
+    </symbol>
+    <symbol id="leaf" viewBox="0 -16 50 32"><path d="M1 0C12-15 34-15 49 0 34 15 12 15 1 0z" fill="#00a85a" stroke="#141014" stroke-width="2.4"/><path d="M6 0h36M18 0l8-6M30 0l7-5M18 0l8 6M30 0l7 5" stroke="#ffd400" stroke-width="1.6" fill="none"/></symbol>
+    <symbol id="cup" viewBox="0 0 100 100"><g stroke="#141014" stroke-width="3.2" stroke-linejoin="round"><path d="M38 22c-6-8 4-12-2-20M50 22c-6-8 4-12-2-20M62 22c-6-8 4-12-2-20" fill="none" stroke="#fff3dc" stroke-width="3.4" stroke-linecap="round"/><path d="M24 30h52l-7 60H31z" fill="#ffffff" fill-opacity=".35"/><path d="M27 42h46l-5.5 46h-35z" fill="#c8833d"/><ellipse cx="50" cy="42" rx="23" ry="5" fill="#f3d3a3"/></g><path d="M31 48l4 34" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/><path d="M29 36h42" stroke="#ff2d87" stroke-width="3"/></symbol>
+    <symbol id="pink" viewBox="0 0 100 100"><g stroke="#141014" stroke-width="3.2" stroke-linejoin="round"><path d="M22 34h56l-4 14c10 0 14 12 4 18l-4 2-4 18H32z" fill="#fff3dc"/><path d="M26 44h48l-6 40H32z" fill="#f49ab3"/><ellipse cx="50" cy="44" rx="24" ry="5" fill="#ffd1dd"/></g><g fill="#00a85a"><circle cx="44" cy="43" r="2"/><circle cx="53" cy="45" r="2"/><circle cx="58" cy="42" r="1.6"/></g><path d="M33 52l3 26" stroke="#fff" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="kettle" viewBox="0 0 100 100"><g stroke="#141014" stroke-width="3.2" stroke-linejoin="round"><path d="M70 50l22-18-6 10-12 18z" fill="#e07a20"/><path d="M50 18c-24 0-34 22-30 44 2 14 14 22 30 22s28-8 30-22c4-22-6-44-30-44z" fill="#e07a20"/><path d="M28 38c-14 4-16 30 2 34" fill="none" stroke-width="5"/><ellipse cx="50" cy="20" rx="14" ry="5" fill="#ffd400"/><circle cx="50" cy="12" r="5" fill="#ffd400"/></g><path d="M30 56c8 6 32 6 40 0" stroke="#ffd400" stroke-width="3.4" fill="none"/><g fill="#fff3dc"><circle cx="38" cy="66" r="2.6"/><circle cx="50" cy="69" r="2.6"/><circle cx="62" cy="66" r="2.6"/></g><path d="M34 32c-2 6-3 12-2 18" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/></symbol>
+    <symbol id="samosa" viewBox="0 0 100 100"><g stroke="#141014" stroke-width="3.2" stroke-linejoin="round"><path d="M14 80L48 18l38 62z" fill="#f0a63a"/><path d="M48 18l-8 62" fill="none"/></g><g fill="#a3561a"><circle cx="30" cy="70" r="2"/><circle cx="58" cy="52" r="2"/><circle cx="68" cy="70" r="2"/><circle cx="50" cy="40" r="2"/></g><path d="M22 72l20-38" stroke="#fff3dc" stroke-width="3" stroke-linecap="round" opacity=".8"/></symbol>
+    <symbol id="naan" viewBox="0 0 100 100"><path d="M14 56c0-20 18-30 38-30s36 10 36 28-18 28-38 28S14 74 14 56z" fill="#f4c47c" stroke="#141014" stroke-width="3.2"/><g fill="#a3561a"><ellipse cx="36" cy="48" rx="5" ry="3"/><ellipse cx="60" cy="42" rx="4" ry="2.6"/><ellipse cx="68" cy="62" rx="6" ry="3.4"/><ellipse cx="44" cy="66" rx="4" ry="2.6"/></g><path d="M24 50c4-10 14-16 24-16" stroke="#fff3dc" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="karahi" viewBox="0 0 100 100"><g stroke="#141014" stroke-width="3.2" stroke-linejoin="round"><path d="M6 44h16M78 44h16" stroke-width="6"/><path d="M14 44h72c0 22-16 38-36 38S14 66 14 44z" fill="#3a3a3a"/><ellipse cx="50" cy="44" rx="36" ry="8" fill="#e3401a"/></g><g fill="#00a85a" stroke="#141014" stroke-width="1.4"><circle cx="38" cy="43" r="3"/><circle cx="56" cy="41" r="3"/><circle cx="64" cy="46" r="2.6"/></g><g fill="#ffd400"><circle cx="46" cy="46" r="2.2"/><circle cx="30" cy="45" r="2"/></g><path d="M22 54c4 12 14 20 26 22" stroke="#9a9a9a" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="lassi" viewBox="0 0 100 100"><g stroke="#141014" stroke-width="3.2" stroke-linejoin="round"><path d="M58 4l-8 30" stroke="#ff2d87" stroke-width="5"/><path d="M30 26h40l-5 66H35z" fill="#fff3dc"/><path d="M32 40h36l-4 50H36z" fill="#ffc21a"/></g><path d="M37 46l3 38" stroke="#fff" stroke-width="3" stroke-linecap="round"/><g fill="#e07a20"><circle cx="50" cy="40" r="2"/><circle cx="58" cy="41" r="2"/></g></symbol>
+    <symbol id="jalebi" viewBox="0 0 100 100"><g fill="none" stroke-linecap="round"><path d="M50 50m-6 0a6 6 0 1 1 12 0a12 12 0 1 1-24 0a18 18 0 1 1 36 0a24 24 0 1 1-48 0" stroke="#141014" stroke-width="12"/><path d="M50 50m-6 0a6 6 0 1 1 12 0a12 12 0 1 1-24 0a18 18 0 1 1 36 0a24 24 0 1 1-48 0" stroke="#ff8c00" stroke-width="7"/><path d="M50 50m-6 0a6 6 0 1 1 12 0a12 12 0 1 1-24 0a18 18 0 1 1 36 0a24 24 0 1 1-48 0" stroke="#ffd36b" stroke-width="2" stroke-dasharray="6 10"/></g></symbol>
+    <symbol id="pea" viewBox="0 0 60 60"><g stroke="#141014" stroke-width="2.4"><g fill="#00a85a"><ellipse cx="18" cy="16" rx="6" ry="10" transform="rotate(-40 30 44)"/><ellipse cx="30" cy="12" rx="6" ry="10"/><ellipse cx="42" cy="16" rx="6" ry="10" transform="rotate(40 30 44)"/></g><g fill="#19c3c8"><circle cx="19" cy="14" r="3" transform="rotate(-40 30 44)"/><circle cx="30" cy="10" r="3"/><circle cx="41" cy="14" r="3" transform="rotate(40 30 44)"/></g><path d="M20 48c-2-10 6-16 12-14 8 2 10 10 6 16z" fill="#1d4ed8"/><path d="M32 36c0-8 4-14 8-18l5 2c-4 4-6 10-5 16z" fill="#19c3c8"/><path d="M44 20l6 1-6 3z" fill="#ffd400"/></g></symbol>
+    <symbol id="bell" viewBox="0 0 24 26"><path d="M12 2c-5 0-7 5-7 10v5l-3 3h20l-3-3v-5c0-5-2-10-7-10z" fill="#ffd84d" stroke="#141014" stroke-width="2"/><circle cx="12" cy="22.5" r="2.6" fill="#e3172d" stroke="#141014" stroke-width="1.6"/><path d="M8 8c0 3 0 6 0 8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 26"><path d="M12 24S2 16 2 9a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 7-10 15-10 15z" fill="#e3172d" stroke="#141014" stroke-width="2"/><path d="M6 8c0-1 1-2 2-2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div id="scene" class="play">
+  <div class="bgbase"></div>
+  <svg class="bgart" id="bgart" viewBox="0 0 1200 750" aria-hidden="true"></svg>
+  <div class="ribbon"><span>View it now, Take love with you</span></div>
+  <div class="band top mosaic"></div>
+  <div class="scal" style="top:19px"></div>
+  <div class="side mosaic" style="left:-3px"></div>
+  <div class="side mosaic" style="right:-3px"></div>
+  <div class="rail"></div>
+  <div class="chains" id="chains"></div>
+
+  <div class="dev d-desk">
+    <div class="frame"><div class="screen">
+      <div class="dk">
+        <div class="nav">
+          <div class="logo"><svg width="50" height="50"><use href="#pea"/></svg><div><div class="letter">Peacock tea shop</div><small>Roadside Tea Shop · 24 hours</small></div></div>
+          <a class="on">Menu</a><a>Store</a><a>Order delivery</a><a>Membership</a>
+          <div class="cartbtn">My order<b>4</b></div>
+          <i class="mosaic"></i>
+        </div>
+        <div class="dk-main">
+          <div>
+            <div class="pnl hero"><i class="scalb"></i>
+              <svg class="cnr tl flw"><use href="#flower" style="--p1:#ffd400;--p2:#ff2d87;--c:#19c3c8"/></svg>
+              <svg class="cnr bl flw"><use href="#flower" style="--p1:#19c3c8;--p2:#ffd400;--c:#ff2d87"/></svg>
+              <div class="hero-t">
+                <span class="plq">Todays Special</span>
+                <div class="letter">Sausage milk tea</div>
+                <p>Ill make you some red tea · Chon · Teenage years · Cinnamon · Always on, never off</p>
+                <div class="hrow"><span class="price">¥12</span><span class="cta">＋ Add to Order</span></div>
+              </div>
+              <svg class="big" viewBox="0 0 250 230"><use href="#kettle" x="0" y="0" width="150" height="150"/><use href="#cup" x="120" y="80" width="130" height="130"/><use href="#leaf" x="20" y="170" width="70" height="44"/></svg>
+            </div>
+            <div class="cats"><span class="on">Milk tea</span><span>Food snacks</span><span>Bread Toast</span><span>Curry</span><span>Sweet treats</span></div>
+            <div class="items">
+              <div class="item"><div class="pic" style="background:#ff2d87"><svg><use href="#pink"/></svg><i class="scalb"></i></div><div class="info"><div><b>Pink milk tea</b><small>Pine nut · Clove</small></div><span class="price">¥15</span><span class="add">＋</span></div></div>
+              <div class="item"><div class="pic" style="background:#00a85a"><svg><use href="#samosa"/></svg><i class="scalb"></i></div><div class="info"><div><b>Triangle of Fire</b><small>Potato and pea filling</small></div><span class="price">¥10</span><span class="add">＋</span></div></div>
+              <div class="item"><div class="pic" style="background:#ff9f1a"><svg><use href="#lassi"/></svg><i class="scalb"></i></div><div class="info"><div><b>Mango Lassi</b><small>Cold · Now pay</small></div><span class="price">¥16</span><span class="add">＋</span></div></div>
+              <div class="item"><div class="pic" style="background:#19c3c8"><svg><use href="#naan"/></svg><i class="scalb"></i></div><div class="info"><div><b>Butterbread</b><small>The masonry is roasted</small></div><span class="price">¥8</span><span class="add">＋</span></div></div>
+              <div class="item"><div class="pic" style="background:#e3172d"><svg><use href="#karahi"/></svg><i class="scalb"></i></div><div class="info"><div><b>Curry Chicken Soup</b><small>Two servings · Slightly Spicy</small></div><span class="price">¥38</span><span class="add">＋</span></div></div>
+              <div class="item"><div class="pic" style="background:#b5179e"><svg><use href="#jalebi"/></svg><i class="scalb"></i></div><div class="info"><div><b>Sugar Circles</b><small>Now Fried · syrup</small></div><span class="price">¥9</span><span class="add">＋</span></div></div>
+            </div>
+          </div>
+          <div class="pnl cart">
+            <svg class="cnr tr flw"><use href="#flower" style="--p1:#ff2d87;--p2:#ffd400;--c:#00a85a"/></svg>
+            <h4 class="letter p">My order</h4>
+            <div class="ci"><svg><use href="#cup"/></svg><div>Sausage milk tea<small>Large cup · Low sugar</small></div>×2 <em>¥24</em></div>
+            <div class="ci"><svg><use href="#samosa"/></svg><div>Triangle of Fire<small>Add mint sauce</small></div>×1 <em>¥10</em></div>
+            <div class="ci"><svg><use href="#naan"/></svg><div>Butterbread<small>Presently baked</small></div>×1 <em>¥8</em></div>
+            <div class="opt"><span>Pick up in store</span><span class="on">Details</span></div>
+            <div class="plate"><small>License plate · Parking spot</small><b>Kyoto A·88316</b><span>3 No. of parking space</span></div>
+            <div class="tot"><span>Total · 4 Annex</span><b>¥42</b></div>
+            <span class="cta">Order now · NYO 6 min</span>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="dev d-tab">
+    <div class="frame"><div class="screen">
+      <div class="tb">
+        <div class="sbar"><span>23:16</span><span>Order at counter</span></div>
+        <div class="pnl arch">
+          <svg class="cnr tl flw" style="left:40px;top:40px;width:60px;height:60px"><use href="#flower" style="--p1:#ff2d87;--p2:#ffd400;--c:#19c3c8"/></svg>
+          <svg class="cnr tr flw" style="right:40px;top:40px;width:60px;height:60px"><use href="#flower" style="--p1:#ffd400;--p2:#e3172d;--c:#19c3c8"/></svg>
+          <div class="letter">Peacock tea shop</div>
+          <div class="rib">View it now, Take love with you</div>
+        </div>
+        <div class="pnl feat">
+          <svg><use href="#cup"/></svg>
+          <div><div class="letter">Signature Spiced Tea Latte</div><p>The pots boiling slowly, Thirty years old formula</p><span class="price">¥12</span></div>
+        </div>
+        <div class="menu2">
+          <div><h5><span class="plq">Milk tea</span></h5>
+            <div class="ml">Sausage milk tea<i></i><em>12</em></div>
+            <div class="ml">Pink milk tea<i></i><em>15</em></div>
+            <div class="ml">Jiangzhui Milk Tea<i></i><em>12</em></div>
+            <div class="ml">Mango Lassi<i></i><em>16</em></div>
+            <div class="ml">Rose Milk<i></i><em>14</em></div>
+          </div>
+          <div><h5><span class="plq" style="background:#ff2d87;color:#fff">Food snacks</span></h5>
+            <div class="ml">Triangle of Fire<i></i><em>10</em></div>
+            <div class="ml">Butterbread<i></i><em>8</em></div>
+            <div class="ml">Curry Chicken Soup<i></i><em>38</em></div>
+            <div class="ml">Bean soup<i></i><em>18</em></div>
+            <div class="ml">Sugar Circles<i></i><em>9</em></div>
+          </div>
+        </div>
+        <div class="calls"><div><small>Dinner, please</small><b>A25 · A26</b></div><div><small>Its boiling</small><b>A27 · A28</b></div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="dev d-pho">
+    <div class="frame mosaic"><div class="bez"><div class="screen">
+      <div class="ph">
+        <div class="sbar"><span>23:16</span><span>4G · 67%</span></div>
+        <div class="loc"><svg><use href="#pea"/></svg><div><b class="letter" style="font-size:24px">Peacock tea shop</b><small>Jingzang Expressway · 37 Service Center Store · Open for business</small></div></div>
+        <div class="pnl promo"><i class="scalb"></i>
+          <div style="flex:1"><div class="letter">One nights road<br>Hot tea</div><p>Im making spiced milk tea · Details</p><span class="price">¥12</span></div>
+          <svg><use href="#cup"/></svg>
+        </div>
+        <div class="chips"><span class="on">Milk tea</span><span>Food snacks</span><span>Bread Toast</span><span>Curry</span></div>
+        <div class="row"><span class="tile" style="background:#ff2d87"><svg><use href="#pink"/></svg></span><div class="t"><b>Pink milk tea</b><small>Pine nut · Clove</small><br><span class="price">¥15</span></div><span class="add">＋</span></div>
+        <div class="row"><span class="tile" style="background:#00a85a"><svg><use href="#samosa"/></svg></span><div class="t"><b>Triangle of Fire</b><small>Two boxes · Add mint sauce</small><br><span class="price">¥10</span></div><span class="add">＋</span></div>
+        <div class="row"><span class="tile" style="background:#19c3c8"><svg><use href="#jalebi"/></svg></span><div class="t"><b>Sugar Circles</b><small>Now Fried · syrup</small><br><span class="price">¥9</span></div><span class="add">＋</span></div>
+        <div class="cartbar"><div><b>¥42</b><br><small>Selected 4 Annex</small></div><span class="cta">Lets settle this →</span></div>
+      </div>
+    </div></div></div>
+  </div>
+
+  <div class="dev d-wat">
+    <div class="strap t"></div>
+    <div class="w-case"><i class="crown"></i><div class="screen">
+      <div class="wt">
+        <svg class="petals" id="petals" viewBox="0 0 198 242"></svg>
+        <div class="in"><small>Order number</small><div class="letter">A27</div><p>Sausage milk tea ×2</p><p class="s">Its boiling · NYO 3 min</p></div>
+      </div>
+    </div></div>
+    <div class="strap b"></div>
+  </div>
+
+  <div class="shine"></div>
+  <button class="replay" id="replay" title="Replay" aria-label="Replay"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+</div>
+<script>
+(function(){
+  var sc=document.getElementById('scene');
+  function fit(){var s=Math.min(innerWidth/1200,innerHeight/750);sc.style.transform='translate(-50%,-50%) scale('+s+')'}
+  fit();addEventListener('resize',fit);
+  var NS='http://www.w3.org/2000/svg';
+  var art=document.getElementById('bgart'),h='';
+  var pal=[['#ff2d87','#ffd400','#19c3c8'],['#ffd400','#e3172d','#00a85a'],['#19c3c8','#ffd400','#ff2d87'],['#ff9f1a','#ff2d87','#ffd400'],['#e3172d','#ffd400','#19c3c8'],['#ffffff','#ff2d87','#ffd400']];
+  function flower(x,y,s,k,d){var p=pal[k%pal.length];
+    return '<g transform="translate('+x+' '+y+')"><g class="flw" style="animation-delay:'+d+'s"><use href="#flower" x="'+(-s/2)+'" y="'+(-s/2)+'" width="'+s+'" height="'+s+'" style="--p1:'+p[0]+';--p2:'+p[1]+';--c:'+p[2]+'"/></g></g>'}
+  function leaf(x,y,s,r){return '<use href="#leaf" x="0" y="'+(-s*0.32)+'" width="'+s+'" height="'+(s*0.64)+'" transform="translate('+x+' '+y+') rotate('+r+')"/>'}
+
+  h+='<g fill="none" stroke="#141014" stroke-width="7" stroke-linecap="round"><path d="M20 470C120 430 160 520 240 500S360 430 450 470 600 520 660 470 820 420 940 470 1100 520 1190 470"/><path d="M640 40C620 120 700 150 650 230S640 380 650 440"/></g>';
+  h+='<g fill="none" stroke="#00a85a" stroke-width="4" stroke-linecap="round"><path d="M20 470C120 430 160 520 240 500S360 430 450 470 600 520 660 470 820 420 940 470 1100 520 1190 470"/><path d="M640 40C620 120 700 150 650 230S640 380 650 440"/></g>';
+  [[90,452,40,-30],[200,505,36,160],[330,455,40,-20],[520,500,38,170],[760,445,40,-25],[880,470,36,150],[1040,505,40,10],[1150,470,36,-160],[652,120,34,40],[640,300,34,140]].forEach(function(l){h+=leaf(l[0],l[1],l[2],l[3])});
+
+  function peacock(cx,cy,flip){var g='<g transform="translate('+cx+' '+cy+') scale('+(flip?-1:1)+' 1)">';
+    var n=13;for(var i=0;i<n;i++){var a=-84+i*(168/(n-1));
+      g+='<g class="fth" style="transform-origin:0 0;transform:rotate('+a+'deg);animation-delay:'+(1.0+Math.abs(i-6)*0.03)+'s">'+
+        '<path d="M0 0C-16-50-14-100 0-138 14-100 16-50 0 0z" fill="#0c7a45" stroke="#141014" stroke-width="2.4"/>'+
+        '<path d="M0-6V-120" stroke="#9be7a0" stroke-width="2"/>'+
+        '<ellipse cy="-124" rx="15" ry="20" fill="#00a85a" stroke="#141014" stroke-width="2.4"/><ellipse cy="-124" rx="10.5" ry="14.5" fill="#ffd400"/><ellipse cy="-125" rx="7" ry="10" fill="#19c3c8"/><ellipse cy="-126" rx="3.8" ry="6" fill="#0b1f5c"/></g>'}
+    g+='<g stroke="#141014" stroke-width="2.6" stroke-linejoin="round">'+
+      '<path d="M-14 58l-2 26M8 58l3 26" stroke="#ff9f1a" stroke-width="4"/>'+
+      '<path d="M-34 30C-44-6-14-26 10-24 30-22 40 4 30 34 22 56-20 62-34 30z" fill="#1d4ed8"/>'+
+      '<path d="M-20 22C-22 4-6-8 12-6 22 10 16 32 2 40-10 44-18 36-20 22z" fill="#ff2d87"/>'+
+      '<path d="M2-20C0-46 14-62 26-80l12 4C28-58 20-42 22-18z" fill="#19c3c8"/>'+
+      '<circle cx="34" cy="-82" r="11" fill="#19c3c8"/><path d="M44-84l14 5-14 4z" fill="#ffd400"/>'+
+      '<path d="M28-92l-6-16M33-93l0-17M38-92l6-15" stroke-width="2"/></g>'+
+      '<g fill="#ffd400" stroke="#141014" stroke-width="1.6"><circle cx="22" cy="-108" r="3"/><circle cx="33" cy="-110" r="3"/><circle cx="44" cy="-107" r="3"/></g>'+
+      '<circle cx="36" cy="-84" r="3.4" fill="#fff" stroke="#141014" stroke-width="1.4"/><circle cx="37" cy="-84" r="1.5" fill="#141014"/>'+
+      '<g fill="#fff3dc"><circle cx="-18" cy="14" r="2.4"/><circle cx="-8" cy="30" r="2.4"/><circle cx="4" cy="16" r="2.4"/><circle cx="-26" cy="34" r="2"/><circle cx="14" cy="-34" r="2"/></g>'+
+      '<path d="M-8 4c4-6 10-8 16-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>';
+    return g}
+  h+=peacock(205,600,false)+peacock(755,600,true);
+
+  [[60,330,64,0,1.2],[160,470,52,3,1.3],[300,500,60,1,1.4],[455,462,50,4,1.5],[560,520,44,2,1.55],[660,455,56,0,1.45],[890,490,58,4,1.35],[980,450,40,5,1.5],[1150,600,62,1,1.6],[1140,420,44,3,1.4],[645,200,46,5,1.3],[650,370,42,2,1.5],[960,60,40,4,1.25],[1160,90,50,0,1.35],[1150,250,42,2,1.45],[36,120,44,3,1.2],[1100,560,40,4,1.65]].forEach(function(f){h+=flower(f[0],f[1],f[2],f[3],f[4])});
+  art.innerHTML=h;
+
+  var ch=document.getElementById('chains'),c='';
+  for(var i=0;i<46;i++){var x=14+i*25.6,len=26+((i*7)%4)*6,heart=i%3===1;
+    c+='<div class="chain" style="left:'+x.toFixed(1)+'px;--a:'+((i%2?1:-1)*(10+(i*13)%9))+'deg;animation-delay:'+(0.25+i*0.012).toFixed(3)+'s"><div class="lk" style="height:'+len+'px"></div><svg viewBox="0 0 24 26"><use href="#'+(heart?'heart':'bell')+'"/></svg></div>'}
+  ch.innerHTML=c;
+
+  var pt=document.getElementById('petals'),p='',cx=99,cy=121;
+  for(var j=0;j<14;j++){var ang=-90+j*(360/14),on=j<9,col=on?(j%2?'#ff2d87':'#ffd400'):'#3a2a40';
+    var rd=ang*Math.PI/180,px=cx+78*Math.cos(rd),py=cy+100*Math.sin(rd);
+    p+='<g transform="translate('+px.toFixed(1)+' '+py.toFixed(1)+') rotate('+ang+')"><ellipse class="petal'+(on?' on':'')+'" style="animation-delay:'+(1.9+j*0.08).toFixed(2)+'s" rx="11" ry="6.5" fill="'+col+'" stroke="#141014" stroke-width="2"/></g>'}
+  pt.innerHTML=p;
+  var t;function end(){sc.classList.remove('play')}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)end();else t=setTimeout(end,4800);
+  document.getElementById('replay').onclick=function(){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    sc.classList.remove('play');void sc.offsetWidth;sc.classList.add('play');clearTimeout(t);t=setTimeout(end,4800)};
+})();
+</script>
+</body>
+</html>

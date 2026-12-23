@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scale Magazine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=Noto+Sans+SC:wght@400;500;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F3EC; --ink:#121110; --g1:#55524C; --g2:#8A867E; --hair:#CFC9BD; --red:#D2321E;
+}
+html,body{margin:0;height:100%;overflow:hidden;background:#E9E4D9}
+#scene{position:absolute;left:50%;top:50%;width:1200px;height:750px;overflow:hidden;
+  transform:translate(-50%,-50%) scale(var(--s,1));background:#F2EEE5;
+  font-family:'Noto Sans SC',sans-serif;color:var(--ink)}
+#scene:not(.ready){visibility:hidden}
+svg{display:block}
+.se{font-family:'Noto Serif SC',serif}
+.bd{font-family:'Bodoni Moda','Noto Serif SC',serif}
+.ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.ln>span{display:block}
+.kick{color:var(--red);font-weight:700;letter-spacing:.32em}
+
+.pg{position:absolute;top:0;height:750px}
+.pg.l{left:0;width:600px;background:#F4F0E7}
+.pg.r{left:600px;width:600px;background:#F1EDE3}
+.gut{position:absolute;left:560px;top:0;width:80px;height:750px;
+  background:linear-gradient(90deg,rgba(60,50,30,0) 0%,rgba(60,50,30,.06) 40%,rgba(60,50,30,.13) 50%,rgba(60,50,30,.05) 60%,rgba(60,50,30,0) 100%)}
+.rh{position:absolute;top:22px;font-size:11px;letter-spacing:.24em;color:var(--g1);display:flex;align-items:baseline;gap:10px}
+.rh b{font:900 14px 'Noto Serif SC';letter-spacing:.1em;color:var(--ink)}
+.rh i{font:italic 500 13px 'Bodoni Moda';letter-spacing:.08em;color:var(--ink)}
+.hr{position:absolute;top:46px;height:1px;background:var(--ink);transform-origin:0 50%}
+.fo{position:absolute;top:716px;font:500 13px 'Bodoni Moda';color:var(--g1)}
+.pq{position:absolute;left:48px;top:522px;width:504px}
+.pq .bar{width:38px;height:3px;background:var(--red);transform-origin:0 50%}
+.pq blockquote{margin:16px 0 0;font:600 38px/1.32 'Noto Serif SC';letter-spacing:.02em}
+.pq blockquote .q{color:var(--red)}
+.pq blockquote .ln{margin-left:-1.1em;padding-left:1.1em}
+.toc i,.toc span,.toc-h .n,.ph .more i,.wt .top span{font-family:'Noto Serif SC',serif !important;font-style:normal !important}
+.toc i{font-weight:600 !important;font-size:17px !important}
+.toc-h .n{font-weight:900 !important;font-size:54px !important;letter-spacing:-1px !important}
+.ph .more i{font-weight:600 !important;font-size:19px !important}
+.pq cite{display:block;margin-top:16px;font-style:normal;font-size:12.5px;letter-spacing:.2em;color:var(--g1)}
+.big42{position:absolute;left:640px;top:500px;height:206px;overflow:hidden;font:700 214px/1 'Bodoni Moda';letter-spacing:-6px;color:var(--ink)}
+.big42 span{display:block;line-height:.95}
+.isl{position:absolute;left:906px;top:622px;font-size:12px;line-height:1.75;letter-spacing:.18em;color:var(--g1)}
+.isl b{display:block;font:900 17px 'Noto Serif SC';letter-spacing:.06em;color:var(--ink)}
+
+.dev{position:absolute}
+.vp{position:relative;overflow:hidden;background:var(--paper)}
+.scr{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:var(--paper)}
+.blk{background:#161514;box-shadow:0 0 0 1px #000 inset,0 1px 0 rgba(255,255,255,.08) inset}
+
+.d-tab{left:48px;top:70px}
+.d-tab .body{width:304px;height:427px;padding:12px;box-sizing:border-box;border-radius:20px}
+.d-tab .vp{width:280px;height:403px;border-radius:7px}
+.d-tab .scr{width:820px;height:1180px;scale:.34147}
+
+.d-phone{left:376px;top:152px}
+.d-phone .body{width:176px;height:345px;padding:8px;box-sizing:border-box;border-radius:28px}
+.d-phone .vp{width:160px;height:329px;border-radius:21px}
+.d-phone .scr{width:360px;height:740px;scale:.44444}
+
+.d-lap{left:576px;top:70px}
+.d-lap .lid{width:576px;height:381px;padding:16px 12px 20px;box-sizing:border-box;border-radius:16px 16px 4px 4px}
+.d-lap .vp{width:552px;height:345px;border-radius:3px}
+.d-lap .scr{width:1280px;height:800px;scale:.43125}
+.d-lap .base{position:relative;width:616px;height:13px;margin-left:-20px;border-radius:2px 2px 10px 10px;
+  background:linear-gradient(180deg,#3A3836,#1E1D1B 70%,#111)}
+.d-lap .base::before{content:"";position:absolute;left:50%;top:0;width:90px;height:5px;margin-left:-45px;border-radius:0 0 6px 6px;background:#0E0D0C}
+
+.d-watch{left:1028px;top:476px;width:124px;height:274px}
+.d-watch .strap{position:absolute;left:24px;width:76px;background:#1B1A18}
+.d-watch .strap.t{top:0;height:56px;border-radius:10px 10px 0 0}
+.d-watch .strap.b{top:186px;height:110px}
+.d-watch .body{position:absolute;top:46px;width:124px;height:148px;padding:10px;box-sizing:border-box;border-radius:34px}
+.d-watch .crown{position:absolute;right:-4px;top:40px;width:6px;height:22px;border-radius:3px;background:#2A2826}
+.d-watch .vp{width:104px;height:128px;border-radius:25px}
+.d-watch .scr{width:198px;height:242px;scale:.5253}
+
+.img{position:relative;overflow:hidden;background:#CFC6B8}
+.img>svg{position:absolute;inset:0;width:100%;height:100%;transform-origin:60% 40%}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.sb{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font:500 13px 'Noto Sans SC'}
+.bat{display:inline-block;width:21px;height:10px;border:1.4px solid currentColor;border-radius:3px;box-sizing:border-box;position:relative;vertical-align:-1px}
+.bat::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:60%;border-radius:1px;background:currentColor}
+.cap{font-size:12px;color:var(--g2);letter-spacing:.06em}
+
+.tb{width:820px;height:1180px}
+.tb .sb{position:absolute;left:0;right:0;top:0;color:#fff;z-index:2;padding:0 30px;font-size:15px}
+.tb .hero{height:540px}
+.tb .capr{display:flex;justify-content:space-between;margin:12px 60px 0}
+.tb .kick{margin:40px 60px 0;font-size:15px}
+.tb h1{margin:14px 60px 0;font:900 98px/1.06 'Noto Serif SC';letter-spacing:.01em}
+.tb .deck{margin:22px 60px 0;width:660px;font:400 23px/1.62 'Noto Serif SC';color:#2B2925}
+.tb .by{display:flex;justify-content:space-between;margin:28px 60px 0;padding:12px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--hair);font-size:14px;letter-spacing:.14em;color:var(--g1)}
+.tb .by b{color:var(--ink);font-weight:500}
+.tb .cols{margin:26px 60px 0;height:240px;column-count:2;column-gap:34px;column-fill:auto;overflow:hidden;font:400 17.5px/1.92 'Noto Serif SC';text-align:justify;color:#22201C}
+.tb .cols p{margin:0 0 10px}
+.dc{float:left;font:900 86px/.86 'Noto Serif SC';margin:6px 10px 0 0;color:var(--red)}
+.tb .cols .pq2{margin:6px 0 14px;padding-top:10px;border-top:2px solid var(--ink);font:600 24px/1.45 'Noto Serif SC';color:var(--ink);text-align:left;break-inside:avoid}
+.tb .cols .pq2 .q{color:var(--red)}
+
+.ph{width:360px;height:740px}
+.ph-m{display:flex;justify-content:space-between;align-items:center;margin:4px 20px 0}
+.ph-m b{font:900 34px/1.1 'Noto Serif SC';letter-spacing:.06em}
+.ph-m span{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.2em;color:var(--g1)}
+.dbl{margin:8px 20px 0;height:4px;border-top:2.5px solid var(--ink);border-bottom:1px solid var(--ink);transform-origin:0 50%}
+.ph-d{display:flex;justify-content:space-between;margin:8px 20px 0;font-size:10.5px;letter-spacing:.22em;color:var(--g1)}
+.ph .img{margin:12px 20px 0;height:212px}
+.ph .kick{margin:16px 20px 0;font-size:11px}
+.ph h2{margin:8px 20px 0;font:900 40px/1.08 'Noto Serif SC'}
+.ph .deck{margin:10px 20px 0;font:400 14.5px/1.72 'Noto Serif SC';color:#2B2925}
+.ph .by{margin:8px 20px 0;font-size:10.5px;letter-spacing:.14em;color:var(--g2)}
+.ph .more{margin:14px 20px 0;border-top:1px solid var(--ink)}
+.ph .more div{display:flex;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--hair)}
+.ph .more i{font:italic 500 22px/1 'Bodoni Moda';color:var(--red);width:26px}
+.ph .more b{flex:1;font:600 15.5px 'Noto Serif SC'}
+.ph .more small{font-size:10.5px;color:var(--g2)}
+.ph-tab{position:absolute;left:0;right:0;bottom:0;height:54px;border-top:1px solid var(--ink);display:flex;justify-content:space-around;align-items:center;font-size:13px;letter-spacing:.14em;color:var(--g2);background:var(--paper)}
+.ph-tab .on{color:var(--ink);font-weight:700}
+
+.dk{width:1280px;height:800px}
+.dk-u{display:flex;justify-content:space-between;align-items:center;height:38px;padding:0 40px;font-size:12.5px;letter-spacing:.14em;color:var(--g1)}
+.dk-u .r{display:flex;gap:18px;align-items:center}
+.dk-u .sub{padding:4px 12px;border:1.2px solid var(--red);color:var(--red);font-weight:700}
+.dk-mh{text-align:center;padding-top:2px}
+.dk-mh b{display:block;font:900 64px/1 'Noto Serif SC';letter-spacing:.12em}
+.dk-mh i{display:block;margin-top:6px;font:italic 500 15px 'Bodoni Moda';letter-spacing:.32em;color:var(--g1)}
+.dk-nav{margin:14px 40px 0;border-top:3px solid var(--ink);box-shadow:0 4px 0 -3px var(--ink) inset;padding-top:4px;transform-origin:0 50%}
+.dk-nav div{display:flex;justify-content:center;gap:44px;padding:10px 0;border-bottom:1px solid var(--ink);font-size:15px;letter-spacing:.2em}
+.dk-nav .on{color:var(--red);font-weight:700}
+.dk-g{display:flex;margin:18px 40px 0;height:560px}
+.dk-g>section{position:relative}
+.dk-l{width:290px;padding-right:20px;border-right:1px solid var(--hair)}
+.dk-c{flex:1;padding:0 24px;border-right:1px solid var(--hair)}
+.dk-r{width:300px;padding-left:22px}
+.dk-l .img{height:186px}
+.dk .k2{margin-top:14px;font-size:12px}
+.dk-l h3{margin:8px 0 0;font:700 25px/1.25 'Noto Serif SC'}
+.dk-l p{margin:8px 0 0;font:400 14px/1.75 'Noto Serif SC';color:#2B2925}
+.dk-l .by{margin-top:8px;font-size:11.5px;letter-spacing:.12em;color:var(--g2)}
+.dk-l .s3{margin-top:18px;padding-top:12px;border-top:1px solid var(--ink)}
+.dk-l .s3 h4{margin:6px 0 0;font:700 19px/1.35 'Noto Serif SC'}
+.dk-c .img{height:300px}
+.dk-c .k1{margin-top:18px;font-size:13px}
+.dk-c h2{margin:8px 0 0;font:900 58px/1.08 'Noto Serif SC'}
+.dk-c .deck{margin:12px 0 0;font:400 17px/1.7 'Noto Serif SC';color:#2B2925;width:500px}
+.dk-c .by{margin-top:10px;font-size:12px;letter-spacing:.14em;color:var(--g2)}
+.toc-h{display:flex;align-items:flex-end;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.toc-h .n{font:700 64px/.8 'Bodoni Moda';letter-spacing:-2px}
+.toc-h div{font-size:12px;letter-spacing:.2em;color:var(--g1);line-height:1.6}
+.toc-h div b{display:block;font:900 18px 'Noto Serif SC';letter-spacing:.04em;color:var(--ink)}
+.toc div{display:flex;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--hair)}
+.toc i{font:italic 500 20px/1 'Bodoni Moda';width:28px;color:var(--g1)}
+.toc div:first-child i{color:var(--red)}
+.toc b{flex:1;font:600 15.5px 'Noto Serif SC'}
+.toc span{font:500 13px 'Bodoni Moda';color:var(--g2)}
+.dk-r blockquote{margin:22px 0 0;padding-top:12px;border-top:3px solid var(--ink);font:600 20px/1.5 'Noto Serif SC'}
+.dk-r blockquote .q{color:var(--red)}
+
+.wt{width:198px;height:242px;padding:0 22px;box-sizing:border-box}
+.wt .top{display:flex;justify-content:space-between;align-items:baseline;padding-top:18px;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+.wt .top b{font:900 15px 'Noto Serif SC';letter-spacing:.08em}
+.wt .top span{font:500 13px 'Bodoni Moda'}
+.wt .kick{margin-top:12px;font-size:10.5px}
+.wt h5{margin:6px 0 0;font:900 31px/1.12 'Noto Serif SC'}
+.wt .by{margin-top:6px;font-size:10.5px;letter-spacing:.1em;color:var(--g2)}
+.wt .rd{margin-top:10px;height:3px;background:var(--hair)}
+.wt .rd i{display:block;width:35%;height:3px;background:var(--ink);transform-origin:0 50%}
+
+#replay{position:absolute;right:16px;bottom:14px;width:26px;height:26px;border:0;border-radius:50%;padding:0;cursor:pointer;
+  background:transparent;color:var(--g1);display:grid;place-items:center;opacity:.5}
+#replay:hover{opacity:1}
+#replay svg{width:15px;height:15px}
+
+@keyframes rule{from{scale:0 1}}
+@keyframes wipe{from{clip-path:inset(100% -300px 0 -300px)}to{clip-path:inset(-300px -300px 0 -300px)}}
+@keyframes settle{from{scale:1.14}}
+@keyframes lineUp{from{translate:0 108%}}
+@keyframes fadeUp{from{opacity:0;translate:0 10px}}
+@keyframes fade{from{opacity:0}}
+@keyframes track{from{letter-spacing:.9em;opacity:0}}
+@keyframes rise42{from{translate:0 100%}}
+
+.go .hr,.go .dbl,.go .pq .bar{animation:rule .9s cubic-bezier(.65,0,.15,1) both}
+.go .dk-nav{animation:rule 1s cubic-bezier(.65,0,.15,1) .7s both}
+.go .rh,.go .fo{animation:fade .8s ease-out .35s both}
+.go .dev{animation:wipe 1.15s cubic-bezier(.7,0,.12,1) var(--d) both}
+.go .img>svg{animation:settle 1.9s cubic-bezier(.2,.7,.2,1) calc(var(--d,.3s) + .15s) both}
+.go .ln>span{animation:lineUp .95s cubic-bezier(.16,1,.3,1) var(--h) both}
+.go .kick{animation:track 1s cubic-bezier(.16,1,.3,1) var(--k,1s) both}
+.go .fu{animation:fadeUp .8s cubic-bezier(.16,1,.3,1) var(--f,1.4s) both}
+.go .pq .bar{animation-delay:1.25s}
+.go .big42 span{animation:rise42 1.1s cubic-bezier(.16,1,.3,1) 1.55s both}
+.go .wt .rd i{animation:rule 1s cubic-bezier(.16,1,.3,1) 2.1s both}
+
+@media (prefers-reduced-motion: reduce){
+  #scene *, #scene *::before, #scene *::after{animation:none !important}
+}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <pattern id="rail" width="6" height="22" patternUnits="userSpaceOnUse"><path d="M1 0V22" stroke="#C8BFB1" stroke-width=".9"/></pattern>
+  <symbol id="facade" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#D3C9BA"/><rect width="400" height="34" fill="#9FB4C4"/><rect x="0" y="34" width="400" height="11" fill="#E6DED1"/><rect x="0" y="45" width="400" height="41" fill="#9A9081"/><rect x="20" y="50" width="22" height="32" fill="#4A443D"/><rect x="48" y="50" width="26" height="22" fill="#5A534A"/><rect x="100" y="50" width="22" height="32" fill="#4A443D"/><rect x="128" y="50" width="26" height="22" fill="#5A534A"/><rect x="180" y="50" width="22" height="32" fill="#4A443D"/><rect x="208" y="50" width="26" height="22" fill="#5A534A"/><rect x="260" y="50" width="22" height="32" fill="#4A443D"/><rect x="288" y="50" width="26" height="22" fill="#5A534A"/><rect x="340" y="50" width="22" height="32" fill="#4A443D"/><rect x="368" y="50" width="26" height="22" fill="#5A534A"/><rect x="0" y="64" width="400" height="22" fill="url(#rail)"/><path d="M0 64H400" stroke="#E6DED1" stroke-width="1.6"/><rect x="-4" y="34" width="10" height="52" fill="#C5BBAC"/><rect x="76" y="34" width="10" height="52" fill="#C5BBAC"/><rect x="156" y="34" width="10" height="52" fill="#C5BBAC"/><rect x="236" y="34" width="10" height="52" fill="#C5BBAC"/><rect x="316" y="34" width="10" height="52" fill="#C5BBAC"/><rect x="396" y="34" width="10" height="52" fill="#C5BBAC"/><rect x="0" y="86" width="400" height="11" fill="#E6DED1"/><rect x="0" y="97" width="400" height="41" fill="#9A9081"/><rect x="20" y="102" width="22" height="32" fill="#4A443D"/><rect x="48" y="102" width="26" height="22" fill="#5A534A"/><rect x="100" y="102" width="22" height="32" fill="#4A443D"/><rect x="128" y="102" width="26" height="22" fill="#5A534A"/><rect x="180" y="102" width="22" height="32" fill="#4A443D"/><rect x="208" y="102" width="26" height="22" fill="#5A534A"/><rect x="260" y="102" width="22" height="32" fill="#4A443D"/><rect x="288" y="102" width="26" height="22" fill="#5A534A"/><rect x="340" y="102" width="22" height="32" fill="#4A443D"/><rect x="368" y="102" width="26" height="22" fill="#5A534A"/><rect x="0" y="116" width="400" height="22" fill="url(#rail)"/><path d="M0 116H400" stroke="#E6DED1" stroke-width="1.6"/><rect x="-4" y="86" width="10" height="52" fill="#C5BBAC"/><rect x="76" y="86" width="10" height="52" fill="#C5BBAC"/><rect x="156" y="86" width="10" height="52" fill="#C5BBAC"/><rect x="236" y="86" width="10" height="52" fill="#C5BBAC"/><rect x="316" y="86" width="10" height="52" fill="#C5BBAC"/><rect x="396" y="86" width="10" height="52" fill="#C5BBAC"/><rect x="0" y="138" width="400" height="11" fill="#E6DED1"/><rect x="0" y="149" width="400" height="41" fill="#9A9081"/><rect x="20" y="154" width="22" height="32" fill="#4A443D"/><rect x="48" y="154" width="26" height="22" fill="#5A534A"/><rect x="100" y="154" width="22" height="32" fill="#4A443D"/><rect x="128" y="154" width="26" height="22" fill="#5A534A"/><rect x="180" y="154" width="22" height="32" fill="#4A443D"/><rect x="208" y="154" width="26" height="22" fill="#5A534A"/><rect x="260" y="154" width="22" height="32" fill="#4A443D"/><rect x="288" y="154" width="26" height="22" fill="#5A534A"/><rect x="340" y="154" width="22" height="32" fill="#4A443D"/><rect x="368" y="154" width="26" height="22" fill="#5A534A"/><rect x="0" y="168" width="400" height="22" fill="url(#rail)"/><path d="M0 168H400" stroke="#E6DED1" stroke-width="1.6"/><rect x="-4" y="138" width="10" height="52" fill="#C5BBAC"/><rect x="76" y="138" width="10" height="52" fill="#C5BBAC"/><rect x="156" y="138" width="10" height="52" fill="#C5BBAC"/><rect x="236" y="138" width="10" height="52" fill="#C5BBAC"/><rect x="316" y="138" width="10" height="52" fill="#C5BBAC"/><rect x="396" y="138" width="10" height="52" fill="#C5BBAC"/><rect x="0" y="190" width="400" height="11" fill="#E6DED1"/><rect x="0" y="201" width="400" height="41" fill="#9A9081"/><rect x="20" y="206" width="22" height="32" fill="#4A443D"/><rect x="48" y="206" width="26" height="22" fill="#5A534A"/><rect x="100" y="206" width="22" height="32" fill="#4A443D"/><rect x="128" y="206" width="26" height="22" fill="#5A534A"/><rect x="180" y="206" width="22" height="32" fill="#4A443D"/><rect x="208" y="206" width="26" height="22" fill="#5A534A"/><rect x="260" y="206" width="22" height="32" fill="#4A443D"/><rect x="288" y="206" width="26" height="22" fill="#5A534A"/><rect x="340" y="206" width="22" height="32" fill="#4A443D"/><rect x="368" y="206" width="26" height="22" fill="#5A534A"/><rect x="0" y="220" width="400" height="22" fill="url(#rail)"/><path d="M0 220H400" stroke="#E6DED1" stroke-width="1.6"/><rect x="-4" y="190" width="10" height="52" fill="#C5BBAC"/><rect x="76" y="190" width="10" height="52" fill="#C5BBAC"/><rect x="156" y="190" width="10" height="52" fill="#C5BBAC"/><rect x="236" y="190" width="10" height="52" fill="#C5BBAC"/><rect x="316" y="190" width="10" height="52" fill="#C5BBAC"/><rect x="396" y="190" width="10" height="52" fill="#C5BBAC"/><rect x="0" y="242" width="400" height="11" fill="#E6DED1"/><rect x="0" y="253" width="400" height="41" fill="#9A9081"/><rect x="20" y="258" width="22" height="32" fill="#4A443D"/><rect x="48" y="258" width="26" height="22" fill="#5A534A"/><rect x="100" y="258" width="22" height="32" fill="#4A443D"/><rect x="128" y="258" width="26" height="22" fill="#5A534A"/><rect x="180" y="258" width="22" height="32" fill="#4A443D"/><rect x="208" y="258" width="26" height="22" fill="#5A534A"/><rect x="260" y="258" width="22" height="32" fill="#4A443D"/><rect x="288" y="258" width="26" height="22" fill="#5A534A"/><rect x="340" y="258" width="22" height="32" fill="#4A443D"/><rect x="368" y="258" width="26" height="22" fill="#5A534A"/><rect x="0" y="272" width="400" height="22" fill="url(#rail)"/><path d="M0 272H400" stroke="#E6DED1" stroke-width="1.6"/><rect x="-4" y="242" width="10" height="52" fill="#C5BBAC"/><rect x="76" y="242" width="10" height="52" fill="#C5BBAC"/><rect x="156" y="242" width="10" height="52" fill="#C5BBAC"/><rect x="236" y="242" width="10" height="52" fill="#C5BBAC"/><rect x="316" y="242" width="10" height="52" fill="#C5BBAC"/><rect x="396" y="242" width="10" height="52" fill="#C5BBAC"/><rect x="0" y="294" width="400" height="11" fill="#E6DED1"/><rect x="0" y="305" width="400" height="41" fill="#9A9081"/><rect x="20" y="310" width="22" height="32" fill="#4A443D"/><rect x="48" y="310" width="26" height="22" fill="#5A534A"/><rect x="100" y="310" width="22" height="32" fill="#4A443D"/><rect x="128" y="310" width="26" height="22" fill="#5A534A"/><rect x="180" y="310" width="22" height="32" fill="#4A443D"/><rect x="208" y="310" width="26" height="22" fill="#5A534A"/><rect x="260" y="310" width="22" height="32" fill="#4A443D"/><rect x="288" y="310" width="26" height="22" fill="#5A534A"/><rect x="340" y="310" width="22" height="32" fill="#4A443D"/><rect x="368" y="310" width="26" height="22" fill="#5A534A"/><rect x="0" y="324" width="400" height="22" fill="url(#rail)"/><path d="M0 324H400" stroke="#E6DED1" stroke-width="1.6"/><rect x="-4" y="294" width="10" height="52" fill="#C5BBAC"/><rect x="76" y="294" width="10" height="52" fill="#C5BBAC"/><rect x="156" y="294" width="10" height="52" fill="#C5BBAC"/><rect x="236" y="294" width="10" height="52" fill="#C5BBAC"/><rect x="316" y="294" width="10" height="52" fill="#C5BBAC"/><rect x="396" y="294" width="10" height="52" fill="#C5BBAC"/><rect x="182" y="132" width="11" height="15" fill="#D62B1F"/><rect x="118" y="236" width="9" height="12" fill="#F2EEE6"/><ellipse cx="296" cy="186" rx="9" ry="7" fill="#5E7F4E"/><ellipse cx="305" cy="183" rx="6" ry="5" fill="#6E8F5A"/><ellipse cx="72" cy="80" rx="8" ry="6" fill="#5E7F4E"/><polygon points="400,34 400,300 120,300" fill="#2E2925" opacity=".42"/><polygon points="400,34 400,300 210,300" fill="#2E2925" opacity=".12"/></symbol>
+  <symbol id="stair" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice"><rect width="300" height="300" fill="#2A2622"/><circle cx="150" cy="150" r="146" fill="#4A443D"/><circle cx="150" cy="150" r="132" fill="#D9D1C4"/><path d="M210.0 150.0L282.0 150.0" stroke="#9E9486" stroke-width="1.4"/><path d="M208.9 161.4L279.6 175.2" stroke="#9E9486" stroke-width="1.4"/><path d="M205.6 172.5L272.4 199.4" stroke="#9E9486" stroke-width="1.4"/><path d="M200.3 182.7L260.7 221.9" stroke="#9E9486" stroke-width="1.4"/><path d="M193.2 191.7L245.0 241.7" stroke="#9E9486" stroke-width="1.4"/><path d="M184.4 199.1L225.7 258.1" stroke="#9E9486" stroke-width="1.4"/><path d="M174.4 204.8L203.7 270.6" stroke="#9E9486" stroke-width="1.4"/><path d="M163.5 208.5L179.7 278.6" stroke="#9E9486" stroke-width="1.4"/><path d="M152.1 210.0L154.6 281.9" stroke="#9E9486" stroke-width="1.4"/><path d="M140.6 209.3L129.4 280.4" stroke="#9E9486" stroke-width="1.4"/><path d="M129.5 206.4L104.9 274.0" stroke="#9E9486" stroke-width="1.4"/><path d="M119.1 201.4L82.0 263.1" stroke="#9E9486" stroke-width="1.4"/><path d="M109.9 194.6L61.7 248.1" stroke="#9E9486" stroke-width="1.4"/><path d="M102.1 186.1L44.6 229.4" stroke="#9E9486" stroke-width="1.4"/><path d="M96.1 176.3L31.4 207.9" stroke="#9E9486" stroke-width="1.4"/><path d="M92.0 165.5L22.5 184.2" stroke="#9E9486" stroke-width="1.4"/><path d="M90.1 154.2L18.3 159.2" stroke="#9E9486" stroke-width="1.4"/><path d="M90.4 142.7L19.0 133.9" stroke="#9E9486" stroke-width="1.4"/><path d="M92.9 131.5L24.5 109.2" stroke="#9E9486" stroke-width="1.4"/><path d="M97.5 120.9L34.6 86.0" stroke="#9E9486" stroke-width="1.4"/><path d="M104.0 111.4L48.9 65.2" stroke="#9E9486" stroke-width="1.4"/><path d="M112.2 103.4L66.9 47.4" stroke="#9E9486" stroke-width="1.4"/><path d="M121.8 97.0L88.0 33.5" stroke="#9E9486" stroke-width="1.4"/><path d="M132.5 92.6L111.4 23.8" stroke="#9E9486" stroke-width="1.4"/><path d="M143.7 90.3L136.2 18.7" stroke="#9E9486" stroke-width="1.4"/><path d="M155.2 90.2L161.5 18.5" stroke="#9E9486" stroke-width="1.4"/><path d="M166.5 92.3L186.4 23.1" stroke="#9E9486" stroke-width="1.4"/><path d="M177.2 96.5L209.9 32.4" stroke="#9E9486" stroke-width="1.4"/><path d="M186.9 102.7L231.3 46.0" stroke="#9E9486" stroke-width="1.4"/><path d="M195.3 110.6L249.6 63.4" stroke="#9E9486" stroke-width="1.4"/><path d="M202.0 120.0L264.3 84.0" stroke="#9E9486" stroke-width="1.4"/><path d="M206.7 130.5L274.8 107.0" stroke="#9E9486" stroke-width="1.4"/><path d="M209.4 141.6L280.7 131.6" stroke="#9E9486" stroke-width="1.4"/><circle cx="150" cy="150" r="60" fill="#1E1B18"/><circle cx="150" cy="150" r="62" fill="none" stroke="#F1ECE3" stroke-width="4"/><circle cx="150" cy="150" r="40" fill="none" stroke="#3A3530" stroke-width="10"/><circle cx="150" cy="150" r="22" fill="none" stroke="#4A443D" stroke-width="6"/><path d="M150 150 L300 60 L300 300 L190 300Z" fill="#000" opacity=".25"/><circle cx="208" cy="214" r="5" fill="#D62B1F"/>
+</symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4M4.5 4v4.5H9"/></symbol>
+</defs>
+</svg>
+
+<div id="scene">
+
+  <div class="pg l"></div><div class="pg r"></div><div class="gut"></div>
+  <div class="rh" style="left:48px"><b>Size</b><i>Measure</i></div>
+  <div class="rh" style="right:648px">Rule 42 Period</div>
+  <div class="rh" style="left:648px">Cover Story · Temperature of concrete</div>
+  <div class="rh" style="right:48px">2026 year 10 month</div>
+  <div class="hr" style="left:48px;width:504px"></div>
+  <div class="hr" style="left:648px;width:504px;animation-delay:.12s"></div>
+  <div class="fo" style="left:48px">84</div>
+  <div class="fo" style="right:48px">85</div>
+
+  <div class="pq">
+    <div class="bar"></div>
+    <blockquote><span class="ln"><span style="--h:1.35s"><span class="q" style="margin-left:-1em">“</span>The house will age, </span></span><span class="ln"><span style="--h:1.47s">The light is new every day. <span class="q">”</span></span></span></blockquote>
+    <cite class="fu" style="--f:1.75s">Aunt Chen Lived in Building Seven for forty-six years</cite>
+  </div>
+  <div class="big42"><span>42</span></div>
+  <div class="isl fu" style="--f:1.9s"><b>About concrete</b>42nd Edition<br>2026.10</div>
+
+  <div class="dev d-tab" style="--d:.15s"><div class="body blk"><div class="vp"><div class="scr tb">
+    <div class="sb"><span>9:41</span><span class="bat"></span></div>
+    <div class="img hero"><svg><use href="#facade"/></svg></div>
+    <div class="capr cap"><span>West side of building seven, 4:10 PM</span><span>Photography Zhou Yu</span></div>
+    <div class="kick" style="--k:1.0s">Cover Story · City</div>
+    <h1 class="ln"><span style="--h:1.05s">Temperature of concrete</span></h1>
+    <p class="deck fu" style="--f:1.3s">A building 1978 Yearly completed public housing. 48 years, 412 households are born here, grow up, Leave. </p>
+    <div class="by fu" style="--f:1.4s"><span><b>Man</b> Lin Lan  <b>Photography</b> Zhou Yu</span><span>Read 18 min</span></div>
+    <div class="cols fu" style="--f:1.5s">
+      <p><span class="dc">Seven</span>The hallway of this floor, Always wafts a smell of food. 4 PM, Sunlight slants in from the west-facing corridor, Print shadow of concrete railings one by one on each households door. </p>
+      <p>Mrs. Chen says, She relies on this shadow to tell time. </p>
+      <div class="pq2"><span class="q">“</span>Shadow climbs to the door handle, Its time to wash rice. <span class="q">”</span></div>
+      <p>This building is built 1978 year, is one of the first batch of public housing complexes built in this city. It was probably not intended by those who designed it, 48 years later, The people in the building will use the sun to match the watch. </p>
+    </div>
+  </div></div></div></div>
+
+  <div class="dev d-phone" style="--d:.3s"><div class="body blk"><div class="vp"><div class="scr ph">
+    <div class="sb"><span>9:41</span><span class="bat"></span></div>
+    <div class="ph-m"><b>Size</b><span>Rule 42 Period<svg class="ic"><use href="#i-menu"/></svg></span></div>
+    <div class="dbl" style="animation-delay:.9s"></div>
+    <div class="ph-d"><span>October 20th Tuesday</span><span>Today 3 Book</span></div>
+    <div class="img"><svg><use href="#facade"/></svg></div>
+    <div class="kick" style="--k:1.1s">Cover Story</div>
+    <h2 class="ln"><span style="--h:1.15s">Temperature of concrete</span></h2>
+    <p class="deck fu" style="--f:1.4s">A building 1978 Public housing in the year. 48 years, 412 households are born here, grow up, Leave. </p>
+    <div class="by fu" style="--f:1.5s">Man Lin Lan · Photography Zhou Yu · 18 min</div>
+    <div class="more fu" style="--f:1.6s">
+      <div><i>02</i><b>Social aspects of stairwells</b><small>9 min</small></div>
+      <div><i>03</i><b>An old general plan</b><small>6 min</small></div>
+    </div>
+    <nav class="ph-tab"><span class="on">Today</span><span>Previous Posts</span><span>Save</span><span>Profile</span></nav>
+  </div></div></div></div>
+
+  <div class="dev d-lap" style="--d:.45s"><div class="lid blk"><div class="vp"><div class="scr dk">
+    <div class="dk-u"><span>2026 year 10 month 20 day Tuesday</span><span class="r">Sign in<span class="sub">Subscriptions</span><svg class="ic" style="color:var(--ink)"><use href="#i-search"/></svg></span></div>
+    <div class="dk-mh"><b class="ln"><span style="--h:1.0s">Size</span></b><i class="fu" style="--f:1.2s">MEASURE</i></div>
+    <div class="dk-nav"><div><span class="on">City</span><span>Building</span><span>Life</span><span>People</span><span>Notes</span><span>Previous Posts</span></div></div>
+    <div class="dk-g">
+      <section class="dk-l">
+        <div class="img"><svg><use href="#stair"/></svg></div>
+        <div class="kick k2" style="--k:1.35s">City</div>
+        <h3 class="ln"><span style="--h:1.4s">Social aspects of stairwells</span></h3>
+        <p class="fu" style="--f:1.55s">A staircase connects six floors, 48 households. Whose shoes are on the first step, Everyone in this building remembers. </p>
+        <div class="by fu" style="--f:1.6s">Man Many · 9 min</div>
+        <div class="s3 fu" style="--f:1.7s"><div class="kick k2" style="margin:0;--k:1.7s">Records</div><h4>An old general plan</h4></div>
+      </section>
+      <section class="dk-c">
+        <div class="img"><svg><use href="#facade"/></svg></div>
+        <div class="kick k1" style="--k:1.25s">Cover Story</div>
+        <h2 class="ln"><span style="--h:1.3s">Temperature of concrete</span></h2>
+        <p class="deck fu" style="--f:1.5s">A building 1978 Yearly completed public housing. 48 years, 412 households are born here, grow up, Leave. </p>
+        <div class="by fu" style="--f:1.6s">Man Lin Lan · Photography Zhou Yu · 18 min</div>
+      </section>
+      <section class="dk-r">
+        <div class="toc-h"><span class="n">42</span><div><b>About concrete</b>This weeks edition</div></div>
+        <div class="toc fu" style="--f:1.55s">
+          <div><i>01</i><b>Temperature of concrete</b><span>12</span></div>
+          <div><i>02</i><b>Social aspects of stairwells</b><span>28</span></div>
+          <div><i>03</i><b>An old general plan</b><span>36</span></div>
+          <div><i>04</i><b>Sun exposure</b><span>44</span></div>
+          <div><i>05</i><b>Common kitchen</b><span>52</span></div>
+          <div><i>06</i><b>The man who moved out</b><span>60</span></div>
+        </div>
+        <blockquote class="fu" style="--f:1.75s"><span class="q">“</span>Shadow climbs to the door handle, Its time to wash rice. <span class="q">”</span></blockquote>
+      </section>
+    </div>
+  </div></div></div><div class="base"></div></div>
+
+  <div class="dev d-watch" style="--d:.6s">
+    <div class="strap t"></div><div class="strap b"></div>
+    <div class="body blk"><span class="crown"></span><div class="vp"><div class="scr wt">
+      <div class="top"><b>Size</b><span>9:41</span></div>
+      <div class="kick" style="--k:1.2s">Chang Man today</div>
+      <h5><span class="ln"><span style="--h:1.25s">Concretes</span></span><span class="ln"><span style="--h:1.35s">Temp</span></span></h5>
+      <div class="by fu" style="--f:1.6s">Lin Lan · 18 min</div>
+      <div class="rd"><i></i></div>
+    </div></div></div>
+  </div>
+
+  <button id="replay" aria-label="Replay" title="Replay"><svg class="ic"><use href="#i-replay"/></svg></button>
+</div>
+
+<script>
+(function(){
+  var sc=document.getElementById('scene');
+  function fit(){sc.style.setProperty('--s',Math.min(innerWidth/1200,innerHeight/750));}
+  fit();addEventListener('resize',fit);
+  var done;
+  function play(){clearTimeout(done);sc.classList.remove('go');void sc.offsetWidth;sc.classList.add('go');
+    done=setTimeout(function(){sc.classList.remove('go');},4000);}
+  var started=false;
+  function start(){if(started)return;started=true;sc.classList.add('ready');play();}
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(start);}
+  setTimeout(start,2500);
+  document.getElementById('replay').addEventListener('click',play);
+})();
+</script>
+</body>
+</html>

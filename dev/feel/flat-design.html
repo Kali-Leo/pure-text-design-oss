@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travel Light</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=block" rel="stylesheet">
+<link data-cjk href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=block" rel="stylesheet">
+<style>
+:root{
+  --tq:#1ABC9C; --tq2:#16A085; --em:#2ECC71; --em2:#27AE60;
+  --bl:#3498DB; --bl2:#2980B9; --am:#9B59B6; --am2:#8E44AD;
+  --ink:#34495E; --ink2:#2C3E50; --sun:#F1C40F; --or:#F39C12;
+  --ca:#E67E22; --ca2:#D35400; --red:#E74C3C;
+  --cl:#ECF0F1; --si:#BDC3C7; --co:#95A5A6; --as:#7F8C8D;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#BFE7F4}
+body{font-family:"Lato","Noto Sans SC",sans-serif;color:var(--ink2);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:0;top:0;width:1200px;height:750px;transform-origin:0 0;overflow:hidden;background:#BFE7F4}
+svg.ic{width:24px;height:24px;fill:currentColor;display:block}
+.num{font-family:"Lato",sans-serif}
+
+#bg{position:absolute;inset:0}
+#bg *{transform-box:fill-box}
+
+.dev{position:absolute}
+.frame{position:absolute;left:0;top:0;transform-origin:0 0}
+.screen{position:relative;overflow:hidden;background:#fff}
+
+.desk{left:252px;top:100px;width:649px;height:508px}
+.desk .frame{scale:.48}
+.mon{width:1352px;background:var(--ink2);border-radius:22px;padding:36px 36px 0}
+.mon .screen{width:1280px;height:800px}
+.mon .chin{height:88px;display:flex;align-items:center;justify-content:center}
+.mon .chin i{width:16px;height:16px;border-radius:50%;background:var(--ink)}
+.stand{position:absolute;left:556px;top:924px;width:240px;height:120px;background:var(--si);clip-path:polygon(18% 0,82% 0,96% 100%,4% 100%)}
+.base{position:absolute;left:476px;top:1040px;width:400px;height:16px;background:var(--co);border-radius:8px 8px 0 0}
+
+.tab{left:884px;top:170px;width:297px;height:465px}
+.tab .frame{scale:.31}
+.tabf{width:900px;background:var(--ink2);border-radius:56px;padding:40px}
+.tabf .screen{width:820px;height:1180px;border-radius:14px}
+.tabf .cam{position:absolute;top:16px;left:444px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+
+.pho{left:62px;top:236px;width:194px;height:390px}
+.pho .frame{scale:.5}
+.phf{width:388px;background:var(--ink2);border-radius:52px;padding:14px;position:relative}
+.phf .screen{width:360px;height:752px;border-radius:40px}
+.phf .screen>.in{position:absolute;inset:6px 0;}
+
+.wat{left:296px;top:512px;width:134px;height:220px}
+.wat .frame{scale:.56}
+.wf{position:relative;width:240px;height:392px}
+.wf .strap{position:absolute;left:44px;width:152px;height:90px;background:var(--ca)}
+.wf .strap.t{top:0;border-radius:20px 20px 0 0}
+.wf .strap.b{bottom:0;border-radius:0 0 20px 20px;background:var(--ca)}
+.wf .strap.b::after{content:"";position:absolute;left:66px;top:28px;width:20px;height:20px;border-radius:50%;background:var(--ca2)}
+.wf .case{position:absolute;left:0;top:62px;width:240px;height:268px;background:var(--ink2);border-radius:52px;padding:13px 21px}
+.wf .crown{position:absolute;right:-10px;top:150px;width:14px;height:44px;border-radius:6px;background:var(--co)}
+.wf .screen{width:198px;height:242px;border-radius:40px;background:var(--ink2)}
+
+.p-status{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;color:#fff;font:700 14px Lato;background:var(--tq)}
+.p-status .r{display:flex;gap:6px;align-items:center}
+.bars{display:flex;gap:2px;align-items:flex-end;height:11px}.bars i{width:3px;background:#fff}
+.batt{width:24px;height:11px;border:2px solid #fff;border-radius:3px;position:relative}.batt::after{content:"";position:absolute;inset:1px 5px 1px 1px;background:#fff}
+.p-hero{background:var(--tq);padding:10px 20px 74px;color:#fff;position:relative;overflow:hidden}
+.p-hero .row{display:flex;align-items:center;gap:12px;position:relative}
+.ava{width:42px;height:42px;border-radius:50%;background:var(--sun);color:var(--ink2);display:grid;place-items:center;font:900 17px "Noto Sans SC"}
+.p-hero .hi{font:400 13px "Noto Sans SC";opacity:.85}
+.p-hero .q{font:700 22px "Noto Sans SC";margin-top:1px}
+.p-hero .bell{margin-left:auto;width:40px;height:40px;border-radius:50%;background:var(--tq2);display:grid;place-items:center;position:relative}
+.p-hero .bell::after{content:"";position:absolute;right:9px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--red)}
+.p-hero .c1{position:absolute;right:-30px;bottom:20px;width:150px;height:30px;background:#48C9B0;border-radius:15px}
+.p-hero .c2{position:absolute;right:30px;bottom:38px;width:56px;height:56px;background:#48C9B0;border-radius:50%}
+.p-hero .c3{position:absolute;left:-20px;bottom:-6px;width:120px;height:26px;background:#48C9B0;border-radius:13px}
+.p-search{margin:-58px 16px 0;background:#fff;border-radius:8px;padding:16px 16px 16px;position:relative;border:2px solid var(--cl)}
+.p-route{display:flex;align-items:center;justify-content:space-between}
+.p-route .lab{font:400 12px "Noto Sans SC";color:var(--co)}
+.p-route .city{font:700 25px "Noto Sans SC";color:var(--ink2);line-height:1.25}
+.p-route .code{font:700 12px Lato;color:var(--co);letter-spacing:1px}
+.p-route .sw{width:40px;height:40px;border-radius:50%;background:var(--tq);color:#fff;display:grid;place-items:center}
+.p-route .sw svg{width:20px;height:20px}
+.p-route>div:last-child{text-align:right}
+.p-meta{display:flex;margin:14px 0;border-top:2px solid var(--cl);padding-top:12px}
+.p-meta>div{flex:1}
+.p-meta .lab{font:400 12px "Noto Sans SC";color:var(--co)}
+.p-meta .v{font:700 15px "Noto Sans SC";color:var(--ink2);margin-top:2px}
+.btn{height:46px;border-radius:6px;background:var(--ca);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font:700 16px "Noto Sans SC"}
+.btn svg{width:18px;height:18px}
+.p-cats{display:flex;justify-content:space-between;padding:20px 26px 6px}
+.p-cats>div{text-align:center;font:500 12px "Noto Sans SC";color:var(--ink)}
+.p-cats .o{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;margin-bottom:6px}
+.p-h{display:flex;justify-content:space-between;align-items:baseline;padding:14px 20px 10px}
+.p-h b{font:700 16px "Noto Sans SC";color:var(--ink2)}
+.p-h span{font:400 12px "Noto Sans SC";color:var(--tq2)}
+.p-next{margin:0 16px;background:var(--bl);border-radius:8px;color:#fff;padding:14px 16px;position:relative;overflow:hidden}
+.p-next .top{display:flex;justify-content:space-between;font:400 12px "Noto Sans SC";opacity:.9}
+.p-next .mid{display:flex;align-items:center;justify-content:space-between;margin:8px 0 10px}
+.p-next .t{font:900 26px Lato;line-height:1}
+.p-next .c{font:700 11px Lato;opacity:.85;letter-spacing:1px;margin-top:3px}
+.p-next .line{flex:1;margin:0 12px;height:2px;background:repeating-linear-gradient(90deg,#fff 0 6px,transparent 6px 11px);position:relative}
+.p-next .line svg{position:absolute;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%) rotate(90deg);fill:#fff;background:var(--bl);padding:0 2px}
+.p-next .bot{display:flex;background:var(--bl2);margin:0 -16px -14px;padding:9px 16px}
+.p-next .bot>div{flex:1;font:400 11px "Noto Sans SC";opacity:.95}
+.p-next .bot b{display:block;font:900 15px Lato;opacity:1}
+.p-tabs{position:absolute;left:0;right:0;bottom:-6px;height:66px;background:#fff;border-top:2px solid var(--cl);display:flex;padding-top:9px}
+.p-tabs>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font:500 11px "Noto Sans SC";color:var(--si)}
+.p-tabs>div.on{color:var(--tq)}
+.p-tabs svg{width:23px;height:23px}
+
+.t-status{height:30px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font:700 14px Lato;color:var(--ink2)}
+.t-head{display:flex;align-items:center;gap:16px;padding:8px 32px 18px}
+.t-head .bk{width:44px;height:44px;border-radius:50%;background:var(--cl);display:grid;place-items:center;color:var(--ink)}
+.t-head h1{font:700 30px "Noto Sans SC";color:var(--ink2)}
+.t-head .sub{font:400 15px "Noto Sans SC";color:var(--co);margin-top:2px}
+.t-head .av{margin-left:auto;display:flex}
+.t-head .av i{width:40px;height:40px;border-radius:50%;border:3px solid #fff;margin-left:-10px;display:grid;place-items:center;font:700 15px "Noto Sans SC";color:#fff;font-style:normal}
+.t-map{height:340px;position:relative;background:#D5F5E3;margin:0 32px;border-radius:10px;overflow:hidden}
+.t-map svg{position:absolute;inset:0}
+.t-days{display:flex;gap:12px;padding:20px 32px 6px}
+.t-days>div{flex:1;height:72px;border-radius:8px;background:var(--cl);display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 14px "Noto Sans SC";color:var(--as)}
+.t-days b{font:900 22px Lato;color:var(--ink2)}
+.t-days>.on{background:var(--tq);color:#fff}.t-days>.on b{color:#fff}
+.t-list{padding:10px 32px}
+.t-item{display:flex;align-items:center;gap:18px;padding:11px 0;border-bottom:2px solid var(--cl)}
+.t-item .tm{width:58px;font:700 17px Lato;color:var(--as)}
+.t-item .sq{width:58px;height:58px;border-radius:8px;display:grid;place-items:center;color:#fff}
+.t-item .sq svg{width:30px;height:30px}
+.t-item .tx b{display:block;font:700 19px "Noto Sans SC";color:var(--ink2)}
+.t-item .tx span{font:400 14px "Noto Sans SC";color:var(--co)}
+.t-item .tag{margin-left:auto;padding:6px 12px;border-radius:4px;font:700 14px "Noto Sans SC";background:var(--cl);color:var(--ink)}
+.t-cards{display:flex;gap:16px;padding:18px 32px}
+.t-cards>div{flex:1;border-radius:10px;padding:18px;height:164px;position:relative;overflow:hidden}
+.t-cards .lab{font:500 15px "Noto Sans SC"}
+.t-w{background:var(--sun);color:var(--ink2)}
+.t-w .big{font:900 46px Lato;margin-top:36px;line-height:1}
+.t-w .s{font:400 14px "Noto Sans SC"}
+.t-w .sunb{position:absolute;right:18px;top:18px;width:64px;height:64px;border-radius:50%;background:#fff}
+.t-w .sunb::before{content:"";position:absolute;inset:-12px;border-radius:50%;background:#F7DC6F;z-index:-1}
+.t-b{background:var(--ink2);color:#fff}
+.t-b .big{font:900 28px Lato;margin-top:8px}
+.t-b .s{font:400 13px "Noto Sans SC";opacity:.75}
+.t-b svg.donut{position:absolute;right:16px;bottom:16px;width:116px;height:116px}
+
+.d-wrap{display:flex;height:100%;background:#F4F7F8}
+.d-rail{width:84px;background:var(--ink2);display:flex;flex-direction:column;align-items:center;padding:22px 0;gap:14px}
+.d-rail .lg{width:46px;height:46px;border-radius:10px;background:var(--tq);display:grid;place-items:center;color:#fff;margin-bottom:22px}
+.d-rail .it{width:84px;height:54px;display:grid;place-items:center;color:#5D7186;position:relative}
+.d-rail .it.on{color:#fff}
+.d-rail .it.on::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:5px;background:var(--tq)}
+.d-rail .me{margin-top:auto;width:42px;height:42px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font:900 16px "Noto Sans SC";color:var(--ink2)}
+.d-main{flex:1;display:flex;flex-direction:column}
+.d-top{height:84px;background:#fff;display:flex;align-items:center;padding:0 32px;gap:18px;border-bottom:2px solid var(--cl)}
+.d-top .rt{font:700 26px "Noto Sans SC";color:var(--ink2);display:flex;align-items:center;gap:14px}
+.d-top .rt small{font:700 14px Lato;color:var(--co);letter-spacing:1px}
+.d-top .rt svg{color:var(--tq);transform:rotate(90deg)}
+.chip{padding:8px 14px;border-radius:4px;background:var(--cl);font:500 14px "Noto Sans SC";color:var(--ink)}
+.d-top .btn{margin-left:auto;height:44px;padding:0 22px;font-size:15px;background:var(--tq)}
+.d-cal{display:flex;gap:8px;padding:18px 32px 0;height:118px}
+.d-cal>div{flex:1;background:#fff;border-radius:6px;display:flex;flex-direction:column;justify-content:flex-end;padding:10px 12px;position:relative;overflow:hidden;border:2px solid var(--cl)}
+.d-cal .bar{position:absolute;left:0;right:0;bottom:0;background:#D1F2EB;transform-origin:bottom}
+.d-cal .d,.d-cal .p{position:relative}
+.d-cal .d{font:400 13px "Noto Sans SC";color:var(--as)}
+.d-cal .p{font:900 19px Lato;color:var(--ink2)}
+.d-cal>.on{background:var(--tq);border-color:var(--tq)}
+.d-cal>.on .bar{background:var(--tq2)}
+.d-cal>.on .d,.d-cal>.on .p{color:#fff}
+.d-cal .lo{position:absolute;top:8px;right:8px;font:700 11px "Noto Sans SC";background:var(--em);color:#fff;padding:2px 6px;border-radius:3px}
+.d-body{flex:1;display:flex;gap:20px;padding:18px 32px 24px;min-height:0}
+.d-filter{width:200px;background:#fff;border-radius:8px;padding:18px;border:2px solid var(--cl)}
+.d-filter h4{font:700 15px "Noto Sans SC";color:var(--ink2);margin:0 0 10px}
+.d-filter h4:not(:first-child){margin-top:20px}
+.ck{display:flex;align-items:center;gap:10px;font:400 14px "Noto Sans SC";color:var(--ink);margin:9px 0}
+.ck i{width:20px;height:20px;border-radius:4px;background:var(--cl);position:relative}
+.ck i.on{background:var(--tq)}
+.ck i.on::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.ck span{margin-left:auto;font:700 13px Lato;color:var(--co)}
+.tod{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tod div{height:40px;border-radius:4px;background:var(--cl);display:grid;place-items:center;font:500 13px "Noto Sans SC";color:var(--ink)}
+.tod div.on{background:var(--sun);color:var(--ink2)}
+.sld{height:8px;border-radius:4px;background:var(--cl);position:relative;margin:16px 4px 8px}
+.sld b{position:absolute;left:0;width:62%;top:0;bottom:0;border-radius:4px;background:var(--tq)}
+.sld i{position:absolute;left:62%;top:50%;width:22px;height:22px;border-radius:50%;background:var(--tq2);transform:translate(-50%,-50%)}
+.sldl{display:flex;justify-content:space-between;font:700 12px Lato;color:var(--co)}
+.d-list{flex:1;display:flex;flex-direction:column;gap:11px}
+.fl{background:#fff;border-radius:8px;display:grid;grid-template-columns:48px 1fr auto;align-items:center;column-gap:18px;padding:0 20px;height:96px;border:2px solid var(--cl);position:relative}
+.fl.sel{border-color:var(--tq)}
+.fl .al{width:48px;height:48px;border-radius:8px;display:grid;place-items:center;color:#fff;font:900 18px "Noto Sans SC"}
+.fl .nm{font:500 13px "Noto Sans SC";color:var(--as)}
+.fl .nm small{font:700 12px Lato;color:var(--co);letter-spacing:.5px;margin-left:6px}
+.fl .times{display:flex;align-items:center;gap:14px;margin-top:6px}
+.fl .tt{font:900 26px Lato;color:var(--ink2);line-height:1}
+.fl .ap{font:700 11px Lato;color:var(--co);margin-top:4px;letter-spacing:.5px}
+.fl .mid{flex:1;text-align:center;font:400 12px "Noto Sans SC";color:var(--as);white-space:nowrap}
+.fl .ln{height:2px;background:var(--si);margin:5px 0;position:relative}
+.fl .ln::before,.fl .ln::after{content:"";position:absolute;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--si)}
+.fl .ln::before{left:-2px}.fl .ln::after{right:-2px}
+.fl .ln.stop i{position:absolute;left:50%;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--ca);margin-left:-6px}
+.fl .rt{display:flex;align-items:center;gap:14px}
+.fl .pr{font:900 28px Lato;color:var(--ca);text-align:right;white-space:nowrap}
+.fl .pr small{font-size:15px;margin-right:2px}
+.fl .go{height:42px;width:68px;border-radius:5px;background:var(--cl);color:var(--ink);display:grid;place-items:center;font:700 15px "Noto Sans SC";white-space:nowrap}
+.fl.sel .go{background:var(--tq);color:#fff}
+.fl .tg{position:absolute;left:-2px;top:-12px;background:var(--em);color:#fff;font:700 12px "Noto Sans SC";padding:3px 9px;border-radius:4px 4px 4px 0}
+.d-side{width:236px;display:flex;flex-direction:column;gap:14px}
+.d-sum{background:var(--bl);border-radius:8px;color:#fff;padding:18px}
+.d-sum .l{font:400 13px "Noto Sans SC";opacity:.85}
+.d-sum .r{font:900 24px Lato;margin:6px 0 2px}
+.d-sum .s{font:400 13px "Noto Sans SC";opacity:.9}
+.d-sum .tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:12px;border-top:2px solid var(--bl2)}
+.d-sum .tot b{font:900 30px Lato}
+.d-sum .btn{margin-top:14px;background:var(--ca)}
+.d-hot{background:#fff;border-radius:8px;overflow:hidden;border:2px solid var(--cl);flex:1;display:flex;flex-direction:column}
+.d-hot .pic{flex:1;min-height:118px;position:relative;background:#AED6F1;overflow:hidden}
+.d-hot .pic svg{position:absolute;inset:0}
+.d-hot .tx{padding:12px 16px}
+.d-hot .tx b{font:700 15px "Noto Sans SC";color:var(--ink2);display:block}
+.d-hot .tx span{font:400 13px "Noto Sans SC";color:var(--co)}
+.d-hot .tx em{font:900 18px Lato;color:var(--ca);font-style:normal;float:right;margin-top:-22px}
+
+.w-in{position:absolute;inset:0;display:flex;flex-direction:column;color:#fff}
+.w-top{background:var(--tq);padding:22px 16px 9px;display:flex;justify-content:space-between;align-items:center;font:900 15px Lato}
+.w-top span{font:500 12px "Noto Sans SC"}
+.w-gate{padding:8px 16px 0;display:flex;align-items:flex-end;justify-content:space-between}
+.w-gate b{font:900 60px Lato;line-height:.95;letter-spacing:-1px}
+.w-gate span{font:500 12px "Noto Sans SC";color:var(--si);padding-bottom:8px}
+.w-row{display:flex;padding:6px 16px 0;gap:10px}
+.w-row>div{flex:1;font:400 11px "Noto Sans SC";color:var(--si)}
+.w-row b{display:block;font:900 19px Lato;color:#fff}
+.w-bar{margin:10px 16px 0;height:8px;border-radius:4px;background:var(--ink);overflow:hidden}
+.w-bar i{display:block;height:100%;width:70%;background:var(--ca);transform-origin:left}
+.w-left{padding:5px 16px 0;font:500 11px "Noto Sans SC";color:var(--ca)}
+
+#replay{position:absolute;right:16px;bottom:14px;width:34px;height:34px;border-radius:50%;border:0;background:#138D75;color:#fff;opacity:.55;cursor:pointer;display:grid;place-items:center;z-index:9}
+#replay:hover{opacity:1}
+#replay svg{width:18px;height:18px;fill:#fff}
+
+:root{--pop:cubic-bezier(.34,1.56,.64,1);--out:cubic-bezier(.22,1,.36,1)}
+@keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes rise{from{transform:translateY(var(--dy,160px))}to{transform:none}}
+@keyframes slideX{from{transform:translateX(var(--dx,-300px))}to{transform:none}}
+@keyframes devIn{0%{opacity:0;transform:translateY(70px) scale(.9)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes wipe{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes draw{from{stroke-dashoffset:var(--len,1000)}to{stroke-dashoffset:0}}
+@keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+.play .sunr{animation:pop .7s var(--pop) .05s both;transform-origin:center}
+.play .sun0{animation:pop .7s var(--pop) .15s both;transform-origin:center}
+.play .hillF{animation:rise .8s var(--out) .1s both}
+.play .hill2{--dy:220px;animation:rise .8s var(--out) .22s both}
+.play .hill3{--dy:260px;animation:rise .8s var(--out) .34s both}
+.play .ground{--dy:120px;animation:rise .6s var(--out) 0s both}
+.play .cl1{animation:slideX 1.1s var(--out) .3s both}
+.play .cl2{--dx:360px;animation:slideX 1.1s var(--out) .45s both}
+.play .cl3{--dx:-420px;animation:slideX 1.2s var(--out) .55s both}
+.play .tree{animation:pop .5s var(--pop) both;transform-origin:50% 100%}
+.play .trail{animation:draw 1.6s cubic-bezier(.45,0,.25,1) 1.4s both}
+.play .jet{animation:fly 1.6s cubic-bezier(.45,0,.25,1) 1.4s both}
+
+.play .desk{animation:devIn .7s var(--pop) .55s both;transform-origin:50% 100%}
+.play .tab{animation:devIn .7s var(--pop) .7s both;transform-origin:50% 100%}
+.play .pho{animation:devIn .7s var(--pop) .85s both;transform-origin:50% 100%}
+.play .wat{animation:devIn .7s var(--pop) 1s both;transform-origin:50% 100%}
+
+.play .a-wipe{animation:wipe .55s var(--out) both;transform-origin:top}
+.play .a-up{animation:up .5s var(--out) both}
+.play .a-pop{animation:pop .5s var(--pop) both}
+.play .a-grow{animation:grow .6s var(--out) both}
+.play .a-growx{animation:growX .7s var(--out) both}
+.play .a-draw{animation:draw 1.2s ease-in-out both}
+.play .a-fade{animation:fade .4s ease both}
+.play .pin{animation:pop .45s var(--pop) both;transform-origin:50% 100%}
+
+@media (prefers-reduced-motion:reduce){
+  .play *,.play *::before,.play *::after{animation:none!important}
+  .jet{offset-distance:100%}
+}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21.5 15.6v-1.9l-7.9-4.9V3.6c0-.9-.7-1.6-1.6-1.6s-1.6.7-1.6 1.6v5.2l-7.9 4.9v1.9l7.9-2.4v5.3l-2.1 1.6v1.4l3.7-1.1 3.7 1.1v-1.4l-2.1-1.6v-5.3z"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 19V5h2.4v8.6H11V8.2h7.2A3.8 3.8 0 0 1 22 12v7h-2.4v-2.6H4.4V19z"/><circle cx="7.4" cy="10.2" r="2.4"/></symbol>
+  <symbol id="i-train" viewBox="0 0 24 24"><path d="M12 2C7 2 5 3 5 6v9.5A2.5 2.5 0 0 0 7.5 18L6 19.6v.6h2.2l2-2.2h3.6l2 2.2H18v-.6L16.5 18a2.5 2.5 0 0 0 2.5-2.5V6c0-3-2-4-7-4zM7.6 16.3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm8.8 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM17 10.4H7V6.2h10z"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 6.5A1.5 1.5 0 0 1 3.5 5h17A1.5 1.5 0 0 1 22 6.5V10a2 2 0 0 0 0 4v3.5a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 17.5V14a2 2 0 0 0 0-4zM15 7h1.6v2H15zm0 4h1.6v2H15zm0 4h1.6v2H15z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M12 3l9.5 8.4h-2.9V21h-5.2v-6.2h-2.8V21H5.4v-9.6H2.5z"/></symbol>
+  <symbol id="i-case" viewBox="0 0 24 24"><path d="M9 2.5h6A1.5 1.5 0 0 1 16.5 4v2H20a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.5V4A1.5 1.5 0 0 1 9 2.5zm.6 3.5h4.8V4.6H9.6zM7 9v9h2V9zm8 0v9h2V9z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21l-1.5-1.3C5.4 15.1 2 12.1 2 8.4 2 5.4 4.4 3 7.4 3c1.7 0 3.4.8 4.6 2.1C13.2 3.8 14.9 3 16.6 3 19.6 3 22 5.4 22 8.4c0 3.7-3.4 6.7-8.5 11.3z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a4.6 4.6 0 1 0 0-9.2 4.6 4.6 0 0 0 0 9.2zm0 2.2c-4.5 0-9 2.2-9 5.2V21h18v-1.6c0-3-4.5-5.2-9-5.2z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22zm7-6.2V11c0-3.4-2.2-6.1-5.5-6.8v-.7a1.5 1.5 0 0 0-3 0v.7C7.2 4.9 5 7.6 5 11v4.8L3 18v1h18v-1z"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 3L2.5 7.5 7 12V9h11V6H7zm10 9v3H6v3h11v3l4.5-4.5z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M10 2.5a7.5 7.5 0 0 1 6 12l5.2 5.2-1.8 1.8-5.2-5.2A7.5 7.5 0 1 1 10 2.5zm0 2.6a4.9 4.9 0 1 0 0 9.8 4.9 4.9 0 0 0 0-9.8z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15.5 3.5L17.6 5.6 11.2 12l6.4 6.4-2.1 2.1L7 12z"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M3 7h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zm14 1.5h1.5a3 3 0 0 1 0 6H17v-2.2h1.5a.8.8 0 0 0 0-1.6H17zM2.5 20.4h16v1.8h-16z"/><path d="M6 2h2v3H6zm4 0h2v3h-2z"/></symbol>
+  <symbol id="i-bike" viewBox="0 0 24 24"><path d="M5.5 11a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2.2a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6zm13-2.2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2.2a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6zM13 4h3.2l3.3 10.6-2.1.7-1.2-3.9-4.4 4.9H5.2v-2.2h4.6l-2-4.1h-1V7.8h5.4v2.2H10.2l1.4 2.8 3.4-3.8L14.4 6.2H13z"/></symbol>
+  <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M2 11h20c0 5-4 9-9 9h-2c-5 0-9-4-9-9zM6.5 2.5h2v6.5h-2zm4.5 1.5h2v5h-2zm4.5-1.5h2v6.5h-2z"/></symbol>
+  <symbol id="i-mount" viewBox="0 0 24 24"><path d="M1 21L9 7l4.6 8 2.9-4.6L23 21z"/><path d="M2 3.5L22 7v1.6L2 5.1z"/><rect x="14" y="5.4" width="3" height="4" rx=".6"/></symbol>
+  <symbol id="i-set" viewBox="0 0 24 24"><path d="M12 8a6.5 6.5 0 0 1 6.5 6.5h-13A6.5 6.5 0 0 1 12 8zM1.5 16.2h21v2.1h-21zm3.5 3.6h14v2.1H5zM11 1.5h2v4h-2zM3.6 5.2l1.4-1.4 2.6 2.6-1.4 1.4zm15.4-1.4l1.4 1.4-2.6 2.6-1.4-1.4z"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M12 4V1L7 5.5 12 10V6.5a5.5 5.5 0 1 1-5.5 5.5H4a8 8 0 1 0 8-8z"/></symbol>
+</svg>
+
+<div id="stage" class="play">
+
+  <svg id="bg" viewBox="0 0 1200 750" width="1200" height="750">
+    <rect width="1200" height="750" fill="#BFE7F4"/>
+
+    <g class="sunr"><circle cx="1046" cy="118" r="96" fill="#D7F0F8"/><circle cx="1046" cy="118" r="74" fill="#F7DC6F"/></g>
+    <circle class="sun0" cx="1046" cy="118" r="52" fill="#F1C40F"/>
+
+    <g class="cl1" fill="#fff">
+      <rect x="66" y="96" width="190" height="40" rx="20"/><circle cx="130" cy="94" r="34"/><circle cx="180" cy="86" r="26"/>
+    </g>
+    <g class="cl2" fill="#fff">
+      <rect x="820" y="56" width="150" height="32" rx="16"/><circle cx="868" cy="54" r="26"/><circle cx="910" cy="52" r="20"/>
+    </g>
+    <g class="cl3" fill="#fff" opacity=".9">
+      <rect x="470" y="30" width="120" height="26" rx="13"/><circle cx="512" cy="30" r="20"/>
+    </g>
+
+    <g class="hill3">
+      <polygon points="-40,470 120,250 280,470" fill="#8CCBE0"/><polygon points="120,250 280,470 120,470" fill="#78BBD3"/>
+      <polygon points="120,250 92,289 108,282 120,298 134,280 148,289" fill="#fff"/>
+      <polygon points="180,470 330,300 480,470" fill="#8CCBE0"/><polygon points="330,300 480,470 330,470" fill="#78BBD3"/>
+      <polygon points="880,470 1040,268 1200,470" fill="#8CCBE0"/><polygon points="1040,268 1200,470 1040,470" fill="#78BBD3"/>
+      <polygon points="1040,268 1012,303 1026,298 1040,314 1054,296 1068,303" fill="#fff"/>
+      <polygon points="1080,470 1200,330 1320,470" fill="#8CCBE0"/><polygon points="1200,330 1320,470 1200,470" fill="#78BBD3"/>
+    </g>
+
+    <path class="hill2" d="M0 520 C120 440 240 440 360 500 C470 555 560 470 690 470 C820 470 880 540 1000 520 C1090 505 1150 450 1200 456 V750 H0Z" fill="#76D7C4"/>
+
+    <path class="hillF" d="M0 600 C160 560 300 590 420 610 C560 632 700 600 860 596 C1000 592 1100 610 1200 590 V750 H0Z" fill="#1ABC9C"/>
+    <rect class="ground" x="0" y="660" width="1200" height="90" fill="#16A085"/>
+
+    <g class="tree" style="animation-delay:.6s"><rect x="40" y="560" width="8" height="30" fill="#8E5B3C"/><polygon points="44,500 18,568 70,568" fill="#27AE60"/><polygon points="44,500 44,568 70,568" fill="#1E8449"/></g>
+    <g class="tree" style="animation-delay:.68s"><rect x="72" y="578" width="7" height="24" fill="#8E5B3C"/><polygon points="75,530 54,584 96,584" fill="#2ECC71"/><polygon points="75,530 75,584 96,584" fill="#27AE60"/></g>
+    <g class="tree" style="animation-delay:.74s"><rect x="1166" y="548" width="8" height="34" fill="#8E5B3C"/><polygon points="1170,486 1142,556 1198,556" fill="#27AE60"/><polygon points="1170,486 1170,556 1198,556" fill="#1E8449"/></g>
+    <g class="tree" style="animation-delay:.8s"><rect x="1132" y="572" width="7" height="26" fill="#8E5B3C"/><polygon points="1135,524 1114,578 1156,578" fill="#2ECC71"/><polygon points="1135,524 1135,578 1156,578" fill="#27AE60"/></g>
+    <g class="tree" style="animation-delay:.86s"><circle cx="620" cy="458" r="16" fill="#2ECC71"/><rect x="617" y="466" width="6" height="16" fill="#8E5B3C"/></g>
+
+    <g class="tree" style="animation-delay:1.1s"><rect x="1080" y="676" width="60" height="6" rx="3" fill="#138D75"/><rect x="40" y="692" width="90" height="6" rx="3" fill="#138D75"/><rect x="560" y="700" width="70" height="6" rx="3" fill="#138D75"/></g>
+
+    <mask id="trailM"><path class="trail" d="M-20 240 C120 160 260 120 420 150 C540 172 640 132 740 76" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="1000" style="--len:1000"/></mask>
+    <path d="M-20 240 C120 160 260 120 420 150 C540 172 640 132 740 76" fill="none" stroke="#fff" stroke-width="3.5" stroke-dasharray="10 9" stroke-linecap="round" mask="url(#trailM)"/>
+  </svg>
+  <div class="jet" style="position:absolute;left:0;top:0;width:44px;height:44px;offset-path:path('M-20 240 C120 160 260 120 420 150 C540 172 640 132 740 76');offset-distance:100%;offset-rotate:auto 90deg;color:#fff">
+    <svg class="ic" style="width:44px;height:44px"><use href="#i-plane"/></svg>
+  </div>
+
+  <div class="dev desk">
+    <div class="frame">
+      <div class="mon">
+        <div class="screen">
+          <div class="d-wrap">
+            <div class="d-rail">
+              <div class="lg a-pop" style="animation-delay:1.05s"><svg class="ic"><use href="#i-plane"/></svg></div>
+              <div class="it on"><svg class="ic"><use href="#i-search"/></svg></div>
+              <div class="it"><svg class="ic"><use href="#i-case"/></svg></div>
+              <div class="it"><svg class="ic"><use href="#i-bed"/></svg></div>
+              <div class="it"><svg class="ic"><use href="#i-heart"/></svg></div>
+              <div class="me">Lin</div>
+            </div>
+            <div class="d-main">
+              <div class="d-top">
+                <div class="rt">Shanghai <small>SHA</small><svg class="ic"><use href="#i-plane"/></svg>Dali <small>DLU</small></div>
+                <div class="chip">10 month 24 day Saturday</div><div class="chip">1 Adults</div><div class="chip">ECONOMY CLASS</div>
+                <div class="btn">Search edit</div>
+              </div>
+              <div class="d-cal">
+                <div><i class="bar a-grow" style="height:66%;animation-delay:1.3s"></i><span class="d">10/21 Wednesday</span><span class="p">¥820</span></div>
+                <div><i class="bar a-grow" style="height:58%;animation-delay:1.36s"></i><span class="d">10/22 Thursday</span><span class="p">¥760</span></div>
+                <div><i class="bar a-grow" style="height:76%;animation-delay:1.42s"></i><span class="d">10/23 Friday</span><span class="p">¥940</span></div>
+                <div class="on"><i class="bar a-grow" style="height:46%;animation-delay:1.48s"></i><em class="lo">lowest</em><span class="d">10/24 Saturday</span><span class="p">¥680</span></div>
+                <div><i class="bar a-grow" style="height:88%;animation-delay:1.54s"></i><span class="d">10/25 Sunday</span><span class="p">¥1,080</span></div>
+                <div><i class="bar a-grow" style="height:54%;animation-delay:1.6s"></i><span class="d">10/26 Monday</span><span class="p">¥720</span></div>
+                <div><i class="bar a-grow" style="height:50%;animation-delay:1.66s"></i><span class="d">10/27 Tuesday</span><span class="p">¥690</span></div>
+              </div>
+              <div class="d-body">
+                <div class="d-filter a-up" style="animation-delay:1.5s">
+                  <h4>stop</h4>
+                  <div class="ck"><i class="on"></i>Direct flight<span>3</span></div>
+                  <div class="ck"><i></i>stop 1 times<span>5</span></div>
+                  <h4>Take-off time</h4>
+                  <div class="tod"><div class="on">Morning</div><div>Lunch time</div><div>Afternoon</div><div>Night-time</div></div>
+                  <h4>Price limit</h4>
+                  <div class="sld"><b></b><i></i></div>
+                  <div class="sldl"><span>¥500</span><span>¥1,000</span></div>
+                  <h4>Airline company</h4>
+                  <div class="ck"><i class="on"></i>Bluebird Airlines<span>¥680</span></div>
+                  <div class="ck"><i class="on"></i>Cloud Sea Airlines<span>¥760</span></div>
+                  <div class="ck"><i></i>Mountain Airlines<span>¥720</span></div>
+                </div>
+                <div class="d-list">
+                  <div class="fl sel a-up" style="animation-delay:1.6s"><em class="tg">Lowest price · Direct flight</em>
+                    <div class="al" style="background:var(--tq)">Green</div>
+                    <div><div class="nm">Bluebird Airlines<small>QN2817</small></div>
+                      <div class="times"><div><div class="tt">08:35</div><div class="ap">SHA T2</div></div><div class="mid">3 hours 35 min<div class="ln"></div>Direct flight</div><div style="text-align:right"><div class="tt">12:10</div><div class="ap">DLU</div></div></div></div>
+                    <div class="rt"><div class="pr"><small>¥</small>680</div><div class="go">Selected</div></div></div>
+                  <div class="fl a-up" style="animation-delay:1.7s">
+                    <div class="al" style="background:var(--bl)">Cloud</div>
+                    <div><div class="nm">Cloud Sea Airlines<small>YH5106</small></div>
+                      <div class="times"><div><div class="tt">10:20</div><div class="ap">PVG T1</div></div><div class="mid">3 hours 45 min<div class="ln"></div>Direct flight</div><div style="text-align:right"><div class="tt">14:05</div><div class="ap">DLU</div></div></div></div>
+                    <div class="rt"><div class="pr"><small>¥</small>760</div><div class="go">Choose</div></div></div>
+                  <div class="fl a-up" style="animation-delay:1.8s">
+                    <div class="al" style="background:var(--am)">Far</div>
+                    <div><div class="nm">Mountain Airlines<small>YS3390</small></div>
+                      <div class="times"><div><div class="tt">13:40</div><div class="ap">SHA T2</div></div><div class="mid">5 hours 45 min<div class="ln stop"><i></i></div>Stop in Kunming</div><div style="text-align:right"><div class="tt">19:25</div><div class="ap">DLU</div></div></div></div>
+                    <div class="rt"><div class="pr"><small>¥</small>720</div><div class="go">Choose</div></div></div>
+                  <div class="fl a-up" style="animation-delay:1.9s">
+                    <div class="al" style="background:var(--ca)">South</div>
+                    <div><div class="nm">SouthWind Airlines<small>NF8821</small></div>
+                      <div class="times"><div><div class="tt">18:55</div><div class="ap">PVG T1</div></div><div class="mid">3 hours 35 min<div class="ln"></div>Direct flight</div><div style="text-align:right"><div class="tt">22:30</div><div class="ap">DLU</div></div></div></div>
+                    <div class="rt"><div class="pr"><small>¥</small>820</div><div class="go">Choose</div></div></div>
+                <div class="fl a-up" style="animation-delay:2s">
+                    <div class="al" style="background:var(--bl)">Cloud</div>
+                    <div><div class="nm">Cloud Sea Airlines<small>YH5132</small></div>
+                      <div class="times"><div><div class="tt">21:15</div><div class="ap">PVG T1</div></div><div class="mid">3 hours 40 min<div class="ln"></div>Direct flight · Arrive tomorrow</div><div style="text-align:right"><div class="tt">00:55</div><div class="ap">DLU +1</div></div></div></div>
+                    <div class="rt"><div class="pr"><small>¥</small>690</div><div class="go">Choose</div></div></div>
+                </div>
+                <div class="d-side">
+                  <div class="d-sum a-up" style="animation-delay:1.75s">
+                    <div class="l">Departure · 10 month 24 day Saturday</div>
+                    <div class="r">08:35 → 12:10</div>
+                    <div class="s">Bluebird Airlines QN2817 · ECONOMY CLASS</div>
+                    <div class="tot"><span class="l">Tax-inclusive total</span><b>¥730</b></div>
+                    <div class="btn">Go fill in the passengers</div>
+                  </div>
+                  <div class="d-hot a-up" style="animation-delay:1.9s">
+                    <div class="pic">
+                      <svg viewBox="0 0 248 118" width="100%" height="100%" preserveAspectRatio="xMidYMax slice">
+                        <rect width="248" height="118" fill="#AED6F1"/>
+                        <circle cx="164" cy="26" r="12" fill="#F1C40F"/>
+                        <polygon points="0,84 40,40 80,84" fill="#27AE60"/><polygon points="40,40 80,84 40,84" fill="#1E8449"/>
+                        <polygon points="50,84 100,28 150,84" fill="#2ECC71"/><polygon points="100,28 150,84 100,84" fill="#27AE60"/>
+                        <polygon points="100,28 90,40 100,37 110,40" fill="#fff"/>
+                        <polygon points="120,84 160,50 200,84" fill="#27AE60"/><polygon points="160,50 200,84 160,84" fill="#1E8449"/>
+                        <rect y="82" width="248" height="36" fill="#3498DB"/>
+                        <rect x="20" y="92" width="80" height="4" rx="2" fill="#5DADE2"/><rect x="140" y="104" width="70" height="4" rx="2" fill="#5DADE2"/>
+                        <polygon points="136,96 156,96 152,102 140,102" fill="#ECF0F1"/><polygon points="146,78 146,95 156,95" fill="#fff"/><rect x="145" y="78" width="2" height="18" fill="#34495E"/>
+                      </svg>
+                    </div>
+                    <div class="tx"><b>Eagle Beach · Ocean View Inn</b><span>10 month 24 Starting from today · 4 Late</span><em>¥398</em></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="chin"><i></i></div>
+      </div>
+      <div class="stand"></div><div class="base"></div>
+    </div>
+  </div>
+
+  <div class="dev tab">
+    <div class="frame">
+      <div class="tabf"><i class="cam"></i>
+        <div class="screen">
+          <div class="t-status"><span>9:41</span><span>100%</span></div>
+          <div class="t-head">
+            <div class="bk"><svg class="ic"><use href="#i-back"/></svg></div>
+            <div><h1>Dali · 5 days 4 Late</h1><div class="sub">10 month 24 day – 10 month 28 day · 3 People Together</div></div>
+            <div class="av"><i style="background:var(--sun);color:var(--ink2)">Lin</i><i style="background:var(--am)">weeks</i><i style="background:var(--bl)">Chan</i></div>
+          </div>
+          <div class="t-map">
+            <svg viewBox="0 0 756 390" width="756" height="340" preserveAspectRatio="xMidYMid slice">
+              <rect width="756" height="390" fill="#D5F5E3"/>
+
+              <g class="a-up" style="animation-delay:1.2s">
+                <polygon points="-20,300 60,120 140,300" fill="#27AE60"/><polygon points="60,120 140,300 60,300" fill="#1E8449"/><polygon points="60,120 44,156 60,150 76,156" fill="#fff"/>
+                <polygon points="70,330 160,100 250,330" fill="#2ECC71"/><polygon points="160,100 250,330 160,330" fill="#27AE60"/><polygon points="160,100 142,146 160,138 178,146" fill="#fff"/>
+                <polygon points="0,390 90,210 180,390" fill="#2ECC71"/><polygon points="90,210 180,390 90,390" fill="#27AE60"/>
+              </g>
+
+              <path class="a-fade" style="animation-delay:1.25s" d="M420 30 C500 20 540 70 530 140 C520 210 560 250 548 310 C536 368 470 380 432 344 C400 314 420 260 404 210 C388 160 352 120 368 74 C378 46 396 34 420 30Z" fill="#5DADE2"/>
+              <path d="M440 120 h40 M452 210 h50 M460 290 h36" stroke="#AED6F1" stroke-width="5" stroke-linecap="round"/>
+
+              <g fill="#ECF0F1"><rect x="282" y="250" width="56" height="40" rx="4"/><rect x="300" y="86" width="40" height="30" rx="4"/><rect x="580" y="120" width="44" height="32" rx="4"/></g>
+              <g fill="#BDC3C7"><rect x="290" y="258" width="14" height="10"/><rect x="314" y="270" width="14" height="10"/><rect x="306" y="94" width="10" height="8"/><rect x="590" y="130" width="12" height="8"/></g>
+
+              <mask id="rtM"><path class="a-draw" style="--len:1300;animation-delay:1.6s;animation-duration:1.4s" d="M312 270 C300 200 300 140 320 100 C360 40 470 10 560 60 C620 100 620 170 600 136 C640 200 660 280 590 330 C540 366 480 360 470 330" stroke="#fff" stroke-width="12" fill="none" stroke-dasharray="1300"/></mask>
+              <path mask="url(#rtM)" d="M312 270 C300 200 300 140 320 100 C360 40 470 10 560 60 C620 100 620 170 600 136 C640 200 660 280 590 330 C540 366 480 360 470 330" stroke="#E67E22" stroke-width="5" fill="none" stroke-dasharray="12 10" stroke-linecap="round"/>
+
+              <g class="pin" style="animation-delay:1.7s"><circle cx="312" cy="270" r="18" fill="#E67E22"/><text x="312" y="277" text-anchor="middle" font-family="Lato" font-weight="900" font-size="18" fill="#fff">1</text></g>
+              <g class="pin" style="animation-delay:1.85s"><circle cx="320" cy="100" r="18" fill="#3498DB"/><text x="320" y="107" text-anchor="middle" font-family="Lato" font-weight="900" font-size="18" fill="#fff">2</text></g>
+              <g class="pin" style="animation-delay:2s"><circle cx="560" cy="60" r="18" fill="#F1C40F"/><text x="560" y="67" text-anchor="middle" font-family="Lato" font-weight="900" font-size="18" fill="#2C3E50">3</text></g>
+              <g class="pin" style="animation-delay:2.15s"><circle cx="600" cy="136" r="18" fill="#2ECC71"/><text x="600" y="143" text-anchor="middle" font-family="Lato" font-weight="900" font-size="18" fill="#fff">4</text></g>
+              <g class="pin" style="animation-delay:2.3s"><circle cx="470" cy="330" r="18" fill="#9B59B6"/><text x="470" y="337" text-anchor="middle" font-family="Lato" font-weight="900" font-size="18" fill="#fff">5</text></g>
+              <g font-family="Noto Sans SC" font-weight="700" font-size="16" fill="#2C3E50">
+                <text x="250" y="316">Dali Ancient City</text><text x="276" y="72">Shi Zhou</text><text x="630" y="118">Double Dragon</text><text x="452" y="196" fill="#fff">Ehha Lake</text><text x="100" y="80">Mountains of Green</text>
+              </g>
+            </svg>
+          </div>
+          <div class="t-days">
+            <div><b>D1</b>10/24</div><div class="on"><b>D2</b>10/25</div><div><b>D3</b>10/26</div><div><b>D4</b>10/27</div><div><b>D5</b>10/28</div>
+          </div>
+          <div class="t-list">
+            <div class="t-item a-up" style="animation-delay:1.7s"><div class="tm">08:30</div><div class="sq" style="background:var(--ca)"><svg class="ic"><use href="#i-cup"/></svg></div><div class="tx"><b>Jishou Ancient Town Breakfast</b><span>Puffed pancake · Cheese slices</span></div><div class="tag">1 hours</div></div>
+            <div class="t-item a-up" style="animation-delay:1.8s"><div class="tm">10:00</div><div class="sq" style="background:var(--bl)"><svg class="ic"><use href="#i-bike"/></svg></div><div class="tx"><b>Eh Bay Ecological Corridor Cycling</b><span>Shi Zhou → Double Dragon</span></div><div class="tag">18 km</div></div>
+            <div class="t-item a-up" style="animation-delay:1.9s"><div class="tm">13:00</div><div class="sq" style="background:var(--sun)"><svg class="ic" style="color:var(--ink2)"><use href="#i-bowl"/></svg></div><div class="tx"><b>Double Dragon Lunch</b><span>Sour and Spicy Fish · Established 3 bits</span></div><div class="tag">¥168</div></div>
+            <div class="t-item a-up" style="animation-delay:2s"><div class="tm">15:30</div><div class="sq" style="background:var(--em)"><svg class="ic"><use href="#i-mount"/></svg></div><div class="tx"><b>Gan Shan Cable Car</b><span>Washing Horse Pond · altitude 3920 Mee</span></div><div class="tag">2 hours</div></div>
+            <div class="t-item a-up" style="animation-delay:2.1s"><div class="tm">18:40</div><div class="sq" style="background:var(--am)"><svg class="ic"><use href="#i-set"/></svg></div><div class="tx"><b>View sunset at HaTie Park</b><span>Sunset 18:52</span></div><div class="tag">Sunset</div></div>
+          </div>
+          <div class="t-cards">
+            <div class="t-w a-up" style="animation-delay:2.2s"><div class="lab">10 month 25 day · Clear</div><i class="sunb"></i><div class="big">22°</div><div class="s">lowest 12° · UV strong</div></div>
+            <div class="t-b a-up" style="animation-delay:2.3s"><div class="s">Spent / Budget ¥6,000</div><div class="big">¥3,860</div>
+              <svg class="donut" viewBox="0 0 42 42">
+                <circle cx="21" cy="21" r="15.9" fill="none" stroke="#34495E" stroke-width="7"/>
+                <circle cx="21" cy="21" r="15.9" fill="none" stroke="#3498DB" stroke-width="7" stroke-dasharray="22.7 77.3" stroke-dashoffset="25"/>
+                <circle cx="21" cy="21" r="15.9" fill="none" stroke="#9B59B6" stroke-width="7" stroke-dasharray="26.7 73.3" stroke-dashoffset="2.3"/>
+                <circle cx="21" cy="21" r="15.9" fill="none" stroke="#E67E22" stroke-width="7" stroke-dasharray="8.7 91.3" stroke-dashoffset="-24.4"/>
+                <circle cx="21" cy="21" r="15.9" fill="none" stroke="#2ECC71" stroke-width="7" stroke-dasharray="6.3 93.7" stroke-dashoffset="-33.1"/>
+              </svg>
+              <div class="s" style="position:absolute;left:18px;bottom:18px;line-height:1.7"><span style="color:#3498DB">■</span> Transportation <span style="color:#9B59B6">■</span> Stay<br><span style="color:#E67E22">■</span> Food and Drink <span style="color:#2ECC71">■</span> Ticket</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dev pho">
+    <div class="frame">
+      <div class="phf">
+        <div class="screen"><div class="in">
+          <div class="p-status"><span>9:41</span><span class="r"><span class="bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="batt"></span></span></div>
+          <div class="p-hero">
+            <i class="c1"></i><i class="c2"></i><i class="c3"></i>
+            <div class="row">
+              <div class="ava">Lin</div>
+              <div><div class="hi">Good morning, Ling Xia</div><div class="q">Where do you want to go this week? </div></div>
+              <div class="bell"><svg class="ic" style="width:20px;height:20px"><use href="#i-bell"/></svg></div>
+            </div>
+          </div>
+          <div class="p-search a-up" style="animation-delay:1.25s">
+            <div class="p-route">
+              <div><div class="lab">Go out</div><div class="city">Shanghai</div><div class="code">SHA</div></div>
+              <div class="sw"><svg class="ic"><use href="#i-swap"/></svg></div>
+              <div><div class="lab">Arrive</div><div class="city">Dali</div><div class="code">DLU</div></div>
+            </div>
+            <div class="p-meta"><div><div class="lab">Departure date</div><div class="v">10 month 24 day Saturday</div></div><div><div class="lab">Passenger</div><div class="v">1 Adults</div></div></div>
+            <div class="btn"><svg class="ic"><use href="#i-search"/></svg>Search flights</div>
+          </div>
+          <div class="p-cats">
+            <div><div class="o a-pop" style="background:var(--bl);animation-delay:1.45s"><svg class="ic"><use href="#i-plane"/></svg></div>Air tickets</div>
+            <div><div class="o a-pop" style="background:var(--am);animation-delay:1.52s"><svg class="ic"><use href="#i-bed"/></svg></div>Hotel</div>
+            <div><div class="o a-pop" style="background:var(--em);animation-delay:1.59s"><svg class="ic"><use href="#i-train"/></svg></div>Train</div>
+            <div><div class="o a-pop" style="background:var(--ca);animation-delay:1.66s"><svg class="ic"><use href="#i-ticket"/></svg></div>Ticket</div>
+          </div>
+          <div class="p-h"><b>Going out</b><span>All trips</span></div>
+          <div class="p-next a-up" style="animation-delay:1.75s">
+            <div class="top"><span>Bluebird Airlines QN2817</span><span>10 month 24 day Saturday</span></div>
+            <div class="mid">
+              <div><div class="t">08:35</div><div class="c">SHA</div></div>
+              <div class="line"><svg viewBox="0 0 24 24"><use href="#i-plane"/></svg></div>
+              <div style="text-align:right"><div class="t">12:10</div><div class="c">DLU</div></div>
+            </div>
+            <div class="bot"><div>Gate<b>B12</b></div><div>Seat<b>23A</b></div><div>Status<b>On time</b></div></div>
+          </div>
+          <div class="p-tabs">
+            <div class="on"><svg class="ic"><use href="#i-home"/></svg>Home</div>
+            <div><svg class="ic"><use href="#i-case"/></svg>Trip</div>
+            <div><svg class="ic"><use href="#i-heart"/></svg>Save</div>
+            <div><svg class="ic"><use href="#i-user"/></svg>Profile</div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dev wat">
+    <div class="frame">
+      <div class="wf">
+        <i class="strap t"></i><i class="strap b"></i>
+        <div class="case"><i class="crown"></i>
+          <div class="screen">
+            <div class="w-in">
+              <div class="w-top a-wipe" style="animation-delay:1.3s"><span>Shanghai → Dali</span>QN2817</div>
+              <div class="w-gate"><b>B12</b><span>Gate</span></div>
+              <div class="w-row"><div>Start boarding<b>08:05</b></div><div>Seat<b>23A</b></div></div>
+              <div class="w-bar"><i class="a-growx" style="animation-delay:1.5s;animation-duration:1.2s"></i></div>
+              <div class="w-left">42 Well be on the plane in a minute</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button id="replay" aria-label="Replay"><svg viewBox="0 0 24 24"><use href="#i-replay"/></svg></button>
+</div>
+
+<script>
+const st=document.getElementById('stage');
+function fit(){const s=Math.min(innerWidth/1200,innerHeight/750);st.style.transform='scale('+s+')';st.style.left=(innerWidth-1200*s)/2+'px';st.style.top=(innerHeight-750*s)/2+'px'}
+addEventListener('resize',fit);fit();
+let settleT;function settle(){clearTimeout(settleT);settleT=setTimeout(()=>st.classList.remove('play'),4200)}settle();
+document.getElementById('replay').onclick=()=>{st.classList.remove('play');void st.offsetWidth;st.classList.add('play');settle()};
+</script>
+</body>
+</html>

@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jump Jump Radio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="cjk" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@500;700&display=block">
+<style>
+:root{
+  --pk:#ff9ec0; --pk2:#ffd3df; --mt:#5fd3b4; --mt2:#c4f1e3; --ye:#ffd400; --co:#2b44ff; --rd:#ff5a4e; --li:#b9a6ff; --bk:#111; --wh:#fff; --cr:#fff6e6;
+  --bact:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22 viewBox=%220 0 80 80%22%3E%3Crect width=%2280%22 height=%2280%22 fill=%22%23fff%22/%3E%3Cpath d=%22M-3.5 -4.2C-4.1 -4.3 -6.1 -5.2 -6.9 -4.8C-7.6 -4.4 -7.7 -2.6 -8.1 -1.6C-8.5 -0.5 -8.5 1.2 -9.3 1.6C-10 2.1 -12.1 1.1 -12.7 1%22 stroke=%22%23111%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-3.5 75.8C-4.1 76.2 -6.6 76.8 -7.2 77.8C-7.9 78.8 -7.2 80.6 -7.2 82C-7.2 83.4 -6.5 85.2 -7.1 86.3C-7.7 87.3 -10.2 87.9 -10.8 88.2%22 stroke=%22%23111%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M76.5 -4.2C76 -3.8 73.8 -3 73.4 -2.1C73.1 -1.2 74.2 0.3 74.5 1.4C74.9 2.6 76 4 75.7 4.9C75.3 5.9 73.1 6.7 72.6 7%22 stroke=%22%23111%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M76.5 75.8C76 76.3 73.8 77.5 73.5 78.6C73.2 79.7 74.3 81.1 74.8 82.4C75.2 83.7 76.3 85.2 76 86.3C75.7 87.4 73.5 88.6 73 89%22 stroke=%22%23111%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M12.7 34.5C12.1 34.1 10.2 32.3 9.1 32.3C7.9 32.3 6.7 33.8 5.5 34.6C4.3 35.3 3.1 36.8 2 36.8C0.8 36.8 -1.1 35 -1.7 34.7%22 stroke=%22%23111%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M92.7 34.5C92.2 35.1 90.1 36.7 89.9 38C89.8 39.3 91 40.8 91.6 42.2C92.1 43.6 93.4 45.1 93.2 46.4C93 47.7 91 49.4 90.5 50%22 stroke=%22%23111%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M35.6 21.5C35.3 21.9 33.6 23.4 33.7 24.2C33.8 25.1 35.3 25.7 36.1 26.5C37 27.3 38.5 28 38.6 28.8C38.7 29.6 37 31.1 36.7 31.6%22 stroke=%22%23111%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M25.5 30.4l5 -6l5 6%22 stroke=%22%23111%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M42.1 44.8C42 45.4 41.1 47.4 41.5 48.2C41.9 48.9 43.6 48.8 44.7 49.2C45.8 49.5 47.5 49.5 47.9 50.2C48.3 50.9 47.4 52.9 47.4 53.5%22 stroke=%22%23111%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M10.9 40.8l5 -6l5 6%22 stroke=%22%23111%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M90.9 40.8l5 -6l5 6%22 stroke=%22%23111%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M54 14.5l5 -6l5 6%22 stroke=%22%23111%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M54 94.5l5 -6l5 6%22 stroke=%22%23111%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-16.3 58.8l5 -6l5 6%22 stroke=%22%23111%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M63.7 58.8l5 -6l5 6%22 stroke=%22%23111%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-19 -16.8C-19.7 -17.1 -21.9 -18.7 -23.2 -18.5C-24.5 -18.4 -25.6 -16.8 -26.9 -15.9C-28.1 -15 -29.2 -13.4 -30.5 -13.2C-31.8 -13.1 -34 -14.6 -34.7 -14.9%22 stroke=%22%23111%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-19 63.2C-19.6 63.2 -21.8 62.9 -22.5 63.5C-23.1 64.2 -22.8 65.8 -22.9 67C-23 68.2 -22.7 69.9 -23.3 70.5C-24 71.1 -26.2 70.8 -26.8 70.8%22 stroke=%22%23111%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M61 -16.8C60.7 -16.2 59.1 -14.2 59.3 -13C59.4 -11.8 61 -10.8 61.9 -9.7C62.8 -8.6 64.4 -7.6 64.5 -6.4C64.7 -5.3 63.1 -3.3 62.8 -2.6%22 stroke=%22%23111%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M61 63.2C60.7 63.7 58.9 65.4 58.9 66.5C59 67.6 60.5 68.7 61.2 69.8C62 70.8 63.5 71.9 63.5 73C63.6 74.1 61.8 75.8 61.4 76.4%22 stroke=%22%23111%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M-6 40.1l5 -6l5 6%22 stroke=%22%23111%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M74 40.1l5 -6l5 6%22 stroke=%22%23111%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M28.3 -9.4l5 -6l5 6%22 stroke=%22%23111%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M28.3 70.6l5 -6l5 6%22 stroke=%22%23111%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M36.9 45.4l5 -6l5 6%22 stroke=%22%23111%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M57.9 38.9C57.3 39.1 55 39.3 54.4 40.1C53.8 40.9 54.4 42.5 54.4 43.8C54.4 45 55 46.7 54.4 47.5C53.8 48.3 51.5 48.4 50.9 48.6%22 stroke=%22%23111%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M13.3 -7.4C13.3 -6.6 12.9 -4 13.6 -2.9C14.4 -1.9 16.3 -1.6 17.6 -1C19 -0.3 20.9 -0.1 21.6 1C22.4 2 21.9 4.7 22 5.4%22 stroke=%22%23111%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M13.3 72.6C12.6 72.9 9.9 73.4 9.2 74.4C8.4 75.5 8.7 77.4 8.5 78.9C8.3 80.4 8.7 82.3 7.9 83.4C7.1 84.4 4.5 84.9 3.8 85.2%22 stroke=%22%23111%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M93.3 -7.4C92.9 -6.8 91 -5.3 90.9 -4.2C90.8 -3.2 92.3 -2 92.9 -0.9C93.6 0.3 95 1.4 94.9 2.5C94.9 3.6 93 5.1 92.6 5.6%22 stroke=%22%23111%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M93.3 72.6C92.8 73.1 90.5 74.3 90.2 75.4C89.9 76.5 91 78 91.4 79.3C91.8 80.6 92.9 82.2 92.6 83.3C92.2 84.4 90 85.6 89.5 86%22 stroke=%22%23111%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/svg%3E"); --terr:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22 viewBox=%220 0 120 120%22%3E%3Crect width=%22120%22 height=%22120%22 fill=%22%23fff6e6%22/%3E%3Cpath d=%22M77.3 89C77.3 90.5 78 92.8 77.2 93.3C76.5 93.9 74.4 92.8 73 92.1C71.6 91.3 68.8 90 68.8 89C68.8 88 71.5 86.7 73 85.9C74.4 85.2 76.6 84.1 77.3 84.6C78 85.2 77.3 87.6 77.3 89Z%22 fill=%22%23b9a6ff%22/%3E%3Cpath d=%22M90.6 110.7C90.5 111 89.8 111.3 89.3 111.6C88.8 111.8 88.1 112.5 87.8 112.4C87.5 112.2 87.4 111.3 87.3 110.7C87.3 110.1 87.4 109 87.7 108.8C88 108.6 88.9 109.3 89.4 109.6C89.9 109.9 90.6 110.3 90.6 110.7Z%22 fill=%22%235fd3b4%22/%3E%3Cpath d=%22M94.6 29.9C94.5 30.4 94.3 31 93.9 31.2C93.5 31.4 92.9 31.3 92.4 31.1C92 30.9 91.2 30.3 91.2 29.9C91.2 29.4 91.7 28.6 92.2 28.3C92.7 28 93.7 27.9 94.1 28.2C94.5 28.4 94.6 29.4 94.6 29.9Z%22 fill=%22%232b44ff%22/%3E%3Cpath d=%22M16.6 56.3C16.6 56.8 15.3 57.4 14.5 57.9C13.8 58.4 12.3 59.5 11.9 59.2C11.4 59 11.8 57.2 11.8 56.3C11.9 55.4 11.8 54 12.2 53.8C12.6 53.7 13.5 54.7 14.2 55.2C15 55.6 16.5 55.8 16.6 56.3Z%22 fill=%22%23ff9ec0%22/%3E%3Cpath d=%22M17.9 29.9C17.8 30.8 14.9 31.5 13.5 32.2C12.2 32.9 10.5 34.3 9.9 34C9.3 33.6 9.8 31.4 9.8 29.9C9.7 28.5 8.8 25.6 9.5 25.1C10.2 24.7 12.6 26.1 14 26.9C15.4 27.7 17.9 29 17.9 29.9Z%22 fill=%22%235fd3b4%22/%3E%3Cpath d=%22M36.2 110C36.2 111.3 36.7 113.6 35.9 114.1C35.2 114.6 33.1 113.8 31.7 113.1C30.4 112.4 27.9 111 27.9 110C27.9 108.9 30.4 107.5 31.7 106.9C33.1 106.2 35.1 105.4 35.9 105.9C36.6 106.4 36.2 108.6 36.2 110Z%22 fill=%22%232b44ff%22/%3E%3Cpath d=%22M93.5 8.6C93.5 9.9 94.1 11.9 93.6 12.3C93 12.7 91.3 11.5 90.1 10.9C88.9 10.3 86.2 9.5 86.2 8.6C86.2 7.8 88.6 6.7 89.9 6C91.2 5.3 93.2 4.1 93.8 4.6C94.4 5 93.6 7.3 93.5 8.6Z%22 fill=%22%235fd3b4%22/%3E%3Cpath d=%22M21.5 0.2C21.5 1.3 18.3 2.3 16.8 3C15.4 3.8 13.4 5.1 12.6 4.7C11.9 4.2 12.5 1.8 12.4 0.2C12.4 -1.4 11.5 -4.3 12.3 -4.8C13.1 -5.4 15.6 -4.1 17.2 -3.2C18.7 -2.4 21.6 -0.8 21.5 0.2Z%22 fill=%22%232b44ff%22/%3E%3Cpath d=%22M95.5 115.2C95.4 115.6 94.1 115.9 93.4 116.2C92.8 116.6 91.9 117.5 91.6 117.4C91.2 117.2 91.3 116 91.3 115.2C91.3 114.4 90.9 112.9 91.3 112.6C91.7 112.4 93 113.3 93.7 113.8C94.4 114.2 95.5 114.8 95.5 115.2Z%22 fill=%22%232b44ff%22/%3E%3Cpath d=%22M38.7 115.4C38.8 116.3 37.5 118 36.5 118.5C35.6 119.1 33.6 119.1 32.8 118.6C32.1 118.1 31.9 116.4 31.9 115.4C32 114.4 32.4 113.1 33.1 112.7C33.9 112.2 35.3 112.3 36.2 112.8C37.2 113.2 38.7 114.4 38.7 115.4Z%22 fill=%22%23111%22/%3E%3Cpath d=%22M79.7 21.8C79.8 23.4 79.4 26.5 78.2 27.2C77.1 27.9 74.1 26.7 72.8 25.8C71.4 24.9 69.8 23 69.9 21.8C70 20.6 72 19.5 73.3 18.7C74.6 18 76.6 16.9 77.6 17.4C78.7 17.9 79.6 20.2 79.7 21.8Z%22 fill=%22%232b44ff%22/%3E%3Cpath d=%22M118.6 107.2C118.7 107.9 118 109 117.3 109.5C116.6 109.9 115 110.3 114.4 110C113.8 109.6 113.5 108.1 113.5 107.2C113.6 106.4 114.1 105.3 114.7 105.1C115.3 104.8 116.3 105.2 117 105.6C117.6 105.9 118.6 106.6 118.6 107.2Z%22 fill=%22%23ffd400%22/%3E%3Cpath d=%22M52 112.3C52.1 112.9 51.6 113.9 51 114.3C50.3 114.7 49 115.1 48.4 114.8C47.7 114.4 47.1 113.1 47.2 112.3C47.2 111.5 47.9 110.4 48.5 110.1C49.1 109.8 50.2 110.2 50.8 110.6C51.4 110.9 52 111.7 52 112.3Z%22 fill=%22%23ffd400%22/%3E%3Cpath d=%22M37.9 72.4C37.9 72.6 37.2 73 36.7 73.3C36.2 73.6 35.4 74.4 35.1 74.2C34.8 74.1 34.9 73 34.9 72.4C34.9 71.8 34.9 70.8 35.2 70.6C35.5 70.5 36.1 71.3 36.6 71.6C37.1 71.9 37.9 72.1 37.9 72.4Z%22 fill=%22%23111%22/%3E%3Cpath d=%22M87.8 7.9C87.8 8.5 86.8 9.3 86 9.8C85.2 10.3 83.8 11.3 83.1 11C82.5 10.7 82.3 8.9 82.3 7.9C82.3 6.9 82.6 5.3 83.2 5C83.8 4.7 85.1 5.8 85.9 6.3C86.6 6.7 87.8 7.3 87.8 7.9Z%22 fill=%22%23ffd400%22/%3E%3Cpath d=%22M60.7 37.9C60.6 38.9 59.9 40.1 59.2 40.5C58.5 40.9 57.2 40.5 56.4 40.1C55.6 39.7 54.4 38.7 54.3 37.9C54.3 37 55.1 35.5 56 35C56.9 34.4 58.8 34.1 59.6 34.6C60.4 35.1 60.8 36.9 60.7 37.9Z%22 fill=%22%23111%22/%3E%3Cpath d=%22M27.1 30.7C27.2 31.8 24.8 33.6 23.3 34.5C21.8 35.4 18.9 37 17.9 36.3C16.9 35.7 17.4 32.4 17.5 30.7C17.6 29.1 17.7 26.7 18.5 26.2C19.4 25.8 21.3 27.3 22.7 28C24.1 28.8 27 29.7 27.1 30.7Z%22 fill=%22%23111%22/%3E%3Cpath d=%22M45.7 48.5C45.7 49.5 45.2 50.8 44.5 51.3C43.8 51.7 42.2 51.9 41.2 51.4C40.3 51 38.9 49.5 38.9 48.5C38.8 47.5 40.1 45.8 41.1 45.3C42 44.8 43.9 45 44.7 45.5C45.4 46 45.7 47.6 45.7 48.5Z%22 fill=%22%235fd3b4%22/%3E%3Cpath d=%22M45.7 69.4C45.7 69.7 45 70.1 44.5 70.4C44 70.7 43.2 71.4 42.9 71.3C42.6 71.1 42.6 70 42.6 69.4C42.7 68.8 42.7 67.9 43 67.7C43.3 67.6 43.9 68.4 44.4 68.6C44.9 68.9 45.7 69.1 45.7 69.4Z%22 fill=%22%23ff5a4e%22/%3E%3Cpath d=%22M87.8 74.8C87.7 76.5 88.5 79.2 87.8 79.7C87 80.3 84.7 78.9 83.1 78.1C81.4 77.3 78.1 76 78.1 74.8C78.1 73.7 81.3 72.2 82.9 71.4C84.6 70.5 87.1 69.1 87.9 69.7C88.7 70.3 87.8 73.2 87.8 74.8Z%22 fill=%22%23ff5a4e%22/%3E%3Cpath d=%22M94 111.6C94.1 113.1 94.4 115.7 93.4 116.3C92.5 117 89.9 116.3 88.4 115.5C86.9 114.7 84.4 112.8 84.4 111.6C84.5 110.3 87.2 108.8 88.7 108C90.1 107.3 92.3 106.6 93.2 107.2C94.1 107.8 94 110 94 111.6Z%22 fill=%22%23ffd400%22/%3E%3Cpath d=%22M64.2 107.1C64.2 107.6 63.1 108.1 62.4 108.6C61.6 109.1 60.4 110.2 59.9 110C59.4 109.7 59.4 108 59.4 107.1C59.4 106.2 59.5 104.7 60 104.5C60.5 104.3 61.5 105.4 62.2 105.8C62.9 106.3 64.1 106.7 64.2 107.1Z%22 fill=%22%235fd3b4%22/%3E%3Cpath d=%22M17.4 89.8C17.4 91.2 16.2 93.2 15.2 93.7C14.2 94.2 12.4 93.4 11.3 92.7C10.2 92.1 8.9 90.9 8.8 89.8C8.8 88.7 9.8 87 10.9 86.3C12.1 85.5 14.5 84.7 15.6 85.3C16.7 85.9 17.5 88.4 17.4 89.8Z%22 fill=%22%23b9a6ff%22/%3E%3Cpath d=%22M39.5 52C39.4 53.5 38.9 55.6 37.9 56.2C37 56.7 35 55.9 33.6 55.2C32.2 54.5 29.8 53.2 29.7 52C29.6 50.7 31.5 48.5 33 47.7C34.5 46.8 37.5 46 38.5 46.7C39.6 47.4 39.6 50.4 39.5 52Z%22 fill=%22%232b44ff%22/%3E%3Cpath d=%22M43.6 73.3C43.6 75 44.4 77.6 43.6 78C42.9 78.5 40.8 77 39.2 76.2C37.7 75.4 34.3 74.3 34.2 73.3C34.1 72.2 37.3 70.7 38.9 69.9C40.5 69 43.2 67.4 43.9 68C44.7 68.6 43.7 71.6 43.6 73.3Z%22 fill=%22%23ffd400%22/%3E%3Cpath d=%22M35.2 84.3C35.1 84.7 34.2 85 33.7 85.3C33.1 85.6 32.4 86.3 32.1 86.1C31.7 85.9 31.6 85 31.5 84.3C31.5 83.7 31.4 82.4 31.8 82.2C32.2 81.9 33.3 82.6 33.9 82.9C34.4 83.3 35.2 83.9 35.2 84.3Z%22 fill=%22%23111%22/%3E%3Cpath d=%22M39.5 21.3C39.5 22 39.5 23.2 39.2 23.3C38.9 23.5 38 22.5 37.5 22.2C37 21.9 36 21.6 36 21.3C36 21 36.9 20.6 37.4 20.3C38 19.9 38.9 19 39.3 19.1C39.6 19.3 39.5 20.6 39.5 21.3Z%22 fill=%22%232b44ff%22/%3E%3Cpath d=%22M88.5 37.1C88.5 38.2 89 40.1 88.5 40.5C87.9 40.9 86.2 40.1 85.1 39.5C84.1 39 82.1 37.9 82.1 37.1C82.1 36.4 84.2 35.4 85.3 34.9C86.3 34.4 87.8 33.6 88.3 34C88.9 34.4 88.5 36 88.5 37.1Z%22 fill=%22%23111%22/%3E%3Cpath d=%22M10.2 118.4C10.2 119.2 8.2 120.1 7.1 120.7C6.1 121.2 4.7 121.8 4.1 121.5C3.4 121.1 3.5 119.5 3.5 118.4C3.4 117.3 3.1 115.3 3.8 114.8C4.4 114.4 6.3 115 7.4 115.6C8.5 116.2 10.3 117.6 10.2 118.4Z%22 fill=%22%235fd3b4%22/%3E%3Cpath d=%22M6.6 88.9C6.7 89.8 6.1 91.4 5.5 91.7C4.8 92.1 3.3 91.5 2.6 91C1.9 90.5 1.2 89.5 1.2 88.9C1.2 88.2 2.1 87.5 2.8 87.1C3.4 86.6 4.6 86 5.3 86.3C5.9 86.6 6.6 88 6.6 88.9Z%22 fill=%22%23ffd400%22/%3E%3Cpath d=%22M56.5 50.6C56.5 51.2 56.1 52.1 55.7 52.3C55.2 52.6 54.4 52.2 53.9 51.9C53.5 51.6 53.1 51 53.1 50.6C53.1 50.2 53.6 49.7 54 49.4C54.4 49.1 55.2 48.8 55.6 49C56 49.2 56.5 50.1 56.5 50.6Z%22 fill=%22%23111%22/%3E%3Cpath d=%22M8.9 59.2C8.8 60.5 7.1 62.2 6 62.8C4.8 63.3 3 63.2 2 62.6C1 62 0.1 60.5 0 59.2C-0 58 0.5 55.8 1.5 55.1C2.6 54.4 5.2 54.2 6.4 54.9C7.6 55.6 9 57.9 8.9 59.2Z%22 fill=%22%232b44ff%22/%3E%3Cpath d=%22M120.3 67.7C120.3 68.2 119.2 68.9 118.6 69.2C118.1 69.5 117.1 69.7 116.7 69.5C116.4 69.2 116.4 68.3 116.4 67.7C116.3 67.1 116.3 66.1 116.7 65.8C117.1 65.5 118.1 65.7 118.7 66C119.3 66.4 120.3 67.2 120.3 67.7Z%22 fill=%22%23b9a6ff%22/%3E%3Cpath d=%22M51.8 20.3C51.8 21.1 51.9 22.7 51.3 23.1C50.7 23.5 49.1 23.2 48.2 22.7C47.4 22.3 46.1 21 46.2 20.3C46.2 19.5 47.7 18.6 48.5 18.2C49.3 17.8 50.5 17.5 51 17.9C51.6 18.2 51.8 19.4 51.8 20.3Z%22 fill=%22%23ff5a4e%22/%3E%3Cpath d=%22M104.1 35.4C104.1 36.3 103.8 37.9 103.1 38.4C102.4 38.9 100.5 38.8 99.7 38.3C98.8 37.8 97.8 36.3 97.9 35.4C97.9 34.5 99.2 33.4 100 33C100.8 32.6 102.1 32.6 102.8 33C103.4 33.4 104 34.5 104.1 35.4Z%22 fill=%22%23ff9ec0%22/%3E%3Cpath d=%22M104.6 117.1C104.6 118 104.5 119.4 103.8 119.8C103.2 120.3 101.6 120.2 100.7 119.8C99.9 119.3 98.4 118 98.4 117.1C98.4 116.2 99.9 114.9 100.7 114.5C101.6 114 103.2 114 103.8 114.4C104.5 114.8 104.6 116.2 104.6 117.1Z%22 fill=%22%235fd3b4%22/%3E%3Cpath d=%22M85.7 38.1C85.7 38.6 84.1 39 83.4 39.4C82.7 39.8 81.7 40.8 81.3 40.6C80.8 40.3 80.9 39 80.8 38.1C80.8 37.2 80.5 35.4 80.9 35.1C81.4 34.8 82.9 35.8 83.7 36.3C84.5 36.8 85.8 37.6 85.7 38.1Z%22 fill=%22%235fd3b4%22/%3E%3Cpath d=%22M50.7 17.6C50.7 18.6 50.7 20.3 50.2 20.5C49.6 20.8 48.5 19.5 47.6 19C46.8 18.5 45.1 18.1 45.1 17.6C45 17 46.4 16.2 47.3 15.6C48.2 15.1 49.9 13.8 50.5 14.1C51 14.4 50.8 16.5 50.7 17.6Z%22 fill=%22%23ff9ec0%22/%3E%3Cpath d=%22M117.9 75.2C118 76.4 118.1 78.7 117.4 79.1C116.7 79.5 114.8 78.3 113.8 77.6C112.8 77 111.3 75.9 111.4 75.2C111.5 74.5 113.2 74 114.2 73.5C115.1 73 116.4 71.7 117 72C117.7 72.3 117.8 74.1 117.9 75.2Z%22 fill=%22%23ffd400%22/%3E%3Cpath d=%22M26.2 59C26.3 59.7 24.2 60.8 23 61.5C21.9 62.1 20 63.3 19.4 62.9C18.8 62.4 19.5 60.2 19.6 59C19.7 57.8 19.2 56.1 19.7 55.8C20.2 55.4 21.6 56.6 22.7 57.1C23.8 57.7 26.2 58.3 26.2 59Z%22 fill=%22%23ff9ec0%22/%3E%3Cpath d=%22M108.2 43.4C108.2 44.4 106.8 45.6 105.7 46.2C104.7 46.9 102.9 47.7 101.9 47.2C100.9 46.7 99.8 44.7 99.7 43.4C99.7 42 100.4 39.4 101.5 38.9C102.6 38.3 105 39.1 106.1 39.8C107.3 40.6 108.3 42.3 108.2 43.4Z%22 fill=%22%23b9a6ff%22/%3E%3Cpath d=%22M44.9 70.5C44.9 70.9 43.9 71.4 43.4 71.7C42.9 72 42.1 72.3 41.8 72.1C41.5 71.9 41.6 71 41.6 70.5C41.6 70 41.5 69.1 41.8 68.9C42.1 68.7 42.9 69 43.4 69.3C43.9 69.5 44.9 70.1 44.9 70.5Z%22 fill=%22%23ffd400%22/%3E%3C/svg%3E");
+  --dots:radial-gradient(circle,var(--bk) 0 2px,transparent 2.5px) 0 0/14px 14px;
+  --sans:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --disp:"Bungee","Noto Sans SC",sans-serif;
+  --rub:"Rubik","Noto Sans SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#ffd3df}
+#stage{position:absolute;left:50%;top:50%;width:1200px;height:750px;overflow:hidden;transform-origin:center;transform:translate(-50%,-50%);font-family:var(--sans);color:var(--bk);background:var(--pk2)}
+#stage.pre{visibility:hidden}
+svg{display:block;overflow:visible}
+.ol{border:3px solid var(--bk)}
+
+/* ---------- set ---------- */
+.bactp{position:absolute;left:-6px;top:-6px;width:250px;height:370px;background:var(--bact) 0 0/80px 80px;border:4px solid var(--bk)}
+.gridp{position:absolute;left:430px;top:24px;width:340px;height:130px;border:4px solid var(--bk);background:linear-gradient(var(--bk) 0 2px,transparent 2px) 0 0/100% 20px,linear-gradient(90deg,var(--bk) 0 2px,transparent 2px) 0 0/20px 100%,var(--wh)}
+.sun{position:absolute;left:820px;top:30px;width:250px;height:250px;border-radius:50%;background:var(--ye);border:4px solid var(--bk)}
+.arch{position:absolute;left:960px;top:330px;width:300px;height:300px;border-radius:50%;background:repeating-linear-gradient(0deg,var(--mt) 0 14px,var(--bk) 14px 17px);border:4px solid var(--bk)}
+.wallsvg{position:absolute;left:0;top:0}
+.floor{position:absolute;left:0;top:560px;width:1200px;height:190px;background:var(--terr) 0 0/150px 150px;border-top:4px solid var(--bk)}
+.ped{position:absolute}
+.ped .tp{height:18px;border:3px solid var(--bk)}
+.ped .fr{border:3px solid var(--bk);border-top:0}
+
+/* ---------- devices ---------- */
+.dev{position:absolute}
+.vp{position:relative;overflow:hidden}
+.scr{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}
+.laptop .lid{padding:8px 8px 12px;border-radius:14px 14px 4px 4px;background:var(--wh);border:3px solid var(--bk);box-shadow:10px 10px 0 var(--co)}
+.laptop .vp{border:2.5px solid var(--bk);border-radius:4px}
+.laptop .base{position:relative;margin:0 -44px;height:16px;border-radius:2px 2px 12px 12px;background:var(--ye);border:3px solid var(--bk);box-shadow:10px 6px 0 var(--co)}
+.tablet .body{padding:12px;border-radius:24px;background:var(--ye);border:3px solid var(--bk);box-shadow:9px 9px 0 var(--rd)}
+.tablet .vp{border:2.5px solid var(--bk);border-radius:12px}
+.phone .body{padding:8px;border-radius:26px;background:var(--co);border:3px solid var(--bk);box-shadow:8px 8px 0 var(--ye)}
+.phone .vp{border:2.5px solid var(--bk);border-radius:18px}
+.watch .strap{position:absolute;left:26px;width:72px;height:40px;border:3px solid var(--bk);background:repeating-linear-gradient(90deg,var(--wh) 0 8px,var(--bk) 8px 12px)}
+.watch .strap.t{top:-32px;border-radius:10px 10px 0 0}
+.watch .strap.b{bottom:-32px;border-radius:0 0 10px 10px}
+.watch .body{position:relative;padding:9px;border-radius:36px;background:var(--rd);border:3px solid var(--bk);box-shadow:7px 7px 0 var(--bk)}
+.watch .crown{position:absolute;right:-10px;top:44px;width:11px;height:24px;background:var(--ye);border:3px solid var(--bk);border-radius:3px}
+.watch .vp{border:2.5px solid var(--bk);border-radius:26px}
+
+/* ---------- shared ---------- */
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.live{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:var(--rd);color:var(--wh);border:3px solid var(--bk);font:400 14px var(--disp);box-shadow:3px 3px 0 var(--bk)}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--wh)}
+.eq{display:flex;align-items:flex-end;gap:4px}
+.eq i{flex:1;border:2px solid var(--bk);transform-origin:bottom}
+.play-btn{border-radius:50%;background:var(--ye);border:3px solid var(--bk);display:grid;place-items:center;box-shadow:5px 5px 0 var(--bk)}
+.play-btn b{display:flex;gap:8px}
+.play-btn b i{width:9px;height:30px;background:var(--bk)}
+
+/* ---------- desktop ---------- */
+.ui-desk{width:1280px;height:800px;background:var(--cr)}
+.ui-desk .hd{height:84px;display:flex;align-items:center;gap:26px;padding:0 34px;border-bottom:3px solid var(--bk);background:var(--wh)}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:58px;height:50px}
+.logo b{font-weight:900;font-size:30px;letter-spacing:.02em}
+.logo span{font:400 22px var(--disp);color:var(--co)}
+.ui-desk nav{display:flex;gap:6px;margin-left:24px}
+.ui-desk nav a{height:40px;padding:0 16px;display:flex;align-items:center;font-weight:700;font-size:16px}
+.ui-desk nav a.on{background:var(--mt);border:3px solid var(--bk);box-shadow:3px 3px 0 var(--bk)}
+.ui-desk .hd .live{margin-left:auto}
+.ui-desk .hd .me{width:44px;height:44px;border-radius:50%;background:var(--li);border:3px solid var(--bk);display:grid;place-items:center;font-weight:900}
+.np{position:absolute;left:34px;top:110px;width:770px;height:490px;background:var(--wh);border:3px solid var(--bk);box-shadow:10px 10px 0 var(--bk);padding:28px}
+.np .cov{position:absolute;left:28px;top:28px;width:300px;height:300px;border:3px solid var(--bk)}
+.np .cov svg{width:100%;height:100%}
+.np .info{position:absolute;left:356px;top:28px;right:28px}
+.np .k{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.np h1{margin-top:14px;font-weight:900;font-size:50px;line-height:1.08;letter-spacing:-.01em}
+.np .host{margin-top:10px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.np .host i{width:28px;height:28px;border:3px solid var(--bk)}
+.np .trk{margin-top:18px;padding:12px 16px;background:var(--pk2);border:3px solid var(--bk);font-size:16px}
+.np .trk b{font-weight:900;font-size:20px}
+.np .eq{position:absolute;left:356px;right:28px;top:262px;height:66px}
+.np .prog{position:absolute;left:28px;right:28px;top:354px}
+.np .prog svg{width:714px;height:22px}
+.np .prog .t{display:flex;justify-content:space-between;font:500 14px var(--rub);margin-top:4px}
+.np .ctl{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;align-items:center;gap:34px}
+.np .ctl .play-btn{width:74px;height:74px}
+.np .ctl svg{width:40px;height:40px}
+.next{position:absolute;left:34px;top:626px;width:770px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.next div{height:146px;border:3px solid var(--bk);padding:16px;position:relative;overflow:hidden}
+.next .tm{font:400 26px var(--disp)}
+.next b{display:block;margin-top:10px;font-weight:900;font-size:22px}
+.next small{font-size:14px;font-weight:700}
+.next .shape{position:absolute;right:-20px;bottom:-26px;width:110px;height:110px}
+.side{position:absolute;left:836px;top:110px;width:412px}
+.side h3{display:flex;align-items:center;justify-content:space-between;font-weight:900;font-size:22px}
+.side h3 span{font:400 15px var(--disp);color:var(--co)}
+.today{margin-top:12px;border:3px solid var(--bk);background:var(--wh)}
+.today div{display:flex;align-items:center;gap:14px;height:44px;padding:0 14px;border-bottom:3px solid var(--bk);font-weight:700;font-size:15px}
+.today div:last-child{border-bottom:0}
+.today div i{width:18px;height:18px;border:2.5px solid var(--bk)}
+.today div em{font:400 14px var(--disp);font-style:normal;width:60px}
+.today div.now{background:var(--co);color:var(--wh)}
+.today div.now .live{margin-left:auto;height:24px;font-size:11px;padding:0 8px;box-shadow:2px 2px 0 var(--bk)}
+.reqs{position:relative;margin-top:18px;height:240px}
+.req{position:absolute;width:236px;padding:12px 14px;border:3px solid var(--bk);box-shadow:5px 5px 0 var(--bk);font-size:15px;font-weight:700;line-height:1.45}
+.req small{display:block;font:500 13px var(--rub);margin-bottom:4px}
+
+/* ---------- tablet ---------- */
+.ui-tab{width:820px;height:1180px;background:var(--cr)}
+.ui-tab .sbar{height:30px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font:500 15px var(--rub)}
+.ui-tab .hd{position:relative;height:150px;padding:16px 30px 0;border-bottom:3px solid var(--bk);background:var(--mt)}
+.ui-tab .hd h2{font-weight:900;font-size:58px;line-height:1}
+.ui-tab .hd .wk{margin-top:10px;font:400 22px var(--disp)}
+.ui-tab .hd svg{position:absolute;right:30px;top:20px;width:200px;height:110px}
+.ui-tab .days{display:flex;margin-left:84px;height:52px;border-bottom:3px solid var(--bk)}
+.ui-tab .days span{flex:1;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px}
+.ui-tab .days span.on{background:var(--bk);color:var(--ye)}
+.ui-tab .grid{position:absolute;left:0;top:240px;width:820px;height:880px}
+.ui-tab .grid .hrs span{position:absolute;left:24px;font:400 17px var(--disp)}
+.ui-tab .grid .col{position:absolute;top:-6px;bottom:-14px;width:105.1px;left:189.1px;background:var(--wh);border-left:3px solid var(--bk);border-right:3px solid var(--bk)}
+.blk{position:absolute;border:3px solid var(--bk);padding:6px 7px;overflow:hidden;font-size:15px;line-height:1.2}
+.blk b{display:block;font-weight:900}
+.blk span{display:block;font:500 12px var(--rub);margin-top:2px}
+.blk.y{background:var(--ye)}.blk.m{background:var(--mt)}.blk.p{background:var(--pk)}.blk.b{background:var(--co);color:var(--wh)}.blk.r{background:var(--rd);color:var(--wh)}.blk.l{background:var(--li)}.blk.k{background:var(--bk);color:var(--wh)}
+.blk.dots{background-image:radial-gradient(circle,rgba(17,17,17,.9) 0 2px,transparent 2.5px);background-size:12px 12px}
+.blk.stripes{background-image:repeating-linear-gradient(-45deg,rgba(17,17,17,.9) 0 3px,transparent 3px 12px)}
+.blk.bact{background-image:var(--bact);background-size:60px 60px}
+.blk.dots b,.blk.stripes b,.blk.bact b{background:var(--wh);color:var(--bk);display:inline-block;padding:0 3px;margin-bottom:2px}
+.blk.now{box-shadow:5px 5px 0 var(--ye);z-index:2}
+.nowl{position:absolute;left:70px;right:20px;height:4px;background:var(--rd);z-index:3}
+.nowl:before{content:"15:42";position:absolute;left:-58px;top:-14px;height:30px;padding:0 6px;background:var(--rd);color:var(--wh);font:400 15px var(--disp);display:flex;align-items:center;border:3px solid var(--bk)}
+
+/* ---------- phone ---------- */
+.ui-phone{width:360px;height:740px;background:var(--pk2)}
+.ui-phone .sbar{height:34px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font:500 15px var(--rub)}
+.ui-phone .hd{display:flex;align-items:center;justify-content:space-between;padding:6px 20px 0}
+.ui-phone .hd .logo svg{width:40px;height:34px}
+.ui-phone .hd .logo span{font-size:18px}
+.ui-phone .cov{position:relative;margin:22px auto 0;width:270px;height:270px;border:3px solid var(--bk);box-shadow:9px 9px 0 var(--bk);transform:rotate(-3deg)}
+.ui-phone .cov svg{width:100%;height:100%}
+.ui-phone .deco{position:absolute;inset:0;pointer-events:none}
+.ui-phone .tt{padding:28px 24px 0}
+.ui-phone .tt h1{font-weight:900;font-size:28px;line-height:1.15}
+.ui-phone .tt p{margin-top:4px;font-weight:700;font-size:15px}
+.ui-phone .prog{margin:14px 24px 0}
+.ui-phone .prog svg{width:312px;height:20px}
+.ui-phone .prog .t{display:flex;justify-content:space-between;font:500 12px var(--rub);margin-top:2px}
+.ui-phone .ctl{display:flex;justify-content:space-between;align-items:center;margin:12px 34px 0}
+.ui-phone .ctl .play-btn{width:80px;height:80px}
+.ui-phone .ctl svg{width:36px;height:36px}
+.ui-phone .nx{position:absolute;left:20px;right:20px;bottom:18px;height:50px;display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--mt);border:3px solid var(--bk);box-shadow:4px 4px 0 var(--bk);font-weight:700;font-size:14px}
+.ui-phone .nx em{font:400 16px var(--disp);font-style:normal}
+
+/* ---------- watch ---------- */
+.ui-watch{width:198px;height:242px;background:var(--co);color:var(--wh);text-align:center}
+.ui-watch .f{position:absolute;left:0;right:0;top:14px;font:400 22px var(--disp);color:var(--ye)}
+.ui-watch .pb{position:absolute;left:50%;top:48px;width:74px;height:74px;margin-left:-37px;box-shadow:4px 4px 0 var(--bk)}
+.ui-watch .pb b i{width:8px;height:24px}
+.ui-watch .n{position:absolute;left:0;right:0;top:134px;font-weight:900;font-size:21px}
+.ui-watch .a{position:absolute;left:0;right:0;top:162px;font-size:13px;font-weight:700;color:var(--mt2)}
+.ui-watch .eq{position:absolute;left:30px;right:30px;bottom:14px;height:40px;gap:3px}
+.ui-watch .eq i{border-width:1.5px}
+
+.replay{position:absolute;right:14px;bottom:12px;z-index:50;height:30px;padding:0 14px;background:var(--wh);border:3px solid var(--bk);box-shadow:3px 3px 0 var(--bk);font:700 13px var(--sans);color:var(--bk);opacity:.6;cursor:pointer}
+.replay:hover{opacity:1;background:var(--ye)}
+
+/* ---------- animation: on the beat ---------- */
+@keyframes popb{0%{transform:scale(0)}60%{transform:scale(1.25)}80%{transform:scale(.92)}}
+@keyframes spin4{from{transform:rotate(-360deg) scale(.2)}90%,to{transform:none}}
+@keyframes dropin{0%{transform:translateY(-120px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes slidedn{from{transform:translateY(-110%)}90%,to{transform:none}}
+@keyframes slidert{from{transform:translateX(120%)}90%,to{transform:none}}
+@keyframes riseup{0%{transform:translateY(240px)}70%{transform:translateY(-14px)}85%{transform:translateY(4px)}}
+@keyframes land{0%{transform:translateY(-640px) rotate(var(--r,0deg));opacity:0}6%{opacity:1}62%{transform:translateY(0) rotate(var(--r,0deg)) scale(1.06,.9)}78%{transform:translateY(-22px) rotate(var(--r,0deg)) scale(.97,1.04)}90%{transform:translateY(0) rotate(var(--r,0deg)) scale(1.02,.98)}100%{transform:rotate(var(--r,0deg))}}
+@keyframes draw{from{stroke-dashoffset:1}90%,to{stroke-dashoffset:0}}
+@keyframes eq{0%{transform:scaleY(.15)}15%{transform:scaleY(1.3)}30%{transform:scaleY(.4)}45%{transform:scaleY(1.2)}60%{transform:scaleY(.55)}75%{transform:scaleY(1.1)}88%{transform:scaleY(.8)}}
+@keyframes blkpop{0%{transform:scale(0);opacity:0}70%{transform:scale(1.12);opacity:1}}
+.play .bactp{animation:slidedn .48s steps(4) both}
+.play .gridp{animation:slidedn .48s steps(4) .16s both}
+.play .sun{animation:popb .6s cubic-bezier(.3,.7,.3,1) .32s both}
+.play .arch{animation:riseup .6s cubic-bezier(.3,.7,.3,1) .48s both}
+.cf{transform-box:fill-box;transform-origin:center}
+.play .cf{animation:spin4 .48s steps(4) both}
+.play .zz{animation:draw .8s steps(8) .4s both}
+.play .bigsq{animation:draw .96s cubic-bezier(.5,0,.3,1) .64s both}
+.play .floor{animation:slidert .48s steps(6) .16s both}
+.play .ped{animation:riseup .64s cubic-bezier(.3,.7,.3,1) both}
+.play .ped.p1{animation-delay:.64s}.play .ped.p2{animation-delay:.8s}.play .ped.p3{animation-delay:.96s}
+.play .dev{animation:land .8s cubic-bezier(.4,0,.2,1) both}
+.play .dev.laptop{animation-delay:1.12s}.play .dev.tablet{animation-delay:1.28s}.play .dev.phone{animation-delay:1.44s}.play .dev.watch{animation-delay:1.6s}
+.play .eq i{animation:eq 1.6s ease-in-out 1.9s both}
+.play .blk{animation:blkpop .32s cubic-bezier(.3,.7,.3,1) both}
+.play .sq{animation:draw .96s steps(12) 2.1s both}
+.play .req{animation:popb .48s cubic-bezier(.3,.7,.3,1) both}
+.play .req:nth-child(1){animation-delay:2.08s}.play .req:nth-child(2){animation-delay:2.24s}.play .req:nth-child(3){animation-delay:2.4s}
+.play .play-btn{animation:popb .48s cubic-bezier(.3,.7,.3,1) 2.24s both}
+@media (prefers-reduced-motion: reduce){.play,.play *{animation:none !important}}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="pdots" patternUnits="userSpaceOnUse" width="16" height="16"><circle cx="8" cy="8" r="2.6" fill="#111"/></pattern>
+    <pattern id="pstr" patternUnits="userSpaceOnUse" width="14" height="14" patternTransform="rotate(45)"><rect width="7" height="14" fill="#111"/></pattern>
+    <symbol id="cover" viewBox="0 0 300 300">
+      <rect width="300" height="300" fill="#5fd3b4"/>
+      <rect x="0" y="0" width="140" height="120" fill="url(#pdots)"/>
+      <circle cx="196" cy="128" r="84" fill="#ff9ec0" stroke="#111" stroke-width="6"/>
+      <path d="M196 212A84 84 0 0 1 112 128H196Z" fill="url(#pstr)"/>
+      <path d="M30 268L120 98L210 268Z" fill="#ffd400" stroke="#111" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M20 54C40 34 60 74 80 54S120 34 140 54 180 74 200 54 240 34 260 54" stroke="#2b44ff" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <rect x="216" y="226" width="58" height="58" fill="#fff" stroke="#111" stroke-width="6"/>
+      <path d="M216 226h29v29h-29zM245 255h29v29h-29z" fill="#111"/>
+      <circle cx="262" cy="34" r="14" fill="#ff5a4e" stroke="#111" stroke-width="5"/>
+    </symbol>
+    <symbol id="logo" viewBox="0 0 58 50">
+      <circle cx="18" cy="26" r="15" fill="#ffd400" stroke="#111" stroke-width="3"/>
+      <path d="M28 46L42 18L56 46Z" fill="#2b44ff" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M4 8C9 2 13 14 18 8S27 2 32 8" stroke="#ff5a4e" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="prev" viewBox="0 0 40 40"><path d="M20 8L4 20L20 32ZM36 8L20 20L36 32Z" fill="#2b44ff" stroke="#111" stroke-width="3" stroke-linejoin="round"/></symbol>
+    <symbol id="next" viewBox="0 0 40 40"><path d="M4 8L20 20L4 32ZM20 8L36 20L20 32Z" fill="#2b44ff" stroke="#111" stroke-width="3" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+<div id="stage">
+  <div class="bactp"></div>
+  <div class="gridp"></div>
+  <div class="sun"></div>
+  <div class="arch"></div>
+  <svg class="wallsvg" width="1200" height="560" viewBox="0 0 1200 560">
+    <path class="zz" d="M0 20L20 0L40 20L60 0L80 20L100 0L120 20L140 0L160 20L180 0L200 20L220 0L240 20L260 0L280 20L300 0L320 20L340 0L360 20L380 0L400 20L420 0L440 20L460 0L480 20L500 0L520 20L540 0L560 20L580 0L600 20L620 0L640 20L660 0L680 20L700 0L720 20L740 0L760 20L780 0L800 20L820 0L840 20L860 0L880 20L900 0L920 20L940 0L960 20L980 0L1000 20L1020 0L1040 20L1060 0L1080 20L1100 0L1120 20L1140 0L1160 20L1180 0L1200 20" transform="translate(0 452)" stroke="#2b44ff" stroke-width="9" fill="none" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/>
+    <g transform="translate(60 40) rotate(45)"><g class="cf" style="animation-delay:0.30s"><path d="M-12 8L0 -12L12 8Z" fill="#ff5a4e" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></g></g><g transform="translate(170 120) rotate(-20)"><g class="cf" style="animation-delay:0.48s"><path d="M-22 0C-21.1 1 -18.3 6 -16.5 6C-14.7 6 -12.8 2 -11 0C-9.2 -2 -7.3 -6 -5.5 -6C-3.7 -6 -1.8 -2 0 -0C1.8 2 3.7 6 5.5 6C7.3 6 9.2 2 11 0C12.8 -2 14.7 -6 16.5 -6C18.3 -6 21.1 -1 22 -0" stroke="#2b44ff" stroke-width="5" fill="none" stroke-linecap="round"/></g></g><g transform="translate(250 30) rotate(45)"><g class="cf" style="animation-delay:0.66s"><circle r="8" fill="#ffd400" stroke="#111" stroke-width="2.5"/></g></g><g transform="translate(470 40) rotate(45)"><g class="cf" style="animation-delay:0.84s"><rect x="-14" y="-4" width="28" height="8" fill="#5fd3b4" stroke="#111" stroke-width="2.5"/></g></g><g transform="translate(560 90) rotate(-20)"><g class="cf" style="animation-delay:1.02s"><path d="M-16 4l8-8l8 8l8-8l8 8" stroke="#111" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(690 40) rotate(-20)"><g class="cf" style="animation-delay:1.20s"><path d="M-12 8L0 -12L12 8Z" fill="#b9a6ff" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></g></g><g transform="translate(760 110) rotate(15)"><g class="cf" style="animation-delay:1.38s"><path d="M-22 0C-21.1 1 -18.3 6 -16.5 6C-14.7 6 -12.8 2 -11 0C-9.2 -2 -7.3 -6 -5.5 -6C-3.7 -6 -1.8 -2 0 -0C1.8 2 3.7 6 5.5 6C7.3 6 9.2 2 11 0C12.8 -2 14.7 -6 16.5 -6C18.3 -6 21.1 -1 22 -0" stroke="#ff5a4e" stroke-width="5" fill="none" stroke-linecap="round"/></g></g><g transform="translate(860 30) rotate(15)"><g class="cf" style="animation-delay:1.56s"><circle r="8" fill="#2b44ff" stroke="#111" stroke-width="2.5"/></g></g><g transform="translate(1000 60) rotate(-20)"><g class="cf" style="animation-delay:0.30s"><rect x="-14" y="-4" width="28" height="8" fill="#ffd400" stroke="#111" stroke-width="2.5"/></g></g><g transform="translate(1130 40) rotate(45)"><g class="cf" style="animation-delay:0.48s"><path d="M-16 4l8-8l8 8l8-8l8 8" stroke="#5fd3b4" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(1160 150) rotate(60)"><g class="cf" style="animation-delay:0.66s"><path d="M-12 8L0 -12L12 8Z" fill="#111" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></g></g><g transform="translate(30 170) rotate(-20)"><g class="cf" style="animation-delay:0.84s"><path d="M-22 0C-21.1 1 -18.3 6 -16.5 6C-14.7 6 -12.8 2 -11 0C-9.2 -2 -7.3 -6 -5.5 -6C-3.7 -6 -1.8 -2 0 -0C1.8 2 3.7 6 5.5 6C7.3 6 9.2 2 11 0C12.8 -2 14.7 -6 16.5 -6C18.3 -6 21.1 -1 22 -0" stroke="#b9a6ff" stroke-width="5" fill="none" stroke-linecap="round"/></g></g><g transform="translate(1090 230) rotate(15)"><g class="cf" style="animation-delay:1.02s"><circle r="8" fill="#ff5a4e" stroke="#111" stroke-width="2.5"/></g></g><g transform="translate(420 100) rotate(0)"><g class="cf" style="animation-delay:1.20s"><rect x="-14" y="-4" width="28" height="8" fill="#2b44ff" stroke="#111" stroke-width="2.5"/></g></g><g transform="translate(980 200) rotate(45)"><g class="cf" style="animation-delay:1.38s"><path d="M-16 4l8-8l8 8l8-8l8 8" stroke="#ffd400" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(120 250) rotate(30)"><g class="cf" style="animation-delay:1.56s"><path d="M-12 8L0 -12L12 8Z" fill="#5fd3b4" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></g></g><g transform="translate(1180 330) rotate(15)"><g class="cf" style="animation-delay:0.30s"><path d="M-22 0C-21.1 1 -18.3 6 -16.5 6C-14.7 6 -12.8 2 -11 0C-9.2 -2 -7.3 -6 -5.5 -6C-3.7 -6 -1.8 -2 0 -0C1.8 2 3.7 6 5.5 6C7.3 6 9.2 2 11 0C12.8 -2 14.7 -6 16.5 -6C18.3 -6 21.1 -1 22 -0" stroke="#111" stroke-width="5" fill="none" stroke-linecap="round"/></g></g><g transform="translate(20 420) rotate(0)"><g class="cf" style="animation-delay:0.48s"><circle r="8" fill="#b9a6ff" stroke="#111" stroke-width="2.5"/></g></g>
+  </svg>
+  <div class="floor"></div>
+
+  <!-- pedestals -->
+  <div class="ped p1" style="left:258px;top:552px;width:740px">
+    <div class="tp" style="background:var(--ye)"></div>
+    <div class="fr" style="height:96px;background:radial-gradient(circle,var(--wh) 0 5px,transparent 6px) 0 0/26px 26px,var(--co)"></div>
+  </div>
+  <div class="ped p2" style="left:26px;top:618px;width:300px">
+    <div class="tp" style="height:30px;border-radius:50%;background:var(--mt2);position:relative;z-index:1"></div>
+    <div class="fr" style="height:120px;margin-top:-15px;border-radius:0 0 150px 150px/0 0 26px 26px;background:repeating-linear-gradient(90deg,var(--mt) 0 18px,var(--bk) 18px 21px)"></div>
+  </div>
+  <div class="ped p3" style="left:978px;top:636px;width:206px">
+    <div class="tp" style="background:var(--pk)"></div>
+    <div class="fr" style="height:100px;background:linear-gradient(45deg,transparent 46%,var(--bk) 46% 54%,transparent 54%) 0 0/24px 24px,linear-gradient(-45deg,transparent 46%,var(--bk) 46% 54%,transparent 54%) 0 0/24px 24px,var(--rd)"></div>
+  </div>
+
+  <!-- ===== laptop ===== -->
+  <div class="dev laptop" style="left:300px;top:122px">
+    <div class="lid">
+      <div class="vp" style="width:640px;height:400px">
+        <div class="scr ui-desk" style="transform:scale(.5)">
+          <header class="hd">
+            <div class="logo"><svg viewBox="0 0 58 50"><use href="#logo"/></svg><b>Jump Jump Radio</b><span>FM 98.6</span></div>
+            <nav><a class="on">Its on the air</a><a>Schedule</a><a>Host</a><a>Sing a song</a><a>Activity</a></nav>
+            <span class="live">LIVE</span>
+            <span class="me">Grapefruit</span>
+          </header>
+          <section class="np">
+            <div class="cov"><svg viewBox="0 0 300 300"><use href="#cover"/></svg></div>
+            <div class="info">
+              <div class="k"><span class="live">LIVE</span>Tuesday 14:00 – 18:00</div>
+              <h1>Tea Time Record Store</h1>
+              <div class="host"><i style="background:var(--ye);border-radius:50%"></i>Aah Q<i style="background:var(--pk)"></i>Little Yu</div>
+              <div class="trk"><b>“Summer dots”</b> Electric Girl · 1986</div>
+            </div>
+            <div class="eq"><i style="height:29px;background:#2b44ff;animation-delay:0.00s"></i><i style="height:51px;background:#ff5a4e;animation-delay:0.05s"></i><i style="height:48px;background:#ffd400;animation-delay:0.10s"></i><i style="height:22px;background:#5fd3b4;animation-delay:0.15s"></i><i style="height:37px;background:#ff9ec0;animation-delay:0.20s"></i><i style="height:52px;background:#b9a6ff;animation-delay:0.25s"></i><i style="height:44px;background:#2b44ff;animation-delay:0.30s"></i><i style="height:54px;background:#ff5a4e;animation-delay:0.00s"></i><i style="height:51px;background:#ffd400;animation-delay:0.05s"></i><i style="height:18px;background:#5fd3b4;animation-delay:0.10s"></i><i style="height:52px;background:#ff9ec0;animation-delay:0.15s"></i><i style="height:14px;background:#b9a6ff;animation-delay:0.20s"></i><i style="height:67px;background:#2b44ff;animation-delay:0.25s"></i><i style="height:44px;background:#ff5a4e;animation-delay:0.30s"></i><i style="height:30px;background:#ffd400;animation-delay:0.00s"></i><i style="height:49px;background:#5fd3b4;animation-delay:0.05s"></i><i style="height:28px;background:#ff9ec0;animation-delay:0.10s"></i><i style="height:26px;background:#b9a6ff;animation-delay:0.15s"></i><i style="height:59px;background:#2b44ff;animation-delay:0.20s"></i><i style="height:44px;background:#ff5a4e;animation-delay:0.25s"></i><i style="height:48px;background:#ffd400;animation-delay:0.30s"></i><i style="height:67px;background:#5fd3b4;animation-delay:0.00s"></i><i style="height:49px;background:#ff9ec0;animation-delay:0.05s"></i><i style="height:44px;background:#b9a6ff;animation-delay:0.10s"></i><i style="height:39px;background:#2b44ff;animation-delay:0.15s"></i><i style="height:54px;background:#ff5a4e;animation-delay:0.20s"></i><i style="height:69px;background:#ffd400;animation-delay:0.25s"></i><i style="height:23px;background:#5fd3b4;animation-delay:0.30s"></i></div>
+            <div class="prog">
+              <svg viewBox="0 0 714 22"><path d="M0 10C2.6 11 10.4 16 15.6 16C20.7 16 25.9 12 31.1 10C36.3 8 41.5 4 46.7 4C51.9 4 57 8 62.2 10C67.4 12 72.6 16 77.8 16C83 16 88.1 12 93.3 10C98.5 8 103.7 4 108.9 4C114.1 4 119.3 8 124.4 10C129.6 12 134.8 16 140 16C145.2 16 150.4 12 155.6 10C160.7 8 165.9 4 171.1 4C176.3 4 181.5 8 186.7 10C191.9 12 197 16 202.2 16C207.4 16 212.6 12 217.8 10C223 8 228.1 4 233.3 4C238.5 4 243.7 8 248.9 10C254.1 12 259.3 16 264.4 16C269.6 16 274.8 12 280 10C285.2 8 290.4 4 295.6 4C300.7 4 305.9 8 311.1 10C316.3 12 321.5 16 326.7 16C331.9 16 337 12 342.2 10C347.4 8 352.6 4 357.8 4C363 4 368.1 8 373.3 10C378.5 12 383.7 16 388.9 16C394.1 16 399.3 12 404.4 10C409.6 8 414.8 4 420 4C425.2 4 430.4 8 435.6 10C440.7 12 445.9 16 451.1 16C456.3 16 461.5 12 466.7 10C471.9 8 477 4 482.2 4C487.4 4 492.6 8 497.8 10C503 12 508.1 16 513.3 16C518.5 16 523.7 12 528.9 10C534.1 8 539.3 4 544.4 4C549.6 4 557.4 9 560 10" transform="scale(1.275 1)" stroke="#ddd" stroke-width="4" fill="none"/><path class="sq" d="M0 10C2.6 11 10.4 16 15.6 16C20.7 16 25.9 12 31.1 10C36.3 8 41.5 4 46.7 4C51.9 4 57 8 62.2 10C67.4 12 72.6 16 77.8 16C83 16 88.1 12 93.3 10C98.5 8 103.7 4 108.9 4C114.1 4 119.3 8 124.4 10C129.6 12 134.8 16 140 16C145.2 16 150.4 12 155.6 10C160.7 8 165.9 4 171.1 4C176.3 4 181.5 8 186.7 10C191.9 12 197 16 202.2 16C207.4 16 212.6 12 217.8 10C223 8 228.1 4 233.3 4C238.5 4 243.7 8 248.9 10C254.1 12 259.3 16 264.4 16C269.6 16 274.8 12 280 10C285.2 8 290.4 4 295.6 4C300.7 4 305.9 8 311.1 10C316.3 12 321.5 16 326.7 16C331.9 16 337 12 342.2 10C347.4 8 352.6 4 357.8 4C363 4 368.1 8 373.3 10C378.5 12 383.7 16 388.9 16C394.1 16 399.3 12 404.4 10C409.6 8 414.8 4 420 4C425.2 4 430.4 8 435.6 10C440.7 12 445.9 16 451.1 16C456.3 16 461.5 12 466.7 10C471.9 8 477 4 482.2 4C487.4 4 492.6 8 497.8 10C503 12 508.1 16 513.3 16C518.5 16 523.7 12 528.9 10C534.1 8 539.3 4 544.4 4C549.6 4 557.4 9 560 10" transform="scale(1.275 1)" stroke="#ff5a4e" stroke-width="4" fill="none" pathLength="1" stroke-dasharray=".62 1"/><circle cx="443" cy="11" r="9" fill="#ffd400" stroke="#111" stroke-width="3"/></svg>
+              <div class="t"><span>02:21</span><span>03:48</span></div>
+            </div>
+            <div class="ctl">
+              <svg viewBox="0 0 40 40"><use href="#prev"/></svg>
+              <span class="play-btn"><b><i></i><i></i></b></span>
+              <svg viewBox="0 0 40 40"><use href="#next"/></svg>
+            </div>
+          </section>
+          <section class="next">
+            <div style="background:var(--ye)"><span class="tm">15:46</span><b>Nylon sky bridge</b><small>Orange Soda Band</small><svg class="shape" viewBox="0 0 110 110"><circle cx="55" cy="55" r="50" fill="#ff9ec0" stroke="#111" stroke-width="4"/></svg></div>
+            <div style="background:var(--li)"><span class="tm">15:50</span><b>Daisy dress</b><small>Short hair</small><svg class="shape" viewBox="0 0 110 110"><path d="M10 100L55 10L100 100Z" fill="#5fd3b4" stroke="#111" stroke-width="4" stroke-linejoin="round"/></svg></div>
+            <div style="background:var(--wh);background-image:var(--bact);background-size:70px 70px"><span class="tm" style="background:var(--wh);padding:0 4px">15:54</span><b style="background:var(--wh);display:inline-block;padding:0 4px">TianTai Soda</b><br><small style="background:var(--wh);padding:0 4px">Aah Q PlayPause</small></div>
+          </section>
+          <aside class="side">
+            <h3>Todays program<span>TUE</span></h3>
+            <div class="today">
+              <div><i style="background:var(--mt)"></i><em>09:00</em>Telewaves</div>
+              <div><i style="background:var(--pk)"></i><em>12:00</em>Lunch karaoke machine</div>
+              <div class="now"><i style="background:var(--ye)"></i><em>14:00</em>Tea Time Record Store<span class="live">LIVE</span></div>
+              <div><i style="background:var(--rd)"></i><em>18:00</em>Nightingale Peak Hours</div>
+              <div><i style="background:var(--li)"></i><em>20:00</em>City Night Run</div>
+            </div>
+            <h3 style="margin-top:26px">And listen to the song<span>128</span></h3>
+            <div class="reqs">
+              <div class="req" style="left:0;top:4px;background:var(--pk);transform:rotate(-3deg)"><small>@Orange soda</small>Listen now“Nylon sky bridge”, On-the-way home loop! </div>
+              <div class="req" style="left:170px;top:80px;background:var(--mt);transform:rotate(4deg)"><small>@Rabbit</small>Tuesday afternoon depends on you for survival</div>
+              <div class="req" style="left:14px;top:156px;background:var(--ye);transform:rotate(-2deg)"><small>@Alex</small>Play a song for the cat sunbathing downstairs</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+    <div class="base"></div>
+  </div>
+
+  <!-- ===== tablet ===== -->
+  <div class="dev tablet" style="left:26px;top:226px;--r:-4deg;transform:rotate(-4deg)">
+    <div class="body">
+      <div class="vp" style="width:254px;height:366px">
+        <div class="scr ui-tab" style="transform:scale(.31)">
+          <div class="sbar"><span>15:42</span><span>87%</span></div>
+          <div class="hd">
+            <h2>Schedule</h2>
+            <div class="wk">10.19 – 10.25</div>
+            <svg viewBox="0 0 200 110"><circle cx="40" cy="60" r="34" fill="#ffd400" stroke="#111" stroke-width="5"/><path d="M90 100L130 20L170 100Z" fill="#ff5a4e" stroke="#111" stroke-width="5" stroke-linejoin="round"/><path d="M100 14C110 4 118 24 128 14S146 4 156 14 174 24 184 14" stroke="#2b44ff" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+          </div>
+          <div class="days"><span>One</span><span class="on">Two</span><span>Three</span><span>Four</span><span>Five</span><span>Six</span><span>day</span></div>
+          <div class="grid">
+            <div class="col"></div>
+            <div class="hrs"><span style="top:-9px">06</span><span style="top:88.2px">08</span><span style="top:185.4px">10</span><span style="top:282.6px">12</span><span style="top:379.8px">14</span><span style="top:477px">16</span><span style="top:574.2px">18</span><span style="top:671.4px">20</span><span style="top:768.6px">22</span><span style="top:865.8px">24</span></div>
+            <div class="blk y" style="left:88px;top:3px;width:97.1px;height:139.8px;animation-delay:0.90s"><b>Morning Jumping</b><span>06:00</span></div><div class="blk m" style="left:88px;top:148.8px;width:97.1px;height:139.8px;animation-delay:0.94s"><b>Telewaves</b><span>09:00</span></div><div class="blk p" style="left:88px;top:294.6px;width:97.1px;height:91.2px;animation-delay:0.97s"><b>Lunch karaoke machine</b><span>12:00</span></div><div class="blk b" style="left:88px;top:391.8px;width:97.1px;height:188.4px;animation-delay:1.00s"><b>Tea Time Record Store</b><span>14:00</span></div><div class="blk r" style="left:88px;top:586.2px;width:97.1px;height:91.2px;animation-delay:1.04s"><b>Nightingale Peak Hours</b><span>18:00</span></div><div class="blk l" style="left:88px;top:683.4px;width:97.1px;height:91.2px;animation-delay:1.07s"><b>City Night Run</b><span>20:00</span></div><div class="blk k" style="left:88px;top:780.6px;width:97.1px;height:91.2px;animation-delay:1.09s"><b>Nighttime Radio</b><span>22:00</span></div><div class="blk y" style="left:193.1px;top:3px;width:97.1px;height:139.8px;animation-delay:0.99s"><b>Morning Jumping</b><span>06:00</span></div><div class="blk m" style="left:193.1px;top:148.8px;width:97.1px;height:139.8px;animation-delay:1.03s"><b>Telewaves</b><span>09:00</span></div><div class="blk p" style="left:193.1px;top:294.6px;width:97.1px;height:91.2px;animation-delay:1.06s"><b>Lunch karaoke machine</b><span>12:00</span></div><div class="blk b now" style="left:193.1px;top:391.8px;width:97.1px;height:188.4px;animation-delay:1.09s"><b>Tea Time Record Store</b><span>14:00</span></div><div class="blk r" style="left:193.1px;top:586.2px;width:97.1px;height:91.2px;animation-delay:1.13s"><b>Nightingale Peak Hours</b><span>18:00</span></div><div class="blk l" style="left:193.1px;top:683.4px;width:97.1px;height:91.2px;animation-delay:1.16s"><b>City Night Run</b><span>20:00</span></div><div class="blk k" style="left:193.1px;top:780.6px;width:97.1px;height:91.2px;animation-delay:1.18s"><b>Nighttime Radio</b><span>22:00</span></div><div class="blk y" style="left:298.2px;top:3px;width:97.1px;height:139.8px;animation-delay:1.08s"><b>Morning Jumping</b><span>06:00</span></div><div class="blk m" style="left:298.2px;top:148.8px;width:97.1px;height:139.8px;animation-delay:1.12s"><b>Telewaves</b><span>09:00</span></div><div class="blk p" style="left:298.2px;top:294.6px;width:97.1px;height:91.2px;animation-delay:1.15s"><b>Lunch karaoke machine</b><span>12:00</span></div><div class="blk b" style="left:298.2px;top:391.8px;width:97.1px;height:188.4px;animation-delay:1.18s"><b>Tea Time Record Store</b><span>14:00</span></div><div class="blk r" style="left:298.2px;top:586.2px;width:97.1px;height:91.2px;animation-delay:1.22s"><b>Nightingale Peak Hours</b><span>18:00</span></div><div class="blk l" style="left:298.2px;top:683.4px;width:97.1px;height:91.2px;animation-delay:1.25s"><b>City Night Run</b><span>20:00</span></div><div class="blk k" style="left:298.2px;top:780.6px;width:97.1px;height:91.2px;animation-delay:1.27s"><b>Nighttime Radio</b><span>22:00</span></div><div class="blk y" style="left:403.3px;top:3px;width:97.1px;height:139.8px;animation-delay:1.17s"><b>Morning Jumping</b><span>06:00</span></div><div class="blk m" style="left:403.3px;top:148.8px;width:97.1px;height:139.8px;animation-delay:1.21s"><b>Telewaves</b><span>09:00</span></div><div class="blk p" style="left:403.3px;top:294.6px;width:97.1px;height:91.2px;animation-delay:1.24s"><b>Lunch karaoke machine</b><span>12:00</span></div><div class="blk b" style="left:403.3px;top:391.8px;width:97.1px;height:188.4px;animation-delay:1.27s"><b>Tea Time Record Store</b><span>14:00</span></div><div class="blk r" style="left:403.3px;top:586.2px;width:97.1px;height:91.2px;animation-delay:1.31s"><b>Nightingale Peak Hours</b><span>18:00</span></div><div class="blk l dots" style="left:403.3px;top:683.4px;width:97.1px;height:91.2px;animation-delay:1.34s"><b>Read poetry time</b><span>20:00</span></div><div class="blk k" style="left:403.3px;top:780.6px;width:97.1px;height:91.2px;animation-delay:1.36s"><b>Nighttime Radio</b><span>22:00</span></div><div class="blk y" style="left:508.4px;top:3px;width:97.1px;height:139.8px;animation-delay:1.26s"><b>Morning Jumping</b><span>06:00</span></div><div class="blk m" style="left:508.4px;top:148.8px;width:97.1px;height:139.8px;animation-delay:1.30s"><b>Telewaves</b><span>09:00</span></div><div class="blk p" style="left:508.4px;top:294.6px;width:97.1px;height:91.2px;animation-delay:1.33s"><b>Lunch karaoke machine</b><span>12:00</span></div><div class="blk b" style="left:508.4px;top:391.8px;width:97.1px;height:188.4px;animation-delay:1.36s"><b>Tea Time Record Store</b><span>14:00</span></div><div class="blk r" style="left:508.4px;top:586.2px;width:97.1px;height:91.2px;animation-delay:1.40s"><b>Nightingale Peak Hours</b><span>18:00</span></div><div class="blk r stripes" style="left:508.4px;top:683.4px;width:97.1px;height:188.4px;animation-delay:1.43s"><b>Friday Dance Floor</b><span>20:00</span></div><div class="blk y" style="left:613.5px;top:3px;width:97.1px;height:139.8px;animation-delay:1.35s"><b>Morning Jumping</b><span>06:00</span></div><div class="blk m dots" style="left:613.5px;top:148.8px;width:97.1px;height:139.8px;animation-delay:1.39s"><b>My own son, Bobo</b><span>09:00</span></div><div class="blk p" style="left:613.5px;top:294.6px;width:97.1px;height:91.2px;animation-delay:1.42s"><b>Lunch karaoke machine</b><span>12:00</span></div><div class="blk y stripes" style="left:613.5px;top:391.8px;width:97.1px;height:188.4px;animation-delay:1.45s"><b>Party at the Scene</b><span>14:00</span></div><div class="blk r" style="left:613.5px;top:586.2px;width:97.1px;height:188.4px;animation-delay:1.49s"><b>Nightingale Peak Hours</b><span>18:00</span></div><div class="blk k" style="left:613.5px;top:780.6px;width:97.1px;height:91.2px;animation-delay:1.54s"><b>Nighttime Radio</b><span>22:00</span></div><div class="blk p" style="left:718.6px;top:3px;width:97.1px;height:188.4px;animation-delay:1.44s"><b>slowly breakfast</b><span>06:00</span></div><div class="blk m" style="left:718.6px;top:197.4px;width:97.1px;height:188.4px;animation-delay:1.49s"><b>City Wanderer</b><span>10:00</span></div><div class="blk b" style="left:718.6px;top:391.8px;width:97.1px;height:188.4px;animation-delay:1.54s"><b>Tea Time Record Store</b><span>14:00</span></div><div class="blk l bact" style="left:718.6px;top:586.2px;width:97.1px;height:285.6px;animation-delay:1.58s"><b>Old Record Club</b><span>18:00</span></div>
+            <div class="nowl" style="top:471.4px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== phone ===== -->
+  <div class="dev phone" style="left:992px;top:268px;--r:5deg;transform:rotate(5deg)">
+    <div class="body">
+      <div class="vp" style="width:173px;height:355px">
+        <div class="scr ui-phone" style="transform:scale(.48)">
+          <div class="sbar"><span>15:42</span><span>87%</span></div>
+          <div class="hd"><div class="logo"><svg viewBox="0 0 58 50"><use href="#logo"/></svg><span>FM 98.6</span></div><span class="live">LIVE</span></div>
+          <div class="cov"><svg viewBox="0 0 300 300"><use href="#cover"/></svg></div>
+          <div class="tt"><h1>Tea Time Record Store</h1><p>“Summer dots”Electric Girl</p></div>
+          <div class="prog">
+            <svg viewBox="0 0 312 20"><path d="M0 10C2.5 10.8 10 15 15 15C20 15 25 11.7 30 10C35 8.3 40 5 45 5C50 5 55 8.3 60 10C65 11.7 70 15 75 15C80 15 85 11.7 90 10C95 8.3 100 5 105 5C110 5 115 8.3 120 10C125 11.7 130 15 135 15C140 15 145 11.7 150 10C155 8.3 160 5 165 5C170 5 175 8.3 180 10C185 11.7 190 15 195 15C200 15 205 11.7 210 10C215 8.3 220 5 225 5C230 5 235 8.3 240 10C245 11.7 250 15 255 15C260 15 265 11.7 270 10C275 8.3 280 5 285 5C290 5 297.5 9.2 300 10" transform="scale(1.04 1)" stroke="#fff" stroke-width="4" fill="none"/><path class="sq" d="M0 10C2.5 10.8 10 15 15 15C20 15 25 11.7 30 10C35 8.3 40 5 45 5C50 5 55 8.3 60 10C65 11.7 70 15 75 15C80 15 85 11.7 90 10C95 8.3 100 5 105 5C110 5 115 8.3 120 10C125 11.7 130 15 135 15C140 15 145 11.7 150 10C155 8.3 160 5 165 5C170 5 175 8.3 180 10C185 11.7 190 15 195 15C200 15 205 11.7 210 10C215 8.3 220 5 225 5C230 5 235 8.3 240 10C245 11.7 250 15 255 15C260 15 265 11.7 270 10C275 8.3 280 5 285 5C290 5 297.5 9.2 300 10" transform="scale(1.04 1)" stroke="#ff5a4e" stroke-width="4" fill="none" pathLength="1" stroke-dasharray=".62 1"/><circle cx="193" cy="10" r="8" fill="#ffd400" stroke="#111" stroke-width="3"/></svg>
+            <div class="t"><span>02:21</span><span>03:48</span></div>
+          </div>
+          <div class="ctl">
+            <svg viewBox="0 0 40 40"><use href="#prev"/></svg>
+            <span class="play-btn"><b><i></i><i></i></b></span>
+            <svg viewBox="0 0 40 40"><use href="#next"/></svg>
+          </div>
+          <div class="nx"><em>18:00</em>Next level · Nightingale Peak Hours</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== watch ===== -->
+  <div class="dev watch" style="left:634px;top:584px;--r:-3deg;transform:rotate(-3deg)">
+    <div class="strap t"></div><div class="strap b"></div>
+    <div class="body">
+      <div class="vp" style="width:109px;height:133px">
+        <div class="scr ui-watch" style="transform:scale(.55)">
+          <div class="f">FM 98.6</div>
+          <span class="play-btn pb"><b><i></i><i></i></b></span>
+          <div class="n">Summer dots</div>
+          <div class="a">Electric Girl</div>
+          <div class="eq"><i style="height:24px;background:#2b44ff;animation-delay:0.00s"></i><i style="height:19px;background:#ff5a4e;animation-delay:0.05s"></i><i style="height:43px;background:#ffd400;animation-delay:0.10s"></i><i style="height:34px;background:#5fd3b4;animation-delay:0.15s"></i><i style="height:10px;background:#ff9ec0;animation-delay:0.20s"></i><i style="height:14px;background:#b9a6ff;animation-delay:0.00s"></i><i style="height:20px;background:#2b44ff;animation-delay:0.05s"></i><i style="height:12px;background:#ff5a4e;animation-delay:0.10s"></i><i style="height:29px;background:#ffd400;animation-delay:0.15s"></i><i style="height:11px;background:#5fd3b4;animation-delay:0.20s"></i><i style="height:27px;background:#ff9ec0;animation-delay:0.00s"></i><i style="height:40px;background:#b9a6ff;animation-delay:0.05s"></i><i style="height:34px;background:#2b44ff;animation-delay:0.10s"></i><i style="height:37px;background:#ff5a4e;animation-delay:0.15s"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="crown"></div>
+  </div>
+
+  <button class="replay" type="button">Replay</button>
+</div>
+<script>
+(function(){
+  var st=document.getElementById('stage');
+  function fit(){var s=Math.min(innerWidth/1200,innerHeight/750);st.style.transform='translate(-50%,-50%) scale('+s+')';}
+  fit(); addEventListener('resize',fit);
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, t;
+  function play(){
+    if(reduce) return;
+    st.classList.remove('play'); void st.offsetWidth; st.classList.add('play');
+    clearTimeout(t); t=setTimeout(function(){st.classList.remove('play');},4100);
+  }
+  play();
+  document.querySelector('.replay').addEventListener('click',play);
+})();
+</script>
+</body>
+</html>

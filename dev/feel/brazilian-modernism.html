@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garden Walk Park</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;600;700&display=swap" rel="stylesheet">
+<link id="zhfont" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700" rel="stylesheet">
+<style>
+:root{
+  --sand:#f4eddf;--white:#fbf9f4;--concrete:#e4ded2;--ink:#1d2a29;--muted:#6b7a72;
+  --blue:#1d4fa6;--sky:#a6d3ea;--teal:#2c8c8a;--green:#1e6644;--leaf:#3d9a57;--lime:#b3cf4f;
+  --sun:#f3b531;--terra:#d4633a;--pink:#e67f9c;--purple:#6c4a8f;--lawn:#c3dc95;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#cfe6ef;overflow:hidden;font-family:"Outfit","Noto Sans SC",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#scene{position:absolute;left:50%;top:50%;width:1200px;height:750px;transform:translate(-50%,-50%) scale(var(--k,1));overflow:hidden;background:linear-gradient(#8fc6e3 0%,#c4e2ee 46%,#eef3ea 74%)}
+#scene.wait{visibility:hidden}
+.abs{position:absolute}
+.zh{font-family:"Noto Sans SC",sans-serif}
+
+.sky{left:0;top:0;width:1200px;height:750px}
+.pave{left:0;top:576px;width:1200px;height:174px}
+.leaves-back{left:0;top:0;width:1200px;height:750px}
+.leaves-front{left:0;top:0;width:1200px;height:750px;z-index:12;pointer-events:none}
+
+.dev{position:absolute;z-index:10}
+.dev .body{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--white);box-shadow:inset 0 0 0 3px #d9d3c6}
+.screen{position:relative;overflow:hidden;background:var(--sand)}
+.laptop{left:292px;top:146px;width:624px;height:399px}
+.laptop .body{width:1328px;height:848px;padding:24px;border-radius:28px;transform:scale(.47)}
+.laptop .screen{width:1280px;height:800px;border-radius:6px}
+.lap-base{position:absolute;z-index:10;left:246px;top:545px;width:716px;height:18px;background:linear-gradient(#f4f1ea,#cfc8ba);border-radius:2px 2px 14px 14px;box-shadow:0 10px 18px -6px rgba(29,42,41,.35)}
+.lap-base::after{content:"";position:absolute;left:306px;top:0;width:104px;height:6px;background:#bdb5a6;border-radius:0 0 6px 6px}
+.tablet{left:936px;top:196px;width:252px;height:356px}
+.tablet .body{width:868px;height:1228px;padding:24px;border-radius:56px;transform:scale(.29)}
+.tablet .screen{width:820px;height:1180px;border-radius:32px}
+.phone{left:96px;top:214px;width:180px;height:371px}
+.phone .body{width:384px;height:792px;padding:26px 12px;border-radius:60px;transform:scale(.469)}
+.phone .screen{width:360px;height:740px;border-radius:46px}
+.watch{left:404px;top:588px;width:126px;height:154px}
+.watch .strap{position:absolute;left:28px;width:70px;background:#2c8c8a}
+.watch .strap.top{top:-20px;height:30px;border-radius:8px 8px 0 0}
+.watch .strap.bot{top:146px;height:40px}
+.watch .body{width:226px;height:274px;padding:16px 14px;border-radius:56px;transform:scale(.556)}
+.watch .screen{width:198px;height:242px;border-radius:44px;background:#12302a;color:var(--white)}
+.shadow{position:absolute;z-index:9;border-radius:50%;background:radial-gradient(closest-side,rgba(20,40,36,.35),transparent)}
+
+.sbar{display:flex;justify-content:space-between;align-items:center;font:500 15px Outfit;padding:0 10px}
+.sbar i{display:inline-block;background:currentColor;margin-left:5px;vertical-align:middle;border-radius:2px}
+
+.d{height:100%;display:grid;grid-template-columns:1fr 360px;grid-template-rows:76px 1fr}
+.d-top{grid-column:1/-1;display:flex;align-items:center;gap:36px;padding:0 36px;background:var(--white);border-bottom:1px solid #e3dccd}
+.logo{display:flex;align-items:center;gap:12px;font:500 24px "Noto Sans SC";letter-spacing:.12em}
+.logo svg{width:46px;height:30px}
+.nav{display:flex;gap:6px;font:400 16px "Noto Sans SC"}
+.nav span{padding:8px 18px;border-radius:999px}
+.nav .on{background:var(--ink);color:var(--white)}
+.search{margin-left:auto;width:250px;height:42px;border-radius:999px;background:var(--sand);display:flex;align-items:center;padding:0 18px;gap:10px;font:300 15px "Noto Sans SC";color:var(--muted)}
+.search i{width:14px;height:14px;border:2px solid var(--muted);border-radius:50%}
+.weather{display:flex;align-items:center;gap:10px;font:300 30px Outfit}
+.weather i{width:28px;height:28px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 6px rgba(243,181,49,.25)}
+.map{position:relative;overflow:hidden;background:var(--lawn)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{position:absolute;left:24px;bottom:24px;background:var(--white);border-radius:22px 22px 22px 4px;padding:14px 18px;display:flex;gap:18px;font:400 14px "Noto Sans SC";box-shadow:0 8px 24px -10px rgba(29,42,41,.4)}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:50%}
+.zoom{position:absolute;right:20px;top:20px;display:grid;gap:8px}
+.zoom i{width:42px;height:42px;border-radius:50%;background:var(--white);display:grid;place-items:center;font:300 26px Outfit;font-style:normal;box-shadow:0 6px 18px -8px rgba(29,42,41,.4)}
+.side{background:var(--white);padding:26px 26px 0;border-left:1px solid #e3dccd;overflow:hidden}
+.side h2{font:300 15px "Noto Sans SC";letter-spacing:.3em;color:var(--muted)}
+.today{font:700 34px/1.1 "Noto Sans SC";margin-top:6px}
+.today span{font:200 34px Outfit;color:var(--teal);margin-left:8px}
+.ev{margin-top:20px;display:grid;gap:12px}
+.evc{display:grid;grid-template-columns:62px 1fr;gap:14px;align-items:center;padding:12px;border-radius:30px 30px 30px 6px;background:var(--sand)}
+.evc .tm{height:62px;border-radius:50%;display:grid;place-items:center;font:600 17px Outfit;color:var(--white)}
+.evc b{display:block;font:500 17px "Noto Sans SC"}
+.evc span{font:300 13px "Noto Sans SC";color:var(--muted)}
+.evc.now{background:var(--ink);color:var(--white)}
+.evc.now span{color:#a9c3b8}
+.hours{margin-top:20px;padding-top:18px;border-top:1px solid #e3dccd;display:flex;justify-content:space-between;font:300 14px "Noto Sans SC";color:var(--muted)}
+.hours b{display:block;font:300 28px Outfit;color:var(--ink)}
+
+.tb{height:100%;display:flex;flex-direction:column}
+.tiles{height:250px;position:relative;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(3,1fr);background:var(--white)}
+.tiles i{display:block;position:relative;overflow:hidden;border:1px solid #e7e2d6}
+.tiles i::before{content:"";position:absolute;inset:0;background:var(--blue);clip-path:var(--cp);transform:rotate(var(--r))}
+.tb .sbar{position:absolute;left:0;right:0;top:0;height:44px;padding:0 30px;z-index:2;color:var(--ink)}
+.tb-head{position:relative;margin:-64px 34px 0;background:var(--sand);border-radius:60px 60px 0 0;padding:34px 36px 6px}
+.tb-head p{font:300 18px "Noto Sans SC";letter-spacing:.3em;color:var(--muted)}
+.tb-head h1{font:700 60px/1.15 "Noto Sans SC";margin-top:4px}
+.tb-head h1 span{font:200 60px Outfit;color:var(--teal);margin-left:14px}
+.feat{margin:20px 34px 0;height:300px;border-radius:150px 30px 30px 150px;background:var(--green);position:relative;overflow:hidden;color:var(--white)}
+.feat svg{position:absolute;left:0;top:0;width:330px;height:300px}
+.feat .tx{position:absolute;left:340px;top:52px}
+.feat .tx p{font:300 16px "Noto Sans SC";letter-spacing:.3em;color:#bfe0c7}
+.feat .tx b{display:block;font:700 46px/1.2 "Noto Sans SC";margin-top:8px}
+.feat .tx span{display:block;font:300 18px/1.6 "Noto Sans SC";color:#d7ecdc;margin-top:10px;max-width:360px}
+.feat .tag{position:absolute;right:30px;bottom:28px;background:var(--sun);color:var(--ink);font:500 17px "Noto Sans SC";padding:10px 22px;border-radius:999px}
+.plants{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 34px 0}
+.pl{height:218px;background:var(--white);border-radius:26px;position:relative;overflow:hidden}
+.pl:nth-child(3n+1){border-radius:90px 26px 26px 26px}
+.pl:nth-child(3n){border-radius:26px 90px 26px 26px}
+.pl svg{position:absolute;left:0;top:0;width:100%;height:160px}
+.pl b{position:absolute;left:18px;bottom:30px;font:500 20px "Noto Sans SC"}
+.pl span{position:absolute;left:18px;bottom:12px;font:300 13px "Noto Sans SC";color:var(--muted)}
+
+.m{height:100%;position:relative;background:var(--sand)}
+.m-hero{position:relative;height:330px;background:var(--sky);overflow:hidden}
+.m-hero svg{position:absolute;left:0;top:0;width:360px;height:330px}
+.m .sbar{position:absolute;left:0;right:0;top:0;height:46px;padding:0 26px;z-index:2}
+.m-hello{position:absolute;left:26px;top:66px;z-index:2}
+.m-hello p{font:300 15px "Noto Sans SC";letter-spacing:.2em}
+.m-hello b{display:block;font:700 32px/1.2 "Noto Sans SC";margin-top:4px}
+.m-temp{position:absolute;right:24px;top:62px;z-index:2;text-align:right;font:200 52px/1 Outfit}
+.m-temp small{display:block;font:300 13px "Noto Sans SC";margin-top:4px}
+.next{position:absolute;left:18px;right:18px;top:296px;background:var(--ink);color:var(--white);border-radius:40px 40px 40px 8px;padding:16px 20px;display:flex;align-items:center;gap:14px}
+.next .tm{width:58px;height:58px;border-radius:50%;background:var(--terra);display:grid;place-items:center;font:600 16px Outfit;flex:none}
+.next p{font:300 12px "Noto Sans SC";color:#a9c3b8;letter-spacing:.2em}
+.next b{display:block;font:500 18px "Noto Sans SC";margin-top:2px}
+.next span{font:300 13px "Noto Sans SC";color:#d0e0d8}
+.mini{position:absolute;left:18px;right:18px;top:412px;height:200px;border-radius:30px;overflow:hidden;background:var(--lawn)}
+.mini svg{width:100%;height:100%}
+.mini .lbl{position:absolute;left:14px;top:12px;background:var(--white);border-radius:999px;padding:6px 14px;font:500 13px "Noto Sans SC"}
+.tabs{position:absolute;left:18px;right:18px;bottom:22px;height:66px;background:var(--white);border-radius:999px;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;justify-items:center;box-shadow:0 10px 24px -14px rgba(29,42,41,.5)}
+.tabs i{display:block;width:24px;height:24px}
+.tabs .on{width:50px;height:50px;border-radius:50%;background:var(--sun);display:grid;place-items:center}
+
+.w{height:100%;position:relative;text-align:center}
+.w svg{position:absolute;left:0;top:0;width:198px;height:242px}
+.w .k{position:absolute;left:0;right:0;top:84px;font:200 44px/1 Outfit}
+.w .k small{display:block;font:300 14px "Noto Sans SC";color:#9fc7b6;margin-top:4px}
+.w .l{position:absolute;left:0;right:0;top:150px;font:400 14px "Noto Sans SC";color:#cfe5da}
+.w .s{position:absolute;left:0;right:0;bottom:24px;font:300 13px "Noto Sans SC";color:var(--sun)}
+
+#replay{position:absolute;right:14px;bottom:12px;z-index:60;width:30px;height:30px;border-radius:50%;border:2px solid rgba(251,249,244,.7);background:rgba(29,42,41,.25);cursor:pointer;display:grid;place-items:center;opacity:.6}
+#replay:hover{opacity:1}
+#replay svg{width:14px;height:14px}
+
+.run .canopy-line{animation:draw 1.8s .2s both cubic-bezier(.45,.05,.35,1)}
+.run .canopy-shade{animation:draw 1.8s .3s both cubic-bezier(.45,.05,.35,1)}
+.run .pilot{animation:rise .7s calc(1.2s + var(--i)*.12s) both cubic-bezier(.45,.05,.35,1);transform-box:fill-box;transform-origin:top}
+.run .sway{animation:sway 2.2s calc(.5s + var(--i,0)*.2s) both cubic-bezier(.45,.05,.35,1);transform-box:fill-box}
+.run .phone{animation:floatA 1.6s .8s both cubic-bezier(.45,.05,.35,1)}
+.run .laptop,.run .lap-base{animation:floatB 1.6s 1s both cubic-bezier(.45,.05,.35,1)}
+.run .tablet{animation:floatC 1.6s 1.15s both cubic-bezier(.45,.05,.35,1)}
+.run .watch{animation:floatA 1.6s 1.3s both cubic-bezier(.45,.05,.35,1)}
+.run .shadow{animation:fade 1.2s 1.4s both}
+.run .bed{animation:bloom .9s calc(1.8s + var(--i)*.09s) both cubic-bezier(.3,1.35,.5,1);transform-box:fill-box;transform-origin:center}
+.run .route-draw{animation:draw 1.6s 2.2s both cubic-bezier(.45,.05,.35,1)}
+.run .mcanopy{animation:draw 1.4s 1.9s both cubic-bezier(.45,.05,.35,1)}
+.run .ring{animation:ring 1.6s 2.2s both cubic-bezier(.45,.05,.35,1)}
+.run .tile{animation:tileTurn .5s calc(1.9s + var(--i)*.04s) both cubic-bezier(.45,.05,.35,1)}
+.run .pin{animation:drop .6s calc(2.6s + var(--i)*.12s) both cubic-bezier(.3,1.5,.5,1);transform-box:fill-box;transform-origin:bottom}
+@keyframes draw{from{stroke-dashoffset:var(--len,100)}}
+@keyframes rise{from{transform:scaleY(0)}}
+@keyframes sway{0%{transform:rotate(var(--a0,-14deg));opacity:0}35%{opacity:1}65%{transform:rotate(calc(var(--a0,-14deg) * -0.25))}100%{transform:rotate(0)}}
+@keyframes floatA{0%{transform:translate(-40px,60px);opacity:0}50%{transform:translate(8px,-6px);opacity:1}100%{transform:none}}
+@keyframes floatB{0%{transform:translate(0,70px);opacity:0}50%{transform:translate(-6px,-8px);opacity:1}100%{transform:none}}
+@keyframes floatC{0%{transform:translate(40px,60px);opacity:0}50%{transform:translate(-8px,-6px);opacity:1}100%{transform:none}}
+@keyframes fade{from{opacity:0}}
+@keyframes bloom{from{transform:scale(0)}}
+@keyframes ring{from{stroke-dashoffset:100}}
+@keyframes tileTurn{from{transform:rotate(-90deg) scale(.4);opacity:0}}
+@keyframes drop{from{transform:translateY(-30px) scale(.4);opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  #replay{display:none}
+}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+
+    <symbol id="monstera" viewBox="0 0 200 200">
+      <path d="M100 196 C96 170 92 150 88 132 C40 140 6 104 10 62 C14 26 50 4 92 6 C140 8 186 36 190 84 C194 128 156 150 112 140 C108 156 104 176 104 196 Z" fill="currentColor"/>
+      <g fill="var(--hole,#c4e2ee)">
+        <path d="M40 60 C30 52 22 56 18 64 L38 74 Z"/><path d="M56 34 C50 22 40 22 34 30 L54 48 Z"/>
+        <path d="M150 52 C162 46 172 52 176 62 L152 68 Z"/><path d="M162 96 C174 96 182 104 182 114 L158 108 Z"/>
+        <path d="M44 110 C36 116 34 126 40 132 L56 112 Z"/><path d="M120 22 C124 12 134 10 142 14 L130 34 Z"/>
+      </g>
+      <g fill="none" stroke="var(--vein,#0f3f2a)" stroke-width="2.4" opacity=".6"><path d="M100 196 C98 140 100 90 100 20 M100 80 L40 56 M100 100 L44 112 M100 64 L150 50 M100 96 L160 100 M100 50 L60 28 M100 46 L130 22"/></g>
+    </symbol>
+
+    <symbol id="frond" viewBox="0 0 240 120">
+      <path d="M4 112 C70 70 150 40 236 30" fill="none" stroke="currentColor" stroke-width="4"/>
+      <g fill="currentColor" id="pinnae"></g>
+    </symbol>
+
+    <symbol id="palmtop" viewBox="0 0 60 60">
+      <g fill="currentColor"><path d="M30 30 L4 18 Q16 10 30 26Z"/><path d="M30 30 L42 2 Q48 18 32 28Z"/><path d="M30 30 L58 30 Q46 40 32 32Z"/><path d="M30 30 L38 58 Q24 50 28 32Z"/><path d="M30 30 L4 46 Q8 32 28 30Z"/><path d="M30 30 L14 4 Q28 8 30 28Z"/></g>
+      <circle cx="30" cy="30" r="4" fill="#5b4a2f"/>
+    </symbol>
+    <linearGradient id="lawn2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8e09a"/><stop offset="1" stop-color="#b3d185"/></linearGradient>
+    <pattern id="stripeBed" patternUnits="userSpaceOnUse" width="22" height="22" patternTransform="rotate(-28)">
+      <rect width="22" height="22" fill="#e67f9c"/><rect width="11" height="22" fill="#6c4a8f"/>
+    </pattern>
+    <pattern id="stripeBed2" patternUnits="userSpaceOnUse" width="18" height="18" patternTransform="rotate(34)">
+      <rect width="18" height="18" fill="#f3b531"/><rect width="9" height="18" fill="#d4633a"/>
+    </pattern>
+    <clipPath id="mapclip"><rect width="920" height="724"/></clipPath>
+  </defs>
+</svg>
+
+<div id="scene" class="wait">
+
+  <svg class="abs sky" viewBox="0 0 1200 750">
+    <g fill="#fbf9f4" opacity=".75"><path d="M720 214 C760 196 820 204 840 220 C800 228 750 228 720 214 Z"/><path d="M110 170 C150 152 210 158 236 176 C190 184 140 184 110 170 Z"/></g>
+    <g id="pilots"></g>
+    <path class="canopy-shade" d="M-40 118 C120 40 260 40 400 104 S690 170 840 98 S1080 30 1240 96" fill="none" stroke="#cfc8ba" stroke-width="54" stroke-linecap="round" pathLength="100" style="stroke-dasharray:100;--len:100" transform="translate(0 12)"/>
+    <path class="canopy-line" d="M-40 118 C120 40 260 40 400 104 S690 170 840 98 S1080 30 1240 96" fill="none" stroke="#fbf9f4" stroke-width="46" stroke-linecap="round" pathLength="100" style="stroke-dasharray:100;--len:100"/>
+  </svg>
+  <svg class="abs leaves-back" viewBox="0 0 1200 750">
+    <g class="sway" style="--i:0;--a0:-18deg;transform-origin:0% 100%"><use href="#frond" x="-30" y="430" width="300" height="150" style="color:#1e6644" transform="rotate(-20 0 560)"/></g>
+    <g class="sway" style="--i:1;--a0:16deg;transform-origin:100% 100%"><use href="#frond" x="930" y="420" width="300" height="150" style="color:#1e6644" transform="translate(2160 0) scale(-1 1) rotate(-24 1080 560)"/></g>
+    <g class="sway" style="--i:2;--a0:-12deg;transform-origin:100% 0%"><use href="#monstera" x="1040" y="-60" width="210" height="210" style="color:#2a7a4c;--hole:#a6d3ea" transform="rotate(160 1145 45)"/></g>
+  </svg>
+
+  <svg class="abs pave" viewBox="0 0 1200 174" preserveAspectRatio="none">
+    <rect width="1200" height="174" fill="#f1ede3"/>
+    <g id="waves" fill="#1c1f20"></g>
+  </svg>
+  <div class="shadow" style="left:260px;top:548px;width:690px;height:40px"></div>
+  <div class="shadow" style="left:80px;top:572px;width:220px;height:34px"></div>
+  <div class="shadow" style="left:920px;top:540px;width:290px;height:36px"></div>
+
+  <div class="lap-base"></div>
+  <div class="dev laptop">
+    <div class="body"><div class="screen">
+      <div class="d">
+        <div class="d-top">
+          <div class="logo"><svg viewBox="0 0 46 30"><path d="M2 20 C10 4 18 4 24 14 S38 26 44 8" fill="none" stroke="#1d2a29" stroke-width="5" stroke-linecap="round"/></svg>Garden Walk Park</div>
+          <div class="nav"><span class="on">Park map</span><span>Activity</span><span>Plants</span><span>Building</span></div>
+          <div class="search"><i></i>Find a museum, A tree</div>
+          <div class="weather"><i></i>28°</div>
+        </div>
+        <div class="map">
+          <svg viewBox="0 0 920 724" id="map" preserveAspectRatio="xMidYMid slice"></svg>
+          <div class="zoom"><i>+</i><i>−</i></div>
+          <div class="legend"><span><i style="background:#d4633a"></i>Show</span><span><i style="background:#1d4fa6"></i>exhibition</span><span><i style="background:#f3b531"></i>Flower season</span></div>
+        </div>
+        <div class="side">
+          <h2>Today · Saturday</h2>
+          <div class="today">In the garden 4 One thing<span>06.21</span></div>
+          <div class="ev">
+            <div class="evc now"><div class="tm" style="background:#d4633a">16:00</div><div><b>Lakeside Concerts</b><span>Under the archway · Violin and guitar</span></div></div>
+            <div class="evc"><div class="tm" style="background:#1d4fa6">247</div><div><b>Tiles and Light</b><span>Cathedral · Blue and white tiles exhibition</span></div></div>
+            <div class="evc"><div class="tm" style="background:#3d9a57">10:30</div><div><b>Tropical Plant Tour</b><span>North Garden · NYO 50 min</span></div></div>
+            <div class="evc"><div class="tm" style="background:#f3b531;color:#1d2a29">18:40</div><div><b>Sunset Open-air Films</b><span>Grassland · Built-in cushion</span></div></div>
+          </div>
+          <div class="hours"><div>Open Park<b>06:00</b></div><div>Close the yard<b>22:00</b></div><div>Sunset<b>17:52</b></div></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="dev tablet">
+    <div class="body"><div class="screen">
+      <div class="tb">
+        <div class="sbar"><span>9:41</span><span><i style="width:18px;height:10px"></i><i style="width:26px;height:12px"></i></span></div>
+        <div class="tiles" id="tiles"></div>
+        <div class="tb-head"><p>Plant Guide</p><h1>Garden plants<span>312</span></h1></div>
+        <div class="feat">
+          <svg viewBox="0 0 330 300">
+            <circle cx="140" cy="150" r="128" fill="#2a7d55"/>
+            <g class="bed" style="--i:0">
+              <path d="M70 240 C110 200 150 190 230 186" fill="none" stroke="#7fbf6a" stroke-width="10" stroke-linecap="round"/>
+              <path d="M120 196 C150 160 200 150 250 156 C230 176 190 196 120 196 Z" fill="#3d9a57"/>
+              <path d="M150 170 L240 70 L190 168 Z" fill="#f08a2c"/>
+              <path d="M170 168 L276 104 L206 172 Z" fill="#f3b531"/>
+              <path d="M190 170 L250 132 L222 176 Z" fill="#d4633a"/>
+              <path d="M196 160 L230 86 L214 160 Z" fill="#1d4fa6"/>
+            </g>
+          </svg>
+          <div class="tx"><p>This month blooms</p><b>Crane</b><span>Like a bird turning back. East side garden of the gallery, Its the best in the afternoon. </span></div>
+          <div class="tag">See it now</div>
+        </div>
+        <div class="plants" id="plants"></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="dev phone">
+    <div class="body"><div class="screen">
+      <div class="m">
+        <div class="sbar"><span>9:41</span><span><i style="width:16px;height:9px"></i><i style="width:22px;height:11px"></i></span></div>
+        <div class="m-hero">
+          <svg viewBox="0 0 360 330">
+            <circle cx="300" cy="200" r="70" fill="#f3b531" opacity=".9"/>
+            <path class="mcanopy" d="M-20 236 C60 176 120 180 170 214 S280 262 380 196" fill="none" stroke="#fbf9f4" stroke-width="26" stroke-linecap="round" pathLength="100" style="stroke-dasharray:100;--len:100"/>
+            <g fill="#fbf9f4"><rect x="58" y="214" width="4" height="120"/><rect x="168" y="222" width="4" height="110"/><rect x="270" y="236" width="4" height="100"/></g>
+            <path d="M0 290 Q45 274 90 290 T180 290 T270 290 T360 290 L360 330 L0 330 Z" fill="#1c1f20"/>
+            <path d="M0 304 Q45 288 90 304 T180 304 T270 304 T360 304 L360 314 Q315 298 270 314 T180 314 T90 314 T0 314 Z" fill="#f1ede3"/>
+          </svg>
+        </div>
+        <div class="m-hello"><p>Good afternoon</p><b>Garden Walk Park</b></div>
+        <div class="m-temp">28°<small>Clear · Sunset 17:52</small></div>
+        <div class="next"><div class="tm">16:00</div><div><p>Next event</p><b>Lakeside Concerts</b><span>Under the archway · Walk 6 min</span></div></div>
+        <div class="mini">
+          <svg viewBox="0 0 324 200" id="mini"></svg>
+          <div class="lbl">To the lake · 450 Mee</div>
+        </div>
+        <div class="tabs">
+          <span class="on"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 15 C8 6 12 6 14 12 S20 18 22 8" fill="none" stroke="#1d2a29" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+          <svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="9" fill="none" stroke="#6b7a72" stroke-width="2"/><path d="M12 7v5l3 3" stroke="#6b7a72" stroke-width="2" fill="none"/></svg>
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 21 C4 16 4 6 12 3 C20 6 20 16 12 21Z M12 21 V8" fill="none" stroke="#6b7a72" stroke-width="2"/></svg>
+          <svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="8" r="4" fill="none" stroke="#6b7a72" stroke-width="2"/><path d="M4 21 C6 15 18 15 20 21" fill="none" stroke="#6b7a72" stroke-width="2"/></svg>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="dev watch">
+    <div class="strap top"></div><div class="strap bot"></div>
+    <div class="body"><div class="screen">
+      <div class="w">
+        <svg viewBox="0 0 198 242">
+          <path d="M16 214 C16 92 56 30 99 30 C142 30 182 92 182 214" fill="none" stroke="#1f4a40" stroke-width="11" stroke-linecap="round"/>
+          <path class="ring" d="M16 214 C16 92 56 30 99 30 C142 30 182 92 182 214" fill="none" stroke="#b3cf4f" stroke-width="11" stroke-linecap="round" pathLength="100" style="stroke-dasharray:66 100"/>
+          <circle cx="161" cy="90" r="7" fill="#fbf9f4"/>
+        </svg>
+        <div class="k">1.6<small>/ 2.4 kilometer</small></div>
+        <div class="l">Staircase walkway</div>
+        <div class="s">Sunset 17:52</div>
+      </div>
+    </div></div>
+  </div>
+
+  <svg class="abs leaves-front" viewBox="0 0 1200 750">
+    <g class="sway" style="--i:3;--a0:12deg;transform-origin:0% 100%"><use href="#monstera" x="-70" y="560" width="230" height="230" style="color:#1e6644;--hole:#f1ede3" transform="rotate(28 45 675)"/></g>
+  </svg>
+
+  <button id="replay" aria-label="Replay" title="Replay"><svg viewBox="0 0 16 16" fill="none" stroke="#fbf9f4" stroke-width="2"><path d="M13 8a5 5 0 1 1-1.6-3.7"/><path d="M13 2v3.2H9.8"/></svg></button>
+</div>
+
+<script>
+(function(){
+  const scene=document.getElementById('scene');
+  function fit(){scene.style.setProperty('--k',Math.min(innerWidth/1200,innerHeight/750))}
+  addEventListener('resize',fit);fit();
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let h='';for(let i=0;i<16;i++){const t=i/15;const x=20+t*200,y=104-t*70-t*t*4;const L=46-t*22;
+    h+=`<path d="M${x} ${y} q${-6} ${-L*.8} ${-L*.15} ${-L} q${4} ${L*.5} ${L*.25} ${L}Z"/><path d="M${x} ${y} q${8} ${L*.6} ${L*.3} ${L*.9} q${-10} ${-L*.3} ${-L*.3} ${-L*.9}Z"/>`}
+  document.getElementById('pinnae').innerHTML=h;
+
+  h='';[150,330,520,700,880,1060].forEach((x,i)=>{h+=`<rect class="pilot" x="${x}" y="110" width="7" height="480" fill="#fbf9f4" style="--i:${i}"/>`});
+  document.getElementById('pilots').innerHTML=h;
+
+  const wv=document.getElementById('waves');
+  const bands=[];
+  function band(y0,A,phase){let top=[],bot=[];for(let x=-20;x<=1220;x+=12){const s=Math.sin(x/60+phase);top.push(`${x} ${(y0+A*s).toFixed(1)}`);bot.push(`${x} ${(y0+16+A*Math.sin(x/60+phase+0.5)).toFixed(1)}`)}
+    return 'M'+top.join(' L')+' L'+bot.reverse().join(' L')+' Z'}
+  for(let k=0;k<5;k++){const y0=10+k*34;const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+    const flat=band(y0,0,k*1.1),wave=band(y0,13,k*1.1);p.setAttribute('d',wave);wv.appendChild(p);bands.push([p,flat,wave])}
+
+  const map=document.getElementById('map');
+  map.innerHTML=`
+  <rect width="920" height="724" fill="url(#lawn2)"/>
+  <path class="bed" style="--i:0" d="M40 70 C110 30 220 40 250 100 C278 156 210 200 150 196 C80 192 10 150 40 70 Z" fill="url(#stripeBed)"/>
+  <path class="bed" style="--i:1" d="M300 30 C360 10 470 20 500 60 C520 90 470 120 420 110 C360 98 330 120 300 100 C270 80 270 44 300 30 Z" fill="#3d9a57"/>
+  <path class="bed" style="--i:2" d="M560 40 C640 20 760 40 800 90 C830 130 790 170 740 160 C690 150 660 180 610 170 C560 160 520 70 560 40 Z" fill="#6c4a8f"/>
+  <path class="bed" style="--i:3" d="M40 300 C80 250 170 260 190 320 C206 370 150 420 100 410 C50 400 10 350 40 300 Z" fill="url(#stripeBed2)"/>
+  <path class="bed" style="--i:4" d="M760 260 C820 230 900 260 900 330 C900 390 840 410 800 380 C770 356 720 300 760 260 Z" fill="#e67f9c"/>
+  <path class="bed" style="--i:5" d="M200 470 C250 440 330 450 350 500 C366 540 320 570 270 566 C220 562 170 510 200 470 Z" fill="#f3b531"/>
+  <path d="M430 330 C500 270 660 290 710 360 C760 430 720 540 610 560 C520 576 460 520 420 490 C370 450 370 380 430 330 Z" fill="#6cb3d6"/>
+  <path d="M452 352 C510 304 650 320 690 378 M440 470 C480 508 540 540 610 540" fill="none" stroke="#a9d6ea" stroke-width="4" stroke-linecap="round"/>
+  <path d="M0 620 L920 620 L920 724 L0 724 Z" fill="#f1ede3"/>
+  <g fill="#1c1f20" id="mapwaves"></g>
+  <path d="M120 240 C220 210 300 270 340 300 S420 380 470 300 S600 190 690 210" fill="none" stroke="#e8e2d4" stroke-width="18" stroke-linecap="round"/>
+  <path class="mcanopy" d="M150 160 C240 150 270 250 330 260 S440 200 520 230 S650 260 700 200" fill="none" stroke="#b9b2a3" stroke-width="30" stroke-linecap="round" pathLength="100" style="stroke-dasharray:100;--len:100" transform="translate(6 8)"/>
+  <path class="mcanopy" d="M150 160 C240 150 270 250 330 260 S440 200 520 230 S650 260 700 200" fill="none" stroke="#fbf9f4" stroke-width="28" stroke-linecap="round" pathLength="100" style="stroke-dasharray:100;--len:100"/>
+  <rect x="110" y="120" width="120" height="66" rx="4" fill="#fbf9f4" stroke="#b9b2a3" stroke-width="3"/>
+  <circle cx="340" cy="262" r="44" fill="#fbf9f4" stroke="#b9b2a3" stroke-width="3"/>
+  <circle cx="340" cy="262" r="30" fill="none" stroke="#e4ded2" stroke-width="3"/>
+  <path d="M680 160 L760 220 L660 240 Z" fill="#fbf9f4" stroke="#b9b2a3" stroke-width="3"/>
+  <path d="M700 226 C716 248 740 262 770 270 L748 236 Z" fill="#d4633a"/>
+  <mask id="rm1" maskUnits="userSpaceOnUse" x="0" y="0" width="920" height="724"><path class="route-draw" d="M330 310 C360 360 400 420 450 440 S540 470 560 430" fill="none" stroke="#fff" stroke-width="14" pathLength="100" style="stroke-dasharray:100"/></mask>
+  <path mask="url(#rm1)" d="M330 310 C360 360 400 420 450 440 S540 470 560 430" fill="none" stroke="#1d2a29" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+  <g id="palms"></g>
+  <g class="pin" style="--i:0"><path d="M560 430 c-16 -18 -22 -28 -22 -38 a22 22 0 0 1 44 0 c0 10 -6 20 -22 38z" fill="#d4633a"/><text x="560" y="398" text-anchor="middle" font-family="Outfit" font-weight="600" font-size="17" fill="#fff">1</text></g>
+  <g class="pin" style="--i:1"><path d="M340 230 c-16 -18 -22 -28 -22 -38 a22 22 0 0 1 44 0 c0 10 -6 20 -22 38z" fill="#1d4fa6"/><text x="340" y="198" text-anchor="middle" font-family="Outfit" font-weight="600" font-size="17" fill="#fff">2</text></g>
+  <g class="pin" style="--i:2"><path d="M150 106 c-16 -18 -22 -28 -22 -38 a22 22 0 0 1 44 0 c0 10 -6 20 -22 38z" fill="#3d9a57"/><text x="150" y="74" text-anchor="middle" font-family="Outfit" font-weight="600" font-size="17" fill="#fff">3</text></g>
+  <g class="pin" style="--i:3"><path d="M810 330 c-16 -18 -22 -28 -22 -38 a22 22 0 0 1 44 0 c0 10 -6 20 -22 38z" fill="#f3b531"/><text x="810" y="298" text-anchor="middle" font-family="Outfit" font-weight="600" font-size="17" fill="#1d2a29">4</text></g>
+  <circle cx="330" cy="310" r="10" fill="#fbf9f4" stroke="#1d2a29" stroke-width="4"/>`;
+  function wavesInto(id,W,y0,n,A,gap,th){let s='';for(let k=0;k<n;k++){const yy=y0+k*gap;let top=[],bot=[];for(let x=-20;x<=W+20;x+=10){top.push(`${x} ${(yy+A*Math.sin(x/34+k)).toFixed(1)}`);bot.push(`${x} ${(yy+th+A*Math.sin(x/34+k+.5)).toFixed(1)}`)}s+=`<path d="M${top.join(' L')} L${bot.reverse().join(' L')} Z"/>`}document.getElementById(id).innerHTML=s}
+  wavesInto('mapwaves',920,634,4,8,24,10);
+  let ph='';[[90,250],[250,400],[420,180],[600,620-60],[860,180],[880,470],[40,520],[520,120],[720,470],[180,600-40]].forEach(([x,y],i)=>{ph+=`<use href="#palmtop" x="${x-22}" y="${y-22}" width="44" height="44" style="color:${i%2?'#1e6644':'#2a7d55'}"/>`});
+  document.getElementById('palms').innerHTML=ph;
+
+  document.getElementById('mini').innerHTML=`
+  <rect width="324" height="200" fill="#c3dc95"/>
+  <path d="M150 90 C190 60 270 70 300 110 C330 150 300 200 240 200 L140 200 C110 170 110 120 150 90 Z" fill="#6cb3d6"/>
+  <path class="bed" style="--i:0" d="M10 120 C30 96 80 100 90 130 C98 156 60 180 30 172 C6 166 -6 140 10 120 Z" fill="url(#stripeBed2)"/>
+  <path class="bed" style="--i:1" d="M200 10 C240 0 300 10 316 40 C300 60 250 60 220 50 C196 42 180 20 200 10 Z" fill="#6c4a8f"/>
+  <path class="mcanopy" d="M-10 70 C40 40 80 60 110 80 S170 110 220 80" fill="none" stroke="#fbf9f4" stroke-width="14" stroke-linecap="round" pathLength="100" style="stroke-dasharray:100;--len:100"/>
+  <mask id="rm2" maskUnits="userSpaceOnUse" x="0" y="0" width="324" height="200"><path class="route-draw" d="M60 66 C80 100 110 120 140 130 S190 140 200 120" fill="none" stroke="#fff" stroke-width="12" pathLength="100" style="stroke-dasharray:100"/></mask>
+  <path mask="url(#rm2)" d="M60 66 C80 100 110 120 140 130 S190 140 200 120" fill="none" stroke="#1d2a29" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
+  <circle cx="60" cy="66" r="8" fill="#fbf9f4" stroke="#1d2a29" stroke-width="3"/>
+  <g class="pin" style="--i:0"><path d="M200 120 c-12 -14 -16 -21 -16 -29 a16 16 0 0 1 32 0 c0 8 -4 15 -16 29z" fill="#d4633a"/></g>`;
+
+  const shapes=['polygon(0 0,100% 0,0 100%)','polygon(0 0,50% 0,50% 100%,0 100%)','circle(50% at 0 0)','polygon(0 0,100% 0,100% 50%,0 50%)','circle(50% at 50% 100%)','polygon(50% 0,100% 50%,50% 100%,0 50%)'];
+  const tl=document.getElementById('tiles');h='';
+  for(let i=0;i<24;i++){const s=shapes[(i*7+(i>>3))%shapes.length];const r=[0,90,180,270][(i*5+(i>>2))%4];h+=`<i class="tile" style="--cp:${s};--r:${r}deg;--i:${i}"></i>`}
+  tl.innerHTML=h;
+
+  const P=[
+    ['Snake Plant','Asteraceae',`<use href="#monstera" x="40" y="12" width="140" height="140" style="color:#2a7d55;--hole:#fbf9f4"/>`],
+    ['Wang Zou','Palmae',`<g transform="translate(110 150)"><path d="M0 0 L0 -70" stroke="#8a7a5c" stroke-width="8"/>${[...Array(9)].map((_,i)=>`<path d="M0 -70 Q${(i-4)*14} -120 ${(i-4)*24} ${-80+Math.abs(i-4)*8}" fill="none" stroke="#3d9a57" stroke-width="7" stroke-linecap="round"/>`).join('')}</g>`],
+    ['pineapple','Anonaceae',`<g transform="translate(110 150)">${[...Array(9)].map((_,i)=>`<path d="M0 0 Q${(i-4)*10} -50 ${(i-4)*22} -${70-Math.abs(i-4)*8} Q${(i-4)*6} -30 0 0Z" fill="${i%2?'#3d9a57':'#2a7d55'}"/>`).join('')}<path d="M-8 -40 L0 -110 L8 -40Z" fill="#e05a5a"/><path d="M-6 -70 L0 -112 L6 -70 Z" fill="#f3b531"/></g>`],
+    ['Calla lily','Asteraceae',`<g transform="translate(110 10)"><path d="M0 0 L0 140" stroke="#3d9a57" stroke-width="5"/>${[0,1,2,3,4].map(i=>`<path d="M0 ${16+i*26} L${i%2?-38:38} ${i*26} L${i%2?-30:30} ${20+i*26} Z" fill="#d4633a"/><path d="M${i%2?-38:38} ${i*26} L${i%2?-30:30} ${20+i*26} L${i%2?-34:34} ${8+i*26}Z" fill="#f3b531"/>`).join('')}</g>`],
+    ['Yili Yuan','Asteraceae',`<g transform="translate(110 150)"><path d="M0 0 C-60 -40 -60 -110 0 -132 C60 -110 60 -40 0 0 Z" fill="#1e6644"/><path d="M0 0 L0 -126" stroke="#7fbf6a" stroke-width="3"/>${[1,2,3,4].map(i=>`<path d="M0 ${-i*26} L${-34+i*2} ${-i*26-18} M0 ${-i*26} L${34-i*2} ${-i*26-18}" stroke="#7fbf6a" stroke-width="2"/>`).join('')}</g>`],
+    ['Rose of China','Zimulico',`<g>${[[70,50],[110,40],[150,56],[90,84],[134,90],[60,100],[160,104],[110,118]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${18+(i%3)*4}" fill="${i%2?'#e67f9c':'#d55a86'}"/><circle cx="${x}" cy="${y}" r="3" fill="#f6efc8"/>`).join('')}<path d="M60 140 C90 120 130 120 170 146" fill="none" stroke="#3d9a57" stroke-width="5"/></g>`],
+  ];
+  document.getElementById('plants').innerHTML=P.map(p=>`<div class="pl"><svg viewBox="0 0 220 160">${p[2]}</svg><b>${p[0]}</b><span>${p[1]}</span></div>`).join('');
+
+  let endT;const frozen=new URLSearchParams(location.search).has('t');
+  function waves(){if(reduce)return;bands.forEach(([p,flat,wave],k)=>{p.animate([{d:`path("${flat}")`},{d:`path("${flat}")`,offset:.15},{d:`path("${wave}")`}],{duration:2400,delay:k*120,easing:'cubic-bezier(.45,.05,.35,1)',fill:'both'})})}
+  function play(){clearTimeout(endT);scene.classList.remove('run');void scene.offsetWidth;scene.classList.add('run');waves();if(!frozen)endT=setTimeout(()=>{scene.classList.remove('run');bands.forEach(([p])=>p.getAnimations().forEach(a=>a.cancel()))},4600)}
+  document.getElementById('replay').addEventListener('click',()=>{bands.forEach(([p])=>p.getAnimations().forEach(a=>a.cancel()));play()});
+  let started=false;
+  function start(){if(started)return;started=true;scene.classList.remove('wait');play();
+    const t=new URLSearchParams(location.search).get('t');
+    if(t!==null)document.getAnimations().forEach(a=>{a.pause();a.currentTime=parseFloat(t)*1000});}
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start);
+  setTimeout(start,2500);
+})();
+</script>
+</body>
+</html>

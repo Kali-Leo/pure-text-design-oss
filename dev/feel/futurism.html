@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speed Countdown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=block" rel="stylesheet">
+<link data-cjk href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&family=ZCOOL+QingKe+HuangYou&display=block" rel="stylesheet">
+<style>
+:root{--paper:#EDE3CC;--paper2:#E3D6B8;--ink:#15120F;--red:#D2261C;--och:#E0A21B;--cob:#1E4C9E;--grey:#8B8476;--grn:#2C7A4B}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--paper)}
+body{font-family:"Archivo","Noto Sans SC",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:0;top:0;width:1200px;height:750px;transform-origin:0 0;overflow:hidden;background:var(--paper)}
+#scene{position:absolute;inset:0}
+.zk{font-family:"ZCOOL QingKe HuangYou","Noto Sans SC",sans-serif;font-weight:400}
+.xp{font-family:Archivo;font-style:italic;font-weight:900;font-stretch:125%}
+.cn{font-family:Archivo;font-weight:800;font-stretch:62%}
+.gh{text-shadow:-.16em 0 0 rgba(210,38,28,.42),-.32em 0 0 rgba(210,38,28,.22),-.48em 0 0 rgba(210,38,28,.1)}
+.ghk{text-shadow:-.14em 0 0 rgba(21,18,15,.3),-.28em 0 0 rgba(21,18,15,.15),-.42em 0 0 rgba(21,18,15,.06)}
+.ghw{text-shadow:-.14em 0 0 rgba(237,227,204,.35),-.28em 0 0 rgba(237,227,204,.16),-.42em 0 0 rgba(237,227,204,.06)}
+
+#bg{position:absolute;inset:0}
+#bg *{transform-box:view-box}
+.car{opacity:var(--o,1)}
+.word{position:absolute;white-space:nowrap;line-height:1}
+
+.dev{position:absolute}
+.rot{position:absolute;left:0;top:0;transform-origin:50% 50%}
+.frame{position:absolute;left:0;top:0;transform-origin:0 0}
+.scr{position:relative;overflow:hidden;background:var(--paper)}
+.desk{left:236px;top:84px;width:672px;height:470px}
+.desk .rot{width:672px;height:470px;rotate:-2.5deg}
+.desk .frame{scale:.5}
+.mon{width:1344px;background:var(--ink);padding:32px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.mon .scr{width:1280px;height:800px}
+.mon::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:6px;background:var(--red)}
+.stand{position:absolute;left:560px;top:864px;width:230px;height:76px;background:var(--ink);clip-path:polygon(30% 0,70% 0,100% 100%,0 100%)}
+.stand2{position:absolute;left:460px;top:932px;width:430px;height:14px;background:var(--ink)}
+.tab{left:880px;top:156px;width:292px;height:418px}
+.tab .rot{width:292px;height:418px;rotate:5deg}
+.tab .frame{scale:.33}
+.slab{background:var(--ink);border-radius:30px;padding:28px}
+.slab .scr{border-radius:6px}
+.tab .slab .scr{width:820px;height:1180px}
+.pho{left:70px;top:222px;width:200px;height:404px}
+.pho .rot{width:200px;height:404px;rotate:-7deg}
+.pho .frame{scale:.52}
+.pho .slab{border-radius:40px;padding:16px}
+.pho .slab .scr{width:360px;height:740px;border-radius:26px}
+.wat{left:292px;top:500px;width:150px;height:226px}
+.wat .rot{width:150px;height:226px;rotate:9deg}
+.wat .frame{scale:.6}
+.wf{position:relative;width:250px;height:376px}
+.wf .bandt,.wf .bandb{position:absolute;left:52px;width:146px;height:80px;background:var(--red)}
+.wf .bandt{top:0;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}
+.wf .bandb{bottom:0;clip-path:polygon(0 0,100% 0,92% 100%,8% 100%)}
+.wf .bandt::after,.wf .bandb::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 14px,rgba(21,18,15,.35) 14px 18px)}
+.wf .case{position:absolute;left:0;top:58px;width:250px;height:260px;background:var(--ink);border-radius:46px;padding:9px 26px}
+.wf .scr{width:198px;height:242px;border-radius:38px;background:var(--ink)}
+.wf .crown{position:absolute;right:-12px;top:96px;width:16px;height:56px;background:var(--red)}
+
+.ph{position:absolute;inset:0;display:flex;flex-direction:column}
+.ph-top{height:84px;background:var(--ink);color:var(--paper);padding:30px 20px 0;display:flex;align-items:center;gap:10px;clip-path:polygon(0 0,100% 0,100% 74%,0 100%)}
+.logo{font:italic 900 22px Archivo;font-stretch:125%;letter-spacing:-1px}
+.logo b{color:var(--red)}
+.ph-top .lap{margin-left:auto;font:400 13px "Noto Sans SC";display:flex;align-items:center;gap:6px}
+.ph-top .lap b{font:italic 900 18px Archivo;font-stretch:110%}
+.live{background:var(--red);color:var(--paper);font:700 11px "Noto Sans SC";padding:2px 7px;transform:skewX(-14deg);display:inline-block}
+.ph-hero{position:relative;height:250px;margin-top:-14px;background:repeating-conic-gradient(from 248deg at 112% 46%,rgba(21,18,15,.08) 0 2.2deg,transparent 2.2deg 6deg);overflow:hidden}
+.ph-hero .pos{position:absolute;left:96px;top:6px;font:italic 900 150px/1 Archivo;font-stretch:125%;letter-spacing:-8px;color:var(--ink)}
+.ph-hero .who{position:absolute;left:24px;top:162px;font:900 22px "Noto Sans SC"}
+.ph-hero .who small{display:block;font:400 13px "Noto Sans SC";color:#5a5246}
+.ph-hero .spd{position:absolute;right:18px;top:160px;text-align:right}
+.ph-hero .spd b{font:italic 900 46px/1 Archivo;font-stretch:115%;color:var(--red)}
+.ph-hero .spd small{display:block;font:700 12px Archivo;font-stretch:80%;letter-spacing:2px}
+.ph-hero .num{position:absolute;left:22px;top:22px;width:62px;height:62px;background:var(--red);color:var(--paper);display:grid;place-items:center;font:italic 900 34px Archivo;font-stretch:120%;clip-path:polygon(18% 0,100% 0,82% 100%,0 100%)}
+.ph-gap{display:flex;background:var(--red);color:var(--paper);height:46px;align-items:center;padding:0 20px;gap:14px;clip-path:polygon(0 18%,100% 0,100% 82%,0 100%)}
+.ph-gap span{font:400 13px "Noto Sans SC"}
+.ph-gap b{font:italic 900 22px Archivo;font-stretch:115%}
+.ph-gap .fl{margin-left:auto;font:700 12px "Noto Sans SC";background:var(--paper);color:var(--red);padding:2px 8px;transform:skewX(-14deg)}
+.ph-list{padding:10px 14px 0;flex:1}
+.row{display:flex;align-items:center;height:48px;gap:10px;border-bottom:2px solid rgba(21,18,15,.12)}
+.row .p{width:40px;height:32px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:italic 900 18px Archivo;font-stretch:120%;clip-path:polygon(20% 0,100% 0,80% 100%,0 100%)}
+.row .tm{width:6px;height:28px;transform:skewX(-16deg)}
+.row .n{font:700 15px "Noto Sans SC";flex:1}
+.row .n small{font:italic 800 12px Archivo;color:#6c6457;margin-left:4px}
+.row .g{font:italic 800 16px Archivo;font-stretch:90%}
+.row.lead .p{background:var(--red)}
+.ph-tabs{height:62px;background:var(--ink);display:flex;align-items:center;justify-content:space-around;color:#9b917f;font:700 12px "Noto Sans SC";clip-path:polygon(0 22%,100% 0,100% 100%,0 100%);padding-top:10px}
+.ph-tabs .on{color:var(--paper);position:relative}
+.ph-tabs .on::after{content:"";position:absolute;left:-6px;right:-6px;bottom:-8px;height:4px;background:var(--red);transform:skewX(-30deg)}
+
+.tb{position:absolute;inset:0}
+.tb-head{height:150px;background:var(--ink);color:var(--paper);padding:40px 34px 0;clip-path:polygon(0 0,100% 0,100% 64%,0 100%);position:relative}
+.tb-head .t{font:900 34px "Noto Sans SC";letter-spacing:2px}
+.tb-head .t small{font:400 17px "Noto Sans SC";color:#b9ae99;margin-left:12px;letter-spacing:0}
+.tb-head .lap{position:absolute;right:34px;top:30px;font:italic 900 56px Archivo;font-stretch:125%;letter-spacing:-2px}
+.tb-head .lap small{font:400 16px "Noto Sans SC";letter-spacing:0;margin-right:6px}
+.tb-sec{padding:6px 34px 0}
+.tb-h{display:flex;align-items:baseline;gap:12px;margin:18px 0 10px}
+.tb-h b{font:900 20px "Noto Sans SC"}
+.tb-h span{font:400 14px "Noto Sans SC";color:#6c6457}
+.tb-h i{margin-left:auto;font-style:normal;display:flex;gap:16px;font:700 13px "Noto Sans SC"}
+.tb-h i em{font-style:normal;display:flex;align-items:center;gap:6px}
+.tb-h i em::before{content:"";width:22px;height:4px;background:currentColor;transform:skewX(-30deg)}
+.trace{height:300px;position:relative;background:linear-gradient(var(--paper2),var(--paper2)) 0 100%/100% 2px no-repeat}
+.tb-ped{display:grid;grid-template-columns:70px 1fr;gap:6px 12px;align-items:center;margin-top:12px;font:700 14px "Noto Sans SC"}
+.tb-ped .bar{height:22px;position:relative;background:rgba(21,18,15,.07)}
+.tb-ped .bar i{position:absolute;top:0;bottom:0}
+.tb-mid{display:grid;grid-template-columns:330px 1fr;gap:22px;margin-top:22px}
+.gear{height:300px;background:var(--ink);color:var(--paper);position:relative;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 88%,86% 100%,0 100%)}
+.gear .lights{position:absolute;left:24px;right:30px;top:54px;display:flex;gap:6px}
+.gear .lights i{flex:1;height:22px;transform:skewX(-24deg);background:rgba(237,227,204,.14)}
+.gear .lights i.y{background:var(--och)}.gear .lights i.r{background:var(--red)}
+.gear .g{position:absolute;left:110px;top:84px;font:italic 900 170px/1 Archivo;font-stretch:125%}
+.gear .l{position:absolute;left:24px;top:18px;font:700 14px "Noto Sans SC";color:#b9ae99}
+.gear .rpm{position:absolute;left:24px;bottom:22px;font:italic 800 26px Archivo;font-stretch:110%}
+.gear .rpm small{font:400 13px "Noto Sans SC";color:#b9ae99;margin-left:6px}
+.secs{display:flex;flex-direction:column;gap:12px}
+.sec{height:92px;display:flex;align-items:center;padding:0 22px;gap:16px;position:relative;clip-path:polygon(0 0,100% 0,96% 100%,0 100%)}
+.sec .k{font:italic 900 30px Archivo;font-stretch:120%}
+.sec .v{font:italic 900 40px Archivo;font-stretch:100%;margin-left:auto}
+.sec .d{font:700 13px "Noto Sans SC";width:86px}
+.tb-map{height:236px;margin-top:22px;position:relative;background:repeating-linear-gradient(-28deg,transparent 0 16px,rgba(21,18,15,.05) 16px 18px)}
+
+.dk{position:absolute;inset:0;display:grid;grid-template-columns:600px 1fr 290px;grid-template-rows:96px 1fr 120px}
+.dk-top{grid-column:1/4;background:var(--ink);color:var(--paper);display:flex;align-items:center;padding:0 28px 14px;gap:22px;clip-path:polygon(0 0,100% 0,100% 72%,0 100%)}
+.dk-top .logo{font-size:28px}
+.dk-top .ev{font:900 20px "Noto Sans SC"}
+.dk-top .ev small{display:block;font:400 13px "Noto Sans SC";color:#b9ae99}
+.flag{display:flex;align-items:center;gap:8px;font:700 14px "Noto Sans SC";background:var(--grn);padding:6px 14px;transform:skewX(-14deg)}
+.dk-top .lap{margin-left:auto;font:italic 900 46px Archivo;font-stretch:125%;letter-spacing:-2px}
+.dk-top .lap small{font:400 15px "Noto Sans SC";letter-spacing:0;margin-right:8px;color:#b9ae99}
+.tower{grid-row:2/4;padding:8px 0 0 20px}
+.th,.tr{display:grid;grid-template-columns:46px 40px 1fr 74px 84px 92px 54px;align-items:center;column-gap:8px}
+.th{height:30px;font:700 12px "Noto Sans SC";color:#6c6457;border-bottom:3px solid var(--ink)}
+.tr{height:50px;border-bottom:1px solid rgba(21,18,15,.14);font:italic 800 17px Archivo;font-stretch:90%}
+.tr .p{height:34px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:italic 900 19px Archivo;font-stretch:120%;clip-path:polygon(20% 0,100% 0,80% 100%,0 100%)}
+.tr .no{font:italic 900 18px Archivo;font-stretch:120%;padding-left:6px;position:relative}
+.tr .no::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:4px;background:var(--c);transform:skewX(-16deg)}
+.tr .nm{font:700 16px "Noto Sans SC"}
+.tr .nm small{font:400 12px "Noto Sans SC";color:#6c6457;margin-left:6px}
+.tr .fast{color:var(--red)}
+.tr .pb{color:#a06d00}
+.tr.lead{background:linear-gradient(90deg,rgba(210,38,28,.14),transparent 70%)}
+.tr.lead .p{background:var(--red)}
+.tr .pit{font:700 12px "Noto Sans SC";color:#6c6457}
+.dk-map{grid-column:2;grid-row:2;position:relative;overflow:hidden;border-left:3px solid var(--ink);background:repeating-conic-gradient(from 230deg at 120% 40%,rgba(21,18,15,.06) 0 2deg,transparent 2deg 6deg)}
+.dk-map .cap{position:absolute;left:22px;top:16px;font:900 16px "Noto Sans SC"}
+.dk-map .cap small{display:block;font:400 12px "Noto Sans SC";color:#6c6457}
+.dk-side{grid-column:3;grid-row:2;position:relative;background:var(--ink);color:var(--paper);padding:18px 18px 0;clip-path:polygon(10% 0,100% 0,100% 100%,0 100%);padding-left:40px}
+.dk-side h6{font:900 15px "Noto Sans SC";margin-bottom:10px;display:flex;justify-content:space-between}
+.dk-side h6 span{font:400 12px "Noto Sans SC";color:#b9ae99}
+.msg{padding:9px 0;border-bottom:1px solid rgba(237,227,204,.16);font:400 13px/1.45 "Noto Sans SC"}
+.msg b{font:italic 900 13px Archivo;font-stretch:110%;color:var(--och);margin-right:6px}
+.msg.r b{color:var(--red)}
+.fast-lap{position:absolute;left:40px;right:16px;bottom:16px}
+.fast-lap span{font:700 12px "Noto Sans SC";color:#b9ae99}
+.fast-lap b{display:block;font:italic 900 40px/1.1 Archivo;font-stretch:112%;color:var(--red);margin:4px 0 2px}
+.fast-lap small{font:400 12px "Noto Sans SC";color:var(--paper)}
+.msg em{font-style:normal;color:var(--red);font-weight:700}
+.dk-trap{grid-column:2/4;border-top:3px solid var(--ink);border-left:3px solid var(--ink);padding:10px 20px 0;position:relative}
+.dk-trap h6{font:900 14px "Noto Sans SC";display:flex;gap:10px;align-items:baseline}
+.dk-trap h6 span{font:400 12px "Noto Sans SC";color:#6c6457}
+.bars{display:flex;align-items:flex-end;gap:10px;height:72px;margin-top:6px}
+.bars>div{flex:1;position:relative;height:100%}
+.bars i{position:absolute;left:0;right:0;bottom:16px;background:var(--ink);transform:skewX(-18deg);transform-origin:bottom}
+.bars b{position:absolute;left:0;right:0;bottom:-2px;font:italic 800 12px Archivo;text-align:center}
+.bars u{position:absolute;left:0;right:0;text-decoration:none;font:italic 900 13px Archivo;font-stretch:110%;text-align:center}
+
+.wt{position:absolute;inset:0;color:var(--paper);background:var(--ink);overflow:hidden}
+.wt::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 16px,rgba(210,38,28,.16) 16px 19px)}
+.wt .lp{position:absolute;left:24px;top:22px;font:700 12px "Noto Sans SC";color:#b9ae99}
+.wt .lp b{font:italic 900 15px Archivo;color:var(--paper);margin-left:4px}
+.wt .pos{position:absolute;left:44px;top:40px;font:italic 900 100px/1 Archivo;font-stretch:125%;letter-spacing:-5px;color:var(--red)}
+.wt .gap{position:absolute;left:0;right:0;top:150px;height:40px;background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px;font:italic 900 24px Archivo;font-stretch:110%;clip-path:polygon(0 20%,100% 0,100% 80%,0 100%)}
+.wt .gap small{font:700 11px "Noto Sans SC"}
+.wt .sp{position:absolute;left:0;right:0;top:198px;text-align:center;font:italic 800 15px Archivo;font-stretch:110%}
+.wt .sp small{font:400 10px "Noto Sans SC";color:#b9ae99;margin-left:3px}
+
+#replay{position:absolute;right:14px;bottom:12px;width:32px;height:28px;border:0;background:var(--ink);color:var(--paper);cursor:pointer;opacity:.5;clip-path:polygon(18% 0,100% 0,82% 100%,0 100%);display:grid;place-items:center;z-index:9}
+#replay:hover{opacity:1}
+#replay svg{width:15px;height:15px;fill:var(--paper)}
+
+:root{--slam:cubic-bezier(.75,0,.15,1);--kick:cubic-bezier(.2,1.5,.35,1)}
+@keyframes burst{from{transform:scale(0)}to{transform:none}}
+@keyframes slamIn{0%{opacity:0;transform:translateX(-1300px) skewX(-28deg);filter:blur(6px)}55%{opacity:1;transform:translateX(30px) skewX(-6deg);filter:blur(0)}75%{transform:translateX(-8px) skewX(2deg)}100%{opacity:1;transform:none;filter:none}}
+@keyframes strobe{0%,20%{opacity:0}21%,100%{opacity:var(--o,1)}}
+@keyframes punch{0%{opacity:0;transform:scale(3.2) rotate(var(--r,0deg))}60%{opacity:1;transform:scale(.92) rotate(var(--r,0deg))}100%{opacity:1;transform:rotate(var(--r,0deg))}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}}
+@keyframes ghostIn{from{text-shadow:-1.4em 0 0 rgba(210,38,28,.42),-2.4em 0 0 rgba(210,38,28,.22),-3.4em 0 0 rgba(210,38,28,0);transform:translateX(-80px)}to{text-shadow:-.16em 0 0 rgba(210,38,28,.42),-.32em 0 0 rgba(210,38,28,.22),-.48em 0 0 rgba(210,38,28,.1);transform:none}}
+@keyframes ghostInK{from{text-shadow:-1.4em 0 0 rgba(21,18,15,.3),-2.4em 0 0 rgba(21,18,15,.15),-3.4em 0 0 rgba(21,18,15,0);transform:translateX(-80px)}to{text-shadow:-.14em 0 0 rgba(21,18,15,.3),-.28em 0 0 rgba(21,18,15,.15),-.42em 0 0 rgba(21,18,15,.06);transform:none}}
+@keyframes wipeR{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes draw{from{stroke-dashoffset:var(--len,2000)}to{stroke-dashoffset:0}}
+@keyframes zip{from{opacity:0;transform:translateX(-60px) skewX(-20deg)}to{opacity:1;transform:none}}
+@keyframes barUp{from{transform:skewX(-18deg) scaleY(0)}to{transform:skewX(-18deg) scaleY(1)}}
+@keyframes car{from{offset-distance:0%}to{offset-distance:var(--d)}}
+
+.play .wedge{animation:burst .55s var(--slam) both;transform-origin:1250px 300px}
+.play .arcs{animation:burst .8s var(--slam) .1s both;transform-origin:1250px 300px}
+.play #scene{animation:shake .32s linear 1.02s both}
+.play .rot{animation:slamIn .62s var(--slam) both}
+.play .desk .rot{animation-delay:.35s}.play .tab .rot{animation-delay:.5s}.play .pho .rot{animation-delay:.62s}.play .wat .rot{animation-delay:.74s}
+.play .car{animation:strobe .9s steps(1) both}
+.play .w-punch{animation:punch .38s var(--kick) both}
+.play .a-gh{animation:ghostIn .7s var(--slam) both}
+.play .a-ghk{animation:ghostInK .7s var(--slam) both}
+.play .a-wipe{animation:wipeR .45s var(--slam) both}
+.play .a-draw{animation:draw .9s var(--slam) both}
+.play .a-zip{animation:zip .35s var(--slam) both}
+.play .a-bar{animation:barUp .4s var(--slam) both}
+.play .dot{animation:car 1.2s var(--slam) both}
+
+@media (prefers-reduced-motion:reduce){
+  .play *,.play *::before,.play *::after,.play#stage #scene{animation:none!important}
+}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M12 4V1L7 5.5 12 10V6.5a5.5 5.5 0 1 1-5.5 5.5H4a8 8 0 1 0 8-8z"/></symbol>
+
+  <symbol id="racer" viewBox="0 0 300 80">
+    <path d="M10 50 L34 46 L74 40 L122 36 L136 24 L170 22 L186 34 L252 42 L298 52 L298 60 L10 60Z"/>
+    <rect x="4" y="16" width="38" height="10"/><rect x="20" y="24" width="9" height="26"/>
+    <rect x="258" y="58" width="40" height="8"/>
+    <circle cx="150" cy="25" r="9"/>
+    <circle cx="64" cy="58" r="19"/><circle cx="234" cy="60" r="16"/>
+  </symbol>
+</svg>
+
+<div id="stage" class="play"><div id="scene">
+
+  <svg id="bg" viewBox="0 0 1200 750" width="1200" height="750">
+    <defs>
+      <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .25  0 0 0 0 .18  0 0 0 .16 0"/></filter>
+    </defs>
+    <rect width="1200" height="750" fill="#EDE3CC"/>
+
+    <g>
+      <polygon class="wedge" points="1250,300 -60,-40 -60,96" fill="#D2261C"/>
+      <polygon class="wedge" points="1250,300 -60,150 -60,196" fill="#15120F"/>
+      <polygon class="wedge" points="1250,300 -60,330 -60,372" fill="#E0A21B"/>
+      <polygon class="wedge" points="1250,300 -60,560 -60,720" fill="#15120F"/>
+      <polygon class="wedge" points="1250,300 -60,760 -60,820" fill="#D2261C"/>
+      <polygon class="wedge" points="1250,300 -60,430 -60,446" fill="#1E4C9E"/>
+      <g class="wedge" stroke="#15120F" stroke-width="1.6">
+        <line x1="1250" y1="300" x2="-60" y2="110"/><line x1="1250" y1="300" x2="-60" y2="250"/><line x1="1250" y1="300" x2="-60" y2="290"/>
+        <line x1="1250" y1="300" x2="-60" y2="400"/><line x1="1250" y1="300" x2="-60" y2="500"/><line x1="1250" y1="300" x2="-60" y2="530"/>
+        <line x1="1250" y1="300" x2="300" y2="-60"/><line x1="1250" y1="300" x2="560" y2="-60"/><line x1="1250" y1="300" x2="820" y2="-60"/>
+        <line x1="1250" y1="300" x2="420" y2="820"/><line x1="1250" y1="300" x2="760" y2="820"/>
+      </g>
+      <polygon class="wedge" points="1250,300 640,-60 760,-60" fill="#15120F"/>
+      <polygon class="wedge" points="1250,300 1000,-60 1060,-60" fill="#D2261C"/>
+      <polygon class="wedge" points="1250,300 980,820 1120,820" fill="#E0A21B"/>
+    </g>
+
+    <g class="arcs" fill="none" stroke="#15120F" stroke-width="3">
+      <path d="M1250 -60 A360 360 0 0 0 890 300" stroke-dasharray="2 10" stroke-linecap="round" stroke-width="5"/>
+      <path d="M1250 -200 A500 500 0 0 0 750 300"/>
+      <path d="M1250 -340 A640 640 0 0 0 610 300" stroke-width="1.5"/>
+    </g>
+
+    <rect x="-20" y="636" width="1240" height="10" fill="#15120F" transform="rotate(-2 600 640)"/>
+    <g transform="rotate(-2 600 690)">
+      <use class="car" href="#racer" x="40" y="652" width="300" height="80" fill="#15120F" style="--o:.12;animation-delay:.9s"/>
+      <use class="car" href="#racer" x="230" y="652" width="300" height="80" fill="#15120F" style="--o:.2;animation-delay:.98s"/>
+      <use class="car" href="#racer" x="430" y="652" width="300" height="80" fill="#15120F" style="--o:.32;animation-delay:1.06s"/>
+      <use class="car" href="#racer" x="640" y="652" width="300" height="80" fill="#15120F" style="--o:.5;animation-delay:1.14s"/>
+      <use class="car" href="#racer" x="860" y="652" width="300" height="80" fill="#D2261C" style="animation-delay:1.22s"/>
+      <g class="car" style="animation-delay:1.22s" stroke="#15120F" stroke-width="3">
+        <line x1="760" y1="666" x2="850" y2="666"/><line x1="720" y1="684" x2="850" y2="684"/><line x1="780" y1="702" x2="850" y2="702"/>
+      </g>
+    </g>
+    <rect width="1200" height="750" filter="url(#grain)"/>
+  </svg>
+
+  <div class="word zk w-punch" style="left:28px;top:-8px;font-size:118px;color:#EDE3CC;--r:-9deg;animation-delay:1s">Boom</div>
+  <div class="word xp w-punch" style="left:150px;top:30px;font-size:46px;color:#15120F;--r:-9deg;letter-spacing:-2px;animation-delay:1.08s">——!</div>
+  <div class="word zk w-punch" style="left:960px;top:18px;font-size:58px;color:#15120F;--r:-14deg;animation-delay:1.16s">Click</div>
+  <div class="word xp w-punch" style="left:900px;top:64px;font-size:34px;color:#D2261C;--r:-14deg;animation-delay:1.24s">326 km/h</div>
+  <div class="word zk w-punch" style="left:1032px;top:600px;font-size:44px;color:#15120F;--r:8deg;animation-delay:1.3s">Speed! </div>
+
+  <div class="dev desk"><div class="rot"><div class="frame">
+    <div class="mon"><div class="scr">
+      <div class="dk">
+        <div class="dk-top">
+          <div class="logo">Speed<b>/</b></div>
+          <div class="ev">Coastal City Grand Prix · Race<small>Rule 7 Stand · Race track length 5.2 km</small></div>
+          <div class="flag">Green flag · Its all clear</div>
+          <div class="lap ghw"><small>Counterclockwise</small>42<span style="color:#8b8476">/58</span></div>
+        </div>
+        <div class="tower">
+          <div class="th"><span>Ranking</span><span>Vehicle number</span><span>Driver</span><span>Gap</span><span>interval</span><span>One circle</span><span>Enter station</span></div>
+          <div class="tr lead a-zip" style="--c:var(--red);animation-delay:.9s"><span class="p">1</span><span class="no">7</span><span class="nm">Lin Xiao<small>Red Flame</small></span><span>Lead the way</span><span>—</span><span class="fast">1:21.447</span><span class="pit">1 times</span></div>
+          <div class="tr a-zip" style="--c:var(--cob);animation-delay:.94s"><span class="p">2</span><span class="no">11</span><span class="nm">Zhou Yue<small>Blue</small></span><span>+1.284</span><span>+1.284</span><span class="pb">1:21.902</span><span class="pit">1 times</span></div>
+          <div class="tr a-zip" style="--c:var(--ink);animation-delay:.98s"><span class="p">3</span><span class="no">3</span><span class="nm">Shao Ye<small>Falcon Wings</small></span><span>+3.902</span><span>+2.618</span><span>1:22.310</span><span class="pit">1 times</span></div>
+          <div class="tr a-zip" style="--c:var(--red);animation-delay:1.02s"><span class="p">4</span><span class="no">22</span><span class="nm">Chen Mo<small>Red Flame</small></span><span>+6.117</span><span>+2.215</span><span>1:22.184</span><span class="pit">2 times</span></div>
+          <div class="tr a-zip" style="--c:var(--och);animation-delay:1.06s"><span class="p">5</span><span class="no">5</span><span class="nm">Han Bing<small>Thunderstorm</small></span><span>+8.450</span><span>+2.333</span><span class="pb">1:21.988</span><span class="pit">1 times</span></div>
+          <div class="tr a-zip" style="--c:var(--cob);animation-delay:1.1s"><span class="p">6</span><span class="no">18</span><span class="nm">Tang Shuo<small>Blue</small></span><span>+11.03</span><span>+2.580</span><span>1:22.551</span><span class="pit">1 times</span></div>
+          <div class="tr a-zip" style="--c:var(--ink);animation-delay:1.14s"><span class="p">7</span><span class="no">9</span><span class="nm">White Valley<small>Falcon Wings</small></span><span>+14.62</span><span>+3.590</span><span>1:22.703</span><span class="pit">1 times</span></div>
+          <div class="tr a-zip" style="--c:var(--och);animation-delay:1.18s"><span class="p">8</span><span class="no">41</span><span class="nm">Song Ting<small>Thunderstorm</small></span><span>+17.80</span><span>+3.180</span><span>1:22.640</span><span class="pit">2 times</span></div>
+          <div class="tr a-zip" style="--c:var(--grey);animation-delay:1.22s"><span class="p">9</span><span class="no">16</span><span class="nm">Suhang<small>Windstorm</small></span><span>+21.55</span><span>+3.750</span><span>1:22.911</span><span class="pit">1 times</span></div>
+          <div class="tr a-zip" style="--c:var(--grey);animation-delay:1.26s"><span class="p">10</span><span class="no">27</span><span class="nm">L Qi<small>Windstorm</small></span><span>+24.08</span><span>+2.530</span><span>1:23.002</span><span class="pit">1 times</span></div>
+          <div class="tr a-zip" style="--c:var(--grn);animation-delay:1.3s"><span class="p">11</span><span class="no">2</span><span class="nm">Cheng Rui<small>Oceanizon</small></span><span>+29.71</span><span>+5.630</span><span>1:23.215</span><span class="pit">Loading</span></div>
+          <div class="tr a-zip" style="--c:var(--grn);animation-delay:1.34s"><span class="p">12</span><span class="no">30</span><span class="nm">Summer Ling<small>Oceanizon</small></span><span>+33.40</span><span>+3.690</span><span>1:23.380</span><span class="pit">1 times</span></div>
+        </div>
+        <div class="dk-map">
+          <div class="cap">Racing Live Action<small>3 Turn right · Bend hair clip</small></div>
+          <svg viewBox="0 0 390 480" width="390" height="484" style="position:absolute;left:0;top:0">
+            <defs><path id="trkD" d="M70 400 L120 150 Q130 104 176 110 L232 118 Q262 122 256 154 L246 210 Q240 240 272 246 L320 256 Q352 262 344 296 L320 410 Q312 440 280 440 L104 440 Q64 440 70 400Z"/></defs>
+            <use href="#trkD" fill="none" stroke="#15120F" stroke-width="26" stroke-linejoin="round"/>
+            <use href="#trkD" fill="none" stroke="#EDE3CC" stroke-width="16" stroke-linejoin="round"/>
+            <path class="a-draw" style="--len:1200;animation-delay:.9s" d="M70 400 L120 150 Q130 104 176 110 L232 118 Q262 122 256 154 L246 210 Q240 240 272 246 L320 256 Q352 262 344 296 L320 410 Q312 440 280 440 L104 440 Q64 440 70 400Z" fill="none" stroke="#D2261C" stroke-width="4" stroke-dasharray="1200"/>
+            <g font-family="Archivo" font-style="italic" font-weight="900" font-size="13">
+              <rect x="56" y="380" width="30" height="8" fill="#15120F"/><rect x="56" y="380" width="8" height="8" fill="#EDE3CC"/><rect x="72" y="380" width="8" height="8" fill="#EDE3CC"/>
+              <text x="128" y="98" fill="#15120F">S1</text><text x="352" y="250" fill="#15120F">S2</text><text x="190" y="468" fill="#15120F">S3</text>
+            </g>
+            <g class="dot" style="offset-path:path('M70 400 L120 150 Q130 104 176 110 L232 118 Q262 122 256 154 L246 210 Q240 240 272 246 L320 256 Q352 262 344 296 L320 410 Q312 440 280 440 L104 440 Q64 440 70 400Z');--d:44%;offset-distance:44%;animation-delay:.9s"><circle r="11" fill="#D2261C" stroke="#15120F" stroke-width="3"/><text y="4" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="11" fill="#fff">7</text></g>
+            <g class="dot" style="offset-path:path('M70 400 L120 150 Q130 104 176 110 L232 118 Q262 122 256 154 L246 210 Q240 240 272 246 L320 256 Q352 262 344 296 L320 410 Q312 440 280 440 L104 440 Q64 440 70 400Z');--d:40.5%;offset-distance:40.5%;animation-delay:.9s"><circle r="11" fill="#1E4C9E" stroke="#15120F" stroke-width="3"/><text y="4" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="11" fill="#fff">11</text></g>
+            <g class="dot" style="offset-path:path('M70 400 L120 150 Q130 104 176 110 L232 118 Q262 122 256 154 L246 210 Q240 240 272 246 L320 256 Q352 262 344 296 L320 410 Q312 440 280 440 L104 440 Q64 440 70 400Z');--d:34%;offset-distance:34%;animation-delay:.9s"><circle r="11" fill="#15120F"/><text y="4" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="11" fill="#fff">3</text></g>
+            <g class="dot" style="offset-path:path('M70 400 L120 150 Q130 104 176 110 L232 118 Q262 122 256 154 L246 210 Q240 240 272 246 L320 256 Q352 262 344 296 L320 410 Q312 440 280 440 L104 440 Q64 440 70 400Z');--d:28%;offset-distance:28%;animation-delay:.9s"><circle r="11" fill="#D2261C" stroke="#15120F" stroke-width="3"/><text y="4" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="11" fill="#fff">22</text></g>
+            <g class="dot" style="offset-path:path('M70 400 L120 150 Q130 104 176 110 L232 118 Q262 122 256 154 L246 210 Q240 240 272 246 L320 256 Q352 262 344 296 L320 410 Q312 440 280 440 L104 440 Q64 440 70 400Z');--d:22%;offset-distance:22%;animation-delay:.9s"><circle r="11" fill="#E0A21B" stroke="#15120F" stroke-width="3"/><text y="4" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="11" fill="#15120F">5</text></g>
+          </svg>
+        </div>
+        <div class="dk-side">
+          <h6>Sports updates<span>Real-time</span></h6>
+          <div class="msg r a-zip" style="animation-delay:1.3s"><b>42</b>7 No. Lin Yuen is fresh<em>Its the fastest circle on the field</em> 1:21.447</div>
+          <div class="msg a-zip" style="animation-delay:1.36s"><b>41</b>2 Step forward, Change neutral tire, Time 2.4 s</div>
+          <div class="msg a-zip" style="animation-delay:1.42s"><b>40</b>11 Weeky Yao in 3 Approaching turn 1.3 s</div>
+          <div class="msg a-zip" style="animation-delay:1.48s"><b>38</b>DRS Enabled</div>
+          <div class="msg a-zip" style="animation-delay:1.54s"><b>35</b>Racing temperature 38°, Temperature 24°, No rain</div>
+          <div class="fast-lap"><span>Its the fastest circle on the field</span><b class="gh a-gh" style="animation-delay:1.4s">1:21.447</b><small>7 No. No Lin Xiao · Rule 42 Circle</small></div>
+        </div>
+        <div class="dk-trap">
+          <h6>Speed Check Point · Maximum speed<span>The end of the big straight road</span></h6>
+          <div class="bars">
+            <div><i class="a-bar" style="height:52px;background:var(--red);animation-delay:1.3s"></i><u style="bottom:70px">326</u><b>7</b></div>
+            <div><i class="a-bar" style="height:49px;animation-delay:1.34s"></i><u style="bottom:67px">324</u><b>11</b></div>
+            <div><i class="a-bar" style="height:46px;animation-delay:1.38s"></i><u style="bottom:64px">322</u><b>5</b></div>
+            <div><i class="a-bar" style="height:42px;animation-delay:1.42s"></i><u style="bottom:60px">319</u><b>3</b></div>
+            <div><i class="a-bar" style="height:40px;animation-delay:1.46s"></i><u style="bottom:58px">318</u><b>22</b></div>
+            <div><i class="a-bar" style="height:36px;animation-delay:1.5s"></i><u style="bottom:54px">315</u><b>18</b></div>
+            <div><i class="a-bar" style="height:33px;animation-delay:1.54s"></i><u style="bottom:51px">313</u><b>41</b></div>
+            <div><i class="a-bar" style="height:30px;animation-delay:1.58s"></i><u style="bottom:48px">311</u><b>9</b></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <div class="stand"></div><div class="stand2"></div>
+  </div></div></div>
+
+  <div class="dev tab"><div class="rot"><div class="frame">
+    <div class="slab"><div class="scr">
+      <div class="tb">
+        <div class="tb-head">
+          <div class="logo" style="font-size:20px;color:#b9ae99">Speed<b>/</b> Telemetry</div>
+          <div class="t">7 No. No · Lin Xiao<small>A fire convoy</small></div>
+          <div class="lap ghw"><small>Rule</small>42<small style="margin-left:6px">Circle</small></div>
+        </div>
+        <div class="tb-sec">
+          <div class="tb-h"><b>Speed curve</b><span>Single Circle 0 – 5.2 km</span><i><em style="color:var(--red)">This Circle</em><em style="color:var(--ink)">Personal Fastest</em></i></div>
+          <div class="trace">
+            <svg viewBox="0 0 752 300" width="752" height="300" style="position:absolute;inset:0">
+              <g fill="rgba(21,18,15,.07)"><rect x="196" y="0" width="40" height="300"/><rect x="352" y="0" width="30" height="300"/><rect x="510" y="0" width="36" height="300"/><rect x="644" y="0" width="28" height="300"/></g>
+              <g font-family="Archivo" font-weight="800" font-style="italic" font-size="13" fill="#6c6457"><text x="200" y="292">T1</text><text x="354" y="292">T3</text><text x="512" y="292">T7</text><text x="646" y="292">T9</text></g>
+              <polyline points="0,72 60,52 130,30 180,22 196,26 214,150 230,214 244,206 290,120 340,86 352,96 372,156 384,160 420,124 470,98 500,92 510,96 530,190 546,226 560,214 610,120 640,104 652,120 668,150 690,128 752,40" fill="none" stroke="#15120F" stroke-width="2.5" stroke-dasharray="6 6"/>
+              <polyline class="a-draw" style="--len:1500;animation-delay:1s" points="0,70 60,48 130,26 180,16 198,22 214,146 230,210 244,200 290,112 340,80 352,90 372,150 384,152 420,116 470,92 500,86 510,90 530,184 546,220 560,206 610,112 640,96 652,112 668,142 690,120 752,34" fill="none" stroke="#D2261C" stroke-width="5" stroke-dasharray="1500"/>
+              <g font-family="Archivo" font-style="italic" font-weight="900" font-size="22" fill="#D2261C"><text x="150" y="14">318</text><text x="226" y="244" fill="#15120F">92</text><text x="700" y="26">312</text></g>
+            </svg>
+          </div>
+          <div class="tb-ped">
+            <span>accelerator</span><div class="bar"><i class="a-wipe" style="left:0;width:100%;background:repeating-linear-gradient(90deg,var(--ink) 0 26%,transparent 26% 29%,var(--ink) 29% 46%,transparent 46% 50%,var(--ink) 50% 68%,transparent 68% 73%,var(--ink) 73% 86%,transparent 86% 89%,var(--ink) 89% 100%);animation-delay:1.2s"></i></div>
+            <span>Brake</span><div class="bar"><i class="a-wipe" style="left:0;width:100%;background:linear-gradient(90deg,transparent 0 26%,var(--red) 26% 30%,transparent 30% 46%,var(--red) 46% 50%,transparent 50% 68%,var(--red) 68% 73%,transparent 73% 86%,var(--red) 86% 89%,transparent 89%);animation-delay:1.3s"></i></div>
+          </div>
+          <div class="tb-mid">
+            <div class="gear"><div class="lights"><i class="y a-zip" style="animation-delay:1.1s"></i><i class="y a-zip" style="animation-delay:1.13s"></i><i class="y a-zip" style="animation-delay:1.16s"></i><i class="y a-zip" style="animation-delay:1.19s"></i><i class="r a-zip" style="animation-delay:1.22s"></i><i class="r a-zip" style="animation-delay:1.25s"></i><i class="r a-zip" style="animation-delay:1.28s"></i><i></i><i></i></div><span class="l">Gear shift</span><span class="g a-gh" style="animation-delay:1.1s">7</span><span class="rpm">11,850<small>Turn/min</small></span></div>
+            <div class="secs">
+              <div class="sec a-zip" style="background:var(--red);color:var(--paper);animation-delay:1.2s"><span class="k">S1</span><span class="d">Details</span><span class="v">27.104</span></div>
+              <div class="sec a-zip" style="background:var(--och);animation-delay:1.28s"><span class="k">S2</span><span class="d">Personal Fastest</span><span class="v">31.880</span></div>
+              <div class="sec a-zip" style="background:var(--ink);color:var(--paper);animation-delay:1.36s"><span class="k">S3</span><span class="d" style="color:#b9ae99">+0.091</span><span class="v">22.463</span></div>
+            </div>
+          </div>
+          <div class="tb-map">
+            <svg viewBox="0 0 752 236" width="752" height="236" style="position:absolute;inset:0">
+              <text x="0" y="40" font-family="Archivo" font-style="italic" font-weight="900" font-size="64" font-stretch="125%" fill="#15120F" opacity=".9">1:21.447</text>
+              <text x="4" y="68" font-family="Noto Sans SC" font-weight="700" font-size="15" fill="#D2261C">This Circle · Its the fastest circle on the field</text>
+              <g transform="translate(500 2) scale(.5)">
+                <path d="M70 400 L120 150 Q130 104 176 110 L232 118 Q262 122 256 154 L246 210 Q240 240 272 246 L320 256 Q352 262 344 296 L320 410 Q312 440 280 440 L104 440 Q64 440 70 400Z" fill="none" stroke="#15120F" stroke-width="30" stroke-linejoin="round"/>
+                <path d="M70 400 L120 150 Q130 104 176 110 L232 118 Q262 122 256 154" fill="none" stroke="#D2261C" stroke-width="14" stroke-linejoin="round"/>
+                <path d="M256 154 L246 210 Q240 240 272 246 L320 256 Q352 262 344 296 L330 360" fill="none" stroke="#E0A21B" stroke-width="14" stroke-linejoin="round"/>
+                <path d="M330 360 L320 410 Q312 440 280 440 L104 440 Q64 440 70 400" fill="none" stroke="#EDE3CC" stroke-width="14" stroke-linejoin="round"/>
+                <g font-family="Archivo" font-style="italic" font-weight="900" font-size="30" fill="#15120F"><text x="40" y="250">S1</text><text x="370" y="250">S2</text><text x="190" y="500">S3</text></g>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </div></div></div>
+
+  <div class="dev pho"><div class="rot"><div class="frame">
+    <div class="slab"><div class="scr">
+      <div class="ph">
+        <div class="ph-top"><span class="logo">Speed<b>/</b></span><span class="live">Live stream</span><span class="lap">Circle <b>42/58</b></span></div>
+        <div class="ph-hero">
+          <span class="num">7</span>
+          <span class="pos gh a-gh" style="animation-delay:1.05s">P1</span>
+          <div class="who">Lin Xiao<small>A fire convoy · Lead the way 12 Circle</small></div>
+          <div class="spd"><b class="ghk a-ghk" style="animation-delay:1.15s">312</b><small>KM/H</small></div>
+        </div>
+        <div class="ph-gap"><span>Leading</span><b>+1.284</b><span class="fl">Fast Circle</span></div>
+        <div class="ph-list">
+          <div class="row lead a-zip" style="animation-delay:1.1s"><span class="p">1</span><span class="tm" style="background:var(--red)"></span><span class="n">Lin Xiao<small>7</small></span><span class="g">Lead the way</span></div>
+          <div class="row a-zip" style="animation-delay:1.15s"><span class="p">2</span><span class="tm" style="background:var(--cob)"></span><span class="n">Zhou Yue<small>11</small></span><span class="g">+1.284</span></div>
+          <div class="row a-zip" style="animation-delay:1.2s"><span class="p">3</span><span class="tm" style="background:var(--ink)"></span><span class="n">Shao Ye<small>3</small></span><span class="g">+3.902</span></div>
+          <div class="row a-zip" style="animation-delay:1.25s"><span class="p">4</span><span class="tm" style="background:var(--red)"></span><span class="n">Chen Mo<small>22</small></span><span class="g">+6.117</span></div>
+          <div class="row a-zip" style="animation-delay:1.3s"><span class="p">5</span><span class="tm" style="background:var(--och)"></span><span class="n">Han Bing<small>5</small></span><span class="g">+8.450</span></div>
+          <div class="row a-zip" style="animation-delay:1.35s"><span class="p">6</span><span class="tm" style="background:var(--cob)"></span><span class="n">Tang Shuo<small>18</small></span><span class="g">+11.03</span></div>
+        </div>
+        <div class="ph-tabs"><span class="on">Real-time</span><span>Telemetry</span><span>Schedule</span><span>Ride fleet</span></div>
+      </div>
+    </div></div>
+  </div></div></div>
+
+  <div class="dev wat"><div class="rot"><div class="frame">
+    <div class="wf">
+      <i class="bandt"></i><i class="bandb"></i>
+      <div class="case"><i class="crown"></i>
+        <div class="scr">
+          <div class="wt">
+            <div class="lp">Circle<b>42/58</b></div>
+            <div class="pos gh a-gh" style="animation-delay:1.2s">P1</div>
+            <div class="gap"><small>Leading</small>+1.284</div>
+            <div class="sp">312<small>km/h</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></div></div>
+
+  <button id="replay" aria-label="Replay"><svg viewBox="0 0 24 24"><use href="#i-replay"/></svg></button>
+</div></div>
+
+<script>
+const st=document.getElementById('stage');
+function fit(){const s=Math.min(innerWidth/1200,innerHeight/750);st.style.transform='scale('+s+')';st.style.left=(innerWidth-1200*s)/2+'px';st.style.top=(innerHeight-750*s)/2+'px'}
+addEventListener('resize',fit);fit();
+let settleT;function settle(){clearTimeout(settleT);settleT=setTimeout(()=>st.classList.remove('play'),3600)}settle();
+document.getElementById('replay').onclick=()=>{st.classList.remove('play');void st.offsetWidth;st.classList.add('play');settle()};
+</script>
+</body>
+</html>

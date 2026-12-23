@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moonlight Theater</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Elsie:wght@400;900&family=Fraunces:opsz,wght@9..144,500;9..144,800&display=swap" rel="stylesheet">
+<link id="zhfont" href="https://fonts.googleapis.com/css2?family=ZCOOL+QingKe+HuangYou&family=Noto+Serif+SC:wght@400;600;900" rel="stylesheet">
+<style>
+:root{
+  --cream:#f6e7c3;--paper:#efd9a8;--ink:#2b1913;--red:#c3352a;--verm:#e05a2e;--orange:#ef8c2b;--mustard:#f2bb3b;
+  --olive:#71813a;--teal:#2c6a66;--night:#1c2645;--plum:#5b2a47;--gold:#d9a441;--velvet:#8e1c22;
+  --disp:"ZCOOL QingKe HuangYou","Noto Serif SC",serif;--serif:"Noto Serif SC",serif;--num:"Elsie","Fraunces",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#2a1512;overflow:hidden;font-family:var(--serif);color:var(--ink);-webkit-font-smoothing:antialiased}
+#scene{position:absolute;left:50%;top:50%;width:1200px;height:750px;transform:translate(-50%,-50%) scale(var(--k,1));overflow:hidden;background:var(--night)}
+#scene.wait{visibility:hidden}
+.abs{position:absolute}
+
+.backdrop{left:0;top:0;width:1200px;height:750px}
+.floor{left:0;top:600px;width:1200px;height:150px}
+.footglow{left:0;top:560px;width:1200px;height:190px;background:radial-gradient(ellipse 60% 100% at 50% 100%,rgba(255,196,96,.42),transparent 70%);mix-blend-mode:screen}
+.curtain{left:0;top:0;width:1200px;height:750px;pointer-events:none;z-index:20}
+.valance{left:0;top:0;width:1200px;height:110px;z-index:21;pointer-events:none}
+.spatter{left:0;top:0;width:1200px;height:750px;z-index:30;pointer-events:none;mix-blend-mode:multiply;opacity:.55}
+
+.dev{position:absolute;z-index:10}
+.dev .body{position:absolute;left:0;top:0;transform-origin:0 0;background:#1e1411}
+.screen{position:relative;overflow:hidden;background:var(--cream)}
+.laptop{left:288px;top:166px;width:598px;height:382px}
+.laptop .body{width:1328px;height:848px;padding:24px;border-radius:28px;transform:scale(.45);box-shadow:inset 0 0 0 3px #4a3326}
+.laptop .screen{width:1280px;height:800px;border-radius:4px}
+.lap-base{position:absolute;z-index:10;left:245px;top:547px;width:684px;height:20px;background:linear-gradient(#5a4033,#24170f);border-radius:2px 2px 14px 14px}
+.lap-base::after{content:"";position:absolute;left:290px;top:0;width:104px;height:6px;background:#160e0a;border-radius:0 0 6px 6px}
+.tablet{left:884px;top:206px;width:252px;height:356px}
+.tablet .body{width:868px;height:1228px;padding:24px;border-radius:52px;transform:scale(.29);box-shadow:inset 0 0 0 4px #4a3326}
+.tablet .screen{width:820px;height:1180px;border-radius:28px}
+.phone{left:128px;top:226px;width:182px;height:375px}
+.phone .body{width:384px;height:792px;padding:26px 12px;border-radius:58px;transform:scale(.474);box-shadow:inset 0 0 0 4px #4a3326}
+.phone .screen{width:360px;height:740px;border-radius:42px}
+.watch{left:948px;top:598px;width:126px;height:154px}
+.watch .strap{position:absolute;left:28px;width:70px;background:#5a2a22}
+.watch .strap.top{top:-26px;height:36px}
+.watch .strap.bot{top:146px;height:40px}
+.watch .body{width:226px;height:274px;padding:16px 14px;border-radius:54px;transform:scale(.556);box-shadow:inset 0 0 0 4px #b98a3a}
+.watch .screen{width:198px;height:242px;border-radius:42px;background:var(--night);color:var(--cream)}
+
+.disp{font-family:var(--disp);font-weight:400}
+.num{font-family:var(--num)}
+.rule2{height:7px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.orn{display:flex;align-items:center;gap:10px;color:var(--red)}
+.orn::before,.orn::after{content:"";flex:1;height:2px;background:currentColor}
+.btn-t{position:relative;background:var(--red);color:var(--cream);font:900 17px var(--serif);letter-spacing:.2em;padding:12px 26px;
+  -webkit-mask:radial-gradient(circle 9px at 0 50%,transparent 8.5px,#000 9px) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,transparent 8.5px,#000 9px) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 9px at 0 50%,transparent 8.5px,#000 9px) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,transparent 8.5px,#000 9px) right/51% 100% no-repeat}
+.sbar{display:flex;justify-content:space-between;align-items:center;font:600 15px Fraunces;padding:0 10px}
+.sbar i{display:inline-block;background:currentColor;margin-left:5px;vertical-align:middle}
+
+.d{height:100%;display:flex;flex-direction:column;background:var(--cream)}
+.d-top{height:84px;display:flex;align-items:center;padding:0 40px;gap:40px;border-bottom:3px double var(--ink);position:relative}
+.d-top::after{content:"";position:absolute;left:40px;right:40px;bottom:-9px;height:2px;background:var(--red)}
+.d-logo{display:flex;align-items:center;gap:12px}
+.d-logo b{font:400 38px/1 var(--disp);color:var(--red);letter-spacing:.06em}
+.d-nav{display:flex;gap:30px;font:600 17px var(--serif)}
+.d-nav .on{color:var(--red);border-bottom:3px solid var(--red);padding-bottom:4px}
+.d-me{margin-left:auto;display:flex;align-items:center;gap:10px;font:600 16px var(--serif)}
+.d-me i{width:36px;height:36px;border-radius:50%;background:var(--mustard);border:2px solid var(--ink)}
+.d-body{flex:1;display:grid;grid-template-columns:1fr 360px;gap:0}
+.d-main{padding:28px 34px 0 40px}
+.banner{position:relative;height:330px;overflow:hidden;border:3px solid var(--ink);outline:2px solid var(--ink);outline-offset:5px;margin:6px}
+.banner svg{position:absolute;inset:0;width:100%;height:100%}
+.banner .ttl{position:absolute;left:44px;top:34px;font:400 112px/1 var(--disp);color:var(--mustard);letter-spacing:.04em;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:6px 6px 0 var(--red)}
+.banner .sub{position:absolute;left:50px;top:170px;font:900 22px var(--serif);color:var(--cream);letter-spacing:.3em}
+.banner .when{position:absolute;left:50px;top:214px;display:flex;gap:16px;align-items:center;color:var(--cream);font:600 16px var(--serif)}
+.banner .when b{font:900 36px/1 var(--num);color:var(--mustard)}
+.banner .btn-t{position:absolute;left:50px;bottom:28px}
+.sec{display:flex;align-items:baseline;gap:16px;margin:30px 6px 14px}
+.sec h2{font:400 34px/1 var(--disp);color:var(--ink)}
+.sec .orn{flex:1}
+.sec span{font:600 14px var(--serif);color:var(--red)}
+.shows{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:0 6px}
+.show{position:relative}
+.show .pst{height:150px;border:2px solid var(--ink);position:relative;overflow:hidden}
+.show .pst svg{width:100%;height:100%;display:block}
+.show h3{font:400 22px/1 var(--disp);margin-top:10px}
+.show p{font:600 13px var(--serif);color:#6a4c3c;margin-top:5px}
+.show p b{color:var(--red)}
+.d-side{border-left:3px double var(--ink);padding:28px 30px 0;background:var(--paper);position:relative}
+.cal-h{display:flex;justify-content:space-between;align-items:baseline}
+.cal-h b{font:400 30px var(--disp)}
+.cal-h span{font:900 20px var(--num);color:var(--red)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:14px;text-align:center}
+.cal .w{font:600 12px var(--serif);color:#7a5a46;padding:4px 0}
+.cal .dd{height:38px;display:grid;place-items:center;font:500 16px Fraunces;position:relative}
+.cal .dd.p::after{content:"";position:absolute;bottom:3px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--red)}
+.cal .dd.sel{background:var(--red);color:var(--cream);border-radius:50%}
+.cal .dd.sel::after{background:var(--cream)}
+.cal .dd.off{color:#b39878}
+.tonight{margin-top:22px;border:2px solid var(--ink);background:var(--cream);padding:16px 18px}
+.tonight .lab{font:900 13px var(--serif);letter-spacing:.3em;color:var(--red)}
+.tonight h4{font:400 26px var(--disp);margin-top:6px}
+.tonight .row{display:flex;justify-content:space-between;font:600 14px var(--serif);margin-top:10px;padding-top:10px;border-top:1px dashed var(--ink)}
+.tonight .row b{font:800 18px Fraunces;color:var(--red)}
+.tiers{margin-top:16px;display:grid;gap:8px}
+.tiers div{display:flex;align-items:center;gap:10px;font:600 14px var(--serif)}
+.tiers i{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink)}
+.tiers span{margin-left:auto;font:800 16px Fraunces}
+
+.tb{height:100%;display:flex;flex-direction:column;background:var(--cream)}
+.tb .sbar{height:44px;padding:0 26px}
+.tb-h{padding:12px 40px 18px;border-bottom:3px double var(--ink)}
+.tb-h .lab{font:900 15px var(--serif);letter-spacing:.3em;color:var(--red)}
+.tb-h h1{font:400 58px/1.1 var(--disp);margin-top:6px}
+.tb-h p{font:600 18px var(--serif);color:#6a4c3c;margin-top:4px}
+.house{position:relative;flex:1}
+.house svg{position:absolute;inset:0;width:100%;height:100%}
+.tb-legend{display:flex;justify-content:center;gap:28px;font:600 16px var(--serif);padding:10px 0 16px}
+.tb-legend span{display:flex;align-items:center;gap:8px}
+.tb-legend i{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink)}
+.tb-bar{height:130px;background:var(--ink);color:var(--cream);display:flex;align-items:center;padding:0 40px;gap:24px}
+.tb-bar .s{font:600 17px var(--serif);line-height:1.6}
+.tb-bar .s b{font:400 30px var(--disp);color:var(--mustard);display:block}
+.tb-bar .p{margin-left:auto;font:800 40px Fraunces;color:var(--mustard)}
+.tb-bar .btn-t{font-size:22px;padding:18px 34px}
+
+.m{height:100%;display:flex;flex-direction:column;background:var(--cream)}
+.m .sbar{position:absolute;left:0;right:0;top:0;height:46px;z-index:3;color:var(--cream);padding:0 26px}
+.m-poster{position:relative;height:560px;overflow:hidden}
+.m-poster svg{position:absolute;inset:0;width:100%;height:100%}
+.m-info{padding:16px 22px 0;display:flex;justify-content:space-between;align-items:center}
+.m-info b{display:block;font:400 26px/1.1 var(--disp)}
+.m-info span{font:600 13px var(--serif);color:#6a4c3c}
+.m-info .pr{font:800 26px Fraunces;color:var(--red);text-align:right}
+.m-info .pr small{display:block;font:600 12px var(--serif);color:#6a4c3c}
+.m .btn-t{margin:16px 22px 0;text-align:center;font-size:18px;padding:15px}
+
+.w{height:100%;padding:16px 16px;position:relative;text-align:center}
+.w .lab{font:900 13px var(--serif);letter-spacing:.3em;color:var(--mustard)}
+.w .t{font:900 58px/1 var(--num);color:var(--cream);margin-top:6px}
+.w .seat{font:600 15px var(--serif);margin-top:8px;color:var(--cream)}
+.w .seat b{color:var(--mustard)}
+.w .cd{margin:12px auto 0;display:inline-block;background:var(--red);font:900 14px var(--serif);padding:6px 14px;border-radius:999px;letter-spacing:.06em}
+.w svg{position:absolute;right:14px;top:12px;width:30px;height:30px}
+
+#replay{position:absolute;right:16px;bottom:12px;z-index:60;width:30px;height:30px;border-radius:50%;border:2px solid rgba(246,231,195,.5);background:transparent;cursor:pointer;display:grid;place-items:center;opacity:.6}
+#replay:hover{opacity:1}
+#replay svg{width:14px;height:14px}
+
+.run .cur-l path.drape,.run .cur-r path.drape{animation:open 1.5s .2s both cubic-bezier(.55,0,.25,1)}
+.run .tie{animation:fadein .3s 1.45s both}
+.run .footglow{animation:lamps 1.1s 1.1s both linear}
+.run .bulb{animation:bulb 1.1s 1.1s both linear}
+.run .star{animation:twinkle .6s calc(1.4s + var(--i)*.07s) both ease-out}
+.run .moon{animation:rise 1.2s 1s both cubic-bezier(.3,.7,.3,1)}
+.run .pass-y{animation:press .32s 1.85s both cubic-bezier(.2,.8,.3,1)}
+.run .pass-r{animation:press .32s 2.25s both cubic-bezier(.2,.8,.3,1)}
+.run .pass-b{animation:press .32s 2.65s both cubic-bezier(.2,.8,.3,1)}
+.run .pass-k{animation:press .32s 3.05s both cubic-bezier(.2,.8,.3,1)}
+.run .seat-sel{animation:pick .4s calc(3.3s + var(--i)*.18s) both cubic-bezier(.3,1.6,.5,1)}
+.run .tb-bar,.run .w .cd{animation:fadein .5s 3.5s both}
+@keyframes open{from{d:path('M0 0 L606 0 C606 200 606 300 606 430 C606 560 606 660 606 750 L0 750 Z')}}
+@keyframes fadein{from{opacity:0}}
+@keyframes lamps{0%{opacity:0}20%{opacity:.7}28%{opacity:.2}40%{opacity:.9}48%{opacity:.5}100%{opacity:1}}
+@keyframes bulb{0%{opacity:0}20%{opacity:.55}28%{opacity:.1}40%{opacity:.6}48%{opacity:.3}100%{opacity:.55}}
+@keyframes twinkle{from{opacity:0;transform:scale(.2)}}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+@keyframes press{from{opacity:0;transform:translate(5px,-4px)}}
+@keyframes pick{from{transform:scale(0)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  #replay{display:none}
+}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+
+    <symbol id="cat" viewBox="0 0 100 120">
+      <path d="M36 30 C35 24 35 17 33 7 L45 18 C48 17 52 17 55 18 L66 6 C64 16 65 24 64 30 C64 37 61 41 60 45 C70 53 79 71 79 91 C79 104 72 112 60 112 L38 112 C30 112 26 106 28 98 C30 84 34 66 41 48 C37 43 36 37 36 30 Z" fill="currentColor"/>
+      <path d="M74 106 C94 108 100 92 93 80 C89 73 81 76 85 83" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+      <path d="M40 29 Q45 25 49 29 Q45 32 40 29 Z M51 29 Q55 25 60 29 Q55 32 51 29 Z" fill="#f2bb3b"/>
+    </symbol>
+
+    <symbol id="moon" viewBox="0 0 100 100">
+      <path d="M58 4 A46 46 0 1 0 96 66 A38 38 0 1 1 58 4 Z" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="roofs" viewBox="0 0 1200 160" preserveAspectRatio="none">
+      <path d="M0 160 L0 70 L40 70 L40 52 L52 52 L52 70 L90 70 L120 40 L210 40 L240 70 L260 70 L260 30 L276 30 L276 22 L290 22 L290 30 L300 30 L300 64 L360 64 L380 46 L470 46 L470 30 L482 30 L482 46 L500 46 L520 70 L600 70 L600 54 L640 54 L660 30 L700 30 L720 54 L760 54 L760 36 L772 36 L772 54 L820 54 L840 74 L900 74 L900 44 L990 44 L990 26 L1004 26 L1004 44 L1030 44 L1060 70 L1120 70 L1120 50 L1134 50 L1134 70 L1200 70 L1200 160 Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="tower" viewBox="0 0 40 140">
+      <path d="M2 140 L12 92 L9 92 L14 52 L17 52 L18 10 L20 0 L22 10 L23 52 L26 52 L31 92 L28 92 L38 140 L30 140 Q20 112 10 140 Z" fill="currentColor"/>
+      <path d="M12 92 L28 92 M14 70 L26 70" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+
+    <symbol id="fan" viewBox="0 0 100 100">
+      <path d="M50 86 L8 44 A60 60 0 0 1 92 44 Z" fill="currentColor"/>
+      <g stroke="#2b1913" stroke-width="1.6"><path d="M50 86 L8 44 M50 86 L22 30 M50 86 L40 22 M50 86 L60 22 M50 86 L78 30 M50 86 L92 44"/></g>
+      <circle cx="50" cy="86" r="5" fill="#2b1913"/>
+    </symbol>
+    <symbol id="coupe" viewBox="0 0 100 100">
+      <path d="M14 38 L86 38 Q84 60 50 62 Q16 60 14 38 Z" fill="#f2bb3b" stroke="#2b1913" stroke-width="3"/>
+      <path d="M16 38 L84 38" stroke="currentColor" stroke-width="4"/>
+      <path d="M50 62 L50 86" stroke="#2b1913" stroke-width="3.5"/>
+      <ellipse cx="50" cy="88" rx="17" ry="4" fill="currentColor" stroke="#2b1913" stroke-width="2.5"/>
+      <g fill="currentColor"><circle cx="40" cy="28" r="3"/><circle cx="52" cy="20" r="2.4"/><circle cx="46" cy="10" r="2"/><circle cx="60" cy="28" r="2.2"/><circle cx="58" cy="6" r="1.6"/></g>
+    </symbol>
+    <symbol id="wheel" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-width="5"><circle cx="24" cy="66" r="19"/><circle cx="76" cy="66" r="19"/></g>
+      <g stroke="#2b1913" stroke-width="1.2"><path d="M24 47 L24 85 M5 66 L43 66 M11 53 L37 79 M37 53 L11 79 M76 47 L76 85 M57 66 L95 66 M63 53 L89 79 M89 53 L63 79"/></g>
+      <g fill="none" stroke="#2b1913" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M24 66 L42 40 L68 40 L50 66 Z M42 40 L38 30 M32 30 L44 30 M68 40 L76 66 M68 40 L66 26 L74 22"/></g>
+    </symbol>
+    <pattern id="folds" patternUnits="objectBoundingBox" width=".125" height="1">
+      <rect width="200" height="800" fill="#8e1c22"/>
+    </pattern>
+    <linearGradient id="fold" x1="0" x2="1" spreadMethod="repeat" gradientTransform="scale(.125 1)">
+      <stop offset="0" stop-color="#5e0f15"/><stop offset=".35" stop-color="#a7262b"/><stop offset=".55" stop-color="#c23a36"/><stop offset=".8" stop-color="#7c161c"/><stop offset="1" stop-color="#5e0f15"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2645"/><stop offset=".42" stop-color="#2c4a5e"/><stop offset=".64" stop-color="#9a5a3e"/><stop offset=".76" stop-color="#ef8c2b"/><stop offset=".82" stop-color="#f2bb3b"/>
+    </linearGradient>
+    <linearGradient id="boards" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b3a20"/><stop offset="1" stop-color="#3a1d10"/>
+    </linearGradient>
+    <radialGradient id="burst" cx=".5" cy=".42" r=".75">
+      <stop offset="0" stop-color="#f7d873"/><stop offset=".35" stop-color="#f2bb3b"/><stop offset=".7" stop-color="#ef8c2b"/><stop offset="1" stop-color="#e05a2e"/>
+    </radialGradient>
+    <filter id="crachis" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="7" result="n"/>
+      <feColorMatrix in="n" values="0 0 0 0 .17  0 0 0 0 .1  0 0 0 0 .07  22 0 0 0 -13.2" result="dots"/>
+    </filter>
+  </defs>
+</svg>
+
+<div id="scene" class="wait">
+
+  <svg class="abs backdrop" viewBox="0 0 1200 750">
+    <rect width="1200" height="750" fill="url(#sky)"/>
+    <g fill="#f6e7c3">
+      <circle class="star" cx="330" cy="120" r="2.4" style="--i:0"/><circle class="star" cx="420" cy="96" r="1.8" style="--i:1"/><circle class="star" cx="560" cy="128" r="2.6" style="--i:2"/>
+      <circle class="star" cx="640" cy="104" r="1.6" style="--i:3"/><circle class="star" cx="760" cy="132" r="2.2" style="--i:4"/><circle class="star" cx="860" cy="112" r="2.8" style="--i:5"/>
+      <circle class="star" cx="960" cy="150" r="2" style="--i:6"/><circle class="star" cx="1040" cy="186" r="2.4" style="--i:7"/><circle class="star" cx="250" cy="196" r="1.8" style="--i:8"/>
+      <circle class="star" cx="480" cy="148" r="1.4" style="--i:9"/><circle class="star" cx="700" cy="140" r="1.6" style="--i:10"/><circle class="star" cx="1000" cy="120" r="1.6" style="--i:11"/>
+    </g>
+    <g class="moon" style="color:#f6e7c3"><use href="#moon" x="186" y="108" width="96" height="96"/></g>
+    <g style="color:#3d2c3a"><use href="#tower" x="1010" y="300" width="56" height="196"/></g>
+    <g style="color:#3d2236"><use href="#roofs" x="0" y="470" width="1200" height="140"/></g>
+    <rect width="1200" height="750" filter="url(#crachis)" opacity=".7"/>
+    <g fill="#f2bb3b" opacity=".9"><rect x="198" y="520" width="8" height="12"/><rect x="390" y="536" width="8" height="12"/><rect x="664" y="512" width="8" height="12"/><rect x="930" y="528" width="8" height="12"/><rect x="1150" y="540" width="8" height="12"/></g>
+  </svg>
+  <svg class="abs floor" viewBox="0 0 1200 150" preserveAspectRatio="none">
+    <rect width="1200" height="150" fill="url(#boards)"/>
+    <g stroke="#2a130a" stroke-width="2" opacity=".7">
+      <path d="M600 -60 L-200 150 M600 -60 L0 150 M600 -60 L200 150 M600 -60 L400 150 M600 -60 L600 150 M600 -60 L800 150 M600 -60 L1000 150 M600 -60 L1200 150 M600 -60 L1400 150"/>
+    </g>
+    <rect y="0" width="1200" height="5" fill="#d9a441"/>
+    <rect y="128" width="1200" height="22" fill="#24120b"/>
+    <g id="bulbs"></g>
+  </svg>
+  <div class="abs footglow"></div>
+
+  <div class="lap-base"></div>
+  <div class="dev laptop">
+    <div class="body"><div class="screen">
+      <div class="d">
+        <div class="d-top">
+          <div class="d-logo">
+            <svg width="44" height="44" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#f2bb3b" stroke="#2b1913" stroke-width="4"/><use href="#cat" x="22" y="18" width="56" height="70" style="color:#2b1913"/></svg>
+            <b>Moonlight Theater</b>
+          </div>
+          <div class="d-nav"><span class="on">This seasons show</span><span>Show Calendar</span><span>Membership</span><span>Theater Memories</span></div>
+          <div class="d-me">My ticket · 2<i></i></div>
+        </div>
+        <div class="d-body">
+          <div class="d-main">
+            <div class="banner">
+              <svg viewBox="0 0 760 330" preserveAspectRatio="xMidYMid slice">
+                <g class="pass-b"><rect width="760" height="330" fill="#1c2645"/>
+                  <g fill="#f6e7c3"><circle cx="420" cy="40" r="2"/><circle cx="520" cy="70" r="2.6"/><circle cx="610" cy="34" r="1.8"/><circle cx="700" cy="90" r="2.2"/><circle cx="470" cy="110" r="1.6"/></g>
+                </g>
+                <g class="pass-y"><circle cx="590" cy="150" r="118" fill="url(#burst)"/>
+                  <g fill="#f2bb3b" opacity=".35"><path d="M590 150 L760 60 L760 110 Z M590 150 L760 200 L760 250 Z M590 150 L700 330 L650 330 Z M590 150 L470 330 L420 330 Z"/></g>
+                </g>
+                <g class="pass-r"><path d="M0 270 L80 270 L80 248 L96 248 L96 270 L160 270 L190 244 L300 244 L330 270 L420 270 L420 236 L436 236 L436 270 L520 270 L548 240 L640 240 L640 222 L656 222 L656 240 L700 240 L730 266 L760 266 L760 330 L0 330 Z" fill="#5b2a47"/></g>
+                <g class="pass-k" style="color:#2b1913">
+                  <use href="#cat" x="540" y="104" width="120" height="144" style="--eye:#f2bb3b"/>
+                  <path d="M520 248 L680 248" stroke="#2b1913" stroke-width="6"/>
+                </g>
+                <rect class="pass-y" width="760" height="330" filter="url(#crachis)" opacity=".45"/>
+              </svg>
+              <div class="ttl pass-k">Night Owl Party</div>
+              <div class="sub pass-k">Songs · Dance · Demon Magic · Small Night Songs</div>
+              <div class="when pass-k"><b>12</b>month 8 PM every night · To New Years Eve</div>
+              <div class="btn-t pass-k">Book the tickets now</div>
+            </div>
+            <div class="sec"><h2>This seasons show</h2><div class="orn"></div><span>Total 4 Station</span></div>
+            <div class="shows">
+              <div class="show"><div class="pst"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#f2bb3b" class="pass-y"/><circle cx="50" cy="44" r="30" fill="#e05a2e" class="pass-r"/><use href="#cat" x="26" y="26" width="48" height="58" style="color:#2b1913" class="pass-k"/></svg></div><h3>Night Owl Party</h3><p>12 Every night · <b>¥180 Get up</b></p></div>
+              <div class="show"><div class="pst"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#2c6a66" class="pass-b"/><g style="color:#f2bb3b" class="pass-y"><use href="#fan" x="8" y="12" width="84" height="84"/></g><circle cx="50" cy="90" r="40" fill="#c3352a" opacity=".0"/></svg></div><h3>Peacock Ball</h3><p>Friday, Saturday · <b>¥220 Get up</b></p></div>
+              <div class="show"><div class="pst"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#c3352a" class="pass-r"/><g style="color:#f6e7c3" class="pass-y"><use href="#coupe" x="16" y="14" width="68" height="76"/></g></svg></div><h3>Champagne Lullaby</h3><p>Weekly Sunday · <b>¥260 Get up</b></p></div>
+              <div class="show"><div class="pst"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#71813a" class="pass-b"/><g style="color:#f2bb3b" class="pass-y"><use href="#wheel" x="6" y="8" width="88" height="88"/></g></svg></div><h3>Beautiful cyclist</h3><p>1 Lights on · <b>¥150 Get up</b></p></div>
+            </div>
+          </div>
+          <div class="d-side">
+            <div class="cal-h"><b>December</b><span>12</span></div>
+            <div class="cal" id="cal"></div>
+            <div class="tonight">
+              <div class="lab">Selected matches</div>
+              <h4>Night Owl Party</h4>
+              <div class="row"><span>12 month 14 day · Saturday 20:00</span></div>
+              <div class="row"><span>Available tickets</span><b>46 images</b></div>
+            </div>
+            <div class="tiers">
+              <div><i style="background:#f2bb3b"></i>Front of the lobby<span>¥380</span></div>
+              <div><i style="background:#c3352a"></i>Main hall rear area · Room<span>¥280</span></div>
+              <div><i style="background:#71813a"></i>Floor level<span>¥180</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="dev tablet">
+    <div class="body"><div class="screen">
+      <div class="tb">
+        <div class="sbar"><span>9:41</span><span><i style="width:18px;height:10px"></i><i style="width:26px;height:12px;border-radius:3px"></i></span></div>
+        <div class="tb-h"><div class="lab">Seat selection</div><h1>Night Owl Party</h1><p>12 month 14 day Saturday · 20:00 Showtime</p></div>
+        <div class="house"><svg viewBox="0 0 820 640" id="house"></svg></div>
+        <div class="tb-legend"><span><i style="background:#f2bb3b"></i>¥380</span><span><i style="background:#c3352a"></i>¥280</span><span><i style="background:#71813a"></i>¥180</span><span><i style="background:#d9c7a4;border-color:#b39878"></i>Sold</span><span><i style="background:#2b1913"></i>Selected</span></div>
+        <div class="tb-bar"><div class="s"><b>Main Hall 7 Platoon 12, 13 Sit</b>2 images · First draw</div><div class="p">¥760</div><div class="btn-t" style="background:#f2bb3b;color:#2b1913">Confirm</div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="dev phone">
+    <div class="body"><div class="screen">
+      <div class="m">
+        <div class="sbar"><span>9:41</span><span><i style="width:16px;height:9px"></i><i style="width:22px;height:11px;border-radius:3px"></i></span></div>
+        <div class="m-poster">
+          <svg viewBox="0 0 360 560">
+            <rect width="360" height="560" fill="#f6e7c3"/>
+            <g class="pass-y">
+              <rect width="360" height="560" fill="url(#burst)"/>
+              <g fill="#f7d873" opacity=".55" id="rays"></g>
+            </g>
+            <g class="pass-r">
+              <path d="M0 470 Q90 440 180 470 T360 470 L360 560 L0 560 Z" fill="#c3352a"/>
+              <path d="M30 110 Q180 60 330 110 L318 150 Q180 104 42 150 Z" fill="#c3352a"/>
+            </g>
+            <g class="pass-b">
+              <g style="color:#f6e7c3"><use href="#moon" x="104" y="176" width="160" height="160"/></g>
+              <path d="M0 500 Q90 474 180 500 T360 500 L360 560 L0 560 Z" fill="#1c2645"/>
+            </g>
+            <g class="pass-k">
+              <g style="color:#2b1913"><use href="#cat" x="148" y="208" width="120" height="146" style="--eye:#f2bb3b"/></g>
+              <path id="arc" d="M40 148 Q180 100 320 148" fill="none"/>
+              <text font-family="ZCOOL QingKe HuangYou" font-size="62" fill="#f6e7c3" stroke="#2b1913" stroke-width="5" paint-order="stroke" letter-spacing="6"><textPath href="#arc" startOffset="50%" text-anchor="middle">Night Owl Party</textPath></text>
+              <text x="180" y="402" text-anchor="middle" font-family="Noto Serif SC" font-weight="900" font-size="20" fill="#2b1913" letter-spacing="8">Moonlight Theater</text>
+              <text x="180" y="432" text-anchor="middle" font-family="Noto Serif SC" font-weight="600" font-size="14" fill="#2b1913" letter-spacing="4">Songs · Dance · Magic · Lullaby</text>
+              <text x="180" y="536" text-anchor="middle" font-family="Noto Serif SC" font-weight="900" font-size="17" fill="#f2bb3b" letter-spacing="5">December, 8 p.m</text>
+              <rect x="10" y="10" width="340" height="540" fill="none" stroke="#2b1913" stroke-width="2"/>
+              <rect class="pass-y" width="360" height="560" filter="url(#crachis)" opacity=".45"/>
+            </g>
+          </svg>
+        </div>
+        <div class="m-info"><div><b>Night Owl Party</b><span>Main Hall · Room · Floor level</span></div><div class="pr">¥180<small>Get up</small></div></div>
+        <div class="btn-t">Seating tickets</div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="dev watch">
+    <div class="strap top"></div><div class="strap bot"></div>
+    <div class="body"><div class="screen">
+      <div class="w">
+        <svg viewBox="0 0 100 100"><use href="#moon" width="100" height="100" style="color:#f2bb3b"/></svg>
+        <div class="lab">Tonight</div>
+        <div class="t">20:00</div>
+        <div class="seat">Main Hall <b>7</b> Platoon <b>12</b> Sit</div>
+        <div class="cd">andor 42 Break it up</div>
+      </div>
+    </div></div>
+  </div>
+
+  <svg class="abs curtain" viewBox="0 0 1200 750">
+    <g class="cur-l">
+      <path class="drape" fill="url(#fold)" d="M0 0 L132 0 C112 180 58 320 52 430 C50 540 92 660 104 750 L0 750 Z"/>
+    </g>
+    <g class="cur-r" transform="translate(1200 0) scale(-1 1)">
+      <path class="drape" fill="url(#fold)" d="M0 0 L132 0 C112 180 58 320 52 430 C50 540 92 660 104 750 L0 750 Z"/>
+    </g>
+    <g class="tie" fill="#d9a441" stroke="#6b4416" stroke-width="2">
+      <path d="M0 418 Q40 410 64 426 Q40 446 0 440 Z"/><circle cx="66" cy="432" r="9"/><path d="M60 440 L56 486 L76 486 L72 440 Z"/>
+      <path d="M1200 418 Q1160 410 1136 426 Q1160 446 1200 440 Z"/><circle cx="1134" cy="432" r="9"/><path d="M1140 440 L1144 486 L1124 486 L1128 440 Z"/>
+    </g>
+  </svg>
+  <svg class="abs valance" viewBox="0 0 1200 110">
+    <rect width="1200" height="34" fill="#7a151b"/>
+    <rect y="28" width="1200" height="6" fill="#d9a441"/>
+    <g id="swags"></g>
+  </svg>
+
+  <button id="replay" aria-label="Replay" title="Replay"><svg viewBox="0 0 16 16" fill="none" stroke="#f6e7c3" stroke-width="2"><path d="M13 8a5 5 0 1 1-1.6-3.7"/><path d="M13 2v3.2H9.8"/></svg></button>
+</div>
+
+<script>
+(function(){
+  const scene=document.getElementById('scene');
+  function fit(){scene.style.setProperty('--k',Math.min(innerWidth/1200,innerHeight/750))}
+  addEventListener('resize',fit);fit();
+  const NS='http://www.w3.org/2000/svg';
+
+  let h='';const n=8,w=1200/n;
+  for(let i=0;i<n;i++){const x=i*w;
+    h+=`<path d="M${x} 30 Q${x+w/2} 112 ${x+w} 30 Z" fill="#8e1c22"/>`+
+       `<path d="M${x+6} 34 Q${x+w/2} 86 ${x+w-6} 34" fill="none" stroke="#5e0f15" stroke-width="3"/>`+
+       `<path d="M${x} 32 Q${x+w/2} 112 ${x+w} 32" fill="none" stroke="#d9a441" stroke-width="5"/>`+
+       `<g fill="#d9a441"><circle cx="${x}" cy="40" r="9"/><path d="M${x-5} 46 L${x-8} 80 L${x+8} 80 L${x+5} 46 Z"/></g>`}
+  document.getElementById('swags').innerHTML=h;
+
+  h='';for(let i=0;i<14;i++){const x=40+i*86;h+=`<ellipse class="bulb" cx="${x}" cy="118" rx="26" ry="9" fill="#ffe7a6" opacity=".55"/><path d="M${x-22} 132 L${x-16} 118 L${x+16} 118 L${x+22} 132 Z" fill="#2a1a10" stroke="#d9a441" stroke-width="2.5"/>`}
+  document.getElementById('bulbs').innerHTML=h;
+
+  h='';for(let i=0;i<18;i++){const a=i/18*Math.PI*2,b=a+Math.PI/36;const cx=180,cy=250,R=520;h+=`<path d="M${cx} ${cy} L${cx+R*Math.cos(a)} ${cy+R*Math.sin(a)} L${cx+R*Math.cos(b)} ${cy+R*Math.sin(b)} Z"/>`}
+  document.getElementById('rays').innerHTML=h;
+
+  const cal=document.getElementById('cal');h='';
+  '1st 2nd 3rd 4th 5th 6th'.split('').forEach(d=>h+=`<div class="w">${d}</div>`);
+  for(let i=0;i<1;i++)h+=`<div class="dd off">30</div>`;
+  for(let d=1;d<=31;d++){const play=[5,6,7,12,13,14,19,20,21,24,25,26,27,28,31].includes(d);h+=`<div class="dd${play?' p':''}${d===14?' sel':''}${d<10?' off':''}">${d}</div>`}
+  for(let d=1;d<=3;d++)h+=`<div class="dd off">${d}</div>`;
+  cal.innerHTML=h;
+
+  const svg=document.getElementById('house');h='';
+  h+=`<path d="M250 40 L570 40 L600 96 Q410 132 220 96 Z" fill="#8e1c22" stroke="#2b1913" stroke-width="3"/>`;
+  h+=`<path d="M250 40 L570 40" stroke="#d9a441" stroke-width="6"/>`;
+  h+=`<text x="410" y="82" text-anchor="middle" font-family="Noto Serif SC" font-weight="900" font-size="22" fill="#f6e7c3" letter-spacing="10">stage</text>`;
+  const cx=410,cy=70;const sold=new Set(['0-3','0-4','1-6','2-2','2-3','3-9','4-5','4-6','5-1','5-12','6-4','6-5','6-6','7-8','8-2','8-3','9-10']);
+  for(let r=0;r<10;r++){
+    const R=150+r*36;const span=1.3;const count=Math.floor(R*span/25);
+    for(let s=0;s<count;s++){
+      const a=Math.PI/2+(s-(count-1)/2)/(count-1)*span;
+      const X=cx+R*Math.cos(a), Y=cy+R*Math.sin(a);
+      const key=r+'-'+s;let fill=r<4?'#f2bb3b':r<8?'#c3352a':'#71813a';let stroke='#2b1913';
+      let cls='';const mid=Math.floor(count/2);
+      if(sold.has(key)){fill='#d9c7a4';stroke='#b39878'}
+      if(r===6&&(s===mid-1||s===mid)){fill='#2b1913';cls='seat-sel'}
+      h+=`<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="9.5" fill="${fill}" stroke="${stroke}" stroke-width="2" ${cls?`class="${cls}" style="--i:${s-mid+1};transform-box:fill-box;transform-origin:center"`:''}/>`;
+    }
+  }
+
+  for(let i=0;i<4;i++){const y=150+i*100;
+    h+=`<path d="M24 ${y} L84 ${y} L84 ${y+70} Q54 ${y+86} 24 ${y+70} Z" fill="#c3352a" stroke="#2b1913" stroke-width="3"/><path d="M28 ${y+40} L80 ${y+40}" stroke="#d9a441" stroke-width="4"/>`;
+    h+=`<path d="M796 ${y} L736 ${y} L736 ${y+70} Q766 ${y+86} 796 ${y+70} Z" fill="${i===1?'#d9c7a4':'#c3352a'}" stroke="#2b1913" stroke-width="3"/><path d="M792 ${y+40} L740 ${y+40}" stroke="#d9a441" stroke-width="4"/>`;}
+  svg.innerHTML=h;
+
+  let endT;const frozen=new URLSearchParams(location.search).has('t');
+  function play(){clearTimeout(endT);scene.classList.remove('run');void scene.offsetWidth;scene.classList.add('run');if(!frozen)endT=setTimeout(()=>scene.classList.remove('run'),4600)}
+  document.getElementById('replay').addEventListener('click',play);
+  let started=false;
+  function start(){if(started)return;started=true;scene.classList.remove('wait');play();
+    const t=new URLSearchParams(location.search).get('t');
+    if(t!==null)document.getAnimations().forEach(a=>{a.pause();a.currentTime=parseFloat(t)*1000});}
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start);
+  setTimeout(start,2500);
+})();
+</script>
+</body>
+</html>

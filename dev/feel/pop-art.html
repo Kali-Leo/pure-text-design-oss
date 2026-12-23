@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pop and Sizzle Soda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="cjk" href="https://fonts.googleapis.com/css2?family=ZCOOL+QingKe+HuangYou&family=Noto+Sans+SC:wght@500;700;900&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&display=block" rel="stylesheet">
+<style>
+:root{--k1:#111;--red:#e8231b;--yel:#ffd60a;--blu:#0b5fb5;--pnk:#ff5fa2;--grn:#18a35d;--org:#ff8a00;--pur:#7a3db8;--sky:#7fd4f7;--paper:#fffdf6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#fffdf6}
+body{font-family:"Noto Sans SC",sans-serif;color:var(--k1)}
+.zk{font-family:"ZCOOL QingKe HuangYou",sans-serif;font-weight:400}
+.bg{font-family:"Bangers",sans-serif;font-weight:400;letter-spacing:.02em}
+#vp{position:fixed;left:50%;top:50%;width:1200px;height:750px;transform:translate(-50%,-50%) scale(var(--k,1))}
+#scene{position:absolute;inset:0;overflow:hidden;background:var(--paper)}
+#shake{position:absolute;inset:0}
+#bgsvg{position:absolute;inset:0}
+
+/* comic-drawn devices */
+.dev{position:absolute}
+.fit{position:absolute;overflow:hidden}
+.fit>.scr{position:absolute;left:0;top:0;transform-origin:0 0}
+.ink{border:4px solid var(--k1);background:#fff;box-shadow:9px 9px 0 var(--k1)}
+.laptop .lid{position:absolute;left:0;top:0;width:604px;height:386px;border-radius:16px 16px 6px 6px}
+.laptop .fit{left:18px;top:16px;width:576px;height:360px;outline:3.5px solid var(--k1)}
+.laptop .base{position:absolute;left:-46px;top:383px;width:696px;height:30px;border:4px solid var(--k1);border-radius:4px 4px 26px 26px;box-shadow:9px 9px 0 var(--k1);
+  background:radial-gradient(circle,#111 1.3px,transparent 1.6px) 0 0/7px 7px,#fff}
+.laptop .base::before{content:"";position:absolute;left:50%;top:-4px;width:120px;height:12px;margin-left:-60px;border:4px solid var(--k1);border-top:0;border-radius:0 0 12px 12px;background:#fff}
+.tablet .body{position:absolute;inset:0;border-radius:26px}
+.tablet .fit{left:18px;top:20px;width:262.4px;height:377.6px;outline:3.5px solid var(--k1);border-radius:6px}
+.phone .body{position:absolute;inset:0;border-radius:32px}
+.phone .fit{left:12px;top:14px;width:180px;height:370px;outline:3.5px solid var(--k1);border-radius:14px}
+.phone .spk{position:absolute;left:50%;top:5px;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:var(--k1)}
+.watch .band{position:absolute;left:30px;width:94px;height:80px;border:4px solid var(--k1);background:var(--red);
+  background-image:radial-gradient(circle,#fff 2px,transparent 2.4px);background-size:9px 9px}
+.watch .band.t{top:-62px;border-radius:14px 14px 0 0}
+.watch .band.b{bottom:-62px;border-radius:0 0 14px 14px}
+.watch .case{position:absolute;inset:0;border-radius:40px;background:#fff}
+.watch .crown{position:absolute;right:-12px;top:52px;width:12px;height:30px;border:4px solid var(--k1);background:var(--yel);border-radius:4px}
+.watch .fit{left:14px;top:14px;width:126.7px;height:154.9px;outline:3.5px solid var(--k1);border-radius:26px}
+
+/* screen basics */
+.scr{background:#fff;color:var(--k1)}
+.bx{border:3.5px solid var(--k1)}
+.hs{box-shadow:5px 5px 0 var(--k1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:3.5px solid var(--k1);box-shadow:5px 5px 0 var(--k1);font-weight:900}
+.btn.r{background:var(--red);color:#fff}
+.btn.y{background:var(--yel)}
+.dotsR{background-image:radial-gradient(circle,var(--red) 32%,transparent 35%);background-size:12px 12px}
+.dotsB{background-image:radial-gradient(circle,#3c8be0 30%,transparent 33%);background-size:12px 12px}
+.dotsP{background-image:radial-gradient(circle,#ff9ec4 34%,transparent 37%);background-size:9px 9px}
+.badge{position:absolute;min-width:24px;height:24px;border-radius:12px;background:var(--red);color:#fff;border:3px solid var(--k1);font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.logo{display:flex;align-items:center;gap:8px}
+.logo svg{flex:none}
+.tag{position:absolute;display:flex;align-items:center;justify-content:center}
+
+/* desktop */
+.d{width:1280px;height:800px}
+.d header{height:78px;border-bottom:4px solid var(--k1);display:flex;align-items:center;padding:0 40px;gap:48px}
+.d .logo .zk{font-size:34px}
+.d nav{display:flex;gap:10px;font-size:17px;font-weight:700}
+.d nav a{padding:6px 14px;border:3px solid transparent}
+.d nav a.on{background:var(--yel);border-color:var(--k1);box-shadow:4px 4px 0 var(--k1)}
+.d .hr{margin-left:auto;display:flex;gap:18px;align-items:center}
+.d .srch{width:220px;height:42px;border:3px solid var(--k1);border-radius:21px;display:flex;align-items:center;padding:0 16px;font-size:14px;color:#777;gap:8px}
+.d .cart{position:relative;width:52px;height:46px;background:#fff}
+.d .cart .badge{right:-12px;top:-12px}
+.d .grid{position:absolute;left:40px;top:104px;width:760px;height:444px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);border:4px solid var(--k1);background:var(--k1);gap:4px}
+.d .tile{position:relative;overflow:hidden}
+.d .tile svg{position:absolute;inset:0;width:100%;height:100%}
+.d .tile .lb{position:absolute;left:10px;right:10px;bottom:10px;height:30px;background:#fff;border:3px solid var(--k1);display:flex;align-items:center;justify-content:space-between;padding:0 8px;font-size:14px;font-weight:900}
+.d .tile .lb .bg{font-size:19px;color:var(--red)}
+.d .ltd{position:absolute;left:40px;top:572px;width:760px;height:196px;overflow:hidden;background-color:#fff}
+.d .ltd .zk{position:absolute;left:250px;top:30px;font-size:48px;line-height:1}
+.d .ltd p{position:absolute;left:252px;top:94px;font-size:16px;font-weight:700}
+.d .ltd .btn{position:absolute;left:252px;top:128px;width:150px;height:46px;font-size:18px}
+.d .side{position:absolute;left:836px;top:104px;width:404px;height:664px;background:#fff}
+.d .side .hd{height:64px;background:var(--yel);border-bottom:3.5px solid var(--k1);display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.d .side .hd .zk{font-size:30px}
+.d .side .hd small{font-size:13px;font-weight:700}
+.d .it{display:flex;align-items:center;gap:14px;height:94px;margin:0 20px;border-bottom:3px dashed var(--k1)}
+.d .it svg{width:40px;height:68px;flex:none}
+.d .it .n{flex:1;font-size:18px;font-weight:900}
+.d .it .n small{display:block;font-size:12px;font-weight:500;color:#555;margin-top:2px}
+.d .it .q{font-size:24px}
+.d .it .q b{font-size:14px;font-family:"Noto Sans SC";font-weight:700;margin-right:2px}
+.d .sum{padding:20px 20px 0;display:flex;justify-content:space-between;align-items:flex-end}
+.d .sum small{font-size:14px;font-weight:700;display:block}
+.d .sum .bg{font-size:64px;line-height:.9;color:var(--red);-webkit-text-stroke:2px var(--k1)}
+.d .when{margin:18px 20px 0;height:56px;border:3px solid var(--k1);display:flex;align-items:center;gap:12px;padding:0 14px;font-size:15px;font-weight:700}
+.d .when .bg{font-size:26px}
+.d .side .act{position:absolute;left:20px;right:20px;bottom:24px;display:flex;gap:14px}
+.d .side .act .btn{height:58px;font-size:19px}
+.d .bub{position:absolute;right:-6px;top:-50px;width:150px;height:62px}
+
+/* phone */
+.p{width:360px;height:740px}
+.p .sb{height:36px;display:flex;align-items:center;justify-content:space-between;padding:4px 24px 0 26px;font-size:14px;font-weight:900}
+.p .hd{display:flex;align-items:center;justify-content:space-between;padding:4px 18px 0 16px;height:52px}
+.p .hd .zk{font-size:26px}
+.p .cart{position:relative;width:40px;height:36px}
+.p .cart .badge{right:-10px;top:-10px;min-width:22px;height:22px;font-size:12px}
+.p .hero{position:relative;margin:8px 16px 0;height:250px;overflow:hidden;background-color:var(--yel)}
+.p .hero .can{position:absolute;left:20px;top:28px;width:116px;height:198px;transform:rotate(-12deg)}
+.p .hero .bub{position:absolute;right:10px;top:18px;width:172px;height:96px}
+.p .hero .pr{position:absolute;right:22px;bottom:18px;width:118px;height:100px}
+.p h4{font-size:24px;padding:16px 18px 4px;display:flex;justify-content:space-between;align-items:baseline}
+.p h4 small{font-family:"Noto Sans SC";font-size:12px;font-weight:700}
+.p .row{display:flex;align-items:center;gap:12px;height:64px;margin:0 18px;border-bottom:3px dashed var(--k1)}
+.p .row svg{width:30px;height:51px;flex:none}
+.p .row .n{flex:1;font-size:16px;font-weight:900}
+.p .row .n small{display:block;font-size:11px;font-weight:500;color:#555}
+.p .stp{display:flex;align-items:center;gap:8px;font-size:22px}
+.p .stp i{width:28px;height:28px;border:3px solid var(--k1);display:flex;align-items:center;justify-content:center;font-style:normal;font-family:"Noto Sans SC";font-weight:900;font-size:16px;line-height:1}
+.p .stp i.pl{background:var(--yel)}
+.p .bar{position:absolute;left:16px;right:20px;bottom:22px;height:62px;background:var(--yel);display:flex;align-items:center;padding:0 0 0 14px;gap:8px}
+.p .bar small{font-size:13px;font-weight:700}
+.p .bar .bg{font-size:32px;color:var(--red);-webkit-text-stroke:1.2px var(--k1)}
+.p .bar .btn{margin-left:auto;height:62px;width:110px;margin-right:-3.5px;box-shadow:none;border-width:0 0 0 3.5px;font-size:18px}
+
+/* tablet */
+.t{width:820px;height:1180px}
+.t .sb{height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:14px;font-weight:900}
+.t .hd{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 32px}
+.t .hd .zk{font-size:32px}
+.t .hd .bk{font-size:34px;font-weight:900}
+.t .cart{position:relative;width:46px;height:42px}
+.t .cart .badge{right:-11px;top:-11px}
+.t .page{position:relative;margin:4px 32px 0;height:700px}
+.t .pn{position:absolute;overflow:hidden;background:#fff}
+.t .pn svg{position:absolute;inset:0;width:100%;height:100%}
+.t .info{position:absolute;left:32px;right:32px;top:846px}
+.t .info .zk{font-size:60px;line-height:1}
+.t .info .sub{font-size:18px;font-weight:700;margin-top:10px}
+.t .info .pr{position:absolute;right:0;top:-6px;text-align:right}
+.t .info .pr .bg{font-size:84px;line-height:.9;color:var(--red);-webkit-text-stroke:2.5px var(--k1)}
+.t .info .pr small{font-size:15px;font-weight:700;display:block}
+.t .chips{display:flex;gap:12px;margin-top:22px}
+.t .chips span{padding:8px 16px;border:3px solid var(--k1);font-size:16px;font-weight:900}
+.t .chips span.on{background:var(--k1);color:#fff}
+.t .act{position:absolute;left:32px;right:40px;bottom:44px;display:flex;gap:20px}
+.t .act .btn{height:84px;font-size:26px;flex:1}
+
+/* watch */
+.w{width:198px;height:242px;background:var(--yel);overflow:hidden}
+.w .dz{position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%}
+.w .top{position:absolute;left:20px;top:14px;font-size:13px;font-weight:900}
+.w .bst{position:absolute;left:2px;top:34px;width:136px;height:108px}
+.w .mins{position:absolute;left:136px;top:80px;font-size:15px;font-weight:900;line-height:1.15}
+.w .trk{position:absolute;left:18px;right:18px;top:166px;height:18px;border:3px solid var(--k1);background:#fff}
+.w .trk i{position:absolute;left:0;top:0;bottom:0;width:72%;background:var(--red)}
+.w .trk svg{position:absolute;left:62%;top:-22px;width:26px;height:44px}
+.w .who{position:absolute;left:18px;top:198px;font-size:12px;font-weight:700}
+
+#replay{position:absolute;right:26px;bottom:24px;width:30px;height:30px;border:0;background:none;color:var(--k1);opacity:.3;font-size:18px;cursor:pointer}
+#replay:hover{opacity:.8}
+
+/* ---------- motion: comic impact, punchy and staccato ---------- */
+.run .dg{animation:dg .55s cubic-bezier(.2,.7,.3,1) both}
+@keyframes dg{from{r:0}}
+.run .speed{animation:speed .45s .2s cubic-bezier(.2,.8,.3,1) both}
+@keyframes speed{from{transform:scale(.2);opacity:0}}
+.burst,.burst2,.sfx1,.sfx2{transform-box:fill-box;transform-origin:center}
+.run .burst{animation:burst .55s .35s cubic-bezier(.3,1.7,.55,1) both}
+@keyframes burst{from{transform:scale(0) rotate(-24deg)}}
+.run .burst2{animation:burst .5s .45s cubic-bezier(.3,1.8,.55,1) both}
+.run .sfx1{animation:slam .38s .75s cubic-bezier(.25,1.6,.5,1) both}
+.run .sfx2{animation:slam .38s .92s cubic-bezier(.25,1.6,.5,1) both}
+@keyframes slam{from{transform:scale(3.2) rotate(14deg);opacity:0}30%{opacity:1}}
+.run #shake{animation:shake .32s .82s linear both}
+@keyframes shake{0%{transform:translate(0,0)}20%{transform:translate(-7px,5px)}40%{transform:translate(6px,-6px)}60%{transform:translate(-4px,3px)}80%{transform:translate(3px,-2px)}100%{transform:translate(0,0)}}
+
+.run .smash{animation:smash .5s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes smash{from{transform:scale(1.45) rotate(var(--sr,4deg));opacity:0}35%{opacity:1}}
+.run .smash .ink,.run .smash .base{animation:shadow .5s ease-out both;animation-delay:inherit}
+@keyframes shadow{from{box-shadow:0 0 0 var(--k1)}}
+.run .laptop{animation-delay:1.05s;--sr:-3deg}
+.run .phone{animation-delay:1.25s;--sr:7deg}
+.run .tablet{animation-delay:1.4s;--sr:-6deg}
+.run .watch{animation-delay:1.55s;--sr:10deg}
+
+/* silkscreen: colour pass then a misregistered black pass */
+.run .pass1{animation:pass1 .18s steps(1,end) both}
+@keyframes pass1{from{opacity:0}}
+.run .pass2{animation:pass2 .32s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pass2{from{transform:translate(-14px,12px);opacity:0}20%{opacity:1}}
+
+.run .pop{animation:pop .4s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes pop{from{transform:scale(0) rotate(-10deg)}}
+.run .drop{animation:drop .45s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes drop{from{transform:translateY(-120%) rotate(18deg)}}
+.run .d .pop{animation-delay:2.4s}
+.run .d .pop.b{animation-delay:2.55s}
+.run .p .drop{animation-delay:1.7s}
+.run .p .pop{animation-delay:1.95s}
+.run .p .pop.b{animation-delay:2.1s}
+.run .t .pn{animation:panel .3s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes panel{from{transform:scale(.6);opacity:0}}
+.run .t .pn.a{animation-delay:1.8s}.run .t .pn.b{animation-delay:2.0s}.run .t .pn.c{animation-delay:2.2s}
+.run .t .pop{animation-delay:2.4s}
+.run .t .pop.b{animation-delay:2.55s}
+.run .w .pop{animation-delay:2.0s}
+.run .w .trk i{animation:fill .7s 2.1s cubic-bezier(.3,1,.5,1) both}
+@keyframes fill{from{width:0}}
+.run .w .trk svg{animation:ride .7s 2.1s cubic-bezier(.3,1,.5,1) both}
+@keyframes ride{from{left:-10%}}
+.run #replay{animation:fadein .3s 3s both}
+@keyframes fadein{from{opacity:0}}
+
+@media (prefers-reduced-motion: reduce){#scene.run *,#scene.run{animation:none!important}}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="benR" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><circle cx="4.5" cy="4.5" r="2.7" fill="#e8231b"/></pattern>
+    <pattern id="benP" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><circle cx="3.5" cy="3.5" r="2.2" fill="#ff8fb8"/></pattern>
+    <pattern id="benK" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><circle cx="3" cy="3" r="1.5" fill="#111" fill-opacity=".55"/></pattern>
+    <pattern id="benY" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><circle cx="5" cy="5" r="3" fill="#ffb000"/></pattern>
+
+    <!-- soda can: colour layer -->
+    <symbol id="canF" viewBox="0 0 100 170" overflow="visible">
+      <path d="M18,14 L10,30 L10,148 C10,160 30,164 50,164 C70,164 90,160 90,148 L90,30 L82,14 Z" style="fill:var(--body)"/>
+      <path d="M10,58 C30,64 70,64 90,58 L90,118 C70,124 30,124 10,118 Z" style="fill:var(--band)"/>
+      <ellipse cx="50" cy="14" rx="32" ry="7" fill="#e9e9e9"/>
+      <rect x="19" y="34" width="8" height="110" fill="#fff" opacity=".9"/>
+      <path d="M74,30 L90,30 L90,148 C88,156 80,160 74,161 Z" fill="url(#benK)"/>
+    </symbol>
+    <!-- soda can: black key layer -->
+    <symbol id="canK" viewBox="0 0 100 170" overflow="visible">
+      <g fill="none" stroke="#111" stroke-width="3.6" stroke-linejoin="round">
+        <path d="M18,14 L10,30 L10,148 C10,160 30,164 50,164 C70,164 90,160 90,148 L90,30 L82,14"/>
+        <ellipse cx="50" cy="14" rx="32" ry="7"/>
+        <ellipse cx="50" cy="14" rx="23" ry="4"/>
+        <path d="M10,58 C30,64 70,64 90,58 M10,118 C30,124 70,124 90,118 M10,30 C30,36 70,36 90,30"/>
+        <path d="M44,12 L56,12" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <text x="50" y="101" text-anchor="middle" font-family="ZCOOL QingKe HuangYou" font-size="31" fill="#111">Tap tap</text>
+      <text x="50" y="114" text-anchor="middle" font-family="Noto Sans SC" font-weight="900" font-size="8" letter-spacing="1.5" fill="#111">Soda 330ml</text>
+      <circle cx="50" cy="73" r="7" style="fill:var(--fruit,#111)" stroke="#111" stroke-width="2.5"/>
+      <path d="M50,66 C52,62 56,61 59,62" stroke="#111" stroke-width="2.5" fill="none"/>
+    </symbol>
+    <symbol id="can" viewBox="0 0 100 170" overflow="visible">
+      <use href="#canF"/><use href="#canK" x="2" y="-1.5"/>
+    </symbol>
+    <symbol id="cart" viewBox="0 0 40 36">
+      <path d="M3,6 L9,6 L14,24 L32,24 L36,11 L11,11" fill="none" stroke="#111" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="16" cy="30" r="3" fill="#111"/><circle cx="30" cy="30" r="3" fill="#111"/>
+    </symbol>
+    <symbol id="logoB" viewBox="-66 -54 132 108">
+      <path d="M63,0 L41,12 L42,27 L19,26 L11,50 L-7,32 L-29,40 L-33,22 L-58,16 L-43,0 L-54,-15 L-29,-19 L-30,-40 L-6,-28 L10,-45 L22,-30 L44,-29 L34,-10Z" fill="#e8231b" stroke="#111" stroke-width="6" stroke-linejoin="round"/>
+      <text x="0" y="14" text-anchor="middle" font-family="ZCOOL QingKe HuangYou" font-size="44" fill="#fff" stroke="#111" stroke-width="2" paint-order="stroke">Boom</text>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="vp"><div id="scene" class="run"><div id="shake">
+
+  <svg id="bgsvg" viewBox="0 0 1200 750" width="1200" height="750">
+    <defs><pattern id="benB" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><circle class="dg" cx="6.5" cy="6.5" r="3.6" fill="#4b9be8"/></pattern></defs>
+    <rect x="16" y="16" width="1168" height="718" fill="#fff"/>
+    <rect x="16" y="16" width="1168" height="718" fill="url(#benB)"/>
+    <g class="speed" style="transform-origin:640px 380px" id="speed"></g>
+    <g transform="translate(640 380)">
+      <g class="burst"><path transform="scale(1.02 .96)" d="M398,0 L262,41 L386,125 L225,117 L267,208 L162,189 L184,346 L63,249 L0,360 L-54,212 L-166,313 L-156,182 L-276,215 L-222,116 L-365,118 L-329,51 L-470,0 L-319,-50 L-431,-139 L-228,-119 L-288,-225 L-173,-201 L-175,-330 L-64,-252 L-0,-371 L52,-203 L169,-319 L175,-204 L305,-238 L227,-118 L394,-127 L260,-40Z" fill="#ffd60a" stroke="#111" stroke-width="6" stroke-linejoin="round"/></g>
+      <g class="burst2"><path transform="scale(1.12)" d="M301,48 L172,63 L213,135 L96,99 L120,219 L28,134 L-24,236 L-60,140 L-144,179 L-119,89 L-241,109 L-160,36 L-241,8 L-156,-25 L-269,-99 L-113,-71 L-139,-144 L-70,-127 L-41,-193 L14,-134 L84,-198 L86,-107 L225,-169 L133,-60 L252,-57 L154,-5Z" fill="#e8231b" stroke="#111" stroke-width="6" stroke-linejoin="round"/>
+        <path transform="scale(1.12)" d="M301,48 L172,63 L213,135 L96,99 L120,219 L28,134 L-24,236 L-60,140 L-144,179 L-119,89 L-241,109 L-160,36 L-241,8 L-156,-25 L-269,-99 L-113,-71 L-139,-144 L-70,-127 L-41,-193 L14,-134 L84,-198 L86,-107 L225,-169 L133,-60 L252,-57 L154,-5Z" fill="url(#benY)" opacity=".55"/></g>
+    </g>
+    <!-- SFX lettering -->
+    <g transform="translate(58 236) rotate(-9)">
+      <g class="sfx1">
+        <text x="10" y="10" font-family="ZCOOL QingKe HuangYou" font-size="178" fill="#111">Boom</text>
+        <text x="0" y="0" font-family="ZCOOL QingKe HuangYou" font-size="178" fill="#e8231b" stroke="#111" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Boom</text>
+      </g>
+      <g class="sfx2">
+        <text x="186" y="10" font-family="Bangers" font-size="178" fill="#111">!</text>
+        <text x="176" y="0" font-family="Bangers" font-size="178" fill="#ffd60a" stroke="#111" stroke-width="7" paint-order="stroke" stroke-linejoin="round">!</text>
+      </g>
+    </g>
+    <rect x="16" y="16" width="1168" height="718" fill="none" stroke="#111" stroke-width="7"/>
+  </svg>
+
+  <!-- ===== laptop ===== -->
+  <div class="dev laptop smash" style="left:296px;top:128px;width:604px;height:413px">
+    <div class="lid ink"></div>
+    <div class="fit"><div class="scr d" style="transform:scale(.45)">
+      <header>
+        <div class="logo"><svg width="66" height="54"><use href="#logoB"/></svg><span class="zk">Pop and Sizzle Soda</span></div>
+        <nav><a class="on">All flavors</a><a>Monthly box</a><a>Nearby</a><a>Find a store</a></nav>
+        <div class="hr"><div class="srch">⌕ Search for flavors</div><div class="cart bx"><svg width="40" height="36" style="margin:2px 0 0 3px"><use href="#cart"/></svg><span class="badge">3</span></div></div>
+      </header>
+      <div class="grid" id="warhol"></div>
+      <div class="ltd bx hs">
+        <div class="dotsB" style="position:absolute;inset:0;opacity:.85"></div>
+        <svg viewBox="-110 -86 220 172" style="position:absolute;left:14px;top:12px;width:220px;height:172px" class="pop"><path d="M103,0 L56,14 L78,44 L39,41 L30,71 L0,49 L-34,81 L-33,35 L-72,41 L-55,14 L-106,0 L-61,-15 L-76,-43 L-35,-38 L-29,-68 L-0,-48 L28,-66 L38,-41 L89,-50 L65,-17Z" fill="#ffd60a" stroke="#111" stroke-width="5" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 100 170" style="position:absolute;left:78px;top:18px;width:92px;height:156px;transform:rotate(-8deg)"><use href="#can" style="--body:#0b5fb5;--band:#fff;--fruit:#3b2a8a"/></svg>
+        <div class="zk" style="text-shadow:3px 3px 0 #fff">Blueberry Bubble · Fall Season Special</div>
+        <p><span style="background:#fff;padding:2px 6px;border:2.5px solid #111">10 month 31 The last one, Get a cup of ice</span></p>
+        <span class="btn r">Taste now →</span>
+      </div>
+      <div class="side bx hs">
+        <div class="hd"><span class="zk">This months box</span><small>12 Can · Monthly 24 Daily service</small></div>
+        <div class="it"><svg viewBox="0 0 100 170"><use href="#can" style="--body:#e8231b;--band:#fff;--fruit:#e8231b"/></svg><div class="n">Cherry<small>330ml · Low sugar</small></div><div class="q bg"><b>×</b>4</div></div>
+        <div class="it"><svg viewBox="0 0 100 170"><use href="#can" style="--body:#ffd60a;--band:#fff;--fruit:#ffd60a"/></svg><div class="n">lemon<small>330ml · Sugar-free</small></div><div class="q bg"><b>×</b>4</div></div>
+        <div class="it"><svg viewBox="0 0 100 170"><use href="#can" style="--body:#18a35d;--band:#fff;--fruit:#7ed957"/></svg><div class="n">Green apple<small>330ml · Low sugar</small></div><div class="q bg"><b>×</b>4</div></div>
+        <div class="sum"><div><small>Total 12 Can</small><small style="font-weight:500;color:#555;margin-top:4px">Subscription price, I dont think so ¥12</small></div><span class="bg">¥54</span></div>
+        <div class="when"><svg width="26" height="26" viewBox="0 0 26 26"><rect x="2" y="4" width="22" height="20" fill="#ffd60a" stroke="#111" stroke-width="3"/><path d="M2,10 L24,10 M8,1 L8,7 M18,1 L18,7" stroke="#111" stroke-width="3"/></svg>Next delivery<span class="bg">10 / 24</span>Friday</div>
+        <div class="act"><span class="btn y" style="flex:1">Change your taste</span><span class="btn r" style="flex:1.4">Reload immediately</span></div>
+
+      </div>
+    </div></div>
+    <div class="base"></div>
+  </div>
+
+  <!-- ===== phone ===== -->
+  <div class="dev phone smash" style="left:84px;top:318px;width:204px;height:398px">
+    <div class="body ink"></div><div class="spk"></div>
+    <div class="fit"><div class="scr p" style="transform:scale(.5)">
+      <div class="sb"><span>18:20</span><span>▮▮▮ ◖</span></div>
+      <div class="hd"><div class="logo"><svg width="46" height="38"><use href="#logoB"/></svg><span class="zk">Pop and Sizzle Soda</span></div><div class="cart bx"><svg width="40" height="36" viewBox="0 0 40 36" style="width:30px;height:27px;margin:1px 0 0 2px"><use href="#cart"/></svg><span class="badge">6</span></div></div>
+      <div class="hero bx hs">
+        <div class="dotsR" style="position:absolute;left:0;top:0;width:60%;height:100%;opacity:.7"></div>
+        <svg class="can drop" viewBox="0 0 100 170"><use href="#can" style="--body:#e8231b;--band:#fff;--fruit:#e8231b"/></svg>
+        <svg class="bub pop" viewBox="0 0 172 96"><path d="M10,8 C60,0 120,2 164,10 C170,30 170,50 162,64 L96,68 L72,92 L74,68 C50,68 24,66 8,62 C2,44 4,24 10,8Z" fill="#fff" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><text x="86" y="44" text-anchor="middle" font-family="Noto Sans SC" font-weight="900" font-size="20" fill="#111">Today, get a can? </text></svg>
+        <svg class="pr pop b" viewBox="-66 -54 132 108"><path d="M63,0 L41,12 L42,27 L19,26 L11,50 L-7,32 L-29,40 L-33,22 L-58,16 L-43,0 L-54,-15 L-29,-19 L-30,-40 L-6,-28 L10,-45 L22,-30 L44,-29 L34,-10Z" fill="#fff" stroke="#111" stroke-width="4.5" stroke-linejoin="round"/><text x="2" y="12" text-anchor="middle" font-family="Bangers" font-size="38" fill="#e8231b" stroke="#111" stroke-width="1.5">¥5.5</text></svg>
+      </div>
+      <h4 class="zk">Choose Your Flavor <small>Cherry Best-selling this week</small></h4>
+      <div class="row"><svg viewBox="0 0 100 170"><use href="#can" style="--body:#ffd60a;--band:#fff;--fruit:#ffd60a"/></svg><div class="n">lemon<small>330ml · Sugar-free · ¥5.5</small></div><div class="stp bg"><i>–</i>2<i class="pl">+</i></div></div>
+      <div class="row"><svg viewBox="0 0 100 170"><use href="#can" style="--body:#0b5fb5;--band:#fff;--fruit:#3b2a8a"/></svg><div class="n">Blueberry<small>330ml · Limitation · ¥6</small></div><div class="stp bg"><i>–</i>1<i class="pl">+</i></div></div>
+      <div class="row" style="border:0"><svg viewBox="0 0 100 170"><use href="#can" style="--body:#18a35d;--band:#fff;--fruit:#7ed957"/></svg><div class="n">Green apple<small>330ml · Low sugar · ¥5.5</small></div><div class="stp bg"><i>–</i>3<i class="pl">+</i></div></div>
+      <div class="bar bx hs"><small>Selected 6 Can</small><span class="bg">¥33.5</span><span class="btn r">Lets settle this</span></div>
+    </div></div>
+  </div>
+
+  <!-- ===== tablet ===== -->
+  <div class="dev tablet smash" style="left:880px;top:168px;width:298.4px;height:417.6px">
+    <div class="body ink"></div>
+    <div class="fit"><div class="scr t" style="transform:scale(.32)">
+      <div class="sb"><span>18:20</span><span>▮▮▮ 78%</span></div>
+      <div class="hd"><span class="bk">‹</span><div class="logo"><svg width="58" height="48"><use href="#logoB"/></svg><span class="zk">Pop and Sizzle Soda</span></div><div class="cart bx"><svg width="40" height="36" style="margin:1px 0 0 1px"><use href="#cart"/></svg><span class="badge">3</span></div></div>
+      <div class="page">
+        <!-- panel A: the tab -->
+        <div class="pn bx a" style="left:0;top:0;width:356px;height:300px">
+          <svg viewBox="0 0 356 300">
+            <rect width="356" height="300" fill="url(#benY)"/>
+            <ellipse cx="190" cy="230" rx="190" ry="80" fill="#e9e9e9" stroke="#111" stroke-width="4"/>
+            <ellipse cx="190" cy="232" rx="140" ry="54" fill="#fff" stroke="#111" stroke-width="4"/>
+            <path d="M150,220 C150,200 220,198 224,214 C226,228 160,240 150,220Z" fill="#cfcfcf" stroke="#111" stroke-width="4"/>
+            <circle cx="186" cy="216" r="8" fill="#fff" stroke="#111" stroke-width="3"/>
+            <path d="M220,210 C250,150 300,120 340,104 L356,104 L356,170 C320,184 280,206 250,230 C236,240 214,232 220,210Z" fill="#fff" stroke="#111" stroke-width="4"/>
+            <path d="M220,210 C250,150 300,120 340,104 L356,104 L356,170 C320,184 280,206 250,230 C236,240 214,232 220,210Z" fill="url(#benP)"/>
+            <path d="M226,206 C232,196 246,194 252,202 C248,214 234,218 226,206Z" fill="#fff" stroke="#111" stroke-width="3"/>
+            <path d="M290,150 C296,160 300,166 310,170" fill="none" stroke="#111" stroke-width="3"/>
+            <text x="22" y="98" font-family="ZCOOL QingKe HuangYou" font-size="92" fill="#fff" stroke="#111" stroke-width="5" paint-order="stroke" transform="rotate(-8 22 98)">Ooh! </text>
+          </svg>
+        </div>
+        <!-- panel B: the fizz -->
+        <div class="pn bx b" style="left:376px;top:0;width:380px;height:300px">
+          <svg viewBox="0 0 380 300">
+            <rect width="380" height="300" fill="#0b5fb5"/>
+            <rect width="380" height="300" fill="url(#benB)" opacity=".7"/>
+            <g fill="#fff" stroke="#111" stroke-width="3.5">
+              <circle cx="84" cy="150" r="26"/><circle cx="128" cy="196" r="12"/>
+              <circle cx="170" cy="168" r="20"/><circle cx="140" cy="100" r="12"/><circle cx="250" cy="150" r="9"/>
+              <circle cx="300" cy="210" r="24"/><circle cx="330" cy="120" r="14"/><circle cx="210" cy="80" r="18"/><circle cx="290" cy="60" r="8"/><circle cx="40" cy="70" r="10"/>
+            </g>
+            <g fill="none" stroke="#111" stroke-width="2.5"><path d="M78,142 a9,9 0 0,1 9,-9"/><path d="M294,202 a9,9 0 0,1 9,-9"/></g>
+            <rect x="16" y="16" width="200" height="54" fill="#ffd60a" stroke="#111" stroke-width="3.5"/>
+            <text x="30" y="52" font-family="Noto Sans SC" font-weight="900" font-size="22" fill="#111">Bubble is now twice as large as before</text>
+            <text x="22" y="282" font-family="ZCOOL QingKe HuangYou" font-size="72" fill="#fff" stroke="#111" stroke-width="5" paint-order="stroke" transform="rotate(-5 22 282)">Psst——</text>
+          </svg>
+        </div>
+        <!-- panel C: the can -->
+        <div class="pn bx c" style="left:0;top:318px;width:756px;height:392px">
+          <svg viewBox="0 0 756 400" preserveAspectRatio="xMidYMid slice">
+            <rect width="756" height="400" fill="#fff"/>
+            <rect width="756" height="400" fill="url(#benR)" opacity=".85"/>
+            <g transform="translate(400 200) scale(1.25)"><path d="M301,48 L172,63 L213,135 L96,99 L120,219 L28,134 L-24,236 L-60,140 L-144,179 L-119,89 L-241,109 L-160,36 L-241,8 L-156,-25 L-269,-99 L-113,-71 L-139,-144 L-70,-127 L-41,-193 L14,-134 L84,-198 L86,-107 L225,-169 L133,-60 L252,-57 L154,-5Z" fill="#ffd60a" stroke="#111" stroke-width="4" stroke-linejoin="round"/></g>
+            <svg x="300" y="28" width="200" height="340" viewBox="0 0 100 170" overflow="visible"><g transform="rotate(10 50 85)"><use href="#can" style="--body:#e8231b;--band:#fff;--fruit:#e8231b"/></g></svg>
+            <g fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"><path d="M270,70 L236,40"/><path d="M250,120 L200,108"/><path d="M530,70 L566,40"/><path d="M548,124 L600,112"/></g>
+            <text x="560" y="330" font-family="ZCOOL QingKe HuangYou" font-size="120" fill="#e8231b" stroke="#111" stroke-width="6" paint-order="stroke" transform="rotate(-10 560 330)">Boom!</text>
+          </svg>
+        </div>
+      </div>
+      <div class="info">
+        <div class="zk">Cherry soda</div>
+        <div class="sub">330ml × 12 Can · Low sugar · Drink it when its cold</div>
+        <div class="pr"><span class="bg">¥54</span><small>Box · Free shipping</small></div>
+        <div class="chips"><span class="on">12 Can</span><span>24 Can</span><span>Monthly subscriptions Province ¥12</span></div>
+      </div>
+      <div class="act"><span class="btn y pop">Add to Cart</span><span class="btn r pop b">Purchase immediately</span></div>
+    </div></div>
+  </div>
+
+  <!-- ===== watch ===== -->
+  <div class="dev watch smash" style="left:700px;top:570px;width:154.7px;height:182.9px">
+    <div class="band t"></div><div class="band b"></div>
+    <div class="case ink"></div><div class="crown"></div>
+    <div class="fit"><div class="scr w" style="transform:scale(.64)">
+      <div class="dz dotsR" style="opacity:.75"></div>
+      <span class="top">Pop and Sizzle Soda · Distribution</span>
+      <svg class="bst pop" viewBox="-110 -86 220 172"><path d="M103,0 L56,14 L78,44 L39,41 L30,71 L0,49 L-34,81 L-33,35 L-72,41 L-55,14 L-106,0 L-61,-15 L-76,-43 L-35,-38 L-29,-68 L-0,-48 L28,-66 L38,-41 L89,-50 L65,-17Z" fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round"/><text x="0" y="28" text-anchor="middle" font-family="Bangers" font-size="84" fill="#e8231b" stroke="#111" stroke-width="3">12</text></svg>
+      <span class="mins">min<br>OK, coming up next</span>
+      <div class="trk"><i></i><svg viewBox="0 0 100 170"><use href="#can" style="--body:#e8231b;--band:#fff;--fruit:#e8231b"/></svg></div>
+      <span class="who">Delivery rider Liu · andor 800 Mee</span>
+    </div></div>
+  </div>
+
+</div>
+<button id="replay" aria-label="Replay" title="Replay">↻</button>
+</div></div>
+
+<script>
+(function(){
+  // Warhol wall of the eight flavours
+  var F=[["Cherry","5.5","#ffd60a","#e8231b","#fff","#e8231b"],["lemon","5.5","#0b5fb5","#ffd60a","#fff","#ffd60a"],["Blueberry","6","#ff5fa2","#0b5fb5","#ffd60a","#3b2a8a"],["Green apple","5.5","#e8231b","#18a35d","#fff","#7ed957"],
+         ["Orange","5.5","#7fd4f7","#ff8a00","#fff","#ff8a00"],["grape","5.5","#ffd60a","#7a3db8","#fff","#7a3db8"],["Watermelon","6","#18a35d","#ff5fa2","#fff","#e8231b"],["White peach","6","#7a3db8","#ffc2d6","#fff","#ff8fb8"]];
+  var g=document.getElementById('warhol'),h='';
+  F.forEach(function(f,i){
+    var d1=(1.75+i*.06).toFixed(2),d2=(2.15+i*.05).toFixed(2);
+    h+='<div class="tile" style="background:'+f[2]+'"><svg viewBox="0 0 188 220">'+
+      '<g class="pass1" style="animation-delay:'+d1+'s"><rect width="188" height="220" fill="'+f[2]+'"/>'+
+      '<svg x="44" y="14" width="100" height="170" viewBox="0 0 100 170" overflow="visible"><use href="#canF" style="--body:'+f[3]+';--band:'+f[4]+'"/></svg></g>'+
+      '<g class="pass2" style="animation-delay:'+d2+'s"><svg x="47" y="11" width="100" height="170" viewBox="0 0 100 170" overflow="visible"><use href="#canK" style="--fruit:'+f[5]+'"/></svg></g>'+
+      '</svg><div class="lb pass2" style="animation-delay:'+d2+'s"><span>'+f[0]+'</span><span class="bg">¥'+f[1]+'</span></div></div>';
+  });
+  g.innerHTML=h;
+  // speed lines
+  var s='',n=56;
+  for(var i=0;i<n;i++){var a=i/n*Math.PI*2+(i%3)*.03,r1=380+(i%4)*40,r2=900,w=(i%3?1.6:3.6)*Math.PI/180;
+    var x1=640+Math.cos(a)*r1,y1=380+Math.sin(a)*r1*.8,x2=640+Math.cos(a-w/2)*r2,y2=380+Math.sin(a-w/2)*r2*.8,x3=640+Math.cos(a+w/2)*r2,y3=380+Math.sin(a+w/2)*r2*.8;
+    s+='<path d="M'+x1.toFixed(0)+','+y1.toFixed(0)+' L'+x2.toFixed(0)+','+y2.toFixed(0)+' L'+x3.toFixed(0)+','+y3.toFixed(0)+'Z" fill="#111"/>';}
+  document.getElementById('speed').innerHTML=s;
+
+  var vp=document.getElementById('vp'),sc=document.getElementById('scene');
+  function fit(){vp.style.setProperty('--k',Math.min(innerWidth/1200,innerHeight/750))}
+  fit();addEventListener('resize',fit);
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,timer;
+  function settle(){timer=setTimeout(function(){sc.classList.remove('run')},3900)}
+  if(reduce){sc.classList.remove('run')}else{settle()}
+  document.getElementById('replay').addEventListener('click',function(){
+    clearTimeout(timer);sc.classList.remove('run');
+    if(reduce)return;
+    void sc.offsetWidth;sc.classList.add('run');settle();
+  });
+})();
+</script>
+</body>
+</html>

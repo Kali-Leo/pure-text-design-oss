@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop Now</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=block">
+<style>
+@property --z { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --t { syntax: '<integer>'; inherits: true; initial-value: 22; }
+
+:root{
+  --bg:#e3e8ef;
+  --lt:rgba(255,255,255,.95);
+  --dk:rgba(150,165,189,.62);
+  --ink:#3b4657;
+  --mut:#8d99ab;
+  --faint:#b3bdca;
+  --acc:#ee7445;
+  --acc2:#f8a46b;
+  --accg:linear-gradient(135deg,#f9a86f 0%,#ee7043 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);overflow:hidden}
+body{font-family:'Nunito','Noto Sans SC',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.stage{position:absolute;left:50%;top:50%;width:1200px;height:750px;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 18% 8%,#eef2f7 0%,rgba(238,242,247,0) 55%),
+    radial-gradient(90% 80% at 88% 100%,#d9dfe8 0%,rgba(217,223,232,0) 60%),
+    var(--bg);}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- soft material ---------- */
+.ex{box-shadow:
+  calc(var(--z)*var(--e,8px)) calc(var(--z)*var(--e,8px)) calc(var(--z)*var(--e,8px)*2.1) var(--dk),
+  calc(var(--z)*var(--e,8px)*-1) calc(var(--z)*var(--e,8px)*-1) calc(var(--z)*var(--e,8px)*2.1) var(--lt);}
+.in{box-shadow:
+  inset calc(var(--z)*var(--e,6px)) calc(var(--z)*var(--e,6px)) calc(var(--z)*var(--e,6px)*1.9) var(--dk),
+  inset calc(var(--z)*var(--e,6px)*-1) calc(var(--z)*var(--e,6px)*-1) calc(var(--z)*var(--e,6px)*1.9) var(--lt);}
+.pr{box-shadow:
+  calc(var(--z)*(1 - var(--p))*var(--e,6px)) calc(var(--z)*(1 - var(--p))*var(--e,6px)) calc(var(--z)*(1 - var(--p))*var(--e,6px)*2) var(--dk),
+  calc(var(--z)*(1 - var(--p))*var(--e,6px)*-1) calc(var(--z)*(1 - var(--p))*var(--e,6px)*-1) calc(var(--z)*(1 - var(--p))*var(--e,6px)*2) var(--lt),
+  inset calc(var(--z)*var(--p)*var(--e,6px)*.8) calc(var(--z)*var(--p)*var(--e,6px)*.8) calc(var(--z)*var(--p)*var(--e,6px)*1.7) var(--dk),
+  inset calc(var(--z)*var(--p)*var(--e,6px)*-.8) calc(var(--z)*var(--p)*var(--e,6px)*-.8) calc(var(--z)*var(--p)*var(--e,6px)*1.7) var(--lt);}
+.pr.on{--p:1;color:var(--acc)}
+.cvx{background:linear-gradient(145deg,#eef2f8,#d6dce5)}
+
+/* ---------- scene sculpture ---------- */
+.dish{position:absolute;left:770px;top:-490px;width:640px;height:640px;border-radius:50%;--e:18px}
+.dish::after{content:"";position:absolute;inset:70px;border-radius:50%;--e:10px;box-shadow:
+  calc(var(--z)*10px) calc(var(--z)*10px) calc(var(--z)*22px) var(--dk),
+  calc(var(--z)*-10px) calc(var(--z)*-10px) calc(var(--z)*22px) var(--lt);}
+.disc{position:absolute;left:-120px;top:585px;width:400px;height:400px;border-radius:50%;--e:16px}
+.disc::after{content:"";position:absolute;inset:58px;border-radius:50%;box-shadow:
+  inset calc(var(--z)*7px) calc(var(--z)*7px) calc(var(--z)*14px) var(--dk),
+  inset calc(var(--z)*-7px) calc(var(--z)*-7px) calc(var(--z)*14px) var(--lt);}
+
+/* ---------- devices ---------- */
+.dev{position:absolute;background:var(--bg);--e:13px}
+.scr{position:absolute;overflow:hidden;background:var(--bg)}
+.scr::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:
+  inset calc(var(--z)*2px) calc(var(--z)*2px) calc(var(--z)*5px) var(--dk),
+  inset calc(var(--z)*-2px) calc(var(--z)*-2px) calc(var(--z)*5px) var(--lt);}
+.ui{position:absolute;left:0;top:0;transform-origin:0 0}
+
+.tab{left:50px;top:222px;width:231px;height:325px;border-radius:26px}
+.tab .scr{left:9px;top:9px;width:213px;height:307px;border-radius:18px}
+.tab .ui{width:820px;height:1180px;transform:scale(.26)}
+
+.mon{left:324px;top:210px;width:451px;height:288px;border-radius:16px}
+.mon .scr{left:8px;top:8px;width:435px;height:272px;border-radius:9px}
+.mon .ui{width:1280px;height:800px;transform:scale(.34)}
+.neck{position:absolute;left:530px;top:498px;width:40px;height:30px;border-radius:0 0 8px 8px;--e:6px;background:var(--bg)}
+.base{position:absolute;left:470px;top:530px;width:160px;height:16px;border-radius:9px;--e:7px;background:var(--bg)}
+
+.ph{left:818px;top:224px;width:163px;height:323px;border-radius:30px}
+.ph .scr{left:6px;top:6px;width:151px;height:311px;border-radius:25px}
+.ph .ui{width:360px;height:740px;transform:scale(.42)}
+.ph .btn{position:absolute;right:-3px;top:78px;width:3px;height:34px;border-radius:0 2px 2px 0;background:#d3d9e2}
+
+.strap{position:absolute;left:1046px;width:84px;height:66px;background:var(--bg);--e:8px}
+.strap.top{top:246px;border-radius:22px 22px 6px 6px}
+.strap.bot{top:458px;border-radius:6px 6px 22px 22px}
+.wt{left:1024px;top:308px;width:128px;height:152px;border-radius:36px;--e:11px}
+.wt .scr{left:9px;top:8px;width:111px;height:136px;border-radius:29px}
+.wt .ui{width:198px;height:242px;transform:scale(.56)}
+.crown{position:absolute;left:1150px;top:352px;width:7px;height:24px;border-radius:4px;background:#dbe1e9;--e:2px}
+
+/* ---------- dial ---------- */
+.dial{position:relative;width:var(--s);height:var(--s);border-radius:50%;--e:calc(var(--s)*.045)}
+.dial .trk{position:absolute;inset:6%;border-radius:50%;--e:calc(var(--s)*.022)}
+.dial svg.ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dial .tick{stroke:var(--faint);stroke-width:.55;stroke-linecap:round}
+.dial .tick.hot{stroke:var(--acc2)}
+.dial .arc{fill:none;stroke:url(#gArc);stroke-width:4.6;stroke-linecap:round;stroke-dasharray:168.75 360;filter:drop-shadow(0 0 1.6px rgba(238,116,69,.55))}
+.dial .knob{position:absolute;inset:19%;border-radius:50%;--e:calc(var(--s)*.03);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dial .rot{position:absolute;inset:0;transform:rotate(303.75deg)}
+.dial .rot i{position:absolute;right:7%;top:50%;width:6%;height:6%;margin-top:-3%;border-radius:50%;background:var(--accg);box-shadow:0 0 6px rgba(238,116,69,.6)}
+.dial .rd{font-family:'Nunito';font-weight:300;color:var(--ink);line-height:1;counter-reset:t var(--t);letter-spacing:-.02em;display:flex;align-items:flex-start}
+.dial .rd b{font-weight:300}
+.dial .rd b::before{content:counter(t)}
+.dial .rd sup{font-size:.42em;margin-top:.12em;margin-left:.04em;font-weight:400}
+.dial .lb{font-family:'Noto Sans SC';color:var(--mut);letter-spacing:.08em}
+
+/* ---------- toggles ---------- */
+.tg{position:relative;width:52px;height:30px;border-radius:15px;--e:3px;flex:none}
+.tg::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:linear-gradient(145deg,#f3f6fa,#d5dbe4);box-shadow:2px 2px 5px var(--dk),-1px -1px 3px var(--lt)}
+.tg.on{background:var(--accg)}
+.tg.on::after{left:26px}
+
+/* ================= desktop ================= */
+.desk{display:flex;font-size:15px}
+.desk .side{width:226px;padding:34px 22px 28px;display:flex;flex-direction:column;gap:30px}
+.logo{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;padding-left:6px}
+.logo .lg{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--acc);--e:5px}
+.desk nav{display:flex;flex-direction:column;gap:12px}
+.desk nav a{display:flex;align-items:center;gap:14px;height:50px;padding:0 18px;border-radius:15px;color:var(--mut);font-weight:500;--e:4px}
+.desk nav a.on{color:var(--ink);font-weight:700}
+.desk nav a.on .ic{color:var(--acc)}
+.desk nav a .ic{width:22px;height:22px}
+.me{margin-top:auto;display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;--e:6px}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--accg);font-size:16px}
+.me b{display:block;font-size:15px}
+.me small{font-size:12px;color:var(--mut)}
+.desk main{flex:1;padding:34px 38px 30px 18px;display:flex;flex-direction:column;gap:26px}
+.desk header{display:flex;justify-content:space-between;align-items:center}
+.desk h1{font-size:28px;font-weight:700;letter-spacing:.01em}
+.desk header p{color:var(--mut);margin-top:4px;font-size:14px}
+.hd-r{display:flex;gap:18px;align-items:center}
+.search{width:250px;height:46px;border-radius:23px;display:flex;align-items:center;gap:10px;padding:0 18px;color:var(--faint);--e:4px;font-size:14px}
+.search .ic{width:20px;height:20px}
+.rb{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--mut);--e:5px;position:relative}
+.rb .ic{width:21px;height:21px}
+.rb .dotn{position:absolute;right:12px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.dgrid{display:grid;grid-template-columns:440px 1fr;gap:30px;flex:1}
+.cbig{border-radius:30px;padding:26px 28px;display:flex;flex-direction:column;align-items:center;--e:10px}
+.ch{align-self:stretch;display:flex;justify-content:space-between;align-items:baseline}
+.ch b{font-size:20px}
+.ch span{font-size:13px;color:var(--acc);font-weight:600}
+.cbig .dial{margin:26px 0 24px}
+.modes{display:flex;gap:16px}
+.modes span{width:76px;height:64px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;color:var(--mut);--e:5px}
+.modes span .ic{width:22px;height:22px}
+.modes span.on{color:var(--acc)}
+.plan{margin-top:auto;align-self:stretch}
+.plan .pl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:12px}
+.plan .pc{display:flex;gap:12px}
+.plan .pc span{flex:1;height:52px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:var(--mut);--e:3px;line-height:1.35}
+.plan .pc b{font-size:15px;color:var(--ink);font-weight:700}
+.plan .pc .now b{color:var(--acc)}
+.rcol{display:flex;flex-direction:column;gap:28px}
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.room{border-radius:24px;padding:18px 20px;height:146px;display:flex;flex-direction:column;justify-content:space-between;--e:7px}
+.room .rt{display:flex;justify-content:space-between;align-items:center}
+.room .rt b{font-size:16px}
+.room .tp{font-size:34px;font-weight:300;line-height:1}
+.room .tp sup{font-size:15px;vertical-align:top;margin-left:2px}
+.room small{display:block;font-size:12px;color:var(--mut);margin-top:6px}
+.room.off .tp{color:var(--faint)}
+.scn{display:flex;gap:18px}
+.scn span{flex:1;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:600;font-size:14px;color:var(--mut);--e:5px}
+.scn span .ic{width:20px;height:20px}
+.en{border-radius:24px;padding:18px 22px;flex:1;display:flex;gap:26px;align-items:stretch;--e:7px}
+.en .tx{width:150px;display:flex;flex-direction:column;justify-content:center}
+.en .tx small{font-size:12px;color:var(--mut)}
+.en .tx b{font-size:30px;font-weight:300;line-height:1.2}
+.en .tx b em{font-style:normal;font-size:13px;color:var(--mut);margin-left:3px}
+.en .tx i{font-style:normal;font-size:12px;color:#5aa27a;margin-top:2px}
+.bars{flex:1;display:flex;justify-content:space-between;align-items:flex-end}
+.bars div{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11px;color:var(--mut)}
+.bars .bt{width:16px;height:96px;border-radius:8px;position:relative;--e:3px}
+.bars .bt i{position:absolute;left:3px;right:3px;bottom:3px;border-radius:5px;background:linear-gradient(#c9d1dc,#b8c2cf);height:var(--h)}
+.bars .now .bt i{background:var(--accg)}
+.bars .now{color:var(--acc);font-weight:700}
+
+/* ================= tablet ================= */
+.tabui{padding:56px 58px 52px;display:flex;flex-direction:column;font-size:20px}
+.clk{display:flex;justify-content:space-between;align-items:flex-end}
+.clk .tm{font-size:126px;font-weight:200;line-height:.95;letter-spacing:-.03em}
+.clk .dt{text-align:right;color:var(--mut);font-size:22px;line-height:1.6;padding-bottom:10px}
+.clk .dt b{color:var(--ink);font-weight:600;font-size:26px;display:block}
+.tsec{margin-top:40px;display:flex;justify-content:space-between;align-items:baseline;font-size:24px;font-weight:700}
+.tsec small{font-size:18px;color:var(--mut);font-weight:500}
+.tscn{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.tscn > div{height:150px;border-radius:34px;padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;--e:9px;color:var(--ink)}
+.tscn .ib{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:var(--mut);--e:5px}
+.tscn .ib .ic{width:28px;height:28px}
+.tscn .on .ib{color:var(--acc)}
+.tscn b{font-size:26px;display:block}
+.tscn small{font-size:17px;color:var(--mut)}
+.tscn .on small{color:var(--acc)}
+.lights{margin-top:24px;border-radius:34px;padding:8px 28px;--e:9px}
+.lights > div{display:flex;align-items:center;gap:20px;height:66px}
+.lights > div + div{background:linear-gradient(rgba(150,165,189,.32),rgba(150,165,189,.32)) 0 0/100% 1.5px no-repeat,linear-gradient(#fff,#fff) 0 1.5px/100% 1.5px no-repeat}
+.lights .lb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--faint);--e:3px}
+.lights .lb.lit{color:var(--acc)}
+.lights .nm{flex:1;font-size:22px}
+.lights em{font-style:normal;font-size:17px;color:var(--mut);margin-right:12px}
+.lights .tg{transform:scale(1.25);margin-right:6px}
+.sec{margin-top:auto;display:flex;gap:26px}
+.sec > div{flex:1;height:92px;border-radius:26px;display:flex;align-items:center;gap:16px;padding:0 24px;font-size:20px;--e:4px}
+.sec .ic{width:30px;height:30px;color:var(--acc)}
+.sec small{display:block;font-size:15px;color:var(--mut)}
+
+/* ================= phone ================= */
+.phui{font-size:14px;display:flex;flex-direction:column;align-items:center;padding:0 24px}
+.sb{width:100%;height:44px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;padding:0 6px}
+.sb .bat{display:flex;gap:5px;align-items:center}
+.sb .bat i{display:block;width:22px;height:11px;border-radius:3px;border:1.5px solid var(--ink);position:relative}
+.sb .bat i::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:12px;border-radius:1px;background:var(--ink)}
+.sb .sig{display:flex;gap:2px;align-items:flex-end}
+.sb .sig s{display:block;width:3px;border-radius:1px;background:var(--ink)}
+.phh{width:100%;display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.phh .rb{width:44px;height:44px}
+.phh .tt{text-align:center}
+.phh .tt b{font-size:19px;display:block}
+.phh .tt small{font-size:12px;color:var(--acc);font-weight:600}
+.phui .dial{margin-top:34px}
+.reads{margin-top:24px;display:flex;gap:26px;color:var(--mut);font-size:13px}
+.reads b{color:var(--ink);font-weight:700;font-size:15px;margin-left:4px}
+.pmodes{margin-top:28px;display:flex;gap:14px;width:100%;justify-content:space-between}
+.pmodes span{width:68px;height:70px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px;color:var(--mut);--e:5px}
+.pmodes .ic{width:22px;height:22px}
+.fan{margin-top:30px;width:100%}
+.fan .fl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:12px}
+.fan .fl b{color:var(--ink)}
+.fan .trk{height:16px;border-radius:8px;position:relative;--e:3px}
+.fan .trk i{position:absolute;left:3px;top:3px;bottom:3px;width:56%;border-radius:6px;background:var(--accg)}
+.fan .trk u{position:absolute;left:calc(56% - 14px);top:-7px;width:30px;height:30px;border-radius:50%;--e:4px}
+.timer{margin-top:28px;width:100%;height:58px;border-radius:20px;display:flex;align-items:center;gap:12px;padding:0 16px;--e:5px;font-size:14px}
+.timer .ic{width:20px;height:20px;color:var(--mut)}
+.timer span{flex:1}
+.timer small{color:var(--mut);margin-right:4px}
+.timer .tg{transform:scale(.85)}
+
+/* ================= watch ================= */
+.wui{display:flex;flex-direction:column;align-items:center;padding-top:14px}
+.wui .wh{width:100%;display:flex;justify-content:space-between;padding:0 26px;font-size:13px;font-weight:700}
+.wui .wh span{color:var(--acc);font-family:'Noto Sans SC';font-weight:500;font-size:12px}
+.wui .dial{margin-top:10px}
+.wui .wb{position:absolute;bottom:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--mut);--e:3px}
+.wui .wb .ic{width:16px;height:16px;stroke-width:2.4}
+.wui .wb.l{left:16px}.wui .wb.r{right:16px}
+
+/* ---------- replay ---------- */
+.replay{position:absolute;right:26px;bottom:24px;width:34px;height:34px;border-radius:50%;border:0;background:var(--bg);color:var(--faint);display:grid;place-items:center;cursor:pointer;--e:3px}
+.replay .ic{width:15px;height:15px;stroke-width:2.2}
+.replay:hover{color:var(--mut)}
+.replay:active{box-shadow:inset 2px 2px 4px var(--dk),inset -2px -2px 4px var(--lt)}
+
+/* ================= motion: rise out of the surface, then the heat turns up ================= */
+.play .rise{animation:rise 1.5s cubic-bezier(.3,.6,.25,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{--z:0}}
+.play .fade{animation:fade .9s ease-out both;animation-delay:var(--d,0s)}
+@keyframes fade{from{opacity:0;filter:blur(3px)}}
+.play .arc{animation:arc 1.5s cubic-bezier(.45,0,.2,1) 1.75s both}
+@keyframes arc{from{stroke-dasharray:114.75 360}}
+.play .rot{animation:turn 1.5s cubic-bezier(.45,0,.2,1) 1.75s both}
+@keyframes turn{from{transform:rotate(249.75deg)}}
+.play .rd{animation:count 1.5s cubic-bezier(.45,0,.2,1) 1.75s both}
+@keyframes count{from{--t:18}}
+.play .tick.up{animation:hot .05s linear both;animation-delay:calc(2.05s + var(--k)*.27s)}
+@keyframes hot{from{stroke:var(--faint)}}
+.play .tap{animation:tap .55s cubic-bezier(.3,.7,.3,1) 3.05s both}
+@keyframes tap{from{--p:0;color:var(--mut)}}
+.play .tap .ib,.play .tap small{animation:tint .55s ease 3.05s both}
+@keyframes tint{from{color:var(--mut)}}
+.play .tg.flip{animation:tgbg .5s ease 3.3s both}
+@keyframes tgbg{from{background:var(--bg)}}
+.play .tg.flip::after{animation:tgk .5s cubic-bezier(.3,.7,.3,1) 3.3s both}
+@keyframes tgk{from{left:4px}}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('play')</script>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="gArc" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f9b27a"/><stop offset="1" stop-color="#ec6a3f"/></linearGradient>
+  </defs>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 4l8.5 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5A1.5 1.5 0 0 1 3.5 19z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 4 20.5 8.5 12 13 3.5 8.5z"/><path d="M3.5 13 12 17.5 20.5 13"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6l-1 7.5 8-10.5h-6z"/></symbol>
+  <symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7.5h9M18 7.5h2M4 16.5h3M11 16.5h9"/><circle cx="15.5" cy="7.5" r="2.3"/><circle cx="8.5" cy="16.5" r="2.3"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="18" cy="12" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3.5c.8 3.2 5 5.2 5 9.8a5 5 0 0 1-10 0c0-2.3 1.2-3.8 2.3-4.8.3 1.5 1 2.4 2.2 2.8-.4-2.8-.5-5 .5-7.8z"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3.5v17M4.6 7.75l14.8 8.5M4.6 16.25l14.8-8.5M9.5 4.8 12 7l2.5-2.2M9.5 19.2 12 17l2.5 2.2"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3.5 9.5h10a3 3 0 1 0-3-3M3.5 14.5h14a3 3 0 1 1-3 3"/></symbol>
+  <symbol id="i-auto" viewBox="0 0 24 24"><path d="M7 18.5 12 5.5l5 13M8.8 14h6.4"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.8c3 3.9 6 7 6 10.4a6 6 0 0 1-12 0c0-3.4 3-6.5 6-10.4z"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21h3M12 3.5a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3.5z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3.5" y="7" width="12" height="10" rx="2.5"/><path d="m15.5 11 5-3v8l-5-3"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A7.8 7.8 0 1 1 9.5 4.5a6.3 6.3 0 0 0 10 10z"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m10.3 9.5 4.4 2.5-4.4 2.5z"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4.5h4.5a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H14M9.5 8 5.5 12l4 4M5.5 12H15"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.5 16v-5a5.5 5.5 0 0 1 11 0v5l1.5 2h-14zM10 20.5h4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m19.5 19.5-4.2-4.2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.2l2.8 1.8"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4.2h4.2"/></symbol>
+</svg>
+
+<div class="stage" id="stage">
+  <div class="dish in rise" style="--d:0s"></div>
+  <div class="disc ex rise" style="--d:.1s"></div>
+
+  <!-- tablet: hallway wall panel -->
+  <div class="dev tab ex rise" style="--d:.15s">
+    <div class="scr"><div class="ui tabui fade" style="--d:.75s">
+      <div class="clk">
+        <div class="tm">19:42</div>
+        <div class="dt"><b>Tuesday</b>10 month 20 day<br>Outside 14° · Rainy</div>
+      </div>
+      <div class="tsec">Scene<small>Entrance</small></div>
+      <div class="tscn">
+        <div class="pr on tap" style="--e:9px"><span class="ib ex"><svg class="ic"><use href="#i-home"/></svg></span><div><b>Home</b><small>Lighting · Heating · Curtains</small></div></div>
+        <div class="ex"><span class="ib ex"><svg class="ic"><use href="#i-out"/></svg></span><div><b>Leave home</b><small>Details · Alert</small></div></div>
+        <div class="ex"><span class="ib ex"><svg class="ic"><use href="#i-film"/></svg></span><div><b>Watch movie</b><small>Main light 20% · Close curtains</small></div></div>
+        <div class="ex"><span class="ib ex"><svg class="ic"><use href="#i-moon"/></svg></span><div><b>Sleep</b><small>23:00 Auto</small></div></div>
+      </div>
+      <div class="tsec">Lighting<small>3 Open the lamp</small></div>
+      <div class="lights ex">
+        <div><span class="lb lit ex"><svg class="ic"><use href="#i-bulb"/></svg></span><span class="nm">Entrance light</span><em>100%</em><i class="tg on in"></i></div>
+        <div><span class="lb lit ex"><svg class="ic"><use href="#i-bulb"/></svg></span><span class="nm">The living room lights</span><em>65%</em><i class="tg on in flip"></i></div>
+        <div><span class="lb ex"><svg class="ic"><use href="#i-bulb"/></svg></span><span class="nm">Details</span><em>Off</em><i class="tg in"></i></div>
+        <div><span class="lb lit ex"><svg class="ic"><use href="#i-bulb"/></svg></span><span class="nm">Corridor night lights</span><em>30%</em><i class="tg on in"></i></div>
+      </div>
+      <div class="sec">
+        <div class="ex"><svg class="ic"><use href="#i-lock"/></svg><div>Door<small>Locked</small></div></div>
+        <div class="ex"><svg class="ic"><use href="#i-cam"/></svg><div>Camera<small>2 An online</small></div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- desktop: whole-home workspace -->
+  <div class="dev mon ex rise" style="--d:.3s">
+    <div class="scr"><div class="ui desk fade" style="--d:.9s">
+      <aside class="side">
+        <div class="logo"><span class="lg ex"><svg class="ic"><use href="#i-home"/></svg></span>Shop Now</div>
+        <nav>
+          <a class="in on"><svg class="ic"><use href="#i-home"/></svg>Overview</a>
+          <a><svg class="ic"><use href="#i-grid"/></svg>Room</a>
+          <a><svg class="ic"><use href="#i-layers"/></svg>Scene</a>
+          <a><svg class="ic"><use href="#i-bolt"/></svg>Energy consumption</a>
+          <a><svg class="ic"><use href="#i-set"/></svg>Settings</a>
+        </nav>
+        <div class="me ex"><span class="av">Lin</span><div><b>Lin Zhou</b><small>3 Welcome home, family</small></div></div>
+      </aside>
+      <main>
+        <header>
+          <div><h1>Good evening, Lin Zhou</h1><p>10 month 20 day Tuesday · Outside 14° Rainy</p></div>
+          <div class="hd-r"><div class="search in"><svg class="ic"><use href="#i-search"/></svg>Search device</div><span class="rb ex"><svg class="ic"><use href="#i-bell"/></svg><i class="dotn"></i></span></div>
+        </header>
+        <div class="dgrid">
+          <div class="cbig ex">
+            <div class="ch"><b>Living room</b><span>Heating</span></div>
+            <div class="dial ex cvx" style="--s:300px">
+              <div class="trk in"></div>
+              <svg class="ring" viewBox="0 0 100 100"><g class="ticks"></g><circle class="arc" cx="50" cy="50" r="37.6" pathLength="360" transform="rotate(135 50 50)"/></svg>
+              <div class="knob ex cvx"><div class="rot"><i></i></div><span class="lb" style="font-size:12px">Target temperature</span><div class="rd" style="font-size:62px"><b></b><span>.5</span><sup>°</sup></div><span class="lb" style="font-size:12px">Now 21.0°</span></div>
+            </div>
+            <div class="modes">
+              <span class="pr on"><svg class="ic"><use href="#i-flame"/></svg>Heat up</span>
+              <span class="pr"><svg class="ic"><use href="#i-snow"/></svg>Cooling</span>
+              <span class="pr"><svg class="ic"><use href="#i-wind"/></svg>Wind delivery</span>
+              <span class="pr"><svg class="ic"><use href="#i-auto"/></svg>Auto</span>
+            </div>
+            <div class="plan">
+              <div class="pl"><span>Todays plan</span><span>Monday</span></div>
+              <div class="pc"><span class="in">07:00<b>21°</b></span><span class="in">09:00<b>17°</b></span><span class="in now">18:30<b>22.5°</b></span><span class="in">23:00<b>19°</b></span></div>
+            </div>
+          </div>
+          <div class="rcol">
+            <div class="rooms">
+              <div class="room ex"><div class="rt"><b>Bedroom</b><i class="tg on in"></i></div><div><div class="tp">20.5<sup>°</sup></div><small>Lights 1/3 · Curtains Off</small></div></div>
+              <div class="room ex"><div class="rt"><b>The study</b><i class="tg on in"></i></div><div><div class="tp">21.0<sup>°</sup></div><small>Lamp On · Humidify 52%</small></div></div>
+              <div class="room ex off"><div class="rt"><b>Kitchen</b><i class="tg in"></i></div><div><div class="tp">19.5<sup>°</sup></div><small>No one · Closed</small></div></div>
+              <div class="room ex"><div class="rt"><b>Childrens room</b><i class="tg on in"></i></div><div><div class="tp">22.0<sup>°</sup></div><small>Nightlight 30%</small></div></div>
+            </div>
+            <div class="scn">
+              <span class="pr on tap"><svg class="ic"><use href="#i-home"/></svg>Home</span>
+              <span class="pr"><svg class="ic"><use href="#i-film"/></svg>Watch movie</span>
+              <span class="pr"><svg class="ic"><use href="#i-moon"/></svg>Sleep</span>
+              <span class="pr"><svg class="ic"><use href="#i-out"/></svg>Leave home</span>
+            </div>
+            <div class="en ex">
+              <div class="tx"><small>Near 7 Use electricity</small><b>42.6<em>kWh</em></b><i>Less than last week 8%</i></div>
+              <div class="bars">
+                <div><span class="bt in"><i style="--h:58%"></i></span>Three</div>
+                <div><span class="bt in"><i style="--h:72%"></i></span>Four</div>
+                <div><span class="bt in"><i style="--h:64%"></i></span>Five</div>
+                <div><span class="bt in"><i style="--h:88%"></i></span>Six</div>
+                <div><span class="bt in"><i style="--h:80%"></i></span>day</div>
+                <div><span class="bt in"><i style="--h:52%"></i></span>One</div>
+                <div class="now"><span class="bt in"><i style="--h:44%"></i></span>Two</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div></div>
+  </div>
+  <div class="neck ex rise" style="--d:.35s"></div>
+  <div class="base ex rise" style="--d:.4s"></div>
+
+  <!-- phone: living-room climate -->
+  <div class="dev ph ex rise" style="--d:.45s">
+    <i class="btn"></i>
+    <div class="scr"><div class="ui phui fade" style="--d:1.05s">
+      <div class="sb"><span>19:42</span><span class="bat"><span class="sig"><s style="height:5px"></s><s style="height:7px"></s><s style="height:9px"></s><s style="height:11px"></s></span><i></i></span></div>
+      <div class="phh">
+        <span class="rb ex"><svg class="ic"><use href="#i-back"/></svg></span>
+        <div class="tt"><b>Living room</b><small>Heating</small></div>
+        <span class="rb ex"><svg class="ic"><use href="#i-more"/></svg></span>
+      </div>
+      <div class="dial ex cvx" style="--s:268px">
+        <div class="trk in"></div>
+        <svg class="ring" viewBox="0 0 100 100"><g class="ticks"></g><circle class="arc" cx="50" cy="50" r="37.6" pathLength="360" transform="rotate(135 50 50)"/></svg>
+        <div class="knob ex cvx"><div class="rot"><i></i></div><span class="lb" style="font-size:11px">Target temperature</span><div class="rd" style="font-size:56px"><b></b><span>.5</span><sup>°</sup></div></div>
+      </div>
+      <div class="reads"><span>Now<b>21.0°</b></span><span>Humidity<b>46%</b></span></div>
+      <div class="pmodes">
+        <span class="pr on tap"><svg class="ic"><use href="#i-flame"/></svg><small>Heat up</small></span>
+        <span class="pr"><svg class="ic"><use href="#i-snow"/></svg><small>Cooling</small></span>
+        <span class="pr"><svg class="ic"><use href="#i-wind"/></svg><small>Wind delivery</small></span>
+        <span class="pr"><svg class="ic"><use href="#i-auto"/></svg><small>Auto</small></span>
+      </div>
+      <div class="fan"><div class="fl"><span>Wind speed</span><b>Medium</b></div><div class="trk in"><i></i><u class="ex cvx"></u></div></div>
+      <div class="timer ex"><svg class="ic"><use href="#i-clock"/></svg><span>Organisation</span><small>22:30</small><i class="tg on in"></i></div>
+    </div></div>
+  </div>
+
+  <!-- watch: one-glance knob -->
+  <div class="strap top ex rise" style="--d:.55s"></div>
+  <div class="strap bot ex rise" style="--d:.55s"></div>
+  <div class="dev wt ex rise" style="--d:.6s">
+    <div class="scr"><div class="ui wui fade" style="--d:1.2s">
+      <div class="wh"><span>Living room · Heat up</span>19:42</div>
+      <div class="dial ex cvx" style="--s:150px">
+        <div class="trk in"></div>
+        <svg class="ring" viewBox="0 0 100 100"><circle class="arc" cx="50" cy="50" r="37.6" pathLength="360" transform="rotate(135 50 50)"/></svg>
+        <div class="knob ex cvx"><div class="rot"><i></i></div><div class="rd" style="font-size:34px"><b></b><span>.5</span><sup>°</sup></div></div>
+      </div>
+      <span class="wb l ex"><svg class="ic"><use href="#i-minus"/></svg></span>
+      <span class="wb r ex"><svg class="ic"><use href="#i-plus"/></svg></span>
+    </div></div>
+  </div>
+  <i class="crown ex rise" style="--d:.6s"></i>
+
+  <button class="replay ex" id="replay" aria-label="Replay"><svg class="ic"><use href="#i-replay"/></svg></button>
+</div>
+
+<script>
+const stage=document.getElementById('stage');
+function fit(){const s=Math.min(innerWidth/1200,innerHeight/750);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+fit();addEventListener('resize',fit);
+// dial ticks: 10–30°, one per degree, across 270°
+document.querySelectorAll('.ticks').forEach(g=>{
+  let h='';
+  for(let i=0;i<=20;i++){
+    const a=(135+i*13.5)*Math.PI/180, r1=i%5?46.2:45.2, r2=48.2;
+    const cls=i<9?' hot':(i<=12?` hot up" style="--k:${i-9}`:'');
+    h+=`<line class="tick${cls}" x1="${(50+r1*Math.cos(a)).toFixed(2)}" y1="${(50+r1*Math.sin(a)).toFixed(2)}" x2="${(50+r2*Math.cos(a)).toFixed(2)}" y2="${(50+r2*Math.sin(a)).toFixed(2)}"/>`;
+  }
+  g.innerHTML=h;
+});
+let timer;
+const root=document.documentElement;
+function done(){clearTimeout(timer);timer=setTimeout(()=>root.classList.remove('play'),4700)}
+if(root.classList.contains('play'))done();
+document.getElementById('replay').addEventListener('click',()=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  root.classList.remove('play');void stage.offsetWidth;root.classList.add('play');done();
+});
+</script>
+</body>
+</html>

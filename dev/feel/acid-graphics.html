@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liquid Electronic Music Festival</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link id="cjk" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --acid:#c8ff00;
+  --pink:#ff2bd6;
+  --ink:#030303;
+  --chrome:linear-gradient(180deg,#ffffff 0%,#ececec 16%,#9a9a9a 36%,#2a2a2a 47%,#050505 50%,#4d4d4d 54%,#cfcfcf 68%,#ffffff 80%,#d9ff7a 92%,#8a8a8a 100%);
+  --mono:"Space Mono",ui-monospace,monospace;
+  --wide:"Unbounded","Noto Sans SC",sans-serif;
+  --sans:"Noto Sans SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#030303;overflow:hidden}
+body{font-family:var(--sans);color:#eaeaea}
+.stage{position:absolute;left:50%;top:50%;width:1200px;height:750px;transform:translate(-50%,-50%);transform-origin:50% 50%;overflow:hidden;background:var(--ink)}
+.stage.pre{visibility:hidden}
+
+/* ---------- background ---------- */
+.bg-glow{position:absolute;inset:0;background:
+  radial-gradient(520px 300px at 58% 62%,rgba(200,255,0,.10),transparent 70%),
+  radial-gradient(380px 260px at 92% 8%,rgba(255,43,214,.13),transparent 70%),
+  radial-gradient(420px 300px at 6% 96%,rgba(80,120,255,.10),transparent 70%)}
+.grain{position:absolute;inset:0;opacity:.22;mix-blend-mode:screen;pointer-events:none}
+svg.full{position:absolute;inset:0;width:1200px;height:750px;overflow:visible}
+.terrain path{fill:none;stroke:var(--acid);stroke-width:.7;stroke-opacity:.42}
+.big-word{position:absolute;left:0;top:0}
+.lbl{position:absolute;font-family:var(--mono);font-size:10px;line-height:1.45;color:#bdbdbd;letter-spacing:.06em;white-space:nowrap}
+.lbl b{color:var(--acid);font-weight:700}
+.reg{position:absolute;width:22px;height:22px}
+.reg::before,.reg::after{content:"";position:absolute;background:#9a9a9a}
+.reg::before{left:10px;top:0;width:1px;height:22px}
+.reg::after{top:10px;left:0;height:1px;width:22px}
+.reg i{position:absolute;inset:5px;border:1px solid #9a9a9a;border-radius:50%}
+.barcode{position:absolute;display:flex;gap:1px;height:26px;align-items:stretch}
+.barcode span{background:#d8d8d8}
+.spark{position:absolute;width:40px;height:40px}
+.spark svg{width:100%;height:100%;overflow:visible}
+
+/* ---------- devices ---------- */
+.dev{position:absolute}
+.dev .rim{position:relative;border-radius:var(--r);padding:var(--b);
+  background:linear-gradient(160deg,#fafafa 0%,#8d8d8d 22%,#1c1c1c 45%,#bfbfbf 62%,#f4f4f4 74%,#6b6b6b 100%);
+  box-shadow:0 0 0 1px rgba(0,0,0,.6),0 30px 60px -20px rgba(0,0,0,.9),0 0 46px -8px rgba(200,255,0,.28)}
+.dev .glass{position:relative;overflow:hidden;border-radius:calc(var(--r) - var(--b));background:#000}
+.scr{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:#060606;color:#eaeaea}
+.d-desk{left:64px;top:206px;--r:12px;--b:7px}
+.d-desk .glass{width:640px;height:400px}
+.d-desk .scr{width:1280px;height:800px;transform:scale(.5)}
+.d-tab{left:886px;top:146px;--r:22px;--b:8px;transform:rotate(5deg)}
+.d-tab .glass{width:271px;height:389px}
+.d-tab .scr{width:820px;height:1180px;transform:scale(.33)}
+.d-phone{left:690px;top:298px;--r:30px;--b:6px;transform:rotate(-3deg)}
+.d-phone .glass{width:194px;height:400px}
+.d-phone .scr{width:360px;height:740px;transform:scale(.54)}
+.d-watch{left:968px;top:572px;--r:34px;--b:7px;transform:rotate(7deg)}
+.d-watch .glass{width:123px;height:150px}
+.d-watch .scr{width:198px;height:242px;transform:scale(.62)}
+.d-watch .crown{position:absolute;right:-6px;top:44px;width:8px;height:26px;border-radius:3px;background:linear-gradient(90deg,#666,#f0f0f0,#555)}
+
+/* shared screen bits */
+.chrome-t{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono{font-family:var(--mono)}
+.acid{color:var(--acid)}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;font-weight:900}
+.btn-acid{background:var(--acid);color:#000}
+.grid-bg{background-image:linear-gradient(rgba(200,255,0,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(200,255,0,.06) 1px,transparent 1px);background-size:40px 40px}
+
+/* desktop */
+.desk-top{position:absolute;left:0;right:0;top:0;height:72px;display:flex;align-items:center;padding:0 48px;border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{font-family:var(--wide);font-weight:900;font-size:22px;letter-spacing:.02em}
+.nav{display:flex;gap:40px;margin-left:80px;font-size:16px;font-weight:500;color:#bdbdbd}
+.nav .on{color:#fff;position:relative}
+.nav .on::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:var(--acid)}
+.desk-top .right{margin-left:auto;display:flex;align-items:center;gap:22px}
+.desk-top .btn-acid{padding:12px 22px;font-size:16px}
+.hero-l{position:absolute;left:56px;top:110px;width:700px}
+.tagline{font-family:var(--mono);font-size:14px;color:var(--acid);letter-spacing:.04em}
+.h1{font-family:var(--sans);font-weight:900;font-size:236px;line-height:1;letter-spacing:-.02em;margin-top:6px;transform:scaleX(1.32);transform-origin:0 50%;display:inline-block;filter:url(#meltA) drop-shadow(0 0 22px rgba(200,255,0,.25))}
+.stats{display:flex;gap:46px;margin-top:22px}
+.stats div{font-size:14px;color:#9d9d9d;line-height:1.3}
+.stats b{display:block;font-family:var(--wide);font-weight:700;font-size:40px;color:#fff;line-height:1.05}
+.ctas{display:flex;gap:16px;margin-top:30px}
+.ctas .btn-acid{padding:16px 30px;font-size:19px}
+.ctas .ghost{padding:15px 26px;font-size:18px;border:1.5px solid #d6d6d6;color:#fff;font-weight:700}
+.hero-r{position:absolute;left:760px;top:90px;width:470px;height:470px}
+.hero-r svg{width:100%;height:100%;overflow:visible}
+.sphere ellipse{fill:none;stroke:var(--acid);stroke-width:1.1;stroke-opacity:.75}
+.ring-text{font-family:var(--mono);font-size:15px;fill:#e8e8e8;letter-spacing:4px}
+.count{position:absolute;left:820px;top:560px;font-family:var(--mono);font-size:14px;color:#aaa;letter-spacing:.08em}
+.count b{color:var(--acid);font-weight:400}
+.lineup{position:absolute;left:0;right:0;top:612px;bottom:0;border-top:1px solid var(--acid);padding:44px 48px 0;background:linear-gradient(180deg,rgba(200,255,0,.05),transparent);overflow:hidden}
+.lineup .r1,.lineup .r2{white-space:nowrap}
+.lineup .r1{font-family:var(--wide);font-weight:900;font-size:50px;letter-spacing:-.01em;line-height:1.1}
+.lineup .r2{font-family:var(--wide);font-weight:500;font-size:28px;color:#a9a9a9;margin-top:8px;line-height:1.2}
+.lineup .s{color:var(--acid);font-weight:300;margin:0 .35em}
+.lineup .cn{font-family:var(--sans);font-weight:900}
+.lineup .r2 .cn{font-weight:700}
+.lineup .more{position:absolute;right:48px;top:14px;font-family:var(--mono);font-size:13px;color:var(--acid)}
+.lineup .lh{position:absolute;left:48px;top:14px;font-family:var(--mono);font-size:13px;color:#8a8a8a;letter-spacing:.08em}
+
+/* phone */
+.ph{padding:0 20px}
+.sb{display:flex;justify-content:space-between;align-items:center;height:34px;font-family:var(--mono);font-size:13px;color:#ddd;padding-top:4px}
+.ph .hd{margin-top:14px;display:flex;align-items:flex-end;justify-content:space-between}
+.ph .hd h2{font-weight:900;font-size:40px;line-height:1}
+.ph .hd .mono{font-size:12px;color:var(--acid)}
+.days{display:flex;gap:8px;margin-top:16px}
+.days span{padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid #444;color:#aaa}
+.days span.on{background:var(--acid);border-color:var(--acid);color:#000}
+.live{margin-top:18px;border-radius:24px;padding:18px 18px 16px;border:1px solid rgba(200,255,0,.55);background:radial-gradient(160px 110px at 85% 10%,rgba(200,255,0,.20),transparent 70%),linear-gradient(180deg,#0d1400,#050505)}
+.live .k{font-size:12px;font-weight:700;color:var(--acid);display:flex;align-items:center;gap:6px}
+.live .k i{width:7px;height:7px;border-radius:50%;background:var(--acid);box-shadow:0 0 8px var(--acid)}
+.live .nm{font-weight:900;font-size:50px;line-height:1.05;margin-top:8px;transform:scaleX(1.18);transform-origin:0 50%;display:inline-block}
+.live .en{font-family:var(--wide);font-weight:300;font-size:14px;letter-spacing:.32em;color:#ccc}
+.wave{display:flex;align-items:center;gap:3px;height:42px;margin-top:14px}
+.wave span{flex:1;background:var(--acid);border-radius:2px;transform-origin:50% 50%}
+.prog{display:flex;align-items:center;gap:10px;margin-top:10px;font-family:var(--mono);font-size:11px;color:#9a9a9a}
+.prog .bar{flex:1;height:3px;background:#2a2a2a;border-radius:2px;position:relative}
+.prog .bar i{position:absolute;left:0;top:0;bottom:0;width:58%;background:#fff;border-radius:2px}
+.next-h{margin-top:22px;font-size:12px;color:#8a8a8a;font-weight:700;letter-spacing:.2em}
+.row{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #1d1d1d}
+.row .t{font-family:var(--mono);font-size:14px;color:var(--acid);width:46px}
+.row .n{font-size:16px;font-weight:700;color:#fff}
+.row .n small{display:block;font-size:12px;font-weight:400;color:#8d8d8d;margin-top:2px}
+.row .st{margin-left:auto;color:#555;font-size:18px}
+.row .st.on{color:var(--acid)}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:74px;border-top:1px solid #1d1d1d;background:#050505;display:flex;justify-content:space-around;padding-top:12px;font-size:11px;color:#777}
+.tabs div{display:flex;flex-direction:column;align-items:center;gap:5px}
+.tabs svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+.tabs .on{color:var(--acid)}
+
+/* tablet */
+.tb-hd{position:absolute;left:44px;right:44px;top:56px;display:flex;align-items:flex-end}
+.tb-hd h2{font-weight:900;font-size:64px;line-height:1;transform:scaleX(1.2);transform-origin:0 50%}
+.tb-hd .sub{margin-left:64px;font-family:var(--mono);font-size:14px;color:#9a9a9a;padding-bottom:8px}
+.chips{position:absolute;left:44px;top:150px;display:flex;gap:10px}
+.chips span{padding:9px 18px;border-radius:999px;border:1px solid #3a3a3a;font-size:15px;color:#bbb;font-weight:500}
+.chips span.on{border-color:var(--acid);color:var(--acid)}
+.map{position:absolute;left:0;top:210px;width:820px;height:700px}
+.map svg{width:100%;height:100%;overflow:visible}
+.contour path{fill:none;stroke:var(--acid);stroke-width:1;stroke-opacity:.38}
+.pin circle.o{fill:#000;stroke:url(#chromeStroke);stroke-width:4}
+.pin text{font-family:var(--wide);font-weight:900;font-size:24px;fill:#fff;text-anchor:middle}
+.pin .cap{font-family:var(--sans);font-weight:700;font-size:18px;fill:#e5e5e5}
+.route{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round}
+.card{position:absolute;left:32px;right:32px;bottom:40px;height:226px;border-radius:30px;border:1px solid rgba(200,255,0,.5);background:linear-gradient(180deg,#0e1500,#060606);padding:28px 32px}
+.card .k{font-family:var(--mono);font-size:14px;color:var(--acid)}
+.card h3{font-size:46px;font-weight:900;margin-top:6px;line-height:1.1}
+.card p{font-size:18px;color:#bdbdbd;margin-top:8px}
+.card .crowd{position:absolute;right:32px;top:32px;display:flex;align-items:flex-end;gap:5px;height:40px}
+.card .crowd i{width:9px;background:var(--acid);border-radius:2px}
+.card .crowd i.off{background:#2a2a2a}
+.card .go{position:absolute;right:32px;bottom:30px;padding:18px 34px;font-size:22px}
+
+/* watch */
+.wt{padding:22px 18px 0;height:100%;background:radial-gradient(140px 120px at 50% 110%,rgba(200,255,0,.25),transparent 70%),#000}
+.wt .k{font-family:var(--mono);font-size:12px;color:var(--acid);letter-spacing:.1em}
+.wt .nm{font-family:var(--wide);font-weight:900;font-size:28px;line-height:1.05;margin-top:6px}
+.wt .st{font-size:14px;color:#bbb;margin-top:4px;font-weight:500}
+.wt .big{display:flex;align-items:flex-end;gap:6px;margin-top:16px}
+.wt .big b{font-family:var(--wide);font-weight:900;font-size:58px;line-height:.9;color:var(--acid)}
+.wt .big span{font-size:14px;color:#ccc;padding-bottom:4px}
+.wt .bar{margin-top:14px;height:5px;border-radius:3px;background:#262626;overflow:hidden}
+.wt .bar i{display:block;height:100%;width:80%;background:var(--acid)}
+
+.flash{position:absolute;inset:0;background:var(--acid);opacity:0;pointer-events:none;mix-blend-mode:difference}
+.replay{position:absolute;right:14px;bottom:10px;font-family:var(--mono);font-size:10px;color:#6d6d6d;background:none;border:1px solid #2a2a2a;border-radius:999px;padding:3px 9px;cursor:pointer;letter-spacing:.1em;z-index:20}
+.replay:hover{color:var(--acid);border-color:var(--acid)}
+
+/* ---------- motion ---------- */
+.play .terrain path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 18ms)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.play .big-word{animation:fadeIn .35s steps(3) .1s both}
+@keyframes fadeIn{from{opacity:0}90%,to{opacity:1}}
+.play .dev>.in{animation:glitch .62s linear both}
+.play .d-desk>.in{animation-delay:.55s}
+.play .d-tab>.in{animation-delay:.78s}
+.play .d-phone>.in{animation-delay:.98s}
+.play .d-watch>.in{animation-delay:1.16s}
+@keyframes glitch{
+  0%{opacity:0;transform:translate(0,0)}
+  8%{opacity:1;transform:translate(-18px,4px) skewX(10deg);filter:drop-shadow(8px 0 var(--pink)) drop-shadow(-8px 0 var(--acid));clip-path:inset(0 0 55% 0)}
+  16%{opacity:0}
+  26%{opacity:1;transform:translate(14px,-3px) skewX(-6deg);clip-path:inset(30% 0 10% 0);filter:drop-shadow(6px 0 var(--pink)) drop-shadow(-6px 0 var(--acid))}
+  38%{transform:translate(-6px,0);clip-path:inset(0 0 0 0)}
+  52%{transform:translate(3px,0);filter:drop-shadow(3px 0 var(--pink)) drop-shadow(-3px 0 var(--acid))}
+  70%{transform:translate(0,0);filter:drop-shadow(1px 0 var(--pink)) drop-shadow(-1px 0 var(--acid))}
+  100%{opacity:1;transform:none;filter:none;clip-path:inset(0 0 0 0)}
+}
+.play .flash{animation:strobe .5s linear 1.32s both}
+@keyframes strobe{0%{opacity:0}8%{opacity:.9}18%{opacity:0}46%{opacity:0}54%{opacity:.75}64%{opacity:0}100%{opacity:0}}
+.play .lbl,.play .barcode,.play .reg{animation:blink .7s steps(4) both;animation-delay:var(--d,.4s)}
+@keyframes blink{0%{opacity:0}25%{opacity:1}50%{opacity:.1}75%{opacity:1}100%{opacity:1}}
+.play .spark svg{animation:pop .7s cubic-bezier(.3,1.8,.5,1) both;animation-delay:var(--d,2.4s)}
+@keyframes pop{from{transform:scale(0) rotate(-120deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.play .ring-g{animation:spin 3.4s cubic-bezier(.1,.6,.2,1) .7s both}
+@keyframes spin{from{transform:rotate(-540deg)}to{transform:rotate(0)}}
+.ring-g{transform-origin:235px 235px}
+.play .lineup .r1{animation:slideL 2.2s cubic-bezier(.15,.8,.2,1) 1s both}
+.play .lineup .r2{animation:slideR 2.2s cubic-bezier(.15,.8,.2,1) 1.1s both}
+@keyframes slideL{from{transform:translateX(520px)}to{transform:none}}
+@keyframes slideR{from{transform:translateX(-620px)}to{transform:none}}
+.play .wave span{animation:bounce .5s ease-in-out 4 both;animation-delay:calc(1.3s + var(--i) * 22ms)}
+@keyframes bounce{0%,100%{transform:scaleY(1)}30%{transform:scaleY(.2)}70%{transform:scaleY(1.5)}}
+.play .route{animation:march 1.4s linear 1.7s both}
+@keyframes march{from{stroke-dashoffset:120;opacity:0}15%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
+.play .ping{animation:ping 1s ease-out 1.9s 2 both}
+@keyframes ping{from{r:10;opacity:.9}to{r:46;opacity:0}}
+.ping{opacity:0}
+.play .wt .bar i{animation:fill 1.6s cubic-bezier(.2,.8,.2,1) 1.5s both}
+@keyframes fill{from{width:0}}
+.play .stats b{animation:flick .5s steps(5) both;animation-delay:calc(1.4s + var(--i) * 120ms)}
+@keyframes flick{0%{opacity:0}40%{opacity:1;color:var(--acid)}60%{opacity:.2}85%,100%{opacity:1}}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<div class="stage pre" id="stage">
+  <div class="bg-glow"></div>
+  <svg class="grain" width="1200" height="750"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/></filter><rect width="1200" height="750" filter="url(#gn)"/></svg>
+
+  <!-- defs -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="chromeG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff"/><stop offset=".18" stop-color="#ececec"/><stop offset=".38" stop-color="#8c8c8c"/>
+        <stop offset=".48" stop-color="#222"/><stop offset=".5" stop-color="#050505"/><stop offset=".55" stop-color="#5a5a5a"/>
+        <stop offset=".7" stop-color="#d6d6d6"/><stop offset=".82" stop-color="#ffffff"/><stop offset=".92" stop-color="#d4ff5c"/><stop offset="1" stop-color="#7a7a7a"/>
+      </linearGradient>
+      <linearGradient id="chromeStroke" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#3a3a3a"/><stop offset=".6" stop-color="#e8e8e8"/><stop offset="1" stop-color="#777"/>
+      </linearGradient>
+      <filter id="meltBig" x="-5%" y="-30%" width="110%" height="160%">
+        <feTurbulence id="tbBig" type="fractalNoise" baseFrequency="0.003 0.009" numOctaves="1" seed="7" result="n"/>
+        <feDisplacementMap id="dmBig" in="SourceGraphic" in2="n" scale="24" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="3" result="b"/>
+        <feSpecularLighting in="b" surfaceScale="5" specularConstant="1.1" specularExponent="24" lighting-color="#ffffff" result="s">
+          <fePointLight x="300" y="-200" z="260"/>
+        </feSpecularLighting>
+        <feComposite in="s" in2="d" operator="in" result="si"/>
+        <feComposite in="d" in2="si" operator="arithmetic" k1="0" k2="1" k3=".75" k4="0"/>
+      </filter>
+      <filter id="meltA" x="-10%" y="-20%" width="120%" height="140%">
+        <feTurbulence id="tbA" type="fractalNoise" baseFrequency="0.005 0.014" numOctaves="1" seed="3" result="n"/>
+        <feDisplacementMap id="dmA" in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <svg class="full terrain" id="terrain"></svg>
+
+  <svg class="full big-word" viewBox="0 0 1200 750">
+    <text x="22" y="196" font-family="Unbounded" font-weight="900" font-size="218" textLength="1156" lengthAdjust="spacingAndGlyphs" fill="url(#chromeG)" filter="url(#meltBig)">LIQUID</text>
+  </svg>
+
+  <!-- technical labels -->
+  <div class="reg" style="left:14px;top:14px;--d:.3s"><i></i></div>
+  <div class="reg" style="right:14px;top:14px;--d:.36s"><i></i></div>
+  <div class="reg" style="left:14px;bottom:14px;--d:.42s"><i></i></div>
+  <div class="lbl" style="left:44px;top:206px;transform:rotate(-90deg);transform-origin:0 0;top:200px;left:22px;--d:.5s">LS—26 / <b>Liquid Electronic Music Festival</b> / N31°10′ E121°27′</div>
+    <div class="lbl" style="left:64px;top:640px;--d:.8s"><b>✦ 11.07—08</b> West Side Dome · 48H NON-STOP<br>VOL.04 ⁄ 041 ARTISTS ⁄ 3 STAGES<br>ACID · TECHNO · BREAKS · AMBIENT</div>
+  <div class="barcode" id="barcode" style="left:64px;top:698px;--d:.9s"></div>
+  <div class="lbl" style="left:152px;top:712px;--d:.95s">©2026 LIQUID/STATE ✦ 0451-2611</div>
+
+  <div class="spark" style="left:604px;top:150px;width:46px;height:46px;--d:2.5s"><svg viewBox="-50 -50 100 100"><path d="M0-50C4-12 12-4 50 0C12 4 4 12 0 50C-4 12-12 4-50 0C-12-4-4-12 0-50Z" fill="url(#chromeG)" stroke="#fff" stroke-width=".8"/></svg></div>
+  <div class="spark" style="left:40px;top:184px;width:34px;height:34px;--d:2.62s"><svg viewBox="-50 -50 100 100"><path d="M0-50C4-12 12-4 50 0C12 4 4 12 0 50C-4 12-12 4-50 0C-12-4-4-12 0-50Z" fill="#c8ff00"/></svg></div>
+  <div class="spark" style="left:192px;top:540px;width:22px;height:22px;--d:2.74s"><svg viewBox="-50 -50 100 100"><path d="M0-50C4-12 12-4 50 0C12 4 4 12 0 50C-4 12-12 4-50 0C-12-4-4-12 0-50Z" fill="url(#chromeG)"/></svg></div>
+  <div class="spark" style="left:520px;top:688px;width:26px;height:26px;--d:2.84s"><svg viewBox="-50 -50 100 100"><path d="M0-50C4-12 12-4 50 0C12 4 4 12 0 50C-4 12-12 4-50 0C-12-4-4-12 0-50Z" fill="none" stroke="#c8ff00" stroke-width="3"/></svg></div>
+
+  <!-- ===== desktop ===== -->
+  <div class="dev d-desk"><div class="in"><div class="rim"><div class="glass"><div class="scr grid-bg">
+    <div class="desk-top">
+      <div class="logo chrome-t">LIQUID/STATE</div>
+      <div class="nav"><span class="on">Form</span><span>Schedule</span><span>stage</span><span>Location</span><span>Nearby</span></div>
+      <div class="right"><span class="mono" style="font-size:13px;color:#888">Medium / EN</span><span class="pill btn-acid">Purchase ticket →</span></div>
+    </div>
+    <div class="hero-l">
+      <div class="tagline">Rule 4 Session ✦ 2026.11.07—08 ✦ Shanghai · West Side Dome</div>
+      <div class="h1 chrome-t" id="h1">Liquid</div>
+      <div class="stats">
+        <div style="--i:0"><b>48h</b>Continuous</div>
+        <div style="--i:1"><b>03</b>A stage</div>
+        <div style="--i:2"><b>41</b>Create Artist Group</div>
+      </div>
+      <div class="ctas"><span class="pill btn-acid">Purchase ticket ¥680 Get up</span><span class="pill ghost">Try the list ▶</span></div>
+    </div>
+    <div class="hero-r">
+      <svg viewBox="0 0 470 470">
+        <defs><path id="ringP" d="M235,235 m-212,0 a212,212 0 1,1 424,0 a212,212 0 1,1 -424,0"/></defs>
+        <g class="sphere" id="sphere" transform="translate(235 235) rotate(-18)"></g>
+        <ellipse cx="235" cy="235" rx="228" ry="62" transform="rotate(-18 235 235)" fill="none" stroke="url(#chromeStroke)" stroke-width="5"/>
+        <g class="ring-g"><text class="ring-text"><textPath href="#ringP">LIQUID STATE ✦ Liquid Electronic Music Festival ✦ 2026 ✦ ACID · TECHNO · BREAKS ✦ 48H ✦</textPath></text></g>
+      </svg>
+    </div>
+    <div class="count">Start Countdown <b>18 days 06:41:22</b></div>
+    <div class="lineup">
+      <div class="r1"><span class="cn">Serpentine</span> SERPENTINE<span class="s">✦</span>MOTHERBOARD<span class="s">✦</span>Ø.SANA</div>
+      <div class="r2"><span class="cn">Low-frequency Church</span><span class="s">✦</span>VOID CHOIR<span class="s">✦</span>KAI-9<span class="s">✦</span><span class="cn">The Fog Walker</span><span class="s">✦</span>PULSE/WIDTH<span class="s">✦</span><span class="cn">Mercury</span></div>
+      <div class="lh">Form · First batch</div><div class="more">Complete lineup 41 Group →</div>
+    </div>
+  </div></div></div></div></div>
+
+  <!-- ===== tablet ===== -->
+  <div class="dev d-tab"><div class="in"><div class="rim"><div class="glass"><div class="scr">
+    <div class="sb" style="padding:6px 28px 0;font-size:15px"><span>22:48</span><span>5G ▮▮▮ 76%</span></div>
+    <div class="tb-hd"><h2 class="chrome-t">Location</h2><div class="sub">West Side Dome · 11.07 Saturday</div></div>
+    <div class="chips"><span class="on">stage</span><span>Supply</span><span>Storage</span><span>Exit</span></div>
+    <div class="map"><svg viewBox="0 0 820 700" id="mapsvg">
+      <g class="contour" id="contour"></g>
+      <path class="route" d="M410 520 C 380 470, 300 470, 268 410 S 230 330, 236 300"/>
+      <g class="pin" transform="translate(600 210)"><circle class="o" r="34"/><text y="9">A</text><text class="cap" x="48" y="7" text-anchor="start">Cathedral</text></g>
+      <g class="pin" transform="translate(236 290)"><circle r="44" fill="none" stroke="#c8ff00" stroke-width="2" stroke-dasharray="3 5"/><circle class="o" r="34"/><text y="9">B</text><text class="cap" x="-48" y="7" style="text-anchor:end">Underground</text></g>
+      <g class="pin" transform="translate(560 470)"><circle class="o" r="34"/><text y="9">C</text><text class="cap" x="48" y="7" text-anchor="start">Water tank</text></g>
+      <g transform="translate(410 520)"><circle class="ping" r="10" fill="none" stroke="#c8ff00" stroke-width="2"/><circle r="10" fill="#c8ff00"/><circle r="4" fill="#000"/></g>
+      <g font-family="Space Mono" font-size="15" fill="#8a8a8a"><text x="96" y="620">Enter 1</text><text x="660" y="640">Supply</text><text x="110" y="90">Storage</text></g>
+    </svg></div>
+    <div class="card">
+      <div class="k">● Performing now · Walk 4 min</div>
+      <h3>B Underground</h3>
+      <p>Serpentine SERPENTINE · 22:00—23:30</p>
+      <div class="crowd"><i style="height:30%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:88%"></i><i class="off" style="height:100%"></i></div>
+      <span class="pill btn-acid go">Take me there →</span>
+    </div>
+  </div></div></div></div></div>
+
+  <!-- ===== phone ===== -->
+  <div class="dev d-phone"><div class="in"><div class="rim"><div class="glass"><div class="scr ph">
+    <div class="sb"><span>22:48</span><span>▮▮▮ 76%</span></div>
+    <div class="hd"><h2>Tonight</h2><span class="mono">11.07 SAT</span></div>
+    <div class="days"><span class="on">07 Six</span><span>08 day</span></div>
+    <div class="live">
+      <div class="k"><i></i>Loading · B Underground</div>
+      <div class="nm chrome-t">Serpentine</div>
+      <div class="en">SERPENTINE</div>
+      <div class="wave" id="wave"></div>
+      <div class="prog"><span>22:00</span><div class="bar"><i></i></div><span>23:30</span></div>
+    </div>
+    <div class="next-h">Next</div>
+    <div class="row"><span class="t">23:30</span><span class="n">Ø.SANA<small>C Water tank</small></span><span class="st on">✦</span></div>
+    <div class="row"><span class="t">00:10</span><span class="n">MOTHERBOARD<small>A Cathedral</small></span><span class="st">✦</span></div>
+    <div class="row"><span class="t">01:30</span><span class="n">Low-frequency Church<small>B Underground</small></span><span class="st">✦</span></div>
+    <div class="tabs">
+      <div class="on"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></svg>Schedule</div>
+      <div><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Map</div>
+      <div><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 0 8v3h18v-3a2 2 0 0 1 0-8V5H3z"/></svg>Wallet</div>
+      <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Im</div>
+    </div>
+  </div></div></div></div></div>
+
+  <!-- ===== watch ===== -->
+  <div class="dev d-watch"><div class="in"><div class="rim"><div class="glass"><div class="scr wt">
+    <div class="k">Next event ✦</div>
+    <div class="nm chrome-t">Ø.SANA</div>
+    <div class="st">C Water tank · 23:30</div>
+    <div class="big"><b>12</b><span>After a minute</span></div>
+    <div class="bar"><i></i></div>
+  </div></div></div><div class="crown"></div></div></div>
+
+  <div class="flash"></div>
+  <button class="replay" id="replay">Replay</button>
+</div>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+const stage=document.getElementById('stage');
+function fit(){const k=Math.min(innerWidth/1200,innerHeight/750);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
+addEventListener('resize',fit);fit();
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e}
+
+/* terrain mesh */
+(function(){
+  const svg=document.getElementById('terrain');
+  const W=1200,H=750,hor=360,camH=1.35;
+  const h=(x,z)=>.55*Math.exp(-((x+.55)**2*6+(z-1.5)**2*2.2))+.75*Math.exp(-((x-.7)**2*5+(z-2.1)**2*1.6))+.06*Math.sin(x*9+z*3)+.05*Math.cos(z*7-x*2);
+  const P=(x,z)=>{const y=h(x,z);const s=1/(z);return[W/2+x*W*.62*s,hor+(camH-y)*s*170]};
+  const NX=34,NZ=22;let i=0;
+  for(let j=0;j<NZ;j++){const z=.75+j*.11;let d='';for(let k=0;k<=NX;k++){const x=-2.2+k*4.4/NX;const[p,q]=P(x,z);d+=(k?'L':'M')+p.toFixed(1)+' '+q.toFixed(1)}el('path',{d,pathLength:1,style:`--i:${NZ-j}`},svg)}
+  for(let k=0;k<=NX;k++){const x=-2.2+k*4.4/NX;let d='';for(let j=0;j<NZ;j++){const z=.75+j*.11;const[p,q]=P(x,z);d+=(j?'L':'M')+p.toFixed(1)+' '+q.toFixed(1)}el('path',{d,pathLength:1,style:`--i:${i++%12}`},svg)}
+})();
+
+/* wireframe sphere */
+(function(){
+  const g=document.getElementById('sphere'),r=168;
+  for(let a=0;a<180;a+=18){el('ellipse',{cx:0,cy:0,rx:Math.abs(r*Math.cos(a*Math.PI/180)).toFixed(1),ry:r},g)}
+  for(let lat=-72;lat<=72;lat+=18){const y=r*Math.sin(lat*Math.PI/180),rx=r*Math.cos(lat*Math.PI/180);el('ellipse',{cx:0,cy:y.toFixed(1),rx:rx.toFixed(1),ry:(rx*.22).toFixed(1)},g)}
+})();
+
+/* topographic contours */
+(function(){
+  const g=document.getElementById('contour');
+  const hills=[[600,210,250,6,.3],[236,300,220,5,1.7],[560,470,200,5,2.6],[120,600,160,3,.9],[740,620,150,3,4.1]];
+  hills.forEach(([cx,cy,R,n,ph])=>{for(let l=1;l<=n;l++){const rr=R*(l/n);let d='';for(let t=0;t<=64;t++){const a=t/64*Math.PI*2;const m=1+.16*Math.sin(3*a+ph)+.09*Math.sin(5*a+ph*2)+.05*Math.cos(7*a-ph);d+=(t?'L':'M')+(cx+Math.cos(a)*rr*m).toFixed(1)+' '+(cy+Math.sin(a)*rr*m*.86).toFixed(1)}el('path',{d:d+'Z'},g)}});
+})();
+
+/* waveform + barcode */
+(function(){
+  const w=document.getElementById('wave');
+  for(let i=0;i<38;i++){const s=document.createElement('span');const v=.25+.75*Math.abs(Math.sin(i*.7)*Math.cos(i*.23));s.style.height=(v*100).toFixed(0)+'%';s.style.setProperty('--i',i);if(i>22)s.style.opacity=.3;w.appendChild(s)}
+  const b=document.getElementById('barcode');const pat=[2,1,1,3,1,2,1,1,4,1,2,2,1,1,3,1,1,2,1,3,2,1,1,1,2,4,1,1,2,1,3,1];
+  pat.forEach((v,i)=>{const s=document.createElement('span');s.style.width=v+'px';if(i%2)s.style.background='transparent';b.appendChild(s)});
+})();
+
+/* liquid melt: displacement settles from molten to almost solid */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const dmBig=document.getElementById('dmBig'),tbBig=document.getElementById('tbBig'),dmA=document.getElementById('dmA');
+let raf;
+function melt(){
+  cancelAnimationFrame(raf);
+  const t0=performance.now();
+  const ease=t=>1-Math.pow(1-t,3);
+  (function f(now){
+    const t=(now-t0)/1000;
+    const a=Math.min(Math.max((t-.1)/2.0,0),1),b=Math.min(Math.max((t-1.0)/1.7,0),1);
+    dmBig.setAttribute('scale',(170-146*ease(a)).toFixed(1));
+    tbBig.setAttribute('baseFrequency',`${(.003+.011*(1-ease(a))).toFixed(4)} ${(.009+.03*(1-ease(a))).toFixed(4)}`);
+    dmA.setAttribute('scale',(120-108*ease(b)).toFixed(1));
+    if(t<3.2)raf=requestAnimationFrame(f);
+  })(t0);
+}
+function finalFrame(){
+  cancelAnimationFrame(raf);
+  dmBig.setAttribute('scale','24');tbBig.setAttribute('baseFrequency','0.003 0.009');dmA.setAttribute('scale','12');
+}
+let timer;
+function play(){
+  clearTimeout(timer);
+  stage.classList.remove('play');void stage.offsetWidth;stage.classList.add('play');melt();
+  /* every animation ends on the static style, so dropping the class after it has played changes nothing on screen */
+  timer=setTimeout(()=>{finalFrame();stage.classList.remove('play')},4600);
+}
+function start(){stage.classList.remove('pre');if(!reduce)play()}
+let started=false;const go=()=>{if(!started){started=true;start()}};
+document.fonts.ready.then(go);setTimeout(go,2500);
+document.getElementById('replay').onclick=()=>{if(!reduce)play()};
+</script>
+</body>
+</html>

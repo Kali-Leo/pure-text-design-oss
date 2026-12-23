@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tea Room of Peacock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link id="cjk" href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#123f42;--teal2:#1b5457;--deep:#0b2a2d;
+  --gold:#c9a24a;--gold2:#e6cd84;--goldd:#8f6f2a;
+  --ivory:#f3ead6;--paper:#efe4c8;--ink:#2a2219;
+  --sage:#8a9a6b;--mustard:#c8902e;--rust:#a7522f;--cobalt:#2b4a8c;--ebony:#17120e;
+  --xw:"ZCOOL XiaoWei","Noto Serif SC",serif;
+  --serif:"Noto Serif SC",serif;
+  --latin:"Cormorant Garamond","Noto Serif SC",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0a2224;overflow:hidden}
+body{font-family:var(--serif);color:var(--ink)}
+.stage{position:absolute;left:50%;top:50%;width:1200px;height:750px;transform:translate(-50%,-50%);overflow:hidden;background:var(--teal)}
+.stage.pre{visibility:hidden}
+svg.full{position:absolute;left:0;top:0;width:1200px;height:750px}
+
+/* devices */
+.obj{position:absolute}
+.dev .case{position:relative;background:linear-gradient(160deg,#2a221b,#110d0a 60%,#241c15);border-radius:var(--r);padding:var(--b);
+  box-shadow:inset 0 0 0 1px rgba(230,205,132,.55),0 18px 30px -12px rgba(0,0,0,.7)}
+.dev .glass{position:relative;overflow:hidden;border-radius:calc(var(--r) - var(--b) + 1px);box-shadow:0 0 0 1px rgba(201,162,74,.45)}
+.scr{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}
+.d-desk{left:330px;top:82px;--r:8px;--b:8px}
+.d-desk .glass{width:525px;height:328px}
+.d-desk .scr{width:1280px;height:800px;transform:scale(.41)}
+.d-desk .neck{position:absolute;left:50%;top:344px;width:26px;height:44px;margin-left:-13px;background:linear-gradient(90deg,#8f6f2a,#e6cd84 40%,#b38b3a 60%,#7a5c22)}
+.d-desk .foot{position:absolute;left:50%;top:386px;width:150px;height:12px;margin-left:-75px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#e6cd84,#a07c30 60%,#5e4518)}
+.d-tab{left:59px;top:136px;--r:16px;--b:9px}
+.d-tab .glass{width:221px;height:319px}
+.d-tab .scr{width:820px;height:1180px;transform:scale(.27)}
+.d-phone{left:937px;top:104px;--r:24px;--b:7px}
+.d-phone .glass{width:155px;height:318px}
+.d-phone .scr{width:360px;height:740px;transform:scale(.43)}
+.d-watch{left:400px;top:566px;--r:26px;--b:6px}
+.d-watch .glass{width:99px;height:121px}
+.d-watch .scr{width:198px;height:242px;transform:scale(.5)}
+.strap{position:absolute;left:14px;width:83px;background:linear-gradient(90deg,#0e3437,#1b5457 50%,#0e3437);}
+.strap.t{top:-46px;height:52px;border-radius:10px 10px 0 0}
+.strap.b{top:126px;height:50px;border-radius:0 0 10px 10px}
+.strap::after{content:"";position:absolute;left:6px;right:6px;top:6px;bottom:6px;border:1px dashed rgba(230,205,132,.5);border-radius:6px}
+.crown{position:absolute;right:-5px;top:40px;width:7px;height:20px;border-radius:2px;background:linear-gradient(90deg,#8f6f2a,#e6cd84,#8f6f2a)}
+
+/* ---------- desktop screen ---------- */
+.desk{background:var(--ivory);background-image:radial-gradient(rgba(143,111,42,.06) 1px,transparent 1px);background-size:6px 6px;color:var(--ink)}
+.desk .top{position:absolute;left:48px;right:48px;top:0;height:86px;display:flex;align-items:center}
+.desk .brand{display:flex;align-items:center;gap:14px}
+.desk .brand svg{width:46px;height:46px}
+.desk .brand b{font-family:var(--xw);font-weight:400;font-size:32px;color:var(--teal);letter-spacing:.08em}
+.desk .brand i{font-family:var(--latin);font-style:italic;font-size:17px;color:var(--goldd);margin-left:4px}
+.desk nav{display:flex;gap:42px;margin-left:96px;font-size:17px;color:#4b4033;letter-spacing:.12em}
+.desk nav .on{color:var(--teal);border-bottom:1px solid var(--gold);padding-bottom:4px}
+.desk .bag{margin-left:auto;font-size:16px;color:#4b4033;letter-spacing:.1em;display:flex;align-items:center;gap:10px}
+.desk .bag em{font-style:normal;font-family:var(--latin);font-size:18px;width:26px;height:26px;border-radius:50%;background:var(--teal);color:var(--gold2);display:inline-flex;align-items:center;justify-content:center}
+.rule2{position:absolute;left:48px;right:48px;top:86px;height:5px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+.panel-art{position:absolute;left:48px;top:114px;width:572px;height:410px;background:var(--teal);box-shadow:inset 0 0 0 6px var(--teal),inset 0 0 0 7px var(--gold),inset 0 0 0 11px var(--teal),inset 0 0 0 12px rgba(201,162,74,.6)}
+.panel-art svg{position:absolute;inset:0;width:100%;height:100%}
+.panel-txt{position:absolute;left:652px;top:114px;width:580px;height:410px;padding:40px 8px 0 22px}
+.kick{font-size:15px;letter-spacing:.32em;color:var(--goldd)}
+.panel-txt h1{font-family:var(--xw);font-weight:400;font-size:66px;line-height:1.15;white-space:nowrap;color:var(--teal);margin-top:16px;letter-spacing:.04em}
+.panel-txt .it{font-family:var(--latin);font-style:italic;font-size:26px;color:var(--rust);margin-top:2px}
+.panel-txt p{font-size:18px;line-height:1.9;color:#5a4e3f;margin-top:18px;letter-spacing:.06em}
+.price{display:flex;align-items:baseline;gap:10px;margin-top:22px}
+.price b{font-family:var(--latin);font-weight:500;font-size:40px;color:var(--ink)}
+.price span{font-size:16px;color:#7a6d5a}
+.btns{display:flex;gap:16px;margin-top:22px}
+.b-teal{padding:14px 34px;background:var(--teal);color:var(--gold2);font-size:18px;letter-spacing:.24em;box-shadow:inset 0 0 0 3px var(--teal),inset 0 0 0 4px var(--gold)}
+.b-line{padding:14px 30px;color:var(--teal);font-size:18px;letter-spacing:.2em;border:1px solid var(--gold)}
+.tins{position:absolute;left:48px;right:48px;top:556px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tin{height:212px;border:1px solid rgba(201,162,74,.75);position:relative;display:flex;align-items:center;gap:18px;padding:0 22px;background:rgba(255,255,255,.25)}
+.tin::before{content:"";position:absolute;inset:4px;border:1px solid rgba(201,162,74,.35);pointer-events:none}
+.tin svg{width:78px;height:122px;flex:none}
+.tin h3{font-family:var(--xw);font-weight:400;font-size:25px;white-space:nowrap;color:var(--teal);letter-spacing:.06em}
+.tin small{display:block;font-family:var(--latin);font-style:italic;font-size:17px;color:var(--goldd);margin-top:2px}
+.tin .p{font-family:var(--latin);font-size:24px;color:var(--ink);margin-top:14px}
+.tin.feature{background:var(--paper)}
+.tin .tag{position:absolute;right:14px;top:12px;font-size:13px;letter-spacing:.2em;color:var(--rust)}
+
+/* ---------- tablet screen: menu ---------- */
+.menu{background:var(--teal);color:var(--gold2);background-image:radial-gradient(rgba(230,205,132,.05) 1.2px,transparent 1.2px);background-size:9px 9px}
+.menu .frame{position:absolute;inset:34px;border:2px solid var(--gold)}
+.menu .frame::before{content:"";position:absolute;inset:8px;border:1px solid rgba(201,162,74,.6)}
+.menu .corner{position:absolute;width:64px;height:64px}
+.menu .hd{position:absolute;left:0;right:0;top:92px;text-align:center}
+.menu .hd .small{font-size:20px;letter-spacing:.6em;color:var(--gold)}
+.menu .hd h2{font-family:var(--xw);font-weight:400;font-size:108px;line-height:1.1;letter-spacing:.2em;margin-top:8px;color:var(--gold2)}
+.menu .hd .it{font-family:var(--latin);font-style:italic;font-size:28px;color:#d7c7a0}
+.menu .orn{display:block;margin:20px auto 0;width:300px;height:30px}
+.menu .list{position:absolute;left:110px;right:110px;top:350px}
+.menu .sec{font-size:22px;letter-spacing:.5em;color:var(--gold);margin:26px 0 6px;display:flex;align-items:center;gap:18px}
+.menu .sec::after{content:"";flex:1;height:1px;background:rgba(201,162,74,.4)}
+.menu .it-row{display:flex;align-items:baseline;gap:14px;font-size:27px;color:#f1e6c8;padding:7px 0;letter-spacing:.08em}
+.menu .it-row .dots{flex:1;border-bottom:2px dotted rgba(201,162,74,.5);transform:translateY(-6px)}
+.menu .it-row b{font-family:var(--latin);font-weight:500;font-size:31px;color:var(--gold2)}
+.menu .it-row em{font-family:var(--latin);font-style:italic;font-size:21px;color:#b9aa83;letter-spacing:0}
+.menu .tea-set{position:absolute;left:84px;right:84px;bottom:76px;height:180px;border-top:1px solid var(--gold);display:flex;align-items:center;gap:28px;padding:20px 26px 0}
+.menu .tea-set svg{width:96px;height:124px;flex:none}
+.menu .tea-set h4{font-family:var(--xw);font-weight:400;font-size:36px;letter-spacing:.1em;color:var(--gold2);white-space:nowrap}
+.menu .tea-set p{font-size:21px;color:#cdbf98;margin-top:6px;letter-spacing:.1em}
+.menu .tea-set .bk{margin-left:auto;white-space:nowrap;flex:none;padding:18px 30px;font-size:23px;letter-spacing:.3em;color:var(--teal);background:var(--gold2)}
+
+/* ---------- phone screen: brewing ---------- */
+.brew{background:var(--ivory);color:var(--ink)}
+.brew .sb{display:flex;justify-content:space-between;padding:12px 22px 0;font-family:var(--latin);font-size:15px;color:#5a4e3f}
+.brew .arch{position:absolute;left:22px;right:22px;top:44px;height:300px;background:var(--teal);border-radius:158px 158px 0 0;box-shadow:inset 0 0 0 5px var(--teal),inset 0 0 0 6px var(--gold);overflow:hidden}
+.brew .arch svg{position:absolute;inset:0;width:100%;height:100%}
+.brew h2{position:absolute;left:0;right:0;top:364px;text-align:center;font-family:var(--xw);font-weight:400;font-size:34px;color:var(--teal);letter-spacing:.08em}
+.brew .sub{position:absolute;left:0;right:0;top:410px;text-align:center;font-family:var(--latin);font-style:italic;font-size:18px;color:var(--rust)}
+.brew .params{position:absolute;left:22px;right:22px;top:458px;display:flex;justify-content:space-between}
+.brew .pm{width:94px;text-align:center}
+.brew .pm svg{width:86px;height:86px;display:block;margin:0 auto}
+.brew .pm span{display:block;font-size:13px;letter-spacing:.3em;color:#6e604c;margin-top:6px}
+.brew .go{position:absolute;left:22px;right:22px;top:610px;height:60px;background:var(--teal);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-size:19px;letter-spacing:.5em;box-shadow:inset 0 0 0 4px var(--teal),inset 0 0 0 5px var(--gold)}
+.brew .sync{position:absolute;left:0;right:0;top:686px;text-align:center;font-size:12px;color:#8a7c66;letter-spacing:.2em}
+
+/* ---------- watch ---------- */
+.wch{background:radial-gradient(circle at 50% 46%,#123f42 0,#0b2a2d 58%,#0a0806 59%);color:var(--ivory)}
+.wch svg{position:absolute;inset:0;width:100%;height:100%}
+.wch .t{position:absolute;left:0;right:0;top:80px;text-align:center;font-family:var(--latin);font-weight:500;font-size:58px;line-height:1;color:var(--ivory)}
+.wch .l{position:absolute;left:0;right:0;top:146px;text-align:center;font-size:14px;letter-spacing:.2em;color:var(--gold2)}
+.wch .s{position:absolute;left:0;right:0;top:206px;text-align:center;font-size:13px;letter-spacing:.3em;color:var(--gold)}
+
+/* overlays */
+.dim{position:absolute;inset:0;background:#031416;opacity:0;pointer-events:none}
+.glint{position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:soft-light;background:linear-gradient(115deg,transparent 35%,rgba(255,240,200,.9) 50%,transparent 65%);background-size:300% 100%;background-position:100% 0}
+.replay{position:absolute;left:8px;top:2px;font-family:var(--serif);font-size:11px;letter-spacing:.3em;color:rgba(230,205,132,.55);background:none;border:none;cursor:pointer;padding:4px 6px;z-index:9}
+.replay:hover{color:var(--gold2)}
+
+/* ---------- motion: a vitrine lit niche by niche, gold laid by hand ---------- */
+.play .dim{animation:dimOut 2.2s ease-in-out both}
+@keyframes dimOut{from{opacity:.82}to{opacity:0}}
+.play .gilt{stroke-dasharray:1;stroke-dashoffset:1;animation:gild 2.4s cubic-bezier(.45,0,.2,1) both;animation-delay:var(--d,.2s)}
+@keyframes gild{to{stroke-dashoffset:0}}
+.play .wallpat{animation:wallIn 2.6s ease-in-out .1s both}
+@keyframes wallIn{from{opacity:0}to{opacity:1}}
+.play .lamp{animation:lamp 1.6s ease-in-out both;animation-delay:var(--d)}
+@keyframes lamp{from{opacity:0}to{opacity:1}}
+.play .obj{animation:place 1.6s cubic-bezier(.4,0,.2,1) both;animation-delay:var(--d)}
+@keyframes place{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.play .feather path,.play .feather ellipse{stroke-dasharray:1;stroke-dashoffset:1;animation:gild 2s cubic-bezier(.45,0,.2,1) both;animation-delay:calc(1.4s + var(--k,0) * 4ms)}
+.play .petals{animation:bloom 2.2s cubic-bezier(.3,0,.2,1) 1.9s both;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes bloom{from{transform:scale(.3) rotate(-50deg);opacity:0}to{transform:none;opacity:1}}
+.play .ring{animation:sweep 2.4s cubic-bezier(.45,0,.2,1) 2.1s both}
+@keyframes sweep{from{stroke-dashoffset:440}}
+.play .pmring{animation:gild 1.8s cubic-bezier(.45,0,.2,1) both;animation-delay:var(--d)}
+.play .glint{animation:glint 2.2s ease-in-out 2.9s both}
+@keyframes glint{0%{opacity:0;background-position:100% 0}20%{opacity:.75}80%{opacity:.75}100%{opacity:0;background-position:0 0}}
+.play .menu .it-row,.play .menu .sec{animation:ink 1.2s ease-out both;animation-delay:calc(1.3s + var(--n) * 90ms)}
+@keyframes ink{from{opacity:0}to{opacity:1}}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<div class="stage pre" id="stage">
+<svg class="full" viewBox="0 0 1200 750">
+  <defs>
+    <pattern id="scales" width="36" height="30" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#c9a24a" stroke-width=".8">
+        <path d="M0 30Q0 4 18 0Q36 4 36 30" stroke-opacity=".5"/>
+        <path d="M-18 15Q-18 -11 0 -15Q18 -11 18 15M18 15Q18 -11 36 -15Q54 -11 54 15" stroke-opacity=".5"/>
+        <path d="M-18 45Q-18 19 0 15Q18 19 18 45M18 45Q18 19 36 15Q54 19 54 45" stroke-opacity=".5"/>
+        <ellipse cx="18" cy="17" rx="3.2" ry="4.4" stroke-opacity=".7"/>
+        <ellipse cx="0" cy="2" rx="3.2" ry="4.4" stroke-opacity=".7"/><ellipse cx="36" cy="2" rx="3.2" ry="4.4" stroke-opacity=".7"/>
+        <ellipse cx="0" cy="32" rx="3.2" ry="4.4" stroke-opacity=".7"/><ellipse cx="36" cy="32" rx="3.2" ry="4.4" stroke-opacity=".7"/>
+      </g>
+      <circle cx="18" cy="17" r="1.3" fill="#c9a24a" fill-opacity=".8"/>
+    </pattern>
+    <pattern id="wood" width="400" height="6" patternUnits="userSpaceOnUse">
+      <rect width="400" height="6" fill="#18120d"/>
+      <path d="M0 2C80 1 160 3 240 2S360 1 400 2" stroke="#2a2018" stroke-width="1.2" fill="none"/>
+      <path d="M0 5C100 4 200 6 300 5S380 4 400 5" stroke="#100b08" stroke-width=".8" fill="none"/>
+    </pattern>
+    <radialGradient id="room" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#1d5a5c"/><stop offset=".6" stop-color="#123f42"/><stop offset="1" stop-color="#0a2628"/></radialGradient>
+    <linearGradient id="nicheShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".22" stop-color="#000" stop-opacity=".12"/><stop offset=".85" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+    <linearGradient id="nicheSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".4"/><stop offset=".12" stop-color="#000" stop-opacity="0"/><stop offset=".88" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
+    <radialGradient id="lampG" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#ffdf9a" stop-opacity=".42"/><stop offset=".5" stop-color="#ffdf9a" stop-opacity=".08"/><stop offset="1" stop-color="#ffdf9a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1dc9a"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#8f6f2a"/></linearGradient>
+    <symbol id="sun" viewBox="-30 -30 60 60">
+      <g fill="#c9a24a">
+        <g id="pet"><ellipse cx="0" cy="-19" rx="3.6" ry="9"/></g>
+        <use href="#pet" transform="rotate(22.5)"/><use href="#pet" transform="rotate(45)"/><use href="#pet" transform="rotate(67.5)"/><use href="#pet" transform="rotate(90)"/><use href="#pet" transform="rotate(112.5)"/><use href="#pet" transform="rotate(135)"/><use href="#pet" transform="rotate(157.5)"/><use href="#pet" transform="rotate(180)"/><use href="#pet" transform="rotate(202.5)"/><use href="#pet" transform="rotate(225)"/><use href="#pet" transform="rotate(247.5)"/><use href="#pet" transform="rotate(270)"/><use href="#pet" transform="rotate(292.5)"/><use href="#pet" transform="rotate(315)"/><use href="#pet" transform="rotate(337.5)"/>
+      </g>
+      <circle r="10.5" fill="#5e4518"/><circle r="10.5" fill="none" stroke="#e6cd84" stroke-width="1"/>
+      <g fill="#e6cd84"><circle cx="-4" cy="-4" r="1.1"/><circle cx="3" cy="-5" r="1.1"/><circle cx="5" cy="2" r="1.1"/><circle cx="-1" cy="5" r="1.1"/><circle cx="-6" cy="2" r="1.1"/><circle cx="0" cy="0" r="1.1"/></g>
+    </symbol>
+    <symbol id="prunus" viewBox="-12 -12 24 24"><g fill="#f4f1ea"><circle cx="0" cy="-6" r="4.2"/><circle cx="5.7" cy="-1.9" r="4.2"/><circle cx="3.5" cy="4.9" r="4.2"/><circle cx="-3.5" cy="4.9" r="4.2"/><circle cx="-5.7" cy="-1.9" r="4.2"/></g><circle r="2" fill="#2b4a8c"/></symbol>
+  </defs>
+
+  <!-- the wall: Prussian green-blue painted with gilt feather scales -->
+  <rect width="1200" height="750" fill="url(#room)"/>
+  <rect class="wallpat" width="1200" height="750" fill="url(#scales)" opacity=".9"/>
+
+  <!-- niche lamps (warm light falling from the top of each compartment) -->
+  <g id="lamps"></g>
+
+  <!-- the ebonised cabinet, cut with niches -->
+  <path id="cab" fill="url(#wood)" fill-rule="evenodd"/>
+  <g id="shades"></g>
+  <g id="gilts" fill="none" stroke="url(#goldG)" stroke-width="1.6"></g>
+  <!-- cornice + gallery -->
+  <rect x="30" y="26" width="1140" height="12" fill="#120d0a"/>
+  <line class="gilt" pathLength="1" x1="30" y1="32" x2="1170" y2="32" stroke="#c9a24a" stroke-width="1" style="--d:.1s"/>
+  <g id="gallery"></g>
+  <!-- small sunflower roundels set into the posts -->
+  <use href="#sun" x="297" y="481" width="32" height="32"/>
+  <use href="#sun" x="871" y="481" width="32" height="32"/>
+  <use href="#sun" x="871" y="441" width="0" height="0"/>
+
+  <!-- ginger jar (hawthorn pattern) -->
+  <g transform="translate(178 736)"><g class="obj" style="--d:1.9s">
+    <ellipse cx="0" cy="-2" rx="62" ry="7" fill="#000" opacity=".35"/>
+    <path d="M-30 -2C-58 -12 -66 -70 -54 -118C-46 -146 -30 -156 -26 -160H26C30 -156 46 -146 54 -118C66 -70 58 -12 30 -2Z" fill="#2b4a8c"/>
+    <path d="M-30 -2C-58 -12 -66 -70 -54 -118C-46 -146 -30 -156 -26 -160H-8C-30 -140 -44 -90 -34 -2Z" fill="#fff" opacity=".08"/>
+    <g id="crackle" stroke="#e8eef8" stroke-width=".9" fill="none" opacity=".7"></g>
+    <use href="#prunus" x="-36" y="-122" width="18" height="18"/><use href="#prunus" x="8" y="-100" width="22" height="22"/><use href="#prunus" x="-24" y="-64" width="16" height="16"/><use href="#prunus" x="20" y="-48" width="18" height="18"/><use href="#prunus" x="-44" y="-36" width="14" height="14"/>
+    <path d="M-26 -160C-26 -176 -16 -186 0 -186S26 -176 26 -160Z" fill="#2b4a8c"/>
+    <rect x="-28" y="-163" width="56" height="5" rx="2" fill="#e8eef8" opacity=".85"/>
+    <circle cx="0" cy="-189" r="5" fill="#2b4a8c"/>
+    <use href="#prunus" x="-7" y="-180" width="14" height="14"/>
+  </g></g>
+
+  <!-- teacup & saucer, blue-and-white -->
+  <g transform="translate(742 736)"><g class="obj" style="--d:2.1s">
+    <ellipse cx="0" cy="-6" rx="86" ry="14" fill="#f4f1ea"/>
+    <ellipse cx="0" cy="-8" rx="74" ry="10" fill="none" stroke="#2b4a8c" stroke-width="2"/>
+    <ellipse cx="0" cy="-9" rx="40" ry="5" fill="#d9d3c6"/>
+    <path d="M-52 -78H52C50 -40 34 -14 0 -12C-34 -14 -50 -40 -52 -78Z" fill="#f4f1ea"/>
+    <path d="M52 -66C76 -66 80 -38 50 -34" fill="none" stroke="#f4f1ea" stroke-width="7"/>
+    <ellipse cx="0" cy="-78" rx="52" ry="9" fill="#c9b796"/>
+    <ellipse cx="0" cy="-78" rx="46" ry="6.5" fill="#8a4a1f"/>
+    <path d="M-51 -70H51" stroke="#2b4a8c" stroke-width="3"/>
+    <path d="M-49 -60H49" stroke="#2b4a8c" stroke-width="1"/>
+    <use href="#prunus" x="-30" y="-52" width="16" height="16" style="filter:invert(0)"/>
+    <g fill="#2b4a8c"><circle cx="-14" cy="-40" r="3"/><circle cx="6" cy="-46" r="4.5"/><circle cx="24" cy="-36" r="3.2"/></g>
+    <path d="M-20 -30C-10 -40 4 -26 14 -34" stroke="#2b4a8c" stroke-width="1.4" fill="none"/>
+    <path d="M-12 -98C-18 -108 -6 -112 -12 -122M6 -96C0 -108 12 -112 6 -126" stroke="#f4f1ea" stroke-width="1.6" fill="none" opacity=".45" stroke-linecap="round"/>
+  </g></g>
+
+  <!-- sunflower in a celadon vase -->
+  <g transform="translate(1022 736)"><g class="obj" style="--d:2.3s">
+    <ellipse cx="0" cy="-2" rx="46" ry="6" fill="#000" opacity=".35"/>
+    <path d="M-1 -110C-6 -160 -30 -190 -40 -232M2 -110C8 -150 30 -176 48 -200M0 -110C0 -150 2 -180 4 -214" stroke="#5f6b3c" stroke-width="3" fill="none"/>
+    <path d="M-12 -150C-46 -160 -60 -140 -62 -126C-40 -122 -22 -134 -12 -150Z" fill="#6f7d47"/>
+    <path d="M14 -140C44 -156 64 -144 70 -130C48 -120 28 -128 14 -140Z" fill="#7d8b52"/>
+    <path d="M-18 -110C-30 -90 -40 -40 -26 -2H26C40 -40 30 -90 18 -110C22 -114 22 -120 16 -122H-16C-22 -120 -22 -114 -18 -110Z" fill="#8fa38a"/>
+    <path d="M-18 -110C-30 -90 -40 -40 -26 -2H-12C-26 -40 -18 -90 -8 -112Z" fill="#fff" opacity=".12"/>
+    <path d="M-24 -60H24" stroke="#c9a24a" stroke-width="1.2" opacity=".8"/>
+    <g transform="translate(-40 -232)"><g class="petals"><use href="#sun" x="-36" y="-36" width="72" height="72"/></g></g>
+    <g transform="translate(48 -200)"><g class="petals" style="animation-delay:2.1s"><use href="#sun" x="-26" y="-26" width="52" height="52"/></g></g>
+    <g transform="translate(4 -222)"><circle r="9" fill="#6f7d47"/><path d="M-6 -4L0 -12L6 -4" fill="#c8902e"/></g>
+  </g></g>
+
+  <!-- a single peacock feather leaning in the tablet alcove -->
+</svg>
+
+<!-- ===== desktop ===== -->
+<div class="obj dev d-desk" style="--d:.5s"><div class="case"><div class="glass"><div class="scr desk">
+  <div class="top">
+    <div class="brand"><svg viewBox="-24 -24 48 48"><circle r="22" fill="#123f42" stroke="#c9a24a" stroke-width="1.5"/><path d="M0 -15C9 -10 11 2 0 12C-11 2 -9 -10 0 -15Z" fill="#c9a24a"/><path d="M0 -8C5 -5 6 1 0 6C-6 1 -5 -5 0 -8Z" fill="#2b6a6c"/><path d="M0 -4C2.5 -2 3 1 0 3C-3 1 -2.5 -2 0 -4Z" fill="#1f3f8a"/><path d="M0 12V20" stroke="#c9a24a" stroke-width="1.5"/></svg><b>Tea Room of Peacock</b><i>Peacock Tea Room</i></div>
+    <nav><span class="on">Tea List</span><span>Teaware</span><span>Afternoon tea</span><span>Notes</span></nav>
+    <div class="bag">Tea basket <em>2</em></div>
+  </div>
+  <div class="rule2"></div>
+  <div class="panel-art"><svg viewBox="0 0 572 410" id="heroArt">
+    <path d="M60 396V170C60 92 160 60 200 30C226 12 262 12 286 2C310 12 346 12 372 30C412 60 512 92 512 170V396" fill="none" stroke="#c9a24a" stroke-width="1.5"/>
+    <path d="M72 396V172C72 100 166 70 206 42C230 26 262 24 286 14C310 24 342 26 366 42C406 70 500 100 500 172V396" fill="none" stroke="#c9a24a" stroke-width=".8" opacity=".6"/>
+    <use href="#sun" x="10" y="10" width="44" height="44"/><use href="#sun" x="518" y="10" width="44" height="44"/>
+    <g class="feather" id="feather" fill="none"></g>
+  </svg></div>
+  <div class="panel-txt">
+    <div class="kick">Autumn Equinox · New tea to the shop</div>
+    <h1>Gingerol Season 2</h1>
+    <div class="it">Muscatel, second flush</div>
+    <p>Musk grape fragrance, The soups like amber. <br>Afternoon, Single Person. </p>
+    <div class="price"><b>¥168</b><span>/ 50 g</span></div>
+    <div class="btns"><span class="b-teal">Add tea basket</span><span class="b-line">How to brew</span></div>
+  </div>
+  <div class="tins">
+    <div class="tin feature"><svg viewBox="0 0 96 150"><rect x="8" y="28" width="80" height="116" rx="4" fill="#123f42"/><rect x="4" y="16" width="88" height="18" rx="3" fill="#c9a24a"/><rect x="38" y="8" width="20" height="10" rx="2" fill="#8f6f2a"/><rect x="8" y="58" width="80" height="56" fill="#f3ead6"/><path d="M48 66C56 71 58 82 48 92C38 82 40 71 48 66Z" fill="#1b5457"/><path d="M48 73C52 76 53 81 48 86C43 81 44 76 48 73Z" fill="#1f3f8a"/><path d="M48 92V108" stroke="#c9a24a" stroke-width="1.5"/><rect x="8" y="58" width="80" height="56" fill="none" stroke="#c9a24a"/></svg><div><h3>Peacock Uranus</h3><small>Peacock oolong</small><div class="p">¥ 72</div></div><span class="tag">Stores Collection</span></div>
+    <div class="tin"><svg viewBox="0 0 96 150"><rect x="8" y="28" width="80" height="116" rx="4" fill="#c8902e"/><rect x="4" y="16" width="88" height="18" rx="3" fill="#5e4518"/><rect x="38" y="8" width="20" height="10" rx="2" fill="#3a2a10"/><rect x="8" y="58" width="80" height="56" fill="#f3ead6"/><use href="#sun" x="28" y="66" width="40" height="40"/></svg><div><h3>Kuafu Black Tea</h3><small>Sunflower black</small><div class="p">¥ 58</div></div></div>
+    <div class="tin"><svg viewBox="0 0 96 150"><rect x="8" y="28" width="80" height="116" rx="4" fill="#8a9a6b"/><rect x="4" y="16" width="88" height="18" rx="3" fill="#4b5530"/><rect x="38" y="8" width="20" height="10" rx="2" fill="#323a1f"/><rect x="8" y="58" width="80" height="56" fill="#f3ead6"/><g transform="translate(48 88)" fill="#f8f4ea" stroke="#5f6b3c" stroke-width="1.2"><path d="M0 -22C6 -12 6 0 0 6C-6 0 -6 -12 0 -22Z"/><path d="M0 6C-4 -8 -16 -14 -22 -10C-18 -2 -8 4 0 6Z"/><path d="M0 6C4 -8 16 -14 22 -10C18 -2 8 4 0 6Z"/><path d="M0 6V18" fill="none"/></g></svg><div><h3>White lily tea</h3><small>Lily white</small><div class="p">¥ 66</div></div></div>
+    <div class="tin"><svg viewBox="0 0 96 150"><rect x="8" y="28" width="80" height="116" rx="4" fill="#2b4a8c"/><rect x="4" y="16" width="88" height="18" rx="3" fill="#c9a24a"/><rect x="38" y="8" width="20" height="10" rx="2" fill="#8f6f2a"/><g opacity=".9"><use href="#prunus" x="14" y="62" width="22" height="22"/><use href="#prunus" x="52" y="78" width="28" height="28"/><use href="#prunus" x="24" y="104" width="18" height="18"/><use href="#prunus" x="60" y="40" width="16" height="16"/></g></svg><div><h3>Molly the Cinderella</h3><small>Blue jasmine</small><div class="p">¥ 56</div></div></div>
+  </div>
+</div></div></div><div class="neck"></div><div class="foot"></div></div>
+
+<!-- ===== tablet : the tea room menu ===== -->
+<div class="obj dev d-tab" style="--d:.9s"><div class="case"><div class="glass"><div class="scr menu">
+  <div class="frame"></div>
+  <svg class="corner" style="left:20px;top:20px" viewBox="-30 -30 60 60"><use href="#sun" x="-30" y="-30" width="60" height="60"/></svg>
+  <svg class="corner" style="right:20px;top:20px" viewBox="-30 -30 60 60"><use href="#sun" x="-30" y="-30" width="60" height="60"/></svg>
+  <svg class="corner" style="left:20px;bottom:20px" viewBox="-30 -30 60 60"><use href="#sun" x="-30" y="-30" width="60" height="60"/></svg>
+  <svg class="corner" style="right:20px;bottom:20px" viewBox="-30 -30 60 60"><use href="#sun" x="-30" y="-30" width="60" height="60"/></svg>
+  <div class="hd">
+    <div class="small">Tea Room of Peacock</div>
+    <h2>Fall tea order</h2>
+    <div class="it">a list of teas for the autumn</div>
+    <svg class="orn" viewBox="0 0 300 30"><path d="M0 15H110M190 15H300" stroke="#c9a24a" stroke-width="1.2"/><path d="M150 3C158 8 160 16 150 27C140 16 142 8 150 3Z" fill="#c9a24a"/><circle cx="124" cy="15" r="3" fill="#c9a24a"/><circle cx="176" cy="15" r="3" fill="#c9a24a"/></svg>
+  </div>
+  <div class="list">
+    <div class="sec" style="--n:0">Red tea</div>
+    <div class="it-row" style="--n:1">Gingerol Season 2 <em>Darjeeling</em><span class="dots"></span><b>68</b></div>
+    <div class="it-row" style="--n:2">Assam Jin Tian <em>Assam</em><span class="dots"></span><b>58</b></div>
+        <div class="sec" style="--n:3">tea battle</div>
+    <div class="it-row" style="--n:4">Peacock Uranus <em>house blend</em><span class="dots"></span><b>72</b></div>
+    <div class="it-row" style="--n:5">Oriental Beauty <em>Oriental beauty</em><span class="dots"></span><b>88</b></div>
+    <div class="sec" style="--n:6">White tea · Tea infusion</div>
+    <div class="it-row" style="--n:7">White lily tea<span class="dots"></span><b>66</b></div>
+    <div class="it-row" style="--n:8">Molly the Cinderella<span class="dots"></span><b>56</b></div>
+  </div>
+  <div class="tea-set">
+    <svg viewBox="0 0 110 140"><g fill="none" stroke="#e6cd84" stroke-width="2"><path d="M55 6V134"/><ellipse cx="55" cy="38" rx="30" ry="6"/><ellipse cx="55" cy="78" rx="40" ry="7"/><ellipse cx="55" cy="120" rx="50" ry="8"/><path d="M40 134H70"/></g><g fill="#e6cd84"><circle cx="44" cy="32" r="5"/><circle cx="62" cy="31" r="6"/><path d="M28 74h14v-6h-14zM48 74h16v-8h-16zM68 74h14v-6h-14z"/><circle cx="30" cy="113" r="7"/><circle cx="50" cy="111" r="8"/><circle cx="70" cy="112" r="7"/><circle cx="88" cy="114" r="5"/><circle cx="55" cy="6" r="4"/></g></svg>
+    <div><h4>Afternoon tea · Three-tier rack</h4><p>Two people · ¥298</p></div>
+    <span class="bk">Book</span>
+  </div>
+</div></div></div></div>
+
+<!-- ===== phone : brewing ===== -->
+<div class="obj dev d-phone" style="--d:1.2s"><div class="case"><div class="glass"><div class="scr brew">
+  <div class="sb"><span>15:20</span><span>● ● ● 82%</span></div>
+  <div class="arch"><svg viewBox="0 0 316 300">
+    <use href="#sun" x="10" y="232" width="56" height="56"/><use href="#sun" x="250" y="232" width="56" height="56"/>
+    <g transform="translate(158 186)">
+      <ellipse cx="0" cy="84" rx="96" ry="9" fill="#000" opacity=".25"/>
+      <path d="M-70 -10C-92 -12 -110 0 -116 -24C-120 -38 -106 -44 -100 -36" fill="none" stroke="#f4f1ea" stroke-width="9" stroke-linecap="round"/>
+      <path d="M70 -20C96 -24 106 10 92 34C84 48 74 50 68 46" fill="none" stroke="#f4f1ea" stroke-width="9"/>
+      <path d="M-72 -18C-80 30 -60 74 0 78C60 74 80 30 72 -18C60 -40 -60 -40 -72 -18Z" fill="#f4f1ea"/>
+      <path d="M-72 -18C-80 30 -60 74 0 78C-40 70 -60 30 -56 -26C-64 -24 -70 -22 -72 -18Z" fill="#d6dbe6" opacity=".7"/>
+      <path d="M-70 -6C-30 4 30 4 70 -6" stroke="#2b4a8c" stroke-width="4" fill="none"/>
+      <path d="M-66 56C-30 66 30 66 66 56" stroke="#2b4a8c" stroke-width="3" fill="none"/>
+      <g fill="#2b4a8c"><path d="M-36 18c8-10 22-10 26 2c-10 2-18 8-26-2z"/><circle cx="12" cy="22" r="7"/><circle cx="28" cy="32" r="4"/><circle cx="-4" cy="38" r="3.5"/><path d="M-46 36C-30 28 -10 46 14 34C30 26 40 40 52 30" stroke="#2b4a8c" stroke-width="2" fill="none"/></g>
+      <path d="M-46 -30C-40 -50 40 -50 46 -30" fill="#f4f1ea" stroke="#2b4a8c" stroke-width="2"/>
+      <ellipse cx="0" cy="-30" rx="46" ry="7" fill="#2b4a8c"/>
+      <circle cx="0" cy="-52" r="8" fill="#f4f1ea" stroke="#2b4a8c" stroke-width="2"/>
+      <path d="M-22 -72C-30 -86 -14 -92 -22 -108M10 -74C2 -90 18 -96 8 -116" stroke="#e6cd84" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
+    </g>
+  </svg></div>
+  <h2>Gingerol · Season 2</h2>
+  <div class="sub">first infusion</div>
+  <div class="params">
+    <div class="pm"><svg viewBox="0 0 86 86"><circle class="pmring gilt" pathLength="1" cx="43" cy="43" r="38" fill="none" stroke="#c9a24a" stroke-width="1.5" style="--d:2.2s"/><circle cx="43" cy="43" r="33" fill="none" stroke="#c9a24a" stroke-width=".6"/><text x="43" y="52" text-anchor="middle" font-family="Cormorant Garamond" font-size="28" fill="#123f42">92°</text></svg><span>Water</span></div>
+    <div class="pm"><svg viewBox="0 0 86 86"><circle class="pmring gilt" pathLength="1" cx="43" cy="43" r="38" fill="none" stroke="#c9a24a" stroke-width="1.5" style="--d:2.4s"/><circle cx="43" cy="43" r="33" fill="none" stroke="#c9a24a" stroke-width=".6"/><text x="43" y="52" text-anchor="middle" font-family="Cormorant Garamond" font-size="28" fill="#123f42">3g</text></svg><span>Quantity of tea</span></div>
+    <div class="pm"><svg viewBox="0 0 86 86"><circle class="pmring gilt" pathLength="1" cx="43" cy="43" r="38" fill="none" stroke="#c9a24a" stroke-width="1.5" style="--d:2.6s"/><circle cx="43" cy="43" r="33" fill="none" stroke="#c9a24a" stroke-width=".6"/><text x="43" y="52" text-anchor="middle" font-family="Cormorant Garamond" font-size="28" fill="#123f42">3′</text></svg><span>Duration</span></div>
+  </div>
+  <div class="go">Start brewing</div>
+  <div class="sync">Sync watch timing</div>
+</div></div></div></div>
+
+<!-- ===== watch : steeping ===== -->
+<div class="obj dev d-watch" style="--d:1.6s"><div class="strap t"></div><div class="strap b"></div><div class="case"><div class="glass"><div class="scr wch">
+  <svg viewBox="0 0 198 242">
+    <g transform="translate(99 121)">
+      <g id="ticks" stroke="#c9a24a"></g>
+      <circle r="70" fill="none" stroke="rgba(201,162,74,.22)" stroke-width="4"/>
+      <circle class="ring" r="70" fill="none" stroke="url(#goldG)" stroke-width="4" stroke-linecap="round" stroke-dasharray="440" stroke-dashoffset="166" transform="rotate(-90)"/>
+    </g>
+  </svg>
+  <div class="t">2:18</div>
+  <div class="l">First brew</div>
+  <div class="s">Pause</div>
+</div></div></div><div class="crown"></div></div>
+
+<div class="dim"></div>
+<div class="glint"></div>
+<button class="replay" id="replay">Replay</button>
+</div>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+const stage=document.getElementById('stage');
+function fit(){const k=Math.min(innerWidth/1200,innerHeight/750);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
+addEventListener('resize',fit);fit();
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
+
+/* cabinet niches: tall arched alcoves at the sides, an asymmetric grid in the middle */
+const niches=[
+  {d:'M50 116Q178 16 306 116V486H50Z',x:50,y:66,w:256,h:420,lamp:.9},
+  {d:'M320 52H880V486H320Z',x:320,y:52,w:560,h:434,lamp:.5},
+  {d:'M894 116Q1022 16 1150 116V446H894Z',x:894,y:66,w:256,h:380,lamp:1.2},
+  {d:'M50 500H306V736H50Z',x:50,y:500,w:256,h:236,lamp:1.9},
+  {d:'M320 500H590V736H320Z',x:320,y:500,w:270,h:236,lamp:1.6},
+  {d:'M604 500H880V736H604Z',x:604,y:500,w:276,h:236,lamp:2.1},
+  {d:'M894 460H1150V736H894Z',x:894,y:460,w:256,h:276,lamp:2.3},
+];
+document.getElementById('cab').setAttribute('d','M36 38H1164V760H36Z '+niches.map(n=>n.d).join(' '));
+const L=document.getElementById('lamps'),SH=document.getElementById('shades'),G=document.getElementById('gilts');
+niches.forEach((n,i)=>{
+  el('path',{d:n.d,fill:'url(#lampG)',class:'lamp',style:`--d:${n.lamp}s`},L);
+  el('path',{d:n.d,fill:'url(#nicheShade)'},SH);el('path',{d:n.d,fill:'url(#nicheSide)'},SH);
+  el('path',{d:n.d,class:'gilt',pathLength:1,style:`--d:${.15+i*.12}s`},G);
+});
+el('path',{d:'M36 744H1164',class:'gilt',pathLength:1,style:'--d:.3s'},G);
+/* spindle gallery on the right half of the cornice */
+(function(){const g=document.getElementById('gallery');el('rect',{x:640,y:4,width:530,height:4,fill:'#120d0a'},g);for(let x=650;x<=1160;x+=14){el('rect',{x,y:8,width:4,height:18,fill:'#1d1611'},g);el('circle',{cx:x+2,cy:17,r:2.4,fill:'#c9a24a',opacity:.8},g)}})();
+
+/* crackle glaze on the ginger jar */
+(function(){const g=document.getElementById('crackle');let s=7;const r=()=>(s=(s*9301+49297)%233280)/233280;
+  for(let i=0;i<26;i++){let x=-48+r()*96,y=-150+r()*144;let d=`M${x.toFixed(1)} ${y.toFixed(1)}`;for(let k=0;k<3;k++){x+=(r()-.5)*26;y+=(r()-.5)*26;d+=`L${x.toFixed(1)} ${y.toFixed(1)}`}
+  const inside=(x,y)=>Math.abs(x)<(y<-130?30:52);if(inside(x,y))el('path',{d},g)}})();
+
+/* the peacock feather, drawn barb by barb */
+(function(){
+  const g=document.getElementById('feather');
+  const P=t=>[150+t*170+Math.sin(t*2.6)*26,400-t*250];   /* shaft */
+  const shaft=[];for(let t=0;t<=1.0001;t+=.02){shaft.push(P(t))}
+  el('path',{d:'M'+shaft.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L'),stroke:'#e6cd84','stroke-width':2.2,pathLength:1,style:'--k:0'},g);
+  let k=1;
+  for(let t=.06;t<=.98;t+=.028){
+    const [x,y]=P(t),[x2,y2]=P(t+.01);const ang=Math.atan2(y2-y,x2-x);
+    const len=14+t*t*70;
+    [1,-1].forEach(sd=>{const a=ang+sd*1.05;const bx=x+Math.cos(a)*len,by=y+Math.sin(a)*len;const cx=x+Math.cos(ang+sd*.6)*len*.6,cy=y+Math.sin(ang+sd*.6)*len*.6;
+      el('path',{d:`M${x.toFixed(1)} ${y.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`,stroke:'#c9a24a','stroke-width':1,'stroke-opacity':.75,pathLength:1,style:`--k:${k++}`},g)});
+  }
+  const [ex,ey]=P(1);const rot=-62;
+  const eye=el('g',{transform:`translate(${ex.toFixed(1)} ${(ey-10).toFixed(1)}) rotate(${rot})`},g);
+  for(let i=0;i<40;i++){const a=i/40*Math.PI*2;el('path',{d:`M${(Math.cos(a)*52).toFixed(1)} ${(Math.sin(a)*38).toFixed(1)}L${(Math.cos(a)*84).toFixed(1)} ${(Math.sin(a)*64).toFixed(1)}`,stroke:'#c9a24a','stroke-width':.9,'stroke-opacity':.6,pathLength:1,style:`--k:${k++}`},eye)}
+  el('ellipse',{rx:56,ry:42,fill:'#2f6b4a',stroke:'#e6cd84','stroke-width':1.4,pathLength:1,style:`--k:${k++}`},eye);
+  el('ellipse',{rx:40,ry:31,cx:-4,fill:'#a0782f',stroke:'#e6cd84','stroke-width':1,pathLength:1,style:`--k:${k++}`},eye);
+  el('ellipse',{rx:28,ry:22,cx:-8,fill:'#1b5457',pathLength:1,stroke:'#e6cd84','stroke-width':.8,style:`--k:${k++}`},eye);
+  el('path',{d:'M-34 0C-30 -16 -8 -18 0 -8C8 -18 22 -12 16 0C10 12 -4 16 -16 18C-26 14 -36 8 -34 0Z',fill:'#1f3f8a',stroke:'#e6cd84','stroke-width':.8,pathLength:1,style:`--k:${k++}`},eye);
+})();
+
+/* watch ticks */
+(function(){const g=document.getElementById('ticks');for(let i=0;i<60;i++){const a=i/60*Math.PI*2,l=i%5?4:9,r=86;el('line',{x1:(Math.sin(a)*r).toFixed(1),y1:(-Math.cos(a)*r).toFixed(1),x2:(Math.sin(a)*(r-l)).toFixed(1),y2:(-Math.cos(a)*(r-l)).toFixed(1),'stroke-width':i%5?.8:1.6,'stroke-opacity':i%5?.5:1},g)}})();
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let timer;
+function play(){clearTimeout(timer);stage.classList.remove('play');void stage.offsetWidth;stage.classList.add('play');
+  /* all animations end on the static style; dropping the class afterwards changes nothing on screen */
+  timer=setTimeout(()=>stage.classList.remove('play'),5600)}
+let started=false;const go=()=>{if(started)return;started=true;stage.classList.remove('pre');if(!reduce)play()};
+document.fonts.ready.then(go);setTimeout(go,2500);
+document.getElementById('replay').onclick=()=>{if(!reduce)play()};
+</script>
+</body>
+</html>

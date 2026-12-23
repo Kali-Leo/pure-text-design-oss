@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion Image Festival</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ebe1c9; --paper2:#e2d6b8; --paper3:#f3ecda;
+  --red:#d42a1d; --red2:#b31f15; --ink:#151413; --ink2:#4a4640; --ink3:#8d8574; --rule:#151413;
+  --num:'Oswald','Noto Sans SC',sans-serif;
+  --cn:'Noto Sans SC',sans-serif;
+  --disp:'ZCOOL QingKe HuangYou','Noto Sans SC',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#d9cdb0}
+body{font-family:var(--cn);color:var(--ink);-webkit-font-smoothing:antialiased}
+i{font-style:normal}
+
+.stage{position:fixed;left:50%;top:50%;width:1200px;height:750px;overflow:hidden;background:var(--paper);
+  transform:translate(-50%,-50%) scale(var(--fit,1))}
+.abs{position:absolute}
+.grain{position:absolute;inset:0;z-index:40;pointer-events:none;mix-blend-mode:multiply;opacity:.42;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .36  0 0 0 0 .26  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.stain{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 20% 80%,rgba(160,130,80,.16),transparent 70%),radial-gradient(ellipse 50% 40% at 85% 10%,rgba(160,130,80,.12),transparent 70%)}
+
+.b-circle{left:690px;top:-40px;width:500px;height:500px;border-radius:50%;background:var(--red)}
+.b-bar{left:-200px;top:520px;width:1700px;height:96px;background:var(--ink);transform-origin:0 0;transform:rotate(-17deg)}
+.b-bar2{left:-160px;top:690px;width:1700px;height:16px;background:var(--red);transform-origin:0 0;transform:rotate(-17deg)}
+.b-rules{left:40px;top:60px;width:330px;transform-origin:0 0;transform:rotate(-17deg)}
+.b-rules i{display:block;height:5px;background:var(--ink);margin-bottom:9px}
+.b-rules i:nth-child(2){width:78%}
+.b-rules i:nth-child(3){width:56%;background:var(--red)}
+.b-dot{left:560px;top:30px;width:70px;height:70px;border-radius:50%;background:var(--ink)}
+.b-wedge{left:0;top:330px;width:380px;height:420px;clip-path:polygon(0 0,100% 100%,0 100%);
+  background:radial-gradient(circle,var(--ink) 34%,transparent 36%) 0 0/9px 9px;opacity:.55}
+.b-tri{left:1060px;top:560px;width:150px;height:200px;background:var(--ink);clip-path:polygon(100% 0,100% 100%,0 100%)}
+.b-arc{left:640px;top:-90px;width:600px;height:600px}
+
+.slot{position:absolute}
+.tilt{transform-origin:50% 50%}
+.dev{transform-origin:0 0;position:relative}
+.scr{overflow:hidden;position:relative;background:var(--paper3)}
+.phone{width:380px;height:760px;padding:10px;border-radius:40px;background:var(--ink)}
+.phone>.scr{width:360px;height:740px;border-radius:30px}
+.tablet{width:864px;height:1224px;padding:22px;border-radius:44px;background:var(--ink)}
+.tablet>.scr{width:820px;height:1180px;border-radius:22px}
+.monitor{width:1308px}
+.monitor .body{padding:14px;background:var(--ink)}
+.monitor .scr{width:1280px;height:800px}
+.monitor .neck{width:70px;height:120px;margin:0 auto;background:var(--ink)}
+.monitor .base{width:420px;height:22px;margin:0 auto;background:var(--ink)}
+.watch{width:222px}
+.watch .strap{width:130px;height:64px;margin:0 auto;background:var(--ink)}
+.watch .case{width:222px;height:266px;padding:12px;border-radius:52px;background:var(--ink);position:relative}
+.watch .case::after{content:"";position:absolute;right:-12px;top:120px;width:14px;height:40px;background:var(--red)}
+.watch .scr{width:198px;height:242px;border-radius:42px}
+
+.n{font-family:var(--num)}
+.disp{font-family:var(--disp);font-weight:400;line-height:.9}
+.k{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:var(--paper3);font-weight:900}
+.arrow{display:inline-block;width:28px;height:12px;position:relative}
+.arrow::before{content:"";position:absolute;left:0;right:6px;top:4.5px;height:3px;background:currentColor}
+.arrow::after{content:"";position:absolute;right:0;top:0;border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.sb{height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font:600 14px/1 var(--num);letter-spacing:.5px}
+.sb .bt{display:flex;gap:6px;align-items:center}
+.sb .bt i{display:block;width:22px;height:10px;border:2px solid currentColor;position:relative}
+.sb .bt i::after{content:"";position:absolute;left:1px;top:1px;bottom:1px;width:60%;background:currentColor}
+
+.d{width:1280px;height:800px}
+.d .hdr{height:72px;display:flex;align-items:center;padding:0 40px;gap:40px;border-bottom:6px solid var(--ink)}
+.d .logo{display:flex;align-items:center;gap:12px}
+.d .logo b{font:900 22px/1 var(--cn);letter-spacing:4px}
+.d .nav{display:flex;gap:30px;font:900 15px/1 var(--cn);letter-spacing:2px}
+.d .nav .on{color:var(--red);position:relative}
+.d .nav .on::after{content:"";position:absolute;left:0;right:0;bottom:-27px;height:6px;background:var(--red)}
+.d .hdr .rt{margin-left:auto;display:flex;align-items:center;gap:22px;font:500 14px/1 var(--num);letter-spacing:1px}
+.d .hdr .buy{height:44px;padding:0 20px;gap:12px;font-size:16px;letter-spacing:3px;color:var(--paper3);background:var(--red)}
+.d .main{position:relative;height:548px;display:flex}
+.d .hero{position:relative;width:760px;height:548px;overflow:hidden}
+.d .hero .circ{position:absolute;left:372px;top:40px;width:400px;height:400px;border-radius:50%;background:var(--red)}
+.d .hero .lens{position:absolute;left:372px;top:40px;width:400px;height:400px}
+.d .hero .eye{position:absolute;left:412px;top:170px;width:320px;height:140px}
+.d .hero .ttl{position:absolute;left:34px;top:92px;transform:rotate(-14deg);transform-origin:0 0;z-index:2}
+.d .hero .ttl div{font-size:138px;letter-spacing:-4px}
+.d .hero .ttl .r{color:var(--red);margin-left:40px;margin-top:-4px}
+.d .hero .bar{position:absolute;left:-40px;top:470px;width:900px;height:74px;background:var(--ink);transform:rotate(var(--a));transform-origin:0 0;display:flex;align-items:center;padding-left:84px;gap:26px;color:var(--paper3)}
+.d .hero .bar b{font:700 52px/1 var(--num);letter-spacing:1px}
+.d .hero .bar span{font:700 16px/1.35 var(--cn);letter-spacing:3px}
+.d .hero .vert{position:absolute;left:28px;top:40px;writing-mode:horizontal-tb!important;writing-mode:vertical-rl;font:900 15px/1 var(--cn);letter-spacing:8px}
+.d .hero .vert b{color:var(--red)}
+.d .hero .ed{position:absolute;left:250px;top:330px;font:700 108px/1 var(--num);color:transparent;-webkit-text-stroke:2.5px var(--ink);transform:rotate(-14deg)}
+.d .sched{width:520px;border-left:6px solid var(--ink);padding:26px 32px 0 30px}
+.d .sched .h{display:flex;align-items:center;gap:14px}
+.d .sched .h h2{font:900 30px/1 var(--cn);letter-spacing:4px}
+.d .sched .h .k{height:30px;padding:0 10px;font:600 16px/1 var(--num);letter-spacing:1px;gap:8px}
+.d .sched .h .k em{font:900 14px/1 var(--cn);font-style:normal}
+.d .days{display:flex;gap:6px;margin:18px 0 10px}
+.d .days div{width:46px;height:46px;border:3px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 18px/1 var(--num)}
+.d .days div small{font:700 10px/1 var(--cn);margin-top:3px}
+.d .days .on{background:var(--ink);color:var(--paper3)}
+.d .days .off{border-color:var(--ink3);color:var(--ink3)}
+.d .row{display:flex;align-items:center;gap:18px;height:64px;border-top:3px solid var(--ink)}
+.d .row .t{font:600 34px/1 var(--num);width:94px;letter-spacing:.5px}
+.d .row .f{flex:1}
+.d .row .f b{display:block;font:900 18px/1.1 var(--cn);letter-spacing:2px}
+.d .row .f small{display:block;margin-top:5px;font:500 12.5px/1 var(--cn);color:var(--ink2);letter-spacing:1px}
+.d .row .s{height:34px;padding:0 12px;display:flex;align-items:center;gap:8px;font:900 13px/1 var(--cn);letter-spacing:2px;background:var(--ink);color:var(--paper3)}
+.d .row .s.red{background:var(--red)}
+.d .row .s.out{background:none;color:var(--ink3);box-shadow:inset 0 0 0 2px var(--ink3);text-decoration:line-through}
+.d .row.hot{background:var(--red);color:var(--paper3);margin:0 -32px 0 -30px;padding:0 32px 0 30px;border-top-color:var(--red)}
+.d .row.hot .f small{color:#f6d7c8}
+.d .row.hot .s{background:var(--paper3);color:var(--red)}
+.d .strip{position:absolute;left:0;right:0;bottom:0;height:180px;background:var(--ink);overflow:hidden}
+.d .strip .holes{position:absolute;left:0;right:0;height:12px;
+  background:linear-gradient(90deg,var(--paper2) 0 16px,transparent 16px 34px) 0 0/34px 12px}
+.d .strip .holes.t{top:10px}
+.d .strip .holes.b{bottom:10px}
+.d .strip .frames{position:absolute;left:24px;top:32px;display:flex;gap:14px}
+.d .fr{width:236px;height:116px;background:var(--paper3);position:relative;overflow:hidden}
+.d .fr svg{position:absolute;left:0;top:0;width:236px;height:116px}
+.d .fr .cap{position:absolute;left:0;bottom:0;height:24px;padding:0 10px;display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper3);font:900 12px/1 var(--cn);letter-spacing:2px}
+.d .fr .cap b{font:600 13px/1 var(--num);color:var(--red)}
+
+.p .top{position:relative;height:250px;overflow:hidden}
+.p .brand{display:flex;align-items:center;gap:10px;padding:8px 22px 0;font:900 15px/1 var(--cn);letter-spacing:4px}
+.p .band{position:absolute;left:-40px;top:96px;width:460px;height:92px;background:var(--red);transform:rotate(var(--a));display:flex;align-items:center;padding-left:62px;gap:14px;color:var(--paper3)}
+.p .band b{font:700 62px/1 var(--num);letter-spacing:-1px}
+.p .band span{font:900 18px/1.2 var(--cn);letter-spacing:4px}
+.p .band2{position:absolute;left:-30px;top:196px;width:300px;height:14px;background:var(--ink);transform:rotate(var(--a))}
+.p .cnt{position:absolute;right:22px;top:66px;text-align:right;font:900 13px/1.5 var(--cn);letter-spacing:2px}
+.p .cnt b{font:700 30px/1 var(--num);color:var(--red);display:block}
+.p .days{display:flex;gap:5px;padding:0 16px;margin-top:-14px;position:relative}
+.p .days div{flex:1;height:50px;border:3px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 19px/1 var(--num);background:var(--paper3)}
+.p .days div small{font:700 10px/1 var(--cn);margin-top:3px}
+.p .days .on{background:var(--ink);color:var(--paper3)}
+.p .list{padding:12px 16px 0}
+.p .it{display:flex;align-items:stretch;border-top:4px solid var(--ink);height:84px}
+.p .it .t{width:92px;display:flex;flex-direction:column;justify-content:center}
+.p .it .t b{font:600 34px/1 var(--num)}
+.p .it .t small{font:700 11px/1 var(--cn);letter-spacing:2px;margin-top:5px;color:var(--ink2)}
+.p .it .f{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.p .it .f b{font:900 19px/1 var(--cn);letter-spacing:3px}
+.p .it .f small{font:500 11.5px/1 var(--cn);color:var(--ink2);letter-spacing:1px}
+.p .it .go{width:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--ink);color:var(--paper3);font:900 12px/1 var(--cn);letter-spacing:2px}
+.p .it .go.out{background:none;color:var(--ink3);box-shadow:inset 0 0 0 2px var(--ink3)}
+.p .it.hot{background:var(--red);color:var(--paper3);margin:0 -16px;padding:0 16px;border-top-color:var(--ink)}
+.p .it.hot .t small,.p .it.hot .f small{color:#f7d9cb}
+.p .it.hot .go{background:var(--paper3);color:var(--red)}
+.p .tabs{position:absolute;left:0;right:0;bottom:0;height:70px;padding-bottom:14px;background:var(--ink);display:grid;grid-template-columns:repeat(4,1fr);color:var(--paper3)}
+.p .tabs div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:900 12px/1 var(--cn);letter-spacing:2px}
+.p .tabs div i{width:18px;height:18px;border:3px solid currentColor}
+.p .tabs .on{color:var(--red)}
+.p .tabs .on i{background:var(--red);border-color:var(--red)}
+.p .tabs div:nth-child(2) i{border-radius:50%}
+.p .tabs div:nth-child(3) i{transform:rotate(45deg) scale(.85)}
+
+.t .poster{position:relative;height:600px;overflow:hidden;background:var(--paper3)}
+.t .poster .c{position:absolute;left:250px;top:120px;width:420px;height:420px;border-radius:50%;background:var(--red)}
+.t .poster .lens{position:absolute;left:250px;top:120px;width:420px;height:420px}
+.t .poster .eye{position:absolute;left:300px;top:262px;width:320px;height:140px}
+.t .poster .b1{position:absolute;left:-60px;top:600px;width:1000px;height:70px;background:var(--ink);transform:rotate(var(--a,-17deg));transform-origin:0 0}
+.t .poster .b2{position:absolute;left:-60px;top:552px;width:1000px;height:14px;background:var(--red);transform:rotate(var(--a,-17deg));transform-origin:0 0}
+.t .poster .towers{position:absolute;left:36px;top:110px;width:200px;height:360px}
+.t .poster .vt{position:absolute;right:34px;top:96px;z-index:2;text-shadow:4px 0 0 var(--paper3),-4px 0 0 var(--paper3),0 4px 0 var(--paper3),0 -4px 0 var(--paper3),3px 3px 0 var(--paper3),-3px -3px 0 var(--paper3),3px -3px 0 var(--paper3),-3px 3px 0 var(--paper3);writing-mode:vertical-rl;font-size:126px;letter-spacing:-6px}
+.t .poster .cr{position:absolute;left:60px;top:596px;z-index:1;transform:rotate(-17deg);transform-origin:0 0;color:var(--paper3);font:900 17px/1 var(--cn);letter-spacing:6px;display:flex;gap:26px;align-items:center}
+.t .poster .cr b{font:700 30px/1 var(--num);letter-spacing:1px;color:var(--red)}
+.t .poster .nb{position:absolute;top:50px;left:30px;right:30px;display:flex;justify-content:space-between}
+.t .poster .nb div{width:46px;height:46px;background:var(--ink);color:var(--paper3);display:flex;align-items:center;justify-content:center}
+.t .poster .lbl{position:absolute;left:96px;top:58px;font:900 14px/1 var(--cn);letter-spacing:6px}
+.t .poster .lbl b{color:var(--red)}
+.t .meta{display:flex;border-top:6px solid var(--ink);border-bottom:3px solid var(--ink);height:66px}
+.t .meta div{flex:1;display:flex;flex-direction:column;justify-content:center;padding-left:24px;border-right:3px solid var(--ink)}
+.t .meta div:last-child{border:0}
+.t .meta small{font:700 11px/1 var(--cn);letter-spacing:3px;color:var(--ink2)}
+.t .meta b{font:900 18px/1 var(--cn);margin-top:6px;letter-spacing:2px}
+.t .meta b.n{font:600 22px/1 var(--num);margin-top:4px}
+.t .sess{display:flex;gap:12px;padding:18px 24px 6px}
+.t .sess div{flex:1;height:64px;border:3px solid var(--ink);display:flex;align-items:center;gap:14px;padding:0 14px}
+.t .sess div b{font:600 30px/1 var(--num)}
+.t .sess div span{font:900 13px/1.4 var(--cn);letter-spacing:2px}
+.t .sess div span small{display:block;font:500 11px/1.3 var(--cn);color:var(--ink2);letter-spacing:1px}
+.t .sess .on{background:var(--ink);color:var(--paper3)}
+.t .sess .on span small{color:#cfc6b0}
+.t .sess .out{border-color:var(--ink3);color:var(--ink3)}
+.t .seats{position:relative;padding:14px 24px 0}
+.t .screen{height:30px;margin:0 70px;position:relative}
+.t .screen::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--ink);clip-path:polygon(0 0,100% 0,96% 100%,4% 100%)}
+.t .screen span{position:absolute;left:50%;top:14px;transform:translateX(-50%);font:900 11px/1 var(--cn);letter-spacing:12px;color:var(--ink2)}
+.t .grid{display:grid;grid-template-columns:28px repeat(16,1fr);gap:7px 7px;margin-top:6px;align-items:center}
+.t .grid .rn{font:600 14px/1 var(--num);color:var(--ink2)}
+.t .grid i{display:block;height:26px;border:2.5px solid var(--ink)}
+.t .grid i.x{background:var(--ink)}
+.t .grid i.s{background:var(--red);border-color:var(--red)}
+.t .grid i.g{border:0}
+.t .legend{display:flex;gap:24px;margin-top:14px;font:700 12px/1 var(--cn);letter-spacing:2px;color:var(--ink2)}
+.t .legend span{display:flex;align-items:center;gap:8px}
+.t .legend i{width:16px;height:16px;border:2.5px solid var(--ink)}
+.t .buybar{position:absolute;left:0;right:0;bottom:0;height:110px;background:var(--ink);color:var(--paper3);display:flex;align-items:center;padding:0 0 18px 30px;gap:30px}
+.t .buybar .sel{font:900 15px/1.5 var(--cn);letter-spacing:2px}
+.t .buybar .sel b{font:600 26px/1 var(--num);color:var(--red);letter-spacing:1px;margin-right:6px}
+.t .buybar .pr{margin-left:auto;font:600 46px/1 var(--num)}
+.t .buybar .pr small{font-size:22px;margin-right:2px}
+.t .buybar .go{height:92px;margin-top:18px;padding:0 34px;background:var(--red);display:flex;align-items:center;gap:16px;font:900 20px/1 var(--cn);letter-spacing:4px}
+
+.wt{position:relative;height:100%;background:var(--paper3);overflow:hidden}
+.wt .q{position:absolute;right:-50px;top:-50px;width:130px;height:130px;border-radius:50%;background:var(--red)}
+.wt .lb{position:absolute;left:26px;top:30px;font:900 13px/1 var(--cn);letter-spacing:4px}
+.wt .tm{position:absolute;left:22px;top:48px;font:700 66px/1 var(--num);letter-spacing:-1px}
+.wt .bd{position:absolute;left:-20px;top:126px;width:260px;height:38px;background:var(--ink);transform:rotate(var(--a));color:var(--paper3);display:flex;align-items:center;padding-left:40px;gap:8px;font:900 13px/1 var(--cn);letter-spacing:2px}
+.wt .bd b{font:600 22px/1 var(--num);color:var(--red)}
+.wt .ft{position:absolute;left:30px;right:20px;bottom:20px;font:900 14px/1.35 var(--cn);letter-spacing:2px}
+.wt .ft small{display:block;font:500 11px/1.3 var(--cn);color:var(--ink2);letter-spacing:1px}
+
+.replay{position:absolute;right:16px;bottom:14px;z-index:50;display:flex;align-items:center;gap:6px;height:26px;padding:0 10px;border:0;cursor:pointer;
+  background:transparent;color:rgba(235,225,201,.55);font:900 12px/1 var(--cn);letter-spacing:3px;transition:color .2s}
+.replay:hover{color:var(--paper3)}
+.replay svg{width:12px;height:12px}
+
+@keyframes popC{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes barIn{from{transform:rotate(-17deg) translateX(-1800px)}to{transform:rotate(-17deg)}}
+@keyframes barInR{from{transform:rotate(-17deg) translateX(1800px)}to{transform:rotate(-17deg)}}
+@keyframes barInA{from{transform:rotate(var(--a,-17deg)) translateX(-1800px)}to{transform:rotate(var(--a,-17deg))}}
+@keyframes grow{from{transform:rotate(-17deg) scaleX(0)}to{transform:rotate(-17deg) scaleX(1)}}
+@keyframes wipeUp{from{clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%)}to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+@keyframes wedgeIn{from{clip-path:polygon(0 100%,0 100%,0 100%)}to{clip-path:polygon(0 0,100% 100%,0 100%)}}
+@keyframes triIn{from{clip-path:polygon(100% 100%,100% 100%,100% 100%)}to{clip-path:polygon(100% 0,100% 100%,0 100%)}}
+@keyframes inDiag{from{transform:translate(var(--fx),var(--fy))}to{transform:none}}
+@keyframes cut{0%,99.9%{visibility:hidden}100%{visibility:visible}}
+@keyframes wipeR{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes ratchet{from{transform:rotate(-120deg)}to{transform:rotate(0)}}
+@keyframes advance{from{transform:translateX(-500px)}to{transform:none}}
+@keyframes slam{0%{transform:scale(1.6);opacity:0}100%{transform:none;opacity:1}}
+@keyframes rowIn{from{transform:translateX(110%)}to{transform:none}}
+@keyframes blink{0%,100%{background:var(--red)}50%{background:var(--ink)}}
+
+.play .b-circle{animation:popC .42s cubic-bezier(.75,0,.2,1) both}
+.play .b-bar{animation:barIn .5s .16s cubic-bezier(.8,0,.1,1) both}
+.play .b-bar2{animation:barInR .5s .3s cubic-bezier(.8,0,.1,1) both}
+.play .b-rules i{animation:wipeR .22s steps(4,end) both;animation-delay:calc(.42s + var(--i)*.1s)}
+.play .b-dot{animation:popC .3s .5s cubic-bezier(.75,0,.2,1) both}
+.play .b-wedge{animation:wedgeIn .45s .36s cubic-bezier(.8,0,.2,1) both}
+.play .b-tri{animation:triIn .4s .48s cubic-bezier(.8,0,.2,1) both}
+.play .b-arc{animation:ratchet .9s .4s steps(6,end) both}
+.play .s-mon{animation:inDiag .6s .62s cubic-bezier(.75,0,.12,1) both}
+.play .s-tab{animation:inDiag .6s .78s cubic-bezier(.75,0,.12,1) both}
+.play .s-phone{animation:inDiag .6s .94s cubic-bezier(.75,0,.12,1) both}
+.play .s-watch{animation:inDiag .55s 1.1s cubic-bezier(.75,0,.12,1) both}
+.play .wipe{animation:wipeR .4s cubic-bezier(.8,0,.2,1) both;animation-delay:var(--d)}
+.play .cutin{animation:cut var(--len,.01s) linear both;animation-delay:var(--d)}
+.play .slam{animation:slam .26s cubic-bezier(.8,0,.3,1) both;animation-delay:var(--d)}
+.play .rot{animation:ratchet .96s steps(8,end) both;animation-delay:var(--d)}
+.play .circ-in{animation:popC .4s cubic-bezier(.75,0,.2,1) both;animation-delay:var(--d)}
+.play .bar-in{animation:barInA .5s cubic-bezier(.8,0,.1,1) both;animation-delay:var(--d)}
+.play .reel{animation:advance 1.1s steps(10,end) both;animation-delay:var(--d)}
+.play .row-in{animation:rowIn .32s cubic-bezier(.8,0,.2,1) both;animation-delay:calc(var(--d) + var(--i)*.07s)}
+.play .seat-sel{animation:blink .18s 3 steps(1,end) both;animation-delay:var(--d)}
+
+@media (prefers-reduced-motion:reduce){
+  .play *,.play *::before,.play *::after{animation:none!important}
+}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="dotsR" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2.4" fill="#d42a1d"/></pattern>
+    <pattern id="dotsK" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2.2" fill="#151413"/></pattern>
+    <pattern id="dotsK2" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#151413"/></pattern>
+  </defs>
+
+  <symbol id="eye" viewBox="0 0 320 140">
+    <path d="M6 70Q160-36 314 70Q160 176 6 70Z" fill="#f3ecda" stroke="#151413" stroke-width="9"/>
+    <circle cx="160" cy="70" r="56" fill="url(#dotsK2)"/>
+    <circle cx="160" cy="70" r="56" fill="none" stroke="#151413" stroke-width="5"/>
+    <circle cx="160" cy="70" r="40" fill="url(#dotsK)"/>
+    <circle cx="160" cy="70" r="24" fill="#151413"/>
+    <circle cx="148" cy="58" r="7" fill="#f3ecda"/>
+  </symbol>
+
+  <symbol id="lens" viewBox="0 0 400 400">
+    <circle cx="200" cy="200" r="186" fill="none" stroke="#f3ecda" stroke-width="10" stroke-dasharray="3 9.2"/>
+    <circle cx="200" cy="200" r="164" fill="none" stroke="#f3ecda" stroke-width="3"/>
+    <circle cx="200" cy="200" r="150" fill="none" stroke="#151413" stroke-width="16" stroke-dasharray="78 40"/>
+    <path d="M200 0V40M200 360V400M0 200H40M360 200H400" stroke="#151413" stroke-width="6"/>
+  </symbol>
+
+  <symbol id="tower" viewBox="0 0 200 360">
+    <g fill="none" stroke="#151413" stroke-width="3">
+      <path d="M40 360L80 20M160 360L120 20M40 360L120 20M160 360L80 20M60 360L100 20M140 360L100 20"/>
+      <path d="M44 330H156M52 270H148M60 210H140M68 150H132M74 90H126M80 30H120" stroke-width="5"/>
+    </g>
+    <path d="M150 40a40 40 0 0 1 0 56M162 28a58 58 0 0 1 0 80M174 16a76 76 0 0 1 0 104" fill="none" stroke="#d42a1d" stroke-width="5"/>
+  </symbol>
+  <symbol id="ic-back" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></symbol>
+  <symbol id="ic-share" viewBox="0 0 24 24"><path d="M4 12h12M11 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></symbol>
+</svg>
+
+<div class="stage" id="stage">
+  <div class="stain"></div>
+
+  <div class="abs b-circle"></div>
+  <svg class="abs b-arc" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="282" fill="none" stroke="#151413" stroke-width="4" stroke-dasharray="40 14"/></svg>
+  <div class="abs b-wedge"></div>
+  <div class="abs b-rules"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></div>
+  <div class="abs b-dot"></div>
+  <div class="abs b-bar"></div>
+  <div class="abs b-bar2"></div>
+  <div class="abs b-tri"></div>
+
+  <div class="slot s-mon" style="left:44px;top:112px;--fx:-1100px;--fy:336px">
+    <div class="dev monitor" style="transform:scale(.46)">
+      <div class="body"><div class="scr d">
+        <div class="hdr">
+          <div class="logo"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="22" cy="18" r="16" fill="#d42a1d"/><rect x="-4" y="22" width="48" height="9" fill="#151413" transform="rotate(-17 20 26)"/></svg><b>Motion Image Festival</b></div>
+          <div class="nav"><span class="on">Playlist</span><span>Schedule</span><span>unit</span><span>Movie theater</span><span>Wallet</span></div>
+          <div class="rt"><span>11.07 — 11.15 · Shanghai</span><span class="k buy">Purchase ticket<span class="arrow"></span></span></div>
+        </div>
+        <div class="main">
+          <div class="hero">
+            <div class="circ circ-in" style="--d:1.25s"></div>
+            <svg class="lens rot" style="--d:1.4s"><use href="#lens"/></svg>
+            <svg class="eye slam" style="--d:1.6s"><use href="#eye"/></svg>
+            <div class="ttl"><div class="disp wipe" style="--d:1.35s">Exercise</div><div class="disp r wipe" style="--d:1.5s">Images</div></div>
+            <div class="bar bar-in" style="--d:1.3s;--a:-14deg"><b>11.07—11.15</b><span>9th Edition · Six-screen cinema<br>One hundred and twenty-eight films</span></div>
+          </div>
+          <div class="sched">
+            <div class="h"><h2>Todays Screening</h2><span class="k"><em>Sunday</em>11.08</span></div>
+            <div class="days"><div class="off">07<small>Six</small></div><div class="on">08<small>day</small></div><div>09<small>One</small></div><div>10<small>Two</small></div><div>11<small>Three</small></div><div>12<small>Four</small></div><div>13<small>Five</small></div><div>14<small>Six</small></div></div>
+            <div style="overflow:hidden">
+              <div class="row row-in" style="--d:1.55s;--i:0"><span class="t n">14:00</span><span class="f"><b>Steel and glass</b><small>Main Hall 1 · 1927 · 82 min</small></span><span class="s out">Out of stock</span></div>
+              <div class="row row-in" style="--d:1.55s;--i:1"><span class="t n">16:15</span><span class="f"><b>Number 11 Machine</b><small>Hall 3 · 1929 · 64 min</small></span><span class="s">Yu 12<span class="arrow"></span></span></div>
+              <div class="row hot row-in" style="--d:1.55s;--i:2"><span class="t n">19:30</span><span class="f"><b>Vertical City</b><small>Second Hall · 1928 · Live music</small></span><span class="s">Purchase ticket<span class="arrow"></span></span></div>
+              <div class="row row-in" style="--d:1.55s;--i:3"><span class="t n">20:10</span><span class="f"><b>Radio Night</b><small>Hall 5 · 1931 · 71 min</small></span><span class="s">Yu 40<span class="arrow"></span></span></div>
+              <div class="row row-in" style="--d:1.55s;--i:4"><span class="t n">21:45</span><span class="f"><b>Eye speed</b><small>Main Hall 1 · Short film set · 96 min</small></span><span class="s">Yu 7<span class="arrow"></span></span></div>
+              <div class="row row-in" style="--d:1.55s;--i:5"><span class="t n">23:00</span><span class="f"><b>Prop</b><small>Fourth Hall · 1930 · 58 min</small></span><span class="s">Yu 51<span class="arrow"></span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="strip">
+          <div class="holes t"></div><div class="holes b"></div>
+          <div class="frames reel" style="--d:1.8s">
+            <div class="fr"><svg viewBox="0 0 236 116"><rect x="18" y="30" width="26" height="86" fill="#151413"/><rect x="50" y="10" width="20" height="106" fill="#151413"/><rect x="76" y="48" width="30" height="68" fill="#151413"/><rect x="112" y="22" width="16" height="94" fill="#d42a1d"/><rect x="134" y="60" width="34" height="56" fill="#151413"/><circle cx="196" cy="34" r="20" fill="#d42a1d"/><path d="M0 92L236 18" stroke="#151413" stroke-width="3"/></svg><span class="cap"><b>01</b>City Symphony</span></div>
+            <div class="fr"><svg viewBox="0 0 236 116"><circle cx="118" cy="58" r="44" fill="none" stroke="#151413" stroke-width="18" stroke-dasharray="12 9"/><circle cx="118" cy="58" r="30" fill="#151413"/><circle cx="118" cy="58" r="12" fill="#d42a1d"/><circle cx="196" cy="88" r="22" fill="none" stroke="#151413" stroke-width="10" stroke-dasharray="8 6"/><path d="M0 10H236" stroke="#d42a1d" stroke-width="6"/></svg><span class="cap"><b>02</b>Machine Poems</span></div>
+            <div class="fr"><svg viewBox="0 0 236 116"><use href="#tower" x="70" y="4" width="96" height="112"/><rect x="0" y="0" width="40" height="116" fill="url(#dotsK)"/></svg><span class="cap"><b>03</b>Radio Night</span></div>
+            <div class="fr"><svg viewBox="0 0 236 116"><path d="M-10 116L150 20L140 4L236 0L208 86L192 62L30 160Z" fill="#d42a1d"/><rect x="20" y="16" width="70" height="12" fill="#151413"/><rect x="20" y="36" width="44" height="12" fill="#151413"/></svg><span class="cap"><b>04</b>News clip</span></div>
+            <div class="fr"><svg viewBox="0 0 236 116"><circle cx="118" cy="58" r="52" fill="#151413"/><circle cx="128" cy="58" r="38" fill="#f3ecda"/><circle cx="120" cy="58" r="26" fill="#d42a1d"/><circle cx="126" cy="58" r="12" fill="#f3ecda"/><rect x="0" y="80" width="236" height="10" fill="#151413"/></svg><span class="cap"><b>05</b>Experimental short film</span></div>
+          </div>
+        </div>
+      </div></div>
+      <div class="neck"></div>
+      <div class="base"></div>
+    </div>
+  </div>
+
+  <div class="slot s-tab" style="left:820px;top:116px;--fx:900px;--fy:-276px">
+    <div class="tilt" style="transform:rotate(-5deg)">
+    <div class="dev tablet" style="transform:scale(.3)">
+      <div class="scr t">
+        <div class="sb" style="position:absolute;left:0;right:0;top:0;z-index:3"><span>19:02</span><span class="bt">5G<i></i></span></div>
+        <div class="poster">
+          <div class="nb"><div><svg width="22" height="22"><use href="#ic-back"/></svg></div><div><svg width="22" height="22"><use href="#ic-share"/></svg></div></div>
+          <div class="lbl">Main Competition · <b>Release version premiere</b></div>
+          <div class="c circ-in" style="--d:1.45s"></div>
+          <svg class="lens rot" style="--d:1.6s"><use href="#lens"/></svg>
+          <svg class="eye slam" style="--d:1.85s"><use href="#eye"/></svg>
+          <svg class="towers wipe" style="--d:1.6s;transform:none"><use href="#tower"/></svg>
+          <div class="b1 bar-in" style="--d:1.5s"></div>
+          <div class="b2 bar-in" style="--d:1.62s"></div>
+          <div class="vt disp wipe" style="--d:1.7s">Vertical City</div>
+          <div class="cr wipe" style="--d:1.9s"><b>1928</b>Director Lin Chuan<span>78 min</span></div>
+        </div>
+        <div class="meta">
+          <div><small>Play</small><b class="n">19:30</b></div>
+          <div><small>Theater</small><b>Second Hall</b></div>
+          <div><small>Version</small><b>Black and White · Silent</b></div>
+          <div><small>Music accompaniment</small><b>Live Orchestra</b></div>
+        </div>
+        <div class="sess">
+          <div class="out"><b class="n">14:00</b><span>Main Hall 1<small>Sold out</small></span></div>
+          <div class="on"><b class="n">19:30</b><span>Second Hall<small>Yu 46 Sit</small></span></div>
+          <div><b class="n">11.12</b><span>Hall 3<small>21:45 · Yu 88</small></span></div>
+        </div>
+        <div class="seats">
+          <div class="screen"><span>Screen</span></div>
+          <div class="grid" id="grid"></div>
+          <div class="legend"><span><i></i>Select</span><span><i style="background:#151413"></i>Sold</span><span><i style="background:#d42a1d;border-color:#d42a1d"></i>Selected</span></div>
+        </div>
+        <div class="buybar">
+          <div class="sel"><b>7 Platoon</b>11 · 12 Sit<br>2 images · Student ticket 1</div>
+          <div class="pr n"><small>¥</small>140</div>
+          <div class="go">Confirm purchase<span class="arrow" style="width:34px"></span></div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <div class="slot s-phone" style="left:648px;top:368px;--fx:0px;--fy:520px">
+    <div class="tilt" style="transform:rotate(6deg)">
+    <div class="dev phone" style="transform:scale(.46)">
+      <div class="scr p">
+        <div class="top">
+          <div class="sb"><span>19:02</span><span class="bt">5G<i></i></span></div>
+          <div class="brand"><svg width="26" height="26" viewBox="0 0 40 40"><circle cx="22" cy="18" r="16" fill="#d42a1d"/><rect x="-4" y="22" width="48" height="9" fill="#151413" transform="rotate(-17 20 26)"/></svg>Motion Image Festival</div>
+                    <div class="band bar-in" style="--d:1.55s;--a:-10deg"><b>11.08</b><span>Sunday<br>Nine screenings</span></div>
+          <div class="band2 bar-in" style="--d:1.65s;--a:-10deg"></div>
+        </div>
+        <div class="days"><div>07<small>Six</small></div><div class="on">08<small>day</small></div><div>09<small>One</small></div><div>10<small>Two</small></div><div>11<small>Three</small></div><div>12<small>Four</small></div></div>
+        <div class="list" style="overflow:hidden">
+          <div class="it row-in" style="--d:1.7s;--i:0"><div class="t"><b>14:00</b><small>Main Hall 1</small></div><div class="f"><b>Steel and glass</b><small>1927 · 82 min</small></div><div class="go out">Out of stock</div></div>
+          <div class="it row-in" style="--d:1.7s;--i:1"><div class="t"><b>16:15</b><small>Hall 3</small></div><div class="f"><b>Number 11 Machine</b><small>1929 · 64 min</small></div><div class="go"><span class="arrow"></span>Yu 12</div></div>
+          <div class="it hot row-in" style="--d:1.7s;--i:2"><div class="t"><b>19:30</b><small>Second Hall</small></div><div class="f"><b>Vertical City</b><small>Live music · 78 min</small></div><div class="go"><span class="arrow"></span>Purchase ticket</div></div>
+          <div class="it row-in" style="--d:1.7s;--i:3"><div class="t"><b>20:10</b><small>Hall 5</small></div><div class="f"><b>Radio Night</b><small>1931 · 71 min</small></div><div class="go"><span class="arrow"></span>Yu 40</div></div>
+          <div class="it row-in" style="--d:1.7s;--i:4"><div class="t"><b>21:45</b><small>Main Hall 1</small></div><div class="f"><b>Eye speed</b><small>Short film set · 96 min</small></div><div class="go"><span class="arrow"></span>Yu 7</div></div>
+        </div>
+        <div class="tabs"><div class="on"><i></i>Playlist</div><div><i></i>Schedule</div><div><i></i>Wallet</div><div><i></i>Profile</div></div>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <div class="slot s-watch" style="left:1012px;top:470px;--fx:420px;--fy:-128px">
+    <div class="tilt" style="transform:rotate(-8deg)">
+    <div class="dev watch" style="transform:scale(.5)">
+      <div class="strap"></div>
+      <div class="case"><div class="scr"><div class="wt">
+        <div class="q circ-in" style="--d:1.6s"></div>
+        <div class="lb">Next event</div>
+        <div class="tm n slam" style="--d:1.75s">19:30</div>
+        <div class="bd bar-in" style="--d:1.9s;--a:-12deg">andor<b>42</b>min</div>
+        <div class="ft">Vertical City<small>Second Hall · 7 Platoon 12 Sit</small></div>
+      </div></div></div>
+      <div class="strap"></div>
+    </div>
+    </div>
+  </div>
+
+  <div class="grain"></div>
+  <button class="replay" id="replay" type="button" aria-label="Replay"><svg viewBox="0 0 24 24"><path d="M4 4v7h7M5 11a8 8 0 1 1 2 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg>Replay</button>
+</div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  function fit(){var s=Math.min(innerWidth/1200,innerHeight/750);document.documentElement.style.setProperty('--fit',s)}
+  fit();addEventListener('resize',fit);
+
+  var sold={'1':[3,4,5,6,9,10],'2':[1,2,7,8,9,10,11,12],'3':[5,6,13,14],'4':[2,3,4,9,10,11],'5':[8,9,15,16],'6':[1,2,3,4,5,12,13],'7':[7,8,9,10,13,14],'8':[4,5,6,11,12]};
+  var g='';
+  for(var r=1;r<=8;r++){
+    g+='<span class="rn">'+r+'</span>';
+    for(var c=1;c<=16;c++){
+      if(c===5||c===13){g+='<i class="g"></i>';continue}
+      var cls=(sold[r]||[]).indexOf(c)>=0?'x':'';
+      if(r===7&&(c===11||c===12))cls='s seat-sel';
+      g+='<i class="'+cls+'" style="--d:2.2s"></i>';
+    }
+  }
+  document.getElementById('grid').innerHTML=g;
+
+  var timer,m=/[#&]t=([\d.]+)/.exec(location.hash);
+  function play(){clearTimeout(timer);stage.classList.remove('play');void stage.offsetWidth;stage.classList.add('play');
+    if(!m)timer=setTimeout(function(){stage.classList.remove('play')},3800)}
+  document.getElementById('replay').addEventListener('click',play);
+  play();
+  if(m){var t=parseFloat(m[1])*1000;document.getAnimations().forEach(function(a){a.pause();a.currentTime=t})}
+})();
+</script>
+</body>
+</html>

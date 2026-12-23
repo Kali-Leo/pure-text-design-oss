@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@400;500&family=Literata:opsz,wght@7..72,400;7..72,500&family=Long+Cang" rel="stylesheet">
+<style>
+:root{
+  --paper:#ECEAE3; --ink:#161616; --g1:#4A4A48; --g2:#7C7B77; --g3:#B4B2AC; --rule:#2A2A28;
+}
+html,body{margin:0;height:100%;overflow:hidden;background:#D9D6CF}
+#scene{position:absolute;left:50%;top:50%;width:1200px;height:750px;overflow:hidden;
+  transform:translate(-50%,-50%) scale(var(--s,1));background:#E6E3DC;
+  font-family:'Noto Sans SC',sans-serif;color:var(--ink)}
+#scene:not(.ready){visibility:hidden}
+svg{display:block}
+.sf{font-family:'Literata','Noto Serif SC',serif}
+.hw{font-family:'Long Cang',cursive;font-weight:400}
+
+#desk{position:absolute;left:0;top:0;width:1200px;height:750px;image-rendering:pixelated}
+
+.dev{position:absolute}
+.vp{position:relative;overflow:hidden;background:var(--paper)}
+.scr{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:var(--paper)}
+.sleep,.ghost,.flash{position:absolute;inset:0;pointer-events:none}
+.sleep svg,.ghost svg{width:100%;height:100%}
+.sleep{opacity:0}
+.ghost{opacity:0}
+.flash{opacity:0;background:var(--ink)}
+
+.d-mon{left:52px;top:58px;rotate:-1deg;--r:1.65s}
+.d-mon .body{width:540px;height:362px;padding:14px 14px 28px;box-sizing:border-box;border-radius:10px;background:#2D2C2A;
+  box-shadow:0 0 0 1px #1C1B1A inset,0 1px 0 rgba(255,255,255,.08) inset}
+.d-mon .vp{width:512px;height:320px}
+.d-mon .scr{width:1280px;height:800px;scale:.4}
+.d-mon .led{position:absolute;right:22px;bottom:11px;width:5px;height:5px;border-radius:50%;background:#555}
+.cable{position:absolute;left:590px;top:-6px;width:120px;height:150px;overflow:visible}
+
+.d-tab{left:832px;top:40px;rotate:3.5deg;--r:1.25s}
+.d-tab .body{width:322px;height:418px;padding:14px 14px 14px 37px;box-sizing:border-box;border-radius:14px;background:#D3D0C8;
+  box-shadow:0 0 0 1px #B9B6AE inset}
+.d-tab .body::before{content:"";position:absolute;left:0;top:0;bottom:0;width:30px;border-radius:14px 0 0 14px;background:#C9C6BE}
+.d-tab .vp{width:271px;height:390px}
+.d-tab .scr{width:820px;height:1180px;scale:.3305}
+.d-tab .btn{position:absolute;left:60px;top:-3px;width:26px;height:4px;border-radius:2px;background:#AAA79F}
+
+.d-phone{left:622px;top:312px;rotate:-5deg;--r:.85s}
+.d-phone .body{width:170px;height:346px;padding:17px 9px 18px;box-sizing:border-box;border-radius:22px;background:#1F1F1E;
+  box-shadow:0 0 0 1px #000 inset,0 1px 0 rgba(255,255,255,.08) inset}
+.d-phone .vp{width:152px;height:311px;border-radius:4px}
+.d-phone .scr{width:360px;height:740px;scale:.4222}
+.d-phone .spk{position:absolute;left:66px;top:7px;width:38px;height:3px;border-radius:2px;background:#3A3A38}
+
+.d-watch{left:330px;top:500px;rotate:8deg;--r:.45s}
+.d-watch .strap{position:absolute;left:30px;width:79px;background:#8F8C85;
+  background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 2px,transparent 2px 5px)}
+.d-watch .strap.t{top:-74px;height:84px;border-radius:12px 12px 0 0}
+.d-watch .strap.b{top:154px;height:96px;border-radius:0 0 12px 12px}
+.d-watch .strap.b::after{content:"";position:absolute;left:36px;top:30px;width:7px;height:52px;border-radius:4px;
+  background:repeating-linear-gradient(180deg,#5E5B55 0 7px,transparent 7px 15px)}
+.d-watch .body{position:relative;width:139px;height:164px;padding:14px;box-sizing:border-box;border-radius:30px;background:#3A3936;
+  box-shadow:0 0 0 1px #222 inset,0 1px 0 rgba(255,255,255,.1) inset}
+.d-watch .crown{position:absolute;right:-5px;top:62px;width:6px;height:24px;border-radius:3px;background:#55534F}
+.d-watch .vp{width:111px;height:136px;border-radius:14px}
+.d-watch .scr{width:198px;height:242px;scale:.5606}
+
+.stylus{position:absolute;left:846px;top:560px;width:300px;height:12px;rotate:-13deg;border-radius:6px;
+  background:linear-gradient(180deg,#E9E7E1,#C8C5BE 60%,#B4B1AA);box-shadow:0 0 0 1px #A9A69F inset}
+.stylus::before{content:"";position:absolute;left:-18px;top:2px;width:22px;height:8px;background:#5A5853;clip-path:polygon(0 50%,100% 0,100% 100%)}
+.stylus::after{content:"";position:absolute;right:0;top:0;width:26px;height:12px;border-radius:0 6px 6px 0;background:#3C3B38}
+
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:square;stroke-linejoin:miter}
+.sb{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font:500 13px 'Literata','Noto Sans SC'}
+.bat{display:inline-block;width:22px;height:11px;border:1.4px solid var(--ink);box-sizing:border-box;position:relative;vertical-align:-1px}
+.bat::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:60%;background:var(--ink)}
+.bat::before{content:"";position:absolute;right:-4px;top:2.5px;width:2px;height:4px;background:var(--ink)}
+.seg{display:flex;gap:3px}
+.seg i{flex:1;height:8px;border:1.3px solid var(--ink);box-sizing:border-box}
+.seg i.f{background:var(--ink)}
+.lbl{font-size:12px;letter-spacing:2px;color:var(--g1)}
+.cv{border:1.4px solid var(--ink);box-sizing:border-box;background:var(--paper);overflow:hidden;position:relative}
+.cv svg{width:100%;height:100%}
+.rule{height:0;border-top:1.4px solid var(--rule)}
+.hl{background-image:radial-gradient(circle,rgba(22,22,22,.42) .9px,transparent 1.1px);background-size:3px 3px}
+
+.tb{width:820px;height:1180px}
+.tb-h{display:flex;align-items:center;justify-content:space-between;height:70px;padding:0 44px;border-bottom:1.4px solid var(--rule)}
+.tb-h .t{font:600 19px 'Noto Serif SC'}
+.tb-h .t span{font-weight:400;color:var(--g2);margin-left:10px;font-size:16px}
+.tb-h .tools{display:flex;gap:22px;align-items:center}
+.tb-h .tools svg{width:28px;height:28px}
+.tb-h .tools .on{background:var(--ink);color:var(--paper);padding:5px;margin:-5px}
+.page{position:relative;margin:48px 0 0 64px;width:520px;font:400 24px/1.95 'Noto Serif SC';text-align:justify;letter-spacing:.5px}
+.page p{margin:0;text-indent:2em}
+.page p+p{margin-top:14px}
+.nb{white-space:nowrap;position:relative}
+.circ::before{content:"";position:absolute;left:-7px;right:-7px;top:-4px;bottom:-4px;border:2.4px solid var(--ink);border-radius:50% 46% 52% 44%/52% 48% 46% 50%;rotate:-4deg}
+.wavy{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='8'><path d='M0 4 Q6 0 12 4 T24 4' fill='none' stroke='%23161616' stroke-width='2'/></svg>") repeat-x 0 100%/24px 8px;padding-bottom:4px}
+.note{position:absolute;font-size:30px;line-height:1.15;color:#1B1B1B}
+.tb-f{position:absolute;left:44px;right:44px;bottom:30px;display:flex;justify-content:space-between;align-items:center;font:400 15px 'Literata','Noto Sans SC';color:var(--g1)}
+.tb-f .bar{position:absolute;left:0;right:0;top:-18px;height:3px;background:var(--g3)}
+.tb-f .bar i{position:absolute;left:0;top:0;bottom:0;width:42%;background:var(--ink)}
+.pen{position:absolute;left:0;top:0;width:820px;height:1180px;pointer-events:none;overflow:visible}
+
+.dk{width:1280px;height:800px}
+.dk-h{display:flex;align-items:center;height:76px;padding:0 44px;border-bottom:1.6px solid var(--rule);gap:44px}
+.dk-h .lg{font:600 28px 'Noto Serif SC';letter-spacing:4px}
+.dk-h nav{display:flex;gap:34px;font-size:17px;color:var(--g1)}
+.dk-h nav a.on{color:var(--ink);font-weight:500;box-shadow:0 3px 0 var(--ink)}
+.dk-h .r{margin-left:auto;display:flex;gap:22px;align-items:center;font-size:14px;color:var(--g2)}
+.dk-h .r svg{width:24px;height:24px;color:var(--ink)}
+.dk-b{display:flex;height:724px}
+.dk-l{width:470px;flex:none;border-right:1.6px solid var(--rule);padding:34px 40px;box-sizing:border-box}
+.cur{display:flex;gap:24px;margin-top:16px}
+.cur .cv{width:150px;height:214px;flex:none}
+.cur h3{margin:6px 0 4px;font:600 30px 'Noto Serif SC'}
+.cur .au{font-size:15px;color:var(--g1)}
+.cur .seg{margin-top:22px}
+.cur .pc{margin-top:10px;font:400 14px 'Literata','Noto Sans SC';color:var(--g1)}
+.cur .go{display:inline-block;margin-top:22px;padding:10px 18px;border:1.6px solid var(--ink);font-size:15px}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:16px}
+.shelf .cv{height:126px}
+.shelf b{display:block;margin-top:7px;font:400 13px 'Noto Serif SC';white-space:nowrap}
+.wk{display:flex;align-items:flex-end;gap:14px;height:120px;margin-top:12px;padding-bottom:4px;border-bottom:1.4px solid var(--rule)}
+.wk div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.wk i{display:block;width:100%;border:1.3px solid var(--ink);box-sizing:border-box}
+.wk span{font-size:12px;color:var(--g1);margin-bottom:-24px}
+.dk-r{flex:1;padding:30px 48px 0;min-width:0}
+.dk-r .hd{display:flex;align-items:baseline;gap:16px}
+.dk-r h2{margin:0;font:600 28px 'Noto Serif SC'}
+.dk-r .hd span{font-size:14px;color:var(--g2)}
+.dk-r .hd .so{margin-left:auto;font-size:14px;color:var(--g1);border-bottom:1.4px solid var(--g1)}
+.ex{position:relative;padding:20px 0 18px 26px;border-bottom:1.2px solid var(--g3)}
+.ex::before{content:"";position:absolute;left:0;top:28px;bottom:26px;width:3px;background:var(--ink)}
+.ex q{display:block;padding-right:72px;font:400 20px/1.85 'Noto Serif SC';quotes:none}
+.ex .nt{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:26px}
+.ex .nt svg{width:20px;height:20px}
+.ex .mt{position:absolute;right:0;top:26px;font:400 13px 'Literata','Noto Sans SC';color:var(--g2)}
+.ex q .hl2{position:relative}
+.ex q .hl2::before{content:"";position:absolute;left:-2px;right:-2px;top:3px;bottom:3px;z-index:-1;
+  background-image:radial-gradient(circle,rgba(22,22,22,.38) .9px,transparent 1.1px);background-size:3px 3px}
+.ex q{position:relative;z-index:0}
+
+.ph{width:360px;height:740px}
+.ph-h{padding:16px 22px 14px}
+.ph-h h1{margin:0;font:600 34px 'Noto Serif SC'}
+.ph-h small{display:block;margin-top:4px;font-size:13px;color:var(--g1);letter-spacing:1px}
+.ph .blk{margin:0 22px;padding:18px 0;border-top:1.4px solid var(--rule)}
+.cont{display:flex;gap:16px}
+.cont .cv{width:84px;height:120px;flex:none}
+.cont h3{margin:2px 0 2px;font:600 21px 'Noto Serif SC'}
+.cont .au{font-size:13px;color:var(--g1)}
+.cont .seg{margin-top:16px}
+.cont .pc{margin-top:8px;font:400 12.5px 'Literata','Noto Sans SC';color:var(--g1)}
+.today{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.today b{font:500 46px/1 'Literata'}
+.today span{font-size:14px;color:var(--g1)}
+.dots{display:flex;gap:4px;margin-top:12px}
+.dots i{width:14px;height:14px;border:1.3px solid var(--ink);border-radius:50%;box-sizing:border-box}
+.dots i.f{background:var(--ink)}
+.quote{margin:8px 0 0;font:400 17px/1.85 'Noto Serif SC'}
+.quote+small{display:block;margin-top:6px;font-size:12px;color:var(--g1)}
+.ph .hwn{margin-top:8px;font-size:24px}
+.ph-tab{position:absolute;left:0;right:0;bottom:0;height:58px;border-top:1.4px solid var(--rule);display:flex;justify-content:space-around;align-items:center;font-size:14px;color:var(--g1)}
+.ph-tab .on{color:var(--ink);font-weight:500;box-shadow:0 2px 0 var(--ink)}
+
+.wt{width:198px;height:242px;text-align:center}
+.wt .tm{position:relative;margin-top:30px;font:400 58px/1 'Literata';letter-spacing:-1px;height:60px}
+.wt .tm .mm{position:relative;display:inline-block;width:68px;height:60px;vertical-align:top;text-align:left}
+.wt .tm .mm span{position:absolute;left:0;top:0}
+.wt .tm .mm .o{opacity:0}
+.wt .tm .mm .fl{position:absolute;inset:4px -2px 2px -2px;background:var(--ink);opacity:0}
+.wt .dt{margin-top:10px;font-size:13px;letter-spacing:1px;color:var(--g1)}
+.wt .rule{margin:16px 24px 0}
+.wt .rd{display:flex;justify-content:space-between;margin:12px 24px 0;font-size:12px;color:var(--g1)}
+.wt .rd b{font:500 13px 'Literata';color:var(--ink)}
+.wt .seg{margin:8px 24px 0;gap:2px}
+.wt .seg i{height:9px;border-width:1.2px}
+
+#replay{position:absolute;right:16px;bottom:16px;width:28px;height:28px;border:1.4px solid var(--g1);border-radius:0;padding:0;cursor:pointer;
+  background:transparent;color:var(--g1);display:grid;place-items:center;opacity:.55}
+#replay:hover{opacity:1}
+#replay svg{width:15px;height:15px}
+
+@keyframes bgIn{0%{opacity:0}100%{opacity:1}}
+@keyframes sleepOff{0%,99%{opacity:1}100%{opacity:0}}
+@keyframes refresh{0%{opacity:1;background:#161616}22%{opacity:1;background:#161616}23%{opacity:1;background:#ECEAE3}45%{opacity:1;background:#ECEAE3}46%{opacity:1;background:#161616}62%{opacity:1;background:#161616}63%{opacity:1;background:#ECEAE3}84%{opacity:1;background:#ECEAE3}85%,100%{opacity:0}}
+@keyframes ghost{0%{opacity:.16}35%{opacity:.16}36%{opacity:.08}70%{opacity:.08}71%,100%{opacity:0}}
+@keyframes write{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}
+@keyframes ink{from{stroke-dashoffset:100}}
+@keyframes appear{0%,99%{opacity:0}100%{opacity:1}}
+@keyframes part{0%{opacity:0}1%,40%{opacity:1;background:#161616}41%,100%{opacity:0}}
+@keyframes segFill{0%,99%{background:transparent}100%{background:#161616}}
+
+.go #desk{animation:bgIn .5s steps(3,jump-end) 0s both}
+.go .sleep{animation:sleepOff var(--r) linear both}
+.go .flash{animation:refresh .62s linear var(--r) forwards}
+.go .ghost{animation:ghost 1.6s linear calc(var(--r) + .62s) both}
+
+.go .circ::before{animation:write .45s steps(6) 2.2s both}
+.go .wavy{animation:appear .01s 2.75s both}
+.go .note{animation:write .7s steps(9) var(--w) both}
+.go .pen path{animation:ink .6s steps(8) var(--w) both}
+.go .hl.late{animation:appear .01s 2.6s both}
+.go .ex .hl2::before{animation:appear .01s 3s both}
+.go .ex .nt.late{animation:write .7s steps(9) 3.2s both}
+.go .wt .tm .mm .o{animation:sleepOff 2.75s linear both}
+.go .wt .tm .mm .n{animation:appear .01s 2.85s both}
+.go .wt .tm .mm .fl{animation:part .22s linear 2.7s both}
+.go .seg i.late{animation:segFill .01s 2.9s both}
+
+@media (prefers-reduced-motion: reduce){
+  #scene *, #scene *::before, #scene *::after{animation:none !important}
+}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+
+  <pattern id="p12" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#ECEAE3"/><rect width="1.5" height="1.5" fill="#161616"/><rect x="3" y="3" width="1.5" height="1.5" fill="#161616"/></pattern>
+  <pattern id="p25" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#ECEAE3"/><rect width="1.5" height="1.5" fill="#161616"/><rect x="2" y="2" width="1.5" height="1.5" fill="#161616"/></pattern>
+  <pattern id="p50" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#ECEAE3"/><rect width="1.5" height="1.5" fill="#161616"/><rect x="1.5" y="1.5" width="1.5" height="1.5" fill="#161616"/></pattern>
+  <pattern id="p75" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#161616"/><rect width="1.5" height="1.5" fill="#ECEAE3"/><rect x="2" y="2" width="1.5" height="1.5" fill="#ECEAE3"/></pattern>
+
+  <symbol id="cv-he" viewBox="0 0 100 142" preserveAspectRatio="xMidYMid slice">
+    <rect width="100" height="142" fill="url(#p75)"/>
+    <circle cx="66" cy="34" r="17" fill="#ECEAE3"/>
+    <circle cx="66" cy="34" r="17" fill="url(#p12)" opacity=".5"/>
+    <path d="M0 96Q50 88 100 96V142H0Z" fill="url(#p50)"/>
+    <g fill="#161616"><ellipse cx="22" cy="100" rx="22" ry="7"/><ellipse cx="74" cy="108" rx="26" ry="8"/><ellipse cx="44" cy="120" rx="20" ry="6"/></g>
+    <path d="M52 100V80" stroke="#161616" stroke-width="1.6"/>
+    <path d="M52 72c-6 2-8 8-6 10 2 2 6-1 6-1s4 3 6 1c2-2 0-8-6-10z" fill="#ECEAE3"/>
+    <rect x="12" y="12" width="18" height="64" fill="#ECEAE3"/>
+    <text x="21" y="28" font-family="Noto Serif SC" font-size="12" font-weight="600" fill="#161616" text-anchor="middle">Netherlands</text>
+    <text x="21" y="42" font-family="Noto Serif SC" font-size="12" font-weight="600" fill="#161616" text-anchor="middle">Tong</text>
+    <text x="21" y="56" font-family="Noto Serif SC" font-size="12" font-weight="600" fill="#161616" text-anchor="middle">month</text>
+    <text x="21" y="70" font-family="Noto Serif SC" font-size="12" font-weight="600" fill="#161616" text-anchor="middle">Colour</text>
+  </symbol>
+  <symbol id="cv-zh" viewBox="0 0 100 142" preserveAspectRatio="xMidYMid slice">
+    <rect width="100" height="142" fill="#ECEAE3"/>
+    <path d="M30 128C40 100 44 70 70 40" fill="none" stroke="#161616" stroke-width="2"/>
+    <g fill="url(#p50)" stroke="#161616" stroke-width="1"><circle cx="70" cy="38" r="9"/><circle cx="56" cy="62" r="7"/><circle cx="46" cy="86" r="6"/></g>
+    <ellipse cx="60" cy="52" rx="8" ry="3" fill="#161616" transform="rotate(-40 60 52)"/>
+    <text x="14" y="26" font-family="Noto Serif SC" font-size="11" font-weight="600" fill="#161616">Details</text>
+  </symbol>
+  <symbol id="cv-hl" viewBox="0 0 100 142" preserveAspectRatio="xMidYMid slice">
+    <rect width="100" height="142" fill="url(#p25)"/>
+    <rect y="80" width="100" height="62" fill="#ECEAE3"/>
+    <g fill="none" stroke="#161616" stroke-width="1.6"><path d="M0 92Q25 86 50 92T100 92"/><path d="M0 104Q25 98 50 104T100 104"/><path d="M0 116Q25 110 50 116T100 116"/></g>
+    <rect x="10" y="12" width="80" height="22" fill="#161616"/>
+    <text x="50" y="28" font-family="Noto Serif SC" font-size="12" font-weight="600" fill="#ECEAE3" text-anchor="middle">The Hulaan River</text>
+  </symbol>
+  <symbol id="cv-qi" viewBox="0 0 100 142" preserveAspectRatio="xMidYMid slice">
+    <rect width="100" height="142" fill="#ECEAE3"/>
+    <rect x="0" y="0" width="100" height="70" fill="url(#p50)"/>
+    <g fill="#161616"><path d="M30 90c8-6 16 0 10 8-6 6-14 2-10-8z"/><path d="M62 104c8-6 16 0 10 8-6 6-14 2-10-8z"/><path d="M44 122c6-5 13 0 8 6-5 5-11 2-8-6z"/></g>
+    <text x="50" y="44" font-family="Noto Serif SC" font-size="12" font-weight="600" fill="#161616" text-anchor="middle" style="paint-order:stroke" stroke="#ECEAE3" stroke-width="4">Details</text>
+  </symbol>
+  <symbol id="cv-bc" viewBox="0 0 100 142" preserveAspectRatio="xMidYMid slice">
+    <rect width="100" height="142" fill="#161616"/>
+    <path d="M0 110 30 70 52 96 70 76 100 110V142H0Z" fill="url(#p25)"/>
+    <rect x="44" y="40" width="20" height="12" fill="#ECEAE3"/><path d="M40 40h28l-14-10z" fill="#ECEAE3"/>
+    <text x="50" y="128" font-family="Noto Serif SC" font-size="12" font-weight="600" fill="#ECEAE3" text-anchor="middle">City of Innocence</text>
+  </symbol>
+
+  <symbol id="sleep-art" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="600" fill="url(#p75)"/>
+    <circle cx="250" cy="190" r="80" fill="#ECEAE3"/>
+    <circle cx="250" cy="190" r="80" fill="url(#p12)" opacity=".6"/>
+    <path d="M0 420Q200 400 400 420V600H0Z" fill="url(#p50)"/>
+    <g fill="#161616"><ellipse cx="80" cy="440" rx="90" ry="24"/><ellipse cx="300" cy="470" rx="110" ry="28"/><ellipse cx="170" cy="530" rx="90" ry="22"/></g>
+    <path d="M190 440V360" stroke="#161616" stroke-width="5"/>
+    <path d="M190 330c-24 8-32 30-24 38 8 8 24-4 24-4s16 12 24 4c8-8 0-30-24-38z" fill="#ECEAE3"/>
+  </symbol>
+
+  <symbol id="i-toc" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+  <symbol id="i-aa" viewBox="0 0 24 24"><path d="M3 19 8 5l5 14M5 14h6M15 19l3.5-9 3.5 9M16 16h5"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z M14 6l4 4"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4M4.5 4v4.5H9"/></symbol>
+</defs>
+</svg>
+
+<div id="scene">
+  <canvas id="desk" width="600" height="375"></canvas>
+  <svg class="cable" viewBox="0 0 120 150"><path d="M2 110C40 110 70 90 74 50S90 0 110 -10" fill="none" stroke="#3B3A37" stroke-width="5" stroke-linecap="round"/><rect x="-6" y="104" width="14" height="12" rx="2" fill="#4A4945"/></svg>
+
+  <div class="dev d-mon"><div class="body"><div class="vp"><div class="scr dk">
+    <header class="dk-h">
+      <span class="lg">pages</span>
+      <nav><a>Library</a><a class="on">Quote</a><a>Notes</a></nav>
+      <span class="r">Synced 21:38<svg class="ic"><use href="#i-search"/></svg></span>
+    </header>
+    <div class="dk-b">
+      <section class="dk-l">
+        <div class="lbl">Reading</div>
+        <div class="cur">
+          <div class="cv"><svg><use href="#cv-he"/></svg></div>
+          <div>
+            <h3>The moons red</h3><div class="au">J Zqng</div>
+            <div class="seg" style="width:220px"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f late"></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="pc">42% · Rule 3 / 9 page · Remaining 9 min</div>
+            <div class="go">Read next →</div>
+          </div>
+        </div>
+        <div class="lbl" style="margin-top:34px">Library · 23 Ben</div>
+        <div class="shelf">
+          <div><div class="cv"><svg><use href="#cv-zh"/></svg></div><b>Details</b></div>
+          <div><div class="cv"><svg><use href="#cv-hl"/></svg></div><b>The Hulaan River</b></div>
+          <div><div class="cv"><svg><use href="#cv-qi"/></svg></div><b>Details</b></div>
+          <div><div class="cv"><svg><use href="#cv-bc"/></svg></div><b>City of Innocence</b></div>
+        </div>
+        <div class="lbl" style="margin-top:30px">Week · 3 hours 12 min</div>
+        <div class="wk">
+          <div><i class="hl" style="height:38px"></i><span>One</span></div><div><i class="hl" style="height:62px"></i><span>Two</span></div><div><i class="hl" style="height:24px"></i><span>Three</span></div>
+          <div><i class="hl" style="height:80px"></i><span>Four</span></div><div><i class="hl" style="height:46px"></i><span>Five</span></div><div><i class="hl" style="height:90px"></i><span>Six</span></div>
+          <div><i style="height:56px;background:#161616"></i><span>day</span></div>
+        </div>
+      </section>
+      <section class="dk-r">
+        <div class="hd"><h2>The moons red</h2><span>Quote 12 items · Handwritten Comments 7 items</span><span class="so">Page numbers</span></div>
+        <div class="ex">
+          <span class="mt">Rule 2 page</span>
+          <q>On the top of the cape, the curvature, Im looking at the leaves of the field. The leaves stand tall, Its like a dress for a dancer in a booth. </q>
+          <div class="nt hw"><svg class="ic"><use href="#i-pen"/></svg>Theres a lot of folding: Tiantian, Stately, Layer by layer</div>
+        </div>
+        <div class="ex">
+          <span class="mt">Rule 3 page</span>
+          <q>The wind blows by, Delivering a gentle fragrance, <span class="hl2">Its like singing from a distance. </span></q>
+          <div class="nt hw late"><svg class="ic"><use href="#i-pen"/></svg>Smell is written as sound——Synesthesia</div>
+        </div>
+        <div class="ex">
+          <span class="mt">Rule 3 page</span>
+          <q>Moonlight flows like a stream, Quietly poured on this leaf and flower. </q>
+        </div>
+        <div class="ex" style="border-bottom:0">
+          <span class="mt">Rule 3 page</span>
+          <q>The leaves and flowers seem to have been washed in cow milk. Its like a dream with a light veil in it. </q>
+          <div class="nt hw"><svg class="ic"><use href="#i-pen"/></svg>Like a hazy sentence</div>
+        </div>
+      </section>
+    </div>
+    <div class="ghost"><svg viewBox="-120 100 640 400" preserveAspectRatio="xMidYMid slice"><rect x="-200" y="0" width="800" height="600" fill="url(#p75)"/><rect x="-200" y="418" width="800" height="200" fill="url(#p50)"/><use href="#sleep-art" width="400" height="600"/></svg></div>
+    <div class="sleep"><svg viewBox="-120 100 640 400" preserveAspectRatio="xMidYMid slice"><rect x="-200" y="0" width="800" height="600" fill="url(#p75)"/><rect x="-200" y="418" width="800" height="200" fill="url(#p50)"/><use href="#sleep-art" width="400" height="600"/></svg></div>
+    <div class="flash"></div>
+  </div></div><span class="led"></span></div></div>
+
+  <div class="dev d-tab"><div class="body"><span class="btn"></span><div class="vp"><div class="scr tb">
+    <header class="tb-h">
+      <span class="t">The moons red<span>J Zqng</span></span>
+      <span class="tools"><svg class="ic"><use href="#i-toc"/></svg><svg class="ic"><use href="#i-aa"/></svg><span class="on"><svg class="ic" style="display:block"><use href="#i-pen"/></svg></span><svg class="ic"><use href="#i-mark"/></svg></span>
+    </header>
+    <div class="page">
+      <p>On the top of the cape, the curvature, Viewing is<span class="nb circ">Tiantian</span>the leaves. The leaves stand tall, <span class="nb wavy">Its like a dress for a dancer in a booth</span>. In the middle of the layer of leaves, Sporadic places with white flowers, Its open, Theres a shy one with a Doll. <span id="m1">Positive</span>A cluster of precious gems, Like stars in the blue sky, Just like fresh from a bath<span id="m2">people</span>. The wind blows by, Delivering a gentle fragrance, <span id="m3">Its like singing from a distance</span>. Leaves and flowers also tremble slightly at this time, Its like lightning, Its been passed over to Hog Tongs side. Leaves are closely packed together shoulder to shoulder, This clearly creates a shimmering green wave. Underneath the leaves is the flowing stream, Hide it, Cannot see some colors. And leaves show more grace. </p>
+      <p><span class="hl late">Moonlight flows like a stream, Quietly poured on this leaf and flower. </span>The thin blue fog floats in the pond. The leaves and flowers seem to have been washed in cow milk. Its like a dream with a light veil in it. </p>
+    </div>
+    <div class="note hw" style="left:614px;top:122px;--w:2.35s;rotate:-4deg">Cantonese proverbs! Tiantian<br>Stately Layer by layer</div>
+    <div class="note hw" style="left:630px;top:272px;--w:2.75s;rotate:2deg">three<br>metaphor</div>
+    <div class="note hw" style="left:628px;top:378px;--w:3.35s;rotate:-3deg">Smells→Sound<br>Synesthesia</div>
+    <svg class="pen" viewBox="0 0 820 1180">
+      <path pathLength="100" stroke-dasharray="100" d="M594 262C607 268 606 298 614 304C606 310 607 340 594 346" fill="none" stroke="#161616" stroke-width="2.6" stroke-linecap="round" style="--w:2.6s"/>
+      <path pathLength="100" stroke-dasharray="100" d="M287 397C380 393 480 400 584 396" fill="none" stroke="#161616" stroke-width="2.4" stroke-linecap="round" style="--w:3.0s"/>
+      <path pathLength="100" stroke-dasharray="100" d="M64 444C82 442 100 445 118 443" fill="none" stroke="#161616" stroke-width="2.4" stroke-linecap="round" style="--w:3.15s"/>
+      <path pathLength="100" stroke-dasharray="100" d="M622 404C610 402 600 400 590 398M590 398l9-6M590 398l9 5" fill="none" stroke="#161616" stroke-width="2.4" stroke-linecap="round" style="--w:3.25s"/>
+    </svg>
+    <footer class="tb-f"><span class="bar"><i></i></span><span>42%</span><span>3 / 9</span><span>Remaining 9 min</span></footer>
+    <div class="ghost"><svg><use href="#sleep-art"/></svg></div>
+    <div class="sleep"><svg><use href="#sleep-art"/></svg></div>
+    <div class="flash"></div>
+  </div></div></div></div>
+
+  <div class="dev d-phone"><div class="body"><span class="spk"></span><div class="vp"><div class="scr ph">
+    <div class="sb"><span>21:40</span><span><span class="bat"></span></span></div>
+    <div class="ph-h"><h1>Today</h1><small>October 20th · Tuesday</small></div>
+    <div class="blk">
+      <div class="lbl">Read next</div>
+      <div class="cont" style="margin-top:12px">
+        <div class="cv"><svg><use href="#cv-he"/></svg></div>
+        <div style="flex:1">
+          <h3>The moons red</h3><div class="au">J Zqng</div>
+          <div class="seg"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f late"></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="pc">42% · Remaining 9 min</div>
+        </div>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="lbl">Todays Reading</div>
+      <div class="today"><b>32</b><span>/ 45 min</span></div>
+      <div class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="blk">
+      <div class="lbl">Todays Harvest</div>
+      <p class="quote">The leaves and flowers seem to have been washed in cow milk. Its like a dream with a light veil in it. </p>
+      <small>J Zqng“The moons red”Rule 3 page</small>
+      <div class="hwn hw">Like a hazy sentence</div>
+    </div>
+    <nav class="ph-tab"><span class="on">Today</span><span>Library</span><span>Notes</span><span>Im</span></nav>
+    <div class="ghost"><svg><use href="#sleep-art"/></svg></div>
+    <div class="sleep"><svg><use href="#sleep-art"/></svg></div>
+    <div class="flash"></div>
+  </div></div></div></div>
+
+  <div class="dev d-watch">
+    <div class="strap t"></div><div class="strap b"></div>
+    <div class="body"><span class="crown"></span><div class="vp"><div class="scr wt">
+      <div class="tm"><span>21:</span><span class="mm"><span class="o">39</span><span class="n">40</span><i class="fl"></i></span></div>
+      <div class="dt">October 20th Tuesday</div>
+      <div class="rule"></div>
+      <div class="rd"><span>Todays Reading</span><b>32 / 45′</b></div>
+      <div class="seg"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f late"></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="ghost"><svg><use href="#sleep-art"/></svg></div>
+      <div class="sleep"><svg><use href="#sleep-art"/></svg></div>
+      <div class="flash"></div>
+    </div></div></div>
+  </div>
+
+  <div class="stylus"></div>
+
+  <button id="replay" aria-label="Replay" title="Replay"><svg class="ic"><use href="#i-replay"/></svg></button>
+</div>
+
+<script>
+(function(){
+  var sc=document.getElementById('scene');
+  function fit(){sc.style.setProperty('--s',Math.min(innerWidth/1200,innerHeight/750));}
+  fit();addEventListener('resize',fit);
+
+  (function(){
+    var cv=document.getElementById('desk'),W=600,H=375,c=cv.getContext('2d');
+    c.fillStyle='#bcbcbc';c.fillRect(0,0,W,H);
+
+    var g=document.createElement('canvas');g.width=W;g.height=H;var gc=g.getContext('2d');
+    gc.save();gc.translate(W*.62,H*.38);gc.rotate(-0.62);
+    for(var i=-14;i<14;i++){gc.fillStyle='#fff';gc.fillRect(-520,i*26,1040,15);}
+    gc.restore();
+    gc.globalCompositeOperation='destination-in';
+    var rg=gc.createRadialGradient(W*.6,H*.42,40,W*.6,H*.42,340);
+    rg.addColorStop(0,'rgba(0,0,0,1)');rg.addColorStop(.55,'rgba(0,0,0,.85)');rg.addColorStop(1,'rgba(0,0,0,0)');
+    gc.fillStyle=rg;gc.fillRect(0,0,W,H);
+    c.save();c.filter='blur(2.2px)';c.globalAlpha=.85;c.drawImage(g,0,0);c.restore();
+
+    c.save();c.filter='blur(3px)';c.fillStyle='rgba(0,0,0,.42)';
+    var leaves=[[70,70,-0.6],[96,96,-1.1],[58,118,0.4],[120,58,-0.2],[40,40,0.9],[140,122,-0.9],[84,150,0.2],[24,96,1.3],[160,84,-0.5],[110,170,-1.3]];
+    leaves.forEach(function(l){c.save();c.translate(l[0],l[1]);c.rotate(l[2]);c.beginPath();c.ellipse(0,0,26,8,0,0,Math.PI*2);c.fill();c.restore();});
+    c.lineWidth=2.4;c.strokeStyle='rgba(0,0,0,.4)';c.beginPath();c.moveTo(0,10);c.quadraticCurveTo(70,60,120,180);c.stroke();
+    c.beginPath();c.moveTo(30,0);c.quadraticCurveTo(100,70,170,90);c.stroke();
+    c.restore();
+
+    c.save();c.filter='blur(5px)';c.fillStyle='rgba(0,0,0,.5)';
+    function sh(x,y,w,h,deg,r){c.save();c.translate((x+w/2-7)/2,(y+h/2+9)/2);c.rotate(deg*Math.PI/180);c.beginPath();c.roundRect(-w/4,-h/4,w/2,h/2,(r||6)/2);c.fill();c.restore();}
+    sh(52,58,540,362,-1,10); sh(832,40,322,418,3.5,14); sh(622,312,170,346,-5,22);
+    sh(330,500,139,164,8,30); sh(360,426,79,330,8,12); sh(846,560,300,12,-13,6);
+    c.restore();
+
+    var B=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+    var tones=[[241,238,231],[219,215,207],[184,180,172],[138,135,128]];
+    var d=c.getImageData(0,0,W,H),p=d.data;
+    for(var y=0;y<H;y++)for(var x=0;x<W;x++){
+      var k=(y*W+x)*4,L=p[k]/255;
+      var q=(1-L)*3.4-0.35+(B[y&3][x&3]+.5)/16-.5;
+      var t=Math.max(0,Math.min(3,Math.round(q)));
+      p[k]=tones[t][0];p[k+1]=tones[t][1];p[k+2]=tones[t][2];p[k+3]=255;
+    }
+    c.putImageData(d,0,0);
+  })();
+
+  var done;
+  function play(){clearTimeout(done);sc.classList.remove('go');void sc.offsetWidth;sc.classList.add('go');
+    done=setTimeout(function(){sc.classList.remove('go');},4800);}
+  var started=false;
+  function start(){if(started)return;started=true;sc.classList.add('ready');play();}
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(start);}
+  setTimeout(start,2500);
+  document.getElementById('replay').addEventListener('click',play);
+})();
+</script>
+</body>
+</html>

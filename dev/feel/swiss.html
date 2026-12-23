@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>On time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#E2231A; --ink:#0D0D0D; --g:#8A8A87; --g2:#BDBDB9; --h:#E4E4E0; --paper:#F2F1EC;
+  --e:cubic-bezier(.65,0,.35,1); --eo:cubic-bezier(.2,.8,.15,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--paper);overflow:hidden}
+body{font-family:"Inter Tight","Noto Sans SC","Noto Sans CJK SC",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 0}
+b,strong{font-weight:700}
+i{font-style:normal}
+
+#scene{position:absolute;left:50%;top:50%;width:1200px;height:750px;overflow:hidden;background:var(--paper);
+  transform:translate(-50%,-50%) scale(var(--k,1));--tick:3700ms}
+#scene.wait{visibility:hidden}
+
+.red{position:absolute;left:0;top:0;width:800px;height:387px;background:var(--red)}
+.gv,.gh{position:absolute;background:rgba(0,0,0,.075)}
+.gv{top:0;bottom:0;width:1px;transform-origin:50% 0}
+.gh{left:0;right:0;height:1px;transform-origin:0 50%}
+.rail{position:absolute;left:0;right:0;top:719px;height:14px}
+.rail .tk{position:absolute;left:0;right:0;top:5px;height:4px;background:var(--ink);transform-origin:0 50%}
+.rail .st{position:absolute;top:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+.rail .st.o{background:var(--red);border-color:var(--red)}
+.rail .st.z{background:var(--ink)}
+
+.clk{position:absolute;left:988px;top:48px;width:164px;height:164px;overflow:visible}
+.clk g{transform-box:view-box;transform-origin:0 0}
+.clk .hm{transform:rotate(84deg)}
+.clk .hh{transform:rotate(67deg)}
+.clk .hs{transform:rotate(360deg)}
+
+.dev{position:absolute}
+.frame{position:absolute;background:#111;box-shadow:inset 0 0 0 1px #2b2b2b,0 28px 50px -28px rgba(0,0,0,.45)}
+.scr{position:absolute;overflow:hidden;background:#fff}
+.ui{position:absolute;left:0;top:0;transform-origin:0 0;background:#fff;overflow:hidden}
+
+.laptop .frame{left:0;top:0;width:658px;height:418px;border-radius:14px 14px 6px 6px}
+.laptop .scr{left:9px;top:9px;width:640px;height:400px;border-radius:5px 5px 2px 2px}
+.laptop .deck{position:absolute;left:-30px;top:418px;width:718px;height:13px;background:#1c1c1c;border-radius:2px 2px 12px 12px;box-shadow:inset 0 1px 0 #3d3d3d,0 18px 30px -16px rgba(0,0,0,.5)}
+.laptop .deck::after{content:"";position:absolute;left:50%;top:0;width:110px;height:5px;margin-left:-55px;background:#0c0c0c;border-radius:0 0 6px 6px}
+
+.tablet .frame{left:0;top:0;width:313px;height:439px;border-radius:22px}
+.tablet .scr{left:13px;top:13px;width:287px;height:413px;border-radius:10px}
+
+.phone .frame{left:0;top:0;width:196px;height:386px;border-radius:30px}
+.phone .scr{left:8px;top:8px;width:180px;height:370px;border-radius:23px}
+.phone .isl{position:absolute;left:50%;top:14px;width:52px;height:14px;margin-left:-26px;border-radius:8px;background:#0a0a0a;z-index:3}
+
+.watch .strap{position:absolute;left:24px;width:99px;background:#1d1d1d}
+.watch .strap.a{top:-40px;height:56px;border-radius:8px 8px 0 0}
+.watch .strap.b{top:160px;height:120px}
+.watch .frame{left:0;top:0;width:147px;height:176px;border-radius:38px;background:#141414}
+.watch .crown{position:absolute;left:145px;top:38px;width:7px;height:28px;border-radius:3px;background:#2a2a2a}
+.watch .scr{left:8px;top:8px;width:131px;height:160px;border-radius:30px;background:#000}
+
+.lab{font-size:12px;color:var(--g);font-weight:500;letter-spacing:.02em}
+.num{font-variant-numeric:tabular-nums}
+.ln{display:block;height:1px;background:var(--ink);transform-origin:0 50%}
+.ln.l2{height:2px}.ln.l3{height:3px}.ln.lh{background:var(--h)}
+
+em{font-style:normal}
+.rl{position:relative;display:inline-block;clip-path:inset(0 -.4em)}
+.rl .rp{visibility:hidden}
+.rl .o{position:absolute;left:-.4em;right:-.4em;top:0;text-align:center;transform:translateY(calc(var(--n) * -1lh))}
+.rl .o i{display:block}
+.rl .t.k{transform:translateY(-1lh)}
+
+.desk{width:1280px;height:800px;font-size:14px}
+.d-top{position:absolute;left:32px;right:32px;top:0;height:64px;display:flex;align-items:center;gap:44px}
+.logo{font-family:"Noto Sans SC","Noto Sans CJK SC",sans-serif;font-weight:900;font-size:24px;letter-spacing:-.02em}
+.d-nav{display:flex;gap:28px;font-size:15px;color:var(--g);font-weight:500}
+.d-nav .on{color:var(--ink);font-weight:700}
+.d-now{margin-left:auto;font-size:14px;line-height:20px;color:var(--ink);font-weight:500}
+.d-now .c{font-weight:700;margin-left:10px}
+.ava{width:32px;height:32px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
+.d-topln{position:absolute;left:32px;right:32px;top:64px}
+
+.d-left{position:absolute;left:32px;top:88px;width:264px}
+.fld{padding:12px 0 14px}
+.fld .v{display:block;font-size:28px;font-weight:700;letter-spacing:-.02em;margin-top:4px;line-height:36px}
+.fld .v.s{font-size:20px;line-height:28px}
+.swap{position:absolute;right:0;top:66px;width:36px;height:36px;border:1px solid var(--ink);background:#fff;display:grid;place-items:center}
+.span{position:relative;height:30px;margin-top:10px}
+.span .tr{position:absolute;left:0;right:0;top:6px;height:2px;background:var(--h)}
+.span .sel{position:absolute;left:117px;width:44px;top:3px;height:8px;background:var(--ink)}
+.span .tx{position:absolute;top:16px;font-size:11px;color:var(--g)}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px;border:1px solid var(--ink)}
+.tg span{height:36px;display:grid;place-items:center;font-size:14px;font-weight:500}
+.tg span+span{border-left:1px solid var(--ink)}
+.tg .on{background:var(--ink);color:#fff;font-weight:700}
+
+.d-mid{position:absolute;left:336px;top:88px;width:600px}
+.d-h{display:flex;align-items:baseline;justify-content:space-between}
+.d-h h2{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:40px}
+.d-h span{font-size:13px;color:var(--g)}
+.key{display:flex;gap:20px;font-size:12px;color:var(--g);margin-top:4px;height:18px;align-items:center}
+.key i{display:inline-block;width:18px;height:2px;background:var(--ink);vertical-align:middle;margin-right:6px}
+.key .k2 i{background:var(--g)} .key .k3 i{background:var(--red);height:3px}
+#marey{display:block;margin-top:6px;overflow:visible}
+#marey text{font-family:"Inter Tight","Noto Sans SC","Noto Sans CJK SC",sans-serif}
+.trn{fill:none;stroke-linejoin:round;stroke-linecap:butt;stroke-dasharray:1;stroke-dashoffset:0}
+
+.tb{margin-top:14px;font-size:14px}
+.tb .row{display:grid;grid-template-columns:96px 80px 80px 80px 1fr 80px;align-items:center;height:36px;position:relative}
+.tb .hd{height:28px;font-size:12px;color:var(--g);font-weight:500}
+.tb .row b{font-size:15px}
+.tb .row .rt{text-align:right}
+.tb .past{color:var(--g2)}
+.tb .past b{font-weight:600}
+.tb .sel{font-weight:700}
+.tb .sel::before{content:"";position:absolute;left:-14px;top:8px;width:4px;height:20px;background:var(--red)}
+.tb .sel .tn{color:var(--red)}
+.tb .wt{color:var(--g)}
+
+.d-right{position:absolute;left:976px;top:88px;width:272px}
+.big-tn{font-size:68px;font-weight:800;letter-spacing:-.045em;line-height:1;margin-top:8px}
+.tt{display:grid;grid-template-columns:1fr 1fr;margin-top:20px}
+.tt b{display:block;font-size:34px;line-height:1;letter-spacing:-.03em}
+.tt .s{display:block;font-size:14px;margin-top:8px;font-weight:500}
+.meta{font-size:13px;color:var(--g);margin-top:16px;line-height:20px}
+.seat{display:grid;grid-template-columns:18px 1fr auto 64px;align-items:center;height:42px;border-bottom:1px solid var(--h);font-size:15px}
+.seat .bx{width:12px;height:12px;border:1.5px solid var(--ink)}
+.seat.on .bx{background:var(--ink)}
+.seat .av{font-size:12px;color:var(--g)}
+.seat .pr{text-align:right;font-weight:700;font-size:17px}
+.seat.no{color:var(--g2)} .seat.no .bx{border-color:var(--g2)}
+.pick{display:flex;gap:6px;margin-top:10px}
+.pick span{width:36px;height:36px;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:14px;font-weight:600}
+.pick .gap{border:0;width:24px}
+.pick .on{background:var(--ink);color:#fff}
+.btn{margin-top:26px;height:54px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:17px;font-weight:700}
+.btn b{font-size:20px;letter-spacing:-.02em}
+.note{font-size:12px;color:var(--g);margin-top:14px;line-height:20px}
+
+.tab{width:820px;height:1180px;font-size:16px}
+.sb{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.bat{display:inline-block;width:25px;height:12px;border:1.5px solid var(--ink);border-radius:3px;position:relative;vertical-align:middle}
+.bat::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:62%;background:var(--ink);border-radius:1px}
+.sig{display:inline-flex;align-items:flex-end;gap:2px;height:11px;margin-right:8px;vertical-align:middle}
+.sig i{width:3px;background:var(--ink)}
+.t-sb{position:absolute;left:40px;right:40px;top:14px;height:20px;font-size:16px;line-height:20px}
+.t-nav{position:absolute;left:48px;right:48px;top:58px;display:flex;justify-content:space-between;font-size:17px;font-weight:500}
+.t-nav span:last-child{color:var(--g)}
+.t-tn{position:absolute;left:42px;top:112px;font-size:158px;font-weight:800;letter-spacing:-.055em;line-height:1}
+.t-dt{position:absolute;left:552px;top:136px;width:220px}
+.t-dt b{display:block;font-size:24px;line-height:32px}
+.t-dt span{display:block;font-size:16px;color:var(--g);margin-top:4px}
+.t-l1{position:absolute;left:48px;right:48px;top:290px}
+.t-tt{position:absolute;left:48px;right:48px;top:312px;display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+.t-tt .lab{font-size:15px}
+.t-tt .tm{font-size:92px;font-weight:700;letter-spacing:-.045em;line-height:1;margin-top:8px}
+.t-tt .stn{font-size:32px;font-weight:700;margin-top:10px;letter-spacing:-.01em}
+.t-l2{position:absolute;left:48px;right:48px;top:510px}
+.t-c1{position:absolute;left:48px;top:530px;width:344px}
+.t-c2{position:absolute;left:428px;top:530px;width:344px}
+.hlab{font-size:15px;font-weight:700}
+.strip{position:relative;margin-top:30px}
+.strip .sline{position:absolute;left:101px;top:14px;height:468px;width:6px;background:var(--ink);transform-origin:50% 0}
+.stp{position:relative;height:78px;display:grid;grid-template-columns:80px 56px 1fr}
+.stp .tm{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:28px}
+.stp .sd{position:relative;left:16px;top:4px;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--ink)}
+.stp .nm{font-size:24px;font-weight:500;line-height:28px}
+.stp .nm small{display:block;font-size:14px;color:var(--g);font-weight:500;line-height:22px;margin-top:2px}
+.stp.o .sd{background:var(--red);border-color:var(--red);width:28px;height:28px;left:12px;top:0}
+.stp.o .nm,.stp.z .nm{font-weight:700}
+.stp.o .nm small{color:var(--red)}
+.stp.z .sd{background:var(--ink);width:28px;height:28px;left:12px;top:0}
+.cs{display:grid;grid-template-columns:1fr 1fr;margin-top:18px}
+.cs .lab{font-size:14px}
+.cs b{display:block;font-size:118px;font-weight:800;letter-spacing:-.05em;line-height:1;margin-top:6px}
+.cs-sub{font-size:18px;margin-top:14px;font-weight:500}
+.cars{display:flex;gap:4px;margin-top:16px}
+.cars span{flex:1;height:24px;border:1.5px solid var(--ink);position:relative}
+.cars span.on{background:var(--red);border-color:var(--red)}
+.carn{display:flex;gap:4px;margin-top:6px}
+.carn span{flex:1;font-size:12px;color:var(--g);font-weight:600}
+.carn span.on{color:var(--red)}
+.plat{height:3px;background:var(--ink);margin-top:10px}
+.platz{display:flex;justify-content:space-between;font-size:12px;color:var(--g);margin-top:6px;font-weight:600}
+.qrw{display:grid;grid-template-columns:176px 1fr;column-gap:24px;margin-top:22px}
+#qr{display:block;width:176px;height:176px}
+.qi .lab{font-size:13px}
+.qi b{display:block;font-size:22px;margin-top:4px}
+.qi .pr{font-size:34px;font-weight:700;letter-spacing:-.03em;margin-top:18px;line-height:1}
+.qi .od{font-size:13px;color:var(--g);margin-top:10px}
+.homei{position:absolute;left:50%;bottom:10px;width:180px;height:5px;margin-left:-90px;border-radius:3px;background:var(--ink)}
+
+.ph{width:360px;height:740px;font-size:14px}
+.p-sb{position:absolute;left:28px;right:24px;top:16px;height:18px;font-size:14px;line-height:18px}
+.p-hd{position:absolute;left:20px;right:20px;top:52px;display:flex;justify-content:space-between;align-items:baseline}
+.p-hd .logo{font-size:22px}
+.p-hd span{font-size:13px;color:var(--g);font-weight:500}
+.p-hd .logo{font-size:22px;color:var(--ink);font-weight:900}
+.p-l1{position:absolute;left:20px;right:20px;top:92px}
+.p-nx{position:absolute;left:20px;right:20px;top:106px;display:flex;justify-content:space-between;font-size:13px}
+.p-nx b{font-weight:700}
+.p-nx span{color:var(--g)}
+.p-tm{position:absolute;left:14px;top:128px;font-size:104px;font-weight:700;letter-spacing:-.055em;line-height:1}
+.p-rt{position:absolute;left:20px;right:20px;top:240px;font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:32px}
+.p-rt i{font-family:"Inter Tight";font-weight:600;margin:0 8px;position:relative;top:-2px}
+.p-ar{position:absolute;left:20px;top:276px;font-size:14px;color:var(--g);font-weight:500}
+.p-l2{position:absolute;left:20px;right:20px;top:310px}
+.p-kv{position:absolute;left:20px;right:20px;top:322px;display:grid;grid-template-columns:repeat(4,1fr)}
+.p-kv .lab{font-size:11px}
+.p-kv b{display:block;font-size:27px;letter-spacing:-.03em;line-height:1;margin-top:6px}
+.p-cd{position:absolute;left:0;right:0;top:390px;height:66px;background:var(--red);color:#fff;transform-origin:0 50%}
+.p-cd .in{position:absolute;left:20px;right:20px;top:13px;display:flex;align-items:baseline;justify-content:space-between}
+.p-cd .n{font-size:40px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.p-cd .u{font-size:15px;font-weight:700;margin-left:6px}
+.p-cd .s{font-size:12px;font-weight:500;opacity:.88}
+.p-ls{position:absolute;left:20px;right:20px;top:474px}
+.p-ls .h{display:flex;justify-content:space-between;font-size:13px;height:24px}
+.p-ls .h span{color:var(--g)}
+.p-row{display:grid;grid-template-columns:68px 72px 1fr auto;align-items:center;height:44px;border-top:1px solid var(--h)}
+.p-row b{font-size:21px;letter-spacing:-.02em}
+.p-row .tn{font-size:13px;font-weight:500}
+.p-row .ar{font-size:14px;color:var(--g);font-weight:500}
+.p-row .st{font-size:13px;font-weight:700}
+.p-row .st.w{color:var(--g);font-weight:500}
+.p-tabs{position:absolute;left:0;right:0;top:684px;height:56px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--h)}
+.p-tabs span{font-size:12px;color:var(--g);font-weight:500;padding:12px 0 0 20px;position:relative}
+.p-tabs .on{color:var(--ink);font-weight:700}
+.p-tabs .on::before{content:"";position:absolute;left:20px;top:-1px;width:24px;height:3px;background:var(--ink)}
+.ph .homei{width:110px;margin-left:-55px;bottom:7px;height:4px}
+
+.wch{width:198px;height:242px;background:#000;color:#fff;font-size:13px}
+.w-top{position:absolute;left:24px;right:22px;top:16px;display:flex;justify-content:space-between;font-size:13px;font-weight:600;line-height:16px}
+.w-top span:last-child{color:#9a9a9a}
+.w-lb{position:absolute;left:22px;top:44px;font-size:13px;color:#9a9a9a;font-weight:500}
+.w-big{position:absolute;left:14px;top:62px;font-size:104px;font-weight:700;letter-spacing:-.06em;line-height:1}
+.w-big small{font-size:20px;letter-spacing:0;margin-left:6px;font-weight:700}
+.w-segs{position:absolute;left:22px;right:22px;top:174px;display:grid;grid-template-columns:repeat(24,1fr);gap:2px;height:6px}
+.w-segs i{background:#333}
+.w-segs i.on{background:var(--red)}
+.w-kv{position:absolute;left:22px;right:22px;top:190px;display:grid;grid-template-columns:1fr 1fr;font-size:11px;color:#9a9a9a;font-weight:500}
+.w-kv b{color:#fff;font-size:20px;margin-left:5px;letter-spacing:-.02em}
+
+#replay{position:absolute;right:20px;top:14px;background:none;border:0;font:500 11px/1 "Noto Sans SC","Noto Sans CJK SC",sans-serif;color:rgba(0,0,0,.32);cursor:pointer;padding:6px;letter-spacing:.1em}
+#replay:hover{color:var(--ink)}
+
+@keyframes gv{from{transform:scaleY(0)}}
+@keyframes gh{from{transform:scaleX(0)}}
+@keyframes wipe{from{transform:scaleX(0)}}
+@keyframes drop{from{transform:scaleY(0)}}
+@keyframes redin{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes devin{from{clip-path:inset(-60px -60px calc(100% + 60px) -60px)}to{clip-path:inset(-60px)}}
+@keyframes rise{from{clip-path:inset(0 0 100% 0);transform:translateY(.45em)}to{clip-path:inset(-40% -20% -40% -20%);transform:none}}
+@keyframes roll{from{transform:translateY(0)}}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes scan{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes off{from{background:var(--red)}}
+@keyframes fadein{from{opacity:0}}
+@keyframes sweep{from{transform:rotate(240deg)}}
+@keyframes mjump{from{transform:rotate(78deg)}}
+
+.play .gv{animation:gv .9s var(--e) backwards;animation-delay:calc(var(--i) * 30ms)}
+.play .gh{animation:gh .9s var(--e) backwards;animation-delay:calc(120ms + var(--i) * 40ms)}
+.play .red{animation:redin 1s var(--e) backwards .25s}
+.play .rail .tk{animation:wipe 1.1s var(--e) backwards .5s}
+.play .rail .st{animation:pop .28s var(--eo) backwards;animation-delay:var(--d)}
+.play .dev{animation:devin .75s var(--e) backwards;animation-delay:var(--dd)}
+.play .r{animation:rise .55s var(--eo) backwards;animation-delay:var(--d)}
+.play .ln{animation:wipe .7s var(--e) backwards;animation-delay:var(--d)}
+.play .p-cd{animation:redin .7s var(--e) backwards;animation-delay:var(--d)}
+.play .p-cd .in{animation:rise .5s var(--eo) backwards;animation-delay:calc(var(--d) + 380ms)}
+.play .rl .o:not(.still){animation:roll .95s var(--e) backwards;animation-delay:var(--rs)}
+.play .rl .t.k{animation:roll .32s cubic-bezier(.75,0,.25,1) backwards;animation-delay:var(--tick)}
+.play .trn{animation:draw var(--du,.8s) linear backwards;animation-delay:var(--d)}
+.play .mdot{animation:pop .25s var(--eo) backwards;animation-delay:var(--d)}
+.play .sline{animation:drop 1s var(--e) backwards;animation-delay:var(--d)}
+.play .sd{animation:pop .3s var(--eo) backwards;animation-delay:var(--d)}
+.play .qr{animation:scan .8s var(--e) backwards;animation-delay:var(--d)}
+.play .w-segs i.x{animation:off .01s steps(1) backwards;animation-delay:var(--tick)}
+.play .cars span{animation:pop .25s var(--eo) backwards;animation-delay:var(--d)}
+.mdot{transform-box:fill-box;transform-origin:center}
+.play .clk .tq{animation:fadein .12s linear backwards;animation-delay:var(--d)}
+.play .clk .hh{animation:fadein .4s var(--eo) backwards 1.15s}
+.play .clk .hm{animation:fadein .4s var(--eo) backwards 1.15s,mjump .26s cubic-bezier(.75,0,.25,1) var(--tick) backwards}
+.play .clk .hs{animation:fadein .3s var(--eo) backwards .9s,sweep 2.7s linear .9s backwards}
+
+@media (prefers-reduced-motion:reduce){
+  .play *,.play{animation:none!important}
+  #replay{display:none}
+}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<div id="scene" class="wait">
+
+  <div class="red"></div>
+  <div id="grid"></div>
+  <div class="rail"><i class="tk"></i></div>
+  <svg class="clk" viewBox="-100 -100 200 200" aria-hidden="true">
+    <g id="tks"></g>
+    <g class="hh"><rect x="-5" y="-56" width="10" height="72" fill="#0D0D0D"/></g>
+    <g class="hm"><rect x="-4" y="-86" width="8" height="104" fill="#0D0D0D"/></g>
+    <g class="hs"><rect x="-1.1" y="-70" width="2.2" height="94" fill="#E2231A"/></g>
+  </svg>
+
+  <div class="dev laptop" style="left:142px;top:48px;width:658px;height:431px;--dd:500ms">
+    <div class="frame"></div>
+    <div class="scr"><div class="ui desk" style="transform:scale(.5)" data-t0="760" data-step="22">
+      <div class="d-top">
+        <span class="logo r">On time</span>
+        <nav class="d-nav r"><span class="on">Plan</span><span>Ticket</span><span>Orders</span><span>Frequently used</span></nav>
+        <span class="d-now r">10 month 20 day Tuesday<b class="c" data-roll="-1" data-pre="14:13">14:14</b></span>
+        <span class="ava r">Lin</span>
+      </div>
+      <i class="ln d-topln"></i>
+
+      <aside class="d-left">
+        <div class="fld r"><span class="lab">Go out</span><span class="v">Shanghai Hongqiao</span></div>
+        <i class="ln lh"></i>
+        <div class="fld r"><span class="lab">Arrive</span><span class="v">Hangzhou East</span></div>
+        <i class="ln lh"></i>
+        <div class="swap r"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M4 16V2M1 5l3-3 3 3M12 2v14M9 13l3 3 3-3" fill="none" stroke="#0D0D0D" stroke-width="1.6"/></svg></div>
+        <div class="fld r"><span class="lab">Date</span><span class="v s">10 month 20 day Tuesday</span></div>
+        <i class="ln lh"></i>
+        <div class="fld r" style="padding-bottom:6px"><span class="lab">Departure time</span><span class="v s">14:00–17:00</span>
+          <div class="span"><i class="tr"></i><i class="sel"></i>
+            <span class="tx" style="left:0">06</span><span class="tx" style="left:85px">12</span><span class="tx" style="left:173px">18</span><span class="tx" style="right:0">24</span></div>
+        </div>
+        <i class="ln lh"></i>
+        <div class="fld r"><span class="lab">Vehicle model</span>
+          <div class="tg"><span class="on">All</span><span>High-speed train</span><span>Train</span></div></div>
+      </aside>
+
+      <main class="d-mid">
+        <div class="d-h r"><h2>Shanghai Hongqiao → Hangzhou East</h2><span>14:00–17:00 · 10 Ben</span></div>
+        <div class="key r"><span><i></i>High-speed train</span><span class="k2"><i></i>Train</span><span class="k3"><i></i>Selected</span></div>
+        <svg id="marey" width="600" height="292" viewBox="0 0 600 292"></svg>
+        <div class="tb">
+          <div class="row hd r"><span>Train number</span><span>Go out</span><span>Arrive</span><span>Time</span><span>Second Class Seat</span><span class="rt">Available tickets</span></div>
+          <i class="ln"></i>
+          <div class="row past r"><b>G7501</b><b class="num">14:05</b><span class="num">14:52</span><span class="num">0:47</span><span>¥78</span><span class="rt">Distributed</span></div>
+          <i class="ln lh"></i>
+          <div class="row r"><b>G1371</b><b class="num">14:20</b><span class="num">15:10</span><span class="num">0:50</span><span>¥73</span><span class="rt">Available tickets</span></div>
+          <i class="ln lh"></i>
+          <div class="row sel r"><b class="tn">G7517</b><b class="num">14:32</b><span class="num">15:41</span><span class="num">1:09</span><span>¥73</span><span class="rt">Available tickets</span></div>
+          <i class="ln lh"></i>
+          <div class="row r"><b>G7353</b><b class="num">14:45</b><span class="num">15:44</span><span class="num">0:59</span><span>¥73</span><span class="rt">Available tickets</span></div>
+          <i class="ln lh"></i>
+          <div class="row r"><b>D3135</b><b class="num">15:03</b><span class="num">16:31</span><span class="num">1:28</span><span>¥49</span><span class="rt">Available tickets</span></div>
+          <i class="ln lh"></i>
+          <div class="row r"><b>G1503</b><b class="num">15:20</b><span class="num">16:08</span><span class="num">0:48</span><span>¥78</span><span class="rt wt">Queue</span></div>
+          <i class="ln lh"></i>
+          <div class="row r"><b>G7519</b><b class="num">15:41</b><span class="num">16:50</span><span class="num">1:09</span><span>¥73</span><span class="rt">Available tickets</span></div>
+        </div>
+      </main>
+
+      <aside class="d-right">
+        <span class="lab r" style="display:block">Selected train</span>
+        <div class="big-tn r">G7517</div>
+        <div class="tt r"><div><b data-roll="1500">14:32</b><em class="s">Shanghai Hongqiao</em></div><div><b data-roll="1600">15:41</b><em class="s">Hangzhou East</em></div></div>
+        <div class="meta r">Time 1 hours 09 min · stop 5 Stand</div>
+        <i class="ln l2" style="margin-top:18px"></i>
+        <div class="r" style="margin-top:14px"><span class="lab">Seat</span></div>
+        <div class="seat on r"><i class="bx"></i><span>Second Class Seat</span><span class="av">Available tickets</span><span class="pr">¥73</span></div>
+        <div class="seat r"><i class="bx"></i><span>First class</span><span class="av">Yu 6 images</span><span class="pr">¥117</span></div>
+        <div class="seat no r"><i class="bx"></i><span>Business Class</span><span class="av">Free ride</span><span class="pr">¥219</span></div>
+        <div class="r" style="margin-top:18px"><span class="lab">Seat selection</span>
+          <div class="pick"><span>A</span><span>B</span><span>C</span><span class="gap"></span><span>D</span><span class="on">F</span></div></div>
+        <div class="btn r"><span>Book</span><b>¥73</b></div>
+        <p class="note r">Before driving, you can make one online change</p>
+      </aside>
+    </div></div>
+    <div class="deck"></div>
+  </div>
+
+  <div class="dev tablet" style="left:839px;top:263px;width:313px;height:439px;--dd:650ms">
+    <div class="frame"></div>
+    <div class="scr"><div class="ui tab" style="transform:scale(.35)" data-t0="950" data-step="34">
+      <div class="t-sb sb r"><span data-roll="-1" data-pre="14:13">14:14</span><span><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><i class="bat"></i></span></div>
+      <div class="t-nav r"><span>‹ Ticket</span><span>Change reservation Cancel ticket</span></div>
+      <div class="t-tn r">G7517</div>
+      <div class="t-dt r"><b>10 month 20 day Tuesday</b><span>Electronic ticket · Ticketed</span></div>
+      <i class="ln l3 t-l1"></i>
+      <div class="t-tt">
+        <div class="r"><span class="lab">Go out</span><div class="tm" data-roll="1450">14:32</div><div class="stn">Shanghai Hongqiao</div></div>
+        <div class="r"><span class="lab">Arrive · Time 1 hours 09 min</span><div class="tm" data-roll="1550">15:41</div><div class="stn">Hangzhou East</div></div>
+      </div>
+      <i class="ln t-l2"></i>
+      <div class="t-c1">
+        <div class="hlab r">stop</div>
+        <div class="strip">
+          <i class="sline"></i>
+          <div class="stp o"><span class="tm r">14:32</span><i class="sd"></i><span class="nm r">Shanghai Hongqiao<small>12 Platform · A6 Check in</small></span></div>
+          <div class="stp"><span class="tm r">14:46</span><i class="sd"></i><span class="nm r">Shangyang South<small>Stop 2 min</small></span></div>
+          <div class="stp"><span class="tm r">14:59</span><i class="sd"></i><span class="nm r">Jiaxing Nan<small>Stop 2 min</small></span></div>
+          <div class="stp"><span class="tm r">15:09</span><i class="sd"></i><span class="nm r">Jiaxing South<small>Stop 2 min</small></span></div>
+          <div class="stp"><span class="tm r">15:21</span><i class="sd"></i><span class="nm r">Taizhou<small>Stop 2 min</small></span></div>
+          <div class="stp"><span class="tm r">15:30</span><i class="sd"></i><span class="nm r">Haining West<small>Stop 2 min</small></span></div>
+          <div class="stp z"><span class="tm r">15:41</span><i class="sd"></i><span class="nm r">Hangzhou East<small>Final destination</small></span></div>
+        </div>
+      </div>
+      <div class="t-c2">
+        <div class="hlab r">Seat</div>
+        <div class="cs r"><div><span class="lab">carriage</span><b>05</b></div><div><span class="lab">Seat</span><b>12F</b></div></div>
+        <div class="cs-sub r">Second Class Seat · window-facing · Lin Xiao</div>
+        <i class="ln lh" style="margin-top:26px"></i>
+        <div class="hlab r" style="margin-top:20px">Station location</div>
+        <div class="cars"><span></span><span></span><span></span><span></span><span class="on"></span><span></span><span></span><span></span></div>
+        <div class="carn r"><span>01</span><span>02</span><span>03</span><span>04</span><span class="on">05</span><span>06</span><span>07</span><span>08</span></div>
+        <div class="plat ln"></div>
+        <div class="platz r"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+        <i class="ln lh" style="margin-top:24px"></i>
+        <div class="qrw">
+          <svg id="qr" class="qr" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg>
+          <div class="qi r"><span class="lab">Electronic ticket</span><b>Lin Xiao</b><div class="pr">¥73.0</div><div class="od">E361845207</div></div>
+        </div>
+      </div>
+      <i class="homei"></i>
+    </div></div>
+  </div>
+
+  <div class="dev phone" style="left:48px;top:316px;width:196px;height:386px;--dd:800ms">
+    <div class="frame"></div>
+    <div class="scr"><i class="isl"></i><div class="ui ph" style="transform:scale(.5)" data-t0="1080" data-step="40">
+      <div class="p-sb sb r"><span data-roll="-1" data-pre="14:13">14:14</span><span><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><i class="bat"></i></span></div>
+      <div class="p-hd r"><span class="logo">On time</span><span>10 month 20 day Tuesday</span></div>
+      <i class="ln p-l1"></i>
+      <div class="p-nx r"><b>Next train</b><span>G7517 · Second Class Seat</span></div>
+      <div class="p-tm r" data-roll="1350">14:32</div>
+      <div class="p-rt r">Shanghai Hongqiao<i>→</i>Hangzhou East</div>
+      <div class="p-ar r">15:41 Arrive · 1 hours 09 min</div>
+      <i class="ln l2 p-l2"></i>
+      <div class="p-kv r"><div><span class="lab">Platform</span><b>12</b></div><div><span class="lab">Check-in gate</span><b>A6</b></div><div><span class="lab">carriage</span><b>05</b></div><div><span class="lab">Seat</span><b>12F</b></div></div>
+      <div class="p-cd"><div class="in"><span><span class="n" data-roll="-1" data-pre="19">18</span><span class="u">Well be out in a minute</span></span><span class="s">14:27 Stop checking in</span></div></div>
+      <div class="p-ls">
+        <div class="h r"><b>Next train</b><span>All 10 Ben</span></div>
+        <div class="p-row r"><b class="num">14:45</b><span class="tn">G7353</span><span class="ar">→ 15:44</span><span class="st">Available tickets</span></div>
+        <div class="p-row r"><b class="num">15:03</b><span class="tn">D3135</span><span class="ar">→ 16:31</span><span class="st">Available tickets</span></div>
+        <div class="p-row r"><b class="num">15:20</b><span class="tn">G1503</span><span class="ar">→ 16:08</span><span class="st w">Queue</span></div>
+        <div class="p-row r"><b class="num">15:41</b><span class="tn">G7519</span><span class="ar">→ 16:50</span><span class="st">Available tickets</span></div>
+      </div>
+      <div class="p-tabs r"><span class="on">Traveling</span><span>Always</span><span>Ticket</span><span>Profile</span></div>
+      <i class="homei"></i>
+    </div></div>
+  </div>
+
+  <div class="dev watch" style="left:440px;top:526px;width:147px;height:176px;--dd:950ms">
+    <i class="strap a"></i><i class="strap b"></i>
+    <i class="crown"></i>
+    <div class="frame"></div>
+    <div class="scr"><div class="ui wch" style="transform:scale(.6616)" data-t0="1250" data-step="70">
+      <div class="w-top r"><span>G7517</span><span data-roll="-1" data-pre="14:13">14:14</span></div>
+      <div class="w-lb r">Drive away</div>
+      <div class="w-big r"><span data-roll="1700" data-pre="19">18</span><small>min</small></div>
+      <div class="w-segs r" id="segs"></div>
+      <div class="w-kv r"><span>Platform<b>12</b></span><span>Check in<b>A6</b></span></div>
+    </div></div>
+  </div>
+
+  <button id="replay" type="button">Replay</button>
+</div>
+
+<script>
+(function(){
+  var scene = document.getElementById('scene');
+  var SV = 'http://www.w3.org/2000/svg';
+
+  function fit(){ scene.style.setProperty('--k', Math.min(innerWidth/1200, innerHeight/750)); }
+  fit(); addEventListener('resize', fit);
+
+  var grid = document.getElementById('grid'), xs = [], ys = [48,161,274,387,500,613,702];
+  for (var c = 0; c < 12; c++) xs.push(48 + c*94);
+  xs.push(1152);
+  xs.forEach(function(x,i){ var d=document.createElement('i'); d.className='gv'; d.style.left=x+'px'; d.style.setProperty('--i',i); grid.appendChild(d); });
+  ys.forEach(function(y,i){ var d=document.createElement('i'); d.className='gh'; d.style.top=y+'px'; d.style.setProperty('--i',i); grid.appendChild(d); });
+
+  var KM = [0,37,66,84,113,130,159], rail = document.querySelector('.rail');
+  KM.forEach(function(k,i){
+    var s=document.createElement('i'); s.className='st'+(i===0?' o':i===6?' z':'');
+    var x = 48 + k/159*1104; s.style.left = x+'px';
+    s.style.setProperty('--d', (500 + 1100*(x/1200)*0.9|0)+'ms');
+    rail.appendChild(s);
+  });
+
+  var tks = document.getElementById('tks');
+  for (var q = 0; q < 60; q++){
+    var hr = q%5===0, r = document.createElementNS(SV,'rect');
+    r.setAttribute('x', hr?-3.5:-1.2); r.setAttribute('width', hr?7:2.4);
+    r.setAttribute('y', hr?-96:-96); r.setAttribute('height', hr?26:9);
+    r.setAttribute('fill','#0D0D0D'); r.setAttribute('transform','rotate('+(q*6)+')');
+    r.setAttribute('class','tq'); r.style.setProperty('--d', (300 + q*12)+'ms');
+    tks.appendChild(r);
+  }
+
+  var segs = document.getElementById('segs');
+  for (var s = 0; s < 24; s++){ var g=document.createElement('i'); if(s<18) g.className='on'; if(s===18) g.className='x'; segs.appendChild(g); }
+
+  document.querySelectorAll('[data-roll]').forEach(function(el){
+    var fin = el.textContent, pre = el.dataset.pre || fin, t = +el.dataset.roll, di = 0;
+    el.textContent = '';
+    for (var k = 0; k < fin.length; k++){
+      var ch = fin[k], p = pre[k];
+      if (!/\d/.test(ch)) { el.appendChild(document.createTextNode(ch)); continue; }
+      var roll = t >= 0, pd = +p, fd = +ch, digs = [], j;
+      if (roll) for (j = 0; j <= pd; j++) digs.push(j); else digs.push(pd);
+      var tick = pd !== fd; if (tick) digs.push(fd);
+      if (!roll && !tick) { el.appendChild(document.createTextNode(ch)); continue; }
+      var sp = document.createElement('em'); sp.className = 'rl';
+      sp.innerHTML = '<em class="rp">'+ch+'</em><i class="o'+(roll?'':' still')+'" style="--n:'+(roll?pd:0)+';--rs:'+(t+di*70)+'ms"><i class="t'+(tick?' k':'')+'">'+digs.map(function(d){return '<i>'+d+'</i>';}).join('')+'</i></i>';
+      el.appendChild(sp); di++;
+    }
+  });
+
+  var ST = ['Shanghai Hongqiao','Shangyang South','Jiaxing Nan','Jiaxing South','Taizhou','Haining West','Hangzhou East'];
+  var TR = [
+    ['G7501',[[0,'14:05'],[3,'14:31','14:33'],[6,'14:52']],'past'],
+    ['G1371',[[0,'14:20'],[1,'14:36','14:38'],[3,'14:53','14:55'],[6,'15:10']],'g'],
+    ['G7353',[[0,'14:45'],[1,'14:57','14:59'],[3,'15:15','15:17'],[4,'15:27','15:29'],[6,'15:44']],'g'],
+    ['D3135',[[0,'15:03'],[1,'15:18','15:21'],[2,'15:34','15:37'],[3,'15:47','15:52'],[4,'16:04','16:06'],[5,'16:14','16:16'],[6,'16:31']],'d'],
+    ['G1503',[[0,'15:20'],[3,'15:45','15:47'],[6,'16:08']],'g'],
+    ['G7519',[[0,'15:41'],[1,'15:53','15:55'],[2,'16:06','16:08'],[3,'16:16','16:18'],[4,'16:28','16:30'],[5,'16:37','16:39'],[6,'16:50']],'g'],
+    ['G7355',[[0,'16:02'],[6,'16:46']],'g'],
+    ['D3137',[[0,'16:15'],[1,'16:30','16:33'],[3,'16:52','16:55'],[6,'17:30']],'d'],
+    ['G7521',[[0,'16:34'],[3,'16:59','17:01'],[6,'17:20']],'g'],
+    ['G7517',[[0,'14:32'],[1,'14:44','14:46'],[2,'14:57','14:59'],[3,'15:07','15:09'],[4,'15:19','15:21'],[5,'15:28','15:30'],[6,'15:41']],'sel']
+  ];
+  var L=76, R=596, T=22, B=252;
+  function mx(s){ var a=s.split(':'); return L + ((+a[0]-14)*60 + +a[1]) * (R-L)/180; }
+  function my(i){ return T + KM[i]/159*(B-T); }
+  function el(n, at, txt){ var e=document.createElementNS(SV,n); for (var k in at) e.setAttribute(k, at[k]); if (txt!=null) e.textContent=txt; return e; }
+  var svg = document.getElementById('marey');
+  var defs = el('defs',{}); var cp = el('clipPath',{id:'cp'}); cp.appendChild(el('rect',{x:L,y:0,width:R-L,height:B+4})); defs.appendChild(cp); svg.appendChild(defs);
+  var axis = el('g',{'class':'r'}); svg.appendChild(axis);
+  ST.forEach(function(n,i){
+    var y = my(i), end = (i===0||i===6);
+    axis.appendChild(el('line',{x1:L,x2:R,y1:y,y2:y,stroke:end?'#BDBDB9':'#E4E4E0','stroke-width':1}));
+    axis.appendChild(el('text',{x:0,y:y+4,'font-size':12,'font-weight':end?700:500,fill:'#0D0D0D'},n));
+  });
+  for (var m = 0; m <= 180; m += 15){
+    var x = L + m*(R-L)/180, hr = m%60===0;
+    axis.appendChild(el('line',{x1:x,x2:x,y1:hr?T-14:B,y2:hr?B+8:B+4,stroke:hr?'#BDBDB9':'#BDBDB9','stroke-width':1}));
+    if (hr) axis.appendChild(el('text',{x:x+4,y:B+22,'font-size':11,'font-weight':600,fill:'#8A8A87'},(14+m/60)+':00'));
+  }
+  var nowx = mx('14:14');
+  var lines = el('g',{'clip-path':'url(#cp)'}); svg.appendChild(lines);
+  var labels = el('g',{}); svg.appendChild(labels);
+  TR.forEach(function(tr,ti){
+    var pts=[]; tr[1].forEach(function(s){ pts.push([mx(s[1]), my(s[0])]); if (s[2]) pts.push([mx(s[2]), my(s[0])]); });
+    var d = 'M'+pts.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1);}).join('L');
+    var k = tr[2], col = k==='sel'?'#E2231A':k==='past'?'#D2D2CE':k==='d'?'#8A8A87':'#0D0D0D';
+    var p = el('path',{d:d,'class':'trn',pathLength:1,stroke:col,'stroke-width':k==='sel'?3.2:1.6});
+    var dl = k==='sel' ? 2650 : 1750 + ti*85;
+    p.style.setProperty('--d', dl+'ms'); if (k==='sel') p.style.setProperty('--du','1s');
+    lines.appendChild(p);
+    var lx = pts[0][0];
+    var t = el('text',{x:lx-1,y:T-6,'font-size':10,'font-weight':k==='sel'?800:600,fill:k==='sel'?'#E2231A':k==='past'?'#C4C4C0':'#0D0D0D','class':'r'},tr[0]);
+    labels.appendChild(t);
+    if (k==='sel') tr[1].forEach(function(s,si){
+      var c = el('circle',{cx:mx(s[2]||s[1]),cy:my(s[0]),r:3.6,fill:'#E2231A','class':'mdot'});
+      c.style.setProperty('--d', (2650 + si*150)+'ms'); labels.appendChild(c);
+    });
+  });
+  labels.appendChild(el('line',{x1:nowx,x2:nowx,y1:T-2,y2:B+8,stroke:'#E2231A','stroke-width':1,'stroke-dasharray':'2 2','class':'r'}));
+
+  var qr = document.getElementById('qr'), seed = 7517, dd = '';
+  function rnd(){ seed = (seed*1103515245 + 12345) & 0x7fffffff; return seed/0x7fffffff; }
+  function fin(x,y){ return (x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16); }
+  for (var y = 0; y < 25; y++) for (var x = 0; x < 25; x++){
+    var on;
+    if (fin(x,y)) {
+      var fx = x>16?x-18:x, fy = y>16?y-18:y;
+      on = (fx>=0&&fx<=6&&fy>=0&&fy<=6) && (fx===0||fx===6||fy===0||fy===6||(fx>=2&&fx<=4&&fy>=2&&fy<=4));
+    } else if (y===6) on = x%2===0; else if (x===6) on = y%2===0;
+    else on = rnd() < .5;
+    if (x>=16&&x<=20&&y>=16&&y<=20) on = (x===16||x===20||y===16||y===20||(x===18&&y===18));
+    if (on) dd += 'M'+x+' '+y+'h1v1h-1z';
+  }
+  qr.appendChild(el('path',{d:dd,fill:'#0D0D0D'}));
+
+  document.querySelectorAll('[data-t0]').forEach(function(box){
+    var t0 = +box.dataset.t0, st = +(box.dataset.step||40);
+    box.querySelectorAll('.r,.ln,.p-cd,.sline,.sd,.qr,.cars span').forEach(function(e,i){
+      if (!e.style.getPropertyValue('--d')) e.style.setProperty('--d', (t0 + i*st)+'ms');
+    });
+  });
+
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function play(){ scene.classList.remove('play'); void scene.offsetWidth; scene.classList.add('play'); }
+  var started = false;
+  function start(){ if (started) return; started = true; scene.classList.remove('wait'); if (!reduce) play(); }
+  document.getElementById('replay').addEventListener('click', play);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
+  setTimeout(start, 2500);
+})();
+</script>
+</body>
+</html>

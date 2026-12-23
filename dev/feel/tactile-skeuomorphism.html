@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reside</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=block" rel="stylesheet">
+<link id="cjk" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=block" rel="stylesheet">
+<style>
+@property --t{syntax:'<integer>';initial-value:23;inherits:false}
+:root{
+  --ink:#1d1d1f; --ink2:#6e6e73; --ink3:#a1a1a6;
+  --paper:#f5f4f1; --paper2:#ecebe7;
+  --green1:#5ad677; --green2:#2fb350;
+  --amber1:#ffd38a; --amber2:#ffae3d;
+  --blue1:#6fb1ff; --blue2:#2f7cf6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#d9d3ca;overflow:hidden}
+body{font-family:'Inter','Noto Sans SC',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#scene{position:absolute;left:50%;top:50%;width:1200px;height:750px;overflow:hidden;transform:translate(-50%,-50%)}
+svg{display:block}
+.ic{width:1em;height:1em}
+
+.wall{position:absolute;left:0;top:0;width:1200px;height:604px;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .4  0 0 0 0 .34  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    radial-gradient(900px 520px at 70% 10%,#f3eee6,transparent 70%),
+    linear-gradient(180deg,#e8e1d6 0%,#ddd4c7 70%,#cfc5b6 100%)}
+.light{position:absolute;inset:0;pointer-events:none}
+.pane{position:absolute;background:rgba(255,246,226,.78);filter:blur(5px);mix-blend-mode:soft-light}
+.pane2{position:absolute;background:linear-gradient(160deg,rgba(255,251,240,.82),rgba(255,240,212,.62));filter:blur(3.5px);border-radius:3px}
+.bloom{position:absolute;left:700px;top:0;width:460px;height:560px;background:radial-gradient(closest-side,rgba(255,244,222,.55),rgba(255,244,222,0));filter:blur(10px);transform:skewY(18deg)}
+.leaf{position:absolute;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:rgba(120,100,70,.16);filter:blur(4px)}
+.lampwarm{position:absolute;left:250px;top:40px;width:900px;height:560px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,190,110,.32),rgba(255,190,110,0));opacity:1}
+.skirt{position:absolute;left:0;top:596px;width:1200px;height:10px;background:linear-gradient(180deg,rgba(80,60,40,0),rgba(80,60,40,.18))}
+.table{position:absolute;left:0;top:604px;width:1200px;height:146px;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='146'><filter id='w'><feTurbulence type='fractalNoise' baseFrequency='.004 .32' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .22  0 0 0 0 .1  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23w)'/></svg>"),
+    linear-gradient(180deg,#b88c5c 0%,#cfa575 18%,#ddb886 60%,#e3c193 100%)}
+.table::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:rgba(255,236,205,.55)}
+.tablelight{position:absolute;left:720px;top:612px;width:480px;height:120px;background:rgba(255,236,200,.35);
+  filter:blur(10px);transform:skewX(-38deg);mix-blend-mode:soft-light}
+.cshadow{position:absolute;border-radius:50%;background:rgba(55,35,15,.42);filter:blur(7px)}
+
+.dev{position:absolute;transform-origin:0 0}
+/* iMac */
+.d-mac{left:40px;top:158px;scale:.42}
+.mac-glass{width:1308px;padding:14px;background:linear-gradient(180deg,#fbfbfa,#ecebe9);border-radius:22px 22px 0 0;
+  box-shadow:inset 0 2px 0 #fff,inset 0 0 0 1px rgba(0,0,0,.06)}
+.mac-chin{width:1308px;height:92px;border-radius:0 0 22px 22px;
+  background:linear-gradient(180deg,#d7e2ee 0%,#c2d2e2 40%,#b2c4d7 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 4px rgba(0,30,60,.12),0 30px 50px rgba(50,35,20,.25)}
+.mac-neck{width:300px;height:150px;margin:0 auto;
+  background:linear-gradient(90deg,#9db0c3 0%,#c8d6e4 22%,#dde7f0 50%,#c3d2e0 78%,#94a8bc 100%);
+  clip-path:polygon(6% 0,94% 0,100% 100%,0 100%)}
+.mac-foot{width:330px;height:14px;margin:0 auto;border-radius:3px 3px 6px 6px;background:linear-gradient(180deg,#e2eaf2,#9fb1c3)}
+.screen{position:relative;overflow:hidden}
+.d-mac .screen{width:1280px;height:800px;border-radius:6px}
+/* iPad */
+.d-tab{left:640px;top:262px;scale:.27}
+.tab-frame{padding:28px;border-radius:58px;background:#151517;
+  box-shadow:0 0 0 5px #cfd3d8,0 0 0 7px #a9aeb5,inset 0 0 0 2px #2b2b2e,0 40px 60px rgba(50,35,20,.28)}
+.d-tab .screen{width:820px;height:1180px;border-radius:30px}
+.tab-stand{width:380px;height:40px;margin:-2px auto 0;border-radius:0 0 18px 18px;background:linear-gradient(180deg,#8f959c,#d9dde1 40%,#b4b9bf)}
+/* iPhone */
+.d-pho{left:912px;top:312px;scale:.36}
+.pho-frame{padding:12px;border-radius:58px;background:#141416;
+  box-shadow:0 0 0 4px #d6d9dd,0 0 0 6px #a7acb3,inset 0 0 0 2px #2d2d30,0 34px 50px rgba(50,35,20,.3)}
+.d-pho .screen{width:360px;height:740px;border-radius:47px}
+.pho-dock{width:200px;height:48px;margin:-6px auto 0;border-radius:0 0 24px 24px;background:linear-gradient(180deg,#f4f2ee,#d8d4cd);
+  box-shadow:inset 0 2px 3px rgba(0,0,0,.18)}
+/* Watch */
+.d-wat{left:1090px;top:546px;scale:.36}
+.w-strap{width:150px;margin:0 auto;background:linear-gradient(90deg,#d6c7b2,#ece2d3 50%,#d4c4ae)}
+.w-strap.t{height:84px;border-radius:30px 30px 0 0;box-shadow:inset 0 10px 14px rgba(80,60,30,.15)}
+.w-strap.b{height:56px}
+.w-case{position:relative;padding:14px;border-radius:64px;
+  background:linear-gradient(145deg,#f2f3f5,#c3c7cc 45%,#e9ebee 70%,#a6abb2);
+  box-shadow:inset 0 2px 1px #fff,0 20px 30px rgba(50,35,20,.3)}
+.w-bezel{padding:10px;border-radius:52px;background:#111113}
+.d-wat .screen{width:198px;height:242px;border-radius:42px}
+.w-crown{position:absolute;right:-14px;top:70px;width:18px;height:56px;border-radius:7px;
+  background:repeating-linear-gradient(180deg,#d9dce0 0 3px,#9da3aa 3px 5px);box-shadow:0 2px 3px rgba(0,0,0,.25)}
+.w-btn{position:absolute;right:-8px;top:150px;width:10px;height:44px;border-radius:4px;background:linear-gradient(90deg,#b8bdc4,#e3e6ea)}
+.w-puck{width:230px;height:40px;margin:-4px auto 0;border-radius:0 0 40px 40px;background:linear-gradient(180deg,#fafafa,#d7d7d7);box-shadow:inset 0 3px 4px rgba(0,0,0,.15)}
+
+.raised{background:linear-gradient(180deg,#ffffff 0%,#f6f5f2 100%);
+  box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.08),0 6px 16px rgba(70,55,35,.10)}
+.well{background:linear-gradient(180deg,#e2e0dc,#eceae6);box-shadow:inset 0 2px 4px rgba(0,0,0,.16),inset 0 -1px 0 rgba(255,255,255,.9)}
+.tg{position:relative;flex:none;width:52px;height:32px;border-radius:16px;
+  background:linear-gradient(180deg,#dcdad6,#e9e7e3);box-shadow:inset 0 2px 4px rgba(0,0,0,.18),inset 0 -1px 0 rgba(255,255,255,.8)}
+.tg::after{content:'';position:absolute;left:2px;top:2px;width:28px;height:28px;border-radius:50%;
+  background:radial-gradient(circle at 50% 30%,#fff,#f1f1f1 60%,#dedede);box-shadow:0 2px 4px rgba(0,0,0,.28),0 0 0 .5px rgba(0,0,0,.08)}
+.tg.on{background:linear-gradient(180deg,#36b956,#5fd87d);box-shadow:inset 0 2px 4px rgba(0,60,10,.35),inset 0 -1px 0 rgba(255,255,255,.4)}
+.tg.on::after{transform:translateX(20px)}
+.key{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:20px;
+  background:linear-gradient(180deg,#ffffff,#eeece8);color:var(--ink2);
+  box-shadow:inset 0 1px 0 #fff,0 3px 0 #d2cec7,0 4px 2px rgba(0,0,0,.08),0 10px 16px rgba(70,55,35,.14)}
+.key.on{transform:translateY(2px);color:#5a3500;background:linear-gradient(180deg,#ffd590,#ffbb52);
+  box-shadow:inset 0 2px 5px rgba(150,80,0,.35),inset 0 -1px 0 rgba(255,255,255,.4),0 1px 0 #c98a2c,0 0 22px rgba(255,170,60,.45)}
+.sq{display:grid;place-items:center;flex:none;border-radius:24%;
+  background:linear-gradient(180deg,#ffffff,#e9e7e3);box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(0,0,0,.08),0 2px 4px rgba(0,0,0,.12)}
+.sq svg{width:80%;height:80%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.22))}
+.sq.warm{background:linear-gradient(180deg,#fff3dc,#ffd9a0)}
+.sq.cool{background:linear-gradient(180deg,#eaf4ff,#c4ddfb)}
+.sq.lin{background:linear-gradient(180deg,#f7f1e8,#e7dccb)}
+.sq.dark{background:linear-gradient(180deg,#4b4f57,#25272c)}
+.sq.night{background:linear-gradient(180deg,#5b6fb0,#2b3466)}
+.glow{opacity:1}
+
+.mac-desk{position:absolute;inset:0;background:
+  linear-gradient(180deg,#36508f 0%,#6a6ab4 32%,#c08bb5 56%,#f0a989 74%,#f6c49a 100%)}
+.mac-desk svg.hills{position:absolute;left:0;bottom:0;width:1280px;height:520px}
+.menubar{position:absolute;left:0;top:0;right:0;height:26px;display:flex;align-items:center;gap:22px;padding:0 18px;
+  background:rgba(250,248,246,.55);backdrop-filter:blur(20px);font-size:13px;color:#1d1d1f}
+.menubar b{font-weight:700}.menubar .r{margin-left:auto}
+.win{position:absolute;left:62px;top:44px;width:1156px;height:648px;border-radius:12px;overflow:hidden;display:grid;grid-template-columns:236px 1fr;
+  background:#faf9f7;box-shadow:0 0 0 .5px rgba(0,0,0,.25),0 22px 60px rgba(30,20,60,.45)}
+.side{position:relative;padding:14px 12px;background:rgba(232,230,236,.8);backdrop-filter:blur(30px) saturate(1.6);
+  border-right:1px solid rgba(0,0,0,.08)}
+.lights{display:flex;gap:8px;padding:2px 6px 22px}
+.lights i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.2),inset 0 1px 1px rgba(255,255,255,.5)}
+.side h6{font-size:11px;font-weight:600;color:var(--ink3);padding:12px 8px 6px}
+.si{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:7px;font-size:14px;color:#2c2c2e}
+.si .sq{width:24px;height:24px;border-radius:7px}
+.si em{margin-left:auto;font-style:normal;font-size:12px;color:var(--ink3)}
+.si.sel{background:rgba(0,0,0,.08)}
+.content{display:flex;flex-direction:column;min-width:0}
+.tbar{display:flex;align-items:center;gap:16px;height:56px;padding:0 22px;border-bottom:1px solid rgba(0,0,0,.07);background:linear-gradient(180deg,#fbfaf9,#f4f3f0)}
+.tbar b{font-size:17px;font-weight:700}.tbar small{display:block;font-size:12px;color:var(--ink2)}
+.seg{display:flex;padding:2px;border-radius:8px;margin-left:auto}
+.seg span{padding:4px 14px;border-radius:6px;font-size:13px;color:#3a3a3c}
+.seg span.on{background:linear-gradient(180deg,#fff,#f4f4f4);box-shadow:0 1px 2px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.08)}
+.tbtn{width:30px;height:28px;border-radius:7px;display:grid;place-items:center;font-size:16px;color:#555}
+.body{flex:1;display:grid;grid-template-columns:1fr 290px;grid-template-rows:auto 1fr;gap:18px;padding:18px 22px;min-height:0}
+.keys{grid-column:1/-1;display:flex;gap:14px}
+.keys .key{flex-direction:row;justify-content:flex-start;gap:12px;width:200px;height:64px;padding:0 14px;font-size:15px;font-weight:600}
+.keys .key small{display:block;font-size:11px;font-weight:400;opacity:.75}
+.keys .key svg{width:38px;height:38px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+.card{border-radius:18px;padding:16px 18px}
+.card h5{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:12px}
+.card h5 span{font-weight:400;color:var(--ink2);font-size:12px}
+
+.plan{position:relative;height:392px;border-radius:12px;padding:12px;background:linear-gradient(180deg,#e9e6e0,#e1ddd5);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.14)}
+.room{position:absolute;border:7px solid #fbfaf8;border-radius:3px;
+  box-shadow:0 3px 0 #d8d3ca,0 5px 8px rgba(60,45,25,.22),inset 0 2px 5px rgba(0,0,0,.18)}
+.room b{position:absolute;left:10px;top:8px;font-size:12px;font-weight:600;color:#4a4033;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.oak{background:repeating-linear-gradient(90deg,#d9b88c 0 38px,#d2af81 38px 39px,#dcbd92 39px 77px,#cfab7d 77px 78px)}
+.tile{background-color:#e8ecef;background-image:linear-gradient(#cfd6dc 1px,transparent 1px),linear-gradient(90deg,#cfd6dc 1px,transparent 1px);background-size:22px 22px}
+.rug{background:radial-gradient(#e7ddd0 1px,transparent 1.5px) 0 0/6px 6px,#efe6da}
+.room .lit{position:absolute;inset:0;background:radial-gradient(closest-side,rgba(255,196,110,.55),rgba(255,196,110,0));}
+.pin{position:absolute;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 30%,#fff,#ebe9e5);box-shadow:0 2px 4px rgba(0,0,0,.25),0 0 0 .5px rgba(0,0,0,.08)}
+.pin svg{width:24px;height:24px}
+.pin.on{box-shadow:0 2px 4px rgba(0,0,0,.25),0 0 0 3px rgba(255,180,70,.55),0 0 18px rgba(255,170,50,.8)}
+.sofa{position:absolute;border-radius:8px;background:linear-gradient(180deg,#a7b4c2,#8b9aab);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 2px 3px rgba(0,0,0,.25)}
+.bed{position:absolute;border-radius:6px;background:linear-gradient(180deg,#fff,#ebe7e0);box-shadow:0 2px 3px rgba(0,0,0,.2)}
+.bed::before{content:'';position:absolute;left:8%;right:8%;top:6%;height:18%;border-radius:4px;background:#f6f3ee;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.bed::after{content:'';position:absolute;left:0;right:0;bottom:0;height:52%;border-radius:0 0 6px 6px;background:linear-gradient(180deg,#c9b79e,#b9a58a)}
+.desk{position:absolute;border-radius:4px;background:linear-gradient(180deg,#8a6a4a,#6f5236);box-shadow:0 2px 3px rgba(0,0,0,.25)}
+.ctr{position:absolute;border-radius:3px;background:linear-gradient(180deg,#fafafa,#dedbd5);box-shadow:0 2px 3px rgba(0,0,0,.2)}
+.right{display:flex;flex-direction:column;gap:16px;min-height:0}
+.kwh{display:flex;align-items:baseline;gap:6px;margin:-4px 0 10px}
+.kwh b{font-size:34px;font-weight:600;letter-spacing:-.02em}.kwh span{font-size:13px;color:var(--ink2)}
+.bars{display:flex;align-items:flex-end;gap:7px;height:96px;padding:8px 10px 8px;border-radius:12px}
+.bars i{flex:1;height:100%;border-radius:6px;transform-origin:50% 100%;transform:scaleY(var(--h));
+  background:linear-gradient(180deg,#ffd38a,#ffa733);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 2px rgba(150,80,0,.35)}
+.bars i.n{background:linear-gradient(180deg,#d9d6d0,#c4c0b8);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 2px rgba(0,0,0,.15)}
+.hrs{display:flex;justify-content:space-between;font-size:10px;color:var(--ink3);padding:6px 12px 0}
+.dl{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid rgba(0,0,0,.06)}
+.dl:first-of-type{border-top:0}
+.dl .sq{width:36px;height:36px}
+.dl div{flex:1;font-size:14px;font-weight:500}.dl small{display:block;font-size:12px;font-weight:400;color:var(--ink2)}
+.dock{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;gap:10px;padding:8px 10px;border-radius:20px;
+  background:rgba(255,255,255,.32);backdrop-filter:blur(24px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 10px 30px rgba(40,20,60,.25)}
+.dock .sq{width:56px;height:56px;border-radius:13px;position:relative}
+.dock .sq svg{width:70%;height:70%}
+.dock .run::after{content:'';position:absolute;left:50%;bottom:-6px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:rgba(0,0,0,.55)}
+
+.tb{height:100%;padding:0 40px;background:linear-gradient(180deg,#f7f6f3,#eeece8)}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:16px 6px 0;font-size:15px;font-weight:600}
+.tb-h{display:flex;justify-content:space-between;align-items:flex-end;margin:20px 0 18px}
+.tb-h b{display:block;font-size:46px;font-weight:700;letter-spacing:-.01em}
+.tb-h small{font-size:17px;color:var(--ink2)}
+.rseg{display:flex;padding:4px;border-radius:14px}
+.rseg span{padding:9px 20px;border-radius:10px;font-size:16px;color:var(--ink2)}
+.rseg span.on{color:var(--ink);font-weight:600;background:linear-gradient(180deg,#fff,#f5f4f1);box-shadow:0 1px 3px rgba(0,0,0,.18),inset 0 1px 0 #fff}
+.thermo{position:relative;border-radius:34px;padding:26px 0 26px;text-align:center}
+.dial{position:relative;width:400px;height:400px;margin:0 auto}
+.dial .ticks{position:absolute;inset:0;border-radius:50%;
+  background:repeating-conic-gradient(from -135deg,#b9b4ac 0 .6deg,transparent .6deg 4.5deg);
+  -webkit-mask:radial-gradient(closest-side,transparent 89%,#000 89.5% 97%,transparent 97.5%);mask:radial-gradient(closest-side,transparent 89%,#000 89.5% 97%,transparent 97.5%);
+  clip-path:polygon(50% 50%,0 100%,0 0,100% 0,100% 100%)}
+.dial svg.arc{position:absolute;inset:0;width:100%;height:100%}
+.ring{position:absolute;inset:40px;border-radius:50%;
+  background:conic-gradient(from 10deg,#d6d6d6,#f7f7f7,#b8b8b8,#eeeeee,#c9c9c9,#fafafa,#bdbdbd,#e9e9e9,#d6d6d6);
+  box-shadow:0 18px 30px rgba(60,45,25,.28),0 4px 8px rgba(0,0,0,.15),inset 0 2px 1px rgba(255,255,255,.9)}
+.knob{position:absolute;inset:57px;border-radius:50%;
+  background:radial-gradient(circle at 50% 28%,#ffffff 0%,#f6f4f0 45%,#e4e0d9 100%);
+  box-shadow:inset 0 -6px 12px rgba(0,0,0,.08),inset 0 3px 2px #fff,0 3px 6px rgba(0,0,0,.2)}
+.knob .grip{position:absolute;inset:0;border-radius:50%;transform:rotate(var(--rot,0deg))}
+.knob .grip::before{content:'';position:absolute;left:50%;top:16px;width:12px;height:12px;margin-left:-6px;border-radius:50%;
+  background:radial-gradient(circle at 50% 35%,#ffc56b,#ff9a1f);box-shadow:0 0 10px rgba(255,150,30,.9),inset 0 1px 1px rgba(255,255,255,.7)}
+.temp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.temp .now{font-size:15px;color:var(--ink2);letter-spacing:.06em}
+.temp .big{display:flex;align-items:flex-start;font-weight:300;font-size:98px;line-height:1;letter-spacing:-.04em;color:#2b2b2d;margin:8px 0 6px}
+.temp .big .n{counter-reset:t var(--t)}.temp .big .n::before{content:counter(t)}
+.temp .big small{font-size:44px;margin-top:10px;letter-spacing:0}
+.temp .mode{display:inline-flex;align-items:center;gap:6px;font-size:15px;color:#2f7cf6;font-weight:500}
+.modes{display:flex;justify-content:center;gap:16px;margin-top:22px}
+.modes .key{width:118px;height:92px;font-size:15px;font-weight:500}
+.modes .key svg{width:32px;height:32px}
+.modes .key.blue{color:#0b4ea8;background:linear-gradient(180deg,#bfe0ff,#86c0ff);
+  box-shadow:inset 0 2px 5px rgba(0,60,140,.3),inset 0 -1px 0 rgba(255,255,255,.4),0 1px 0 #5d97d6,0 0 22px rgba(80,160,255,.45);transform:translateY(2px)}
+.tcard{border-radius:28px;padding:20px 28px;margin-top:18px}
+.tcard h5{display:flex;justify-content:space-between;font-size:20px;font-weight:600;margin-bottom:16px}
+.tcard h5 span{font-weight:400;color:var(--ink2);font-size:16px}
+.dim{display:flex;align-items:center;gap:18px;margin:10px 0}
+.dim .sq{width:52px;height:52px}
+.dim label{width:88px;font-size:17px}
+.slot{position:relative;flex:1;height:18px;border-radius:9px}
+.slot .fillw{position:absolute;left:3px;top:3px;bottom:3px;width:var(--v);border-radius:6px;transform-origin:0 50%;
+  background:linear-gradient(180deg,#ffd590,#ffb343);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.slot .cap{position:absolute;top:50%;left:var(--v);width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;
+  background:radial-gradient(circle at 50% 30%,#fff,#efede9 55%,#d6d2cb);box-shadow:0 3px 6px rgba(0,0,0,.28),0 0 0 .5px rgba(0,0,0,.1)}
+.slot .cap::after{content:'';position:absolute;inset:13px;border-radius:50%;box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}
+.dim em{width:56px;text-align:right;font-style:normal;font-size:17px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.ct .slot{background:linear-gradient(90deg,#ffb55c,#fff1d6 50%,#cfe3ff)}
+.curt{display:flex;gap:14px;align-items:center}
+.curt .key{width:84px;height:62px}.curt .key svg{width:26px;height:26px}
+.curt .prog{flex:1;height:62px;border-radius:16px;position:relative;overflow:hidden}
+.curt .prog i{position:absolute;top:6px;bottom:6px;width:10%;
+  background:repeating-linear-gradient(90deg,#efe5d6 0 7px,#dccdb6 7px 10px,#f3ebdf 10px 14px);box-shadow:0 2px 3px rgba(0,0,0,.15)}
+.curt .prog i.l{left:6px;border-radius:8px 3px 3px 8px}.curt .prog i.r{right:6px;border-radius:3px 8px 8px 3px}
+.curt .prog span{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;color:var(--ink2)}
+
+.ph{height:100%;padding:0 18px;background:linear-gradient(180deg,#f8f7f4,#efede9)}
+.ph .sbar{padding:16px 16px 0;font-size:15px}
+.ph-h{display:flex;justify-content:space-between;align-items:flex-end;margin:18px 2px 18px}
+.ph-h small{font-size:13px;color:var(--ink2)}
+.ph-h b{display:block;font-size:32px;font-weight:700;letter-spacing:-.01em;margin-top:2px}
+.plus{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:300;color:#555}
+.ph-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ph-keys .key{height:84px;font-size:13px;font-weight:500;border-radius:20px}
+.ph-keys .key svg{width:34px;height:34px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:24px 4px 10px}
+.sec b{font-size:18px;font-weight:700}.sec span{font-size:13px;color:var(--ink2)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile-c{border-radius:22px;padding:14px;height:124px;display:flex;flex-direction:column}
+.tile-c .row{display:flex;justify-content:space-between;align-items:flex-start}
+.tile-c .sq{width:46px;height:46px}
+.tile-c .tg{transform:scale(.8);transform-origin:100% 0}
+.tile-c b{margin-top:auto;font-size:15px;font-weight:600}
+.tile-c small{font-size:12px;color:var(--ink2)}
+.tile-c.on small{color:#b56b00}
+.env{display:flex;justify-content:space-around;margin-top:14px;padding:12px 6px;border-radius:18px;font-size:12px;color:var(--ink2);text-align:center}
+.env b{display:block;font-size:17px;font-weight:600;color:var(--ink)}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:82px;display:flex;justify-content:space-around;padding-top:10px;
+  background:rgba(250,249,247,.9);border-top:.5px solid rgba(0,0,0,.1);font-size:11px;color:var(--ink3)}
+.tabs div{display:flex;flex-direction:column;align-items:center;gap:3px}.tabs svg{width:26px;height:26px}
+.tabs .on{color:#e08a00}
+
+.wt{height:100%;background:#000;color:#fff;text-align:center;position:relative}
+.wt-top{display:flex;justify-content:space-between;padding:12px 18px 0;font-size:13px;font-weight:600}
+.wt-top span:first-child{color:#ffb54d}
+.wdial{position:relative;width:150px;height:150px;margin:2px auto 0}
+.wdial svg{position:absolute;inset:0}
+.wknob{position:absolute;inset:22px;border-radius:50%;background:radial-gradient(circle at 50% 28%,#4a4a4e,#1d1d20 70%);
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.18),0 4px 8px rgba(0,0,0,.6)}
+.wknob b{position:absolute;inset:0;display:grid;place-items:center;font-size:38px;font-weight:300;letter-spacing:-.03em}
+.wknob small{position:absolute;left:0;right:0;bottom:22px;font-size:11px;color:#6fb1ff}
+.wbtns{display:flex;justify-content:space-between;padding:0 16px;margin-top:-6px}
+.wbtns span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:300;
+  background:linear-gradient(180deg,#3a3a3e,#232326);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 4px rgba(0,0,0,.6)}
+
+.replay{position:absolute;left:14px;bottom:12px;z-index:50;width:30px;height:30px;border-radius:50%;cursor:pointer;display:grid;place-items:center;
+  border:0;color:rgba(90,65,35,.55);background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(240,230,215,.45));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 3px rgba(70,45,15,.25);transition:.2s}
+.replay:hover{color:#5a3a12}
+.replay:active{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(70,45,15,.3)}
+.replay svg{width:14px;height:14px}
+
+.play .light{animation:sun 2.6s ease-out both}
+@keyframes sun{from{opacity:0;transform:translateX(-60px)}}
+.play .lampwarm,.play .room .lit{animation:warm .9s ease-out 1.55s both}
+.play .room:nth-of-type(2) .lit{animation-delay:1.75s}.play .room:nth-of-type(3) .lit{animation-delay:1.95s}
+@keyframes warm{from{opacity:0}}
+.play .dev{animation:setdown .9s cubic-bezier(.3,1.4,.5,1) both}
+.play .d-mac{animation-delay:.15s}.play .d-tab{animation-delay:.32s}.play .d-pho{animation-delay:.48s}.play .d-wat{animation-delay:.62s}
+@keyframes setdown{0%{opacity:0;translate:0 -26px}35%{opacity:1}}
+.play .cshadow{animation:shadow .9s cubic-bezier(.3,1.2,.5,1) both}
+.play .cs1{animation-delay:.15s}.play .cs2{animation-delay:.32s}.play .cs3{animation-delay:.48s}.play .cs4{animation-delay:.62s}
+@keyframes shadow{from{opacity:0;transform:scale(1.5,2.2)}}
+.play .key.on{animation:press .7s cubic-bezier(.3,1.5,.5,1) 1.15s both}
+.play .modes .key.blue{animation:pressb .7s cubic-bezier(.3,1.5,.5,1) 1.3s both}
+@keyframes press{0%{transform:none;color:var(--ink2);background:linear-gradient(180deg,#ffffff,#eeece8);
+    box-shadow:inset 0 1px 0 #fff,0 3px 0 #d2cec7,0 4px 2px rgba(0,0,0,.08),0 10px 16px rgba(70,55,35,.14)}
+  30%{transform:translateY(4px) scale(.96)}}
+@keyframes pressb{0%{transform:none;color:var(--ink2);background:linear-gradient(180deg,#ffffff,#eeece8);
+    box-shadow:inset 0 1px 0 #fff,0 3px 0 #d2cec7,0 4px 2px rgba(0,0,0,.08),0 10px 16px rgba(70,55,35,.14)}
+  30%{transform:translateY(4px) scale(.96)}}
+.play .tg.on{animation:trk .5s ease-out 1.45s both}
+.play .tg.on::after{animation:knob .6s cubic-bezier(.3,1.6,.5,1) 1.45s both}
+.play .tile-c:nth-child(2) .tg.on,.play .tile-c:nth-child(2) .tg.on::after{animation-delay:1.6s}
+.play .tile-c:nth-child(3) .tg.on,.play .tile-c:nth-child(3) .tg.on::after{animation-delay:1.75s}
+.play .dl:nth-of-type(2) .tg.on,.play .dl:nth-of-type(2) .tg.on::after{animation-delay:1.65s}
+.play .dl:nth-of-type(3) .tg.on,.play .dl:nth-of-type(3) .tg.on::after{animation-delay:1.85s}
+@keyframes trk{from{background:linear-gradient(180deg,#dcdad6,#e9e7e3)}}
+@keyframes knob{from{transform:translateX(0)}}
+.play .knob .grip{animation:turn 1.5s cubic-bezier(.35,1.25,.5,1) 1.5s both}
+@keyframes turn{from{transform:rotate(-70deg)}}
+.play .temp .big .n{animation:count 1.1s steps(3,end) 1.55s both}
+@keyframes count{from{--t:20}to{--t:23}}
+.play .arc .v,.play .warc{animation:arc 1.5s cubic-bezier(.35,1.1,.5,1) 1.5s both}
+@keyframes arc{from{stroke-dashoffset:var(--off0)}}
+.play .bars i{animation:bar .8s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes bar{from{transform:scaleY(.04)}}
+.play .slot .fillw{animation:slw 1s cubic-bezier(.3,1.3,.5,1) 1.7s both}
+@keyframes slw{from{transform:scaleX(0)}}
+.play .slot .cap{animation:slc 1s cubic-bezier(.3,1.3,.5,1) 1.7s both}
+@keyframes slc{from{left:3%}}
+.play .curt .prog i{animation:drape 1.2s cubic-bezier(.3,1.1,.5,1) 1.9s both}
+@keyframes drape{from{width:47%}}
+.play .pin.on{animation:pinon .6s ease-out 1.6s both}
+@keyframes pinon{from{box-shadow:0 2px 4px rgba(0,0,0,.25),0 0 0 0 rgba(255,180,70,0),0 0 0 rgba(255,170,50,0)}}
+
+@media (prefers-reduced-motion:reduce){
+  #scene *,#scene *::before,#scene *::after{animation:none!important}
+  .replay{display:none}
+}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#f1d9a6"/></linearGradient>
+    <linearGradient id="gBrass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9b7434"/><stop offset=".5" stop-color="#f1d28e"/><stop offset="1" stop-color="#8a6428"/></linearGradient>
+    <radialGradient id="gGlow"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".95"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gWhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcdde0"/></linearGradient>
+    <linearGradient id="gCyl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d8dadd"/><stop offset=".35" stop-color="#ffffff"/><stop offset="1" stop-color="#c3c6ca"/></linearGradient>
+    <linearGradient id="gLinen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9dcc6"/><stop offset=".25" stop-color="#f8f0e2"/><stop offset=".5" stop-color="#dccab0"/><stop offset=".75" stop-color="#f6ecdc"/><stop offset="1" stop-color="#d9c6aa"/></linearGradient>
+    <linearGradient id="gRoof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef8a5a"/><stop offset="1" stop-color="#c85a35"/></linearGradient>
+    <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#eadbc3"/></linearGradient>
+    <linearGradient id="gWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a6"/><stop offset="1" stop-color="#ffb84a"/></linearGradient>
+    <linearGradient id="gScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a5468"/><stop offset=".5" stop-color="#1c2230"/><stop offset="1" stop-color="#0d1018"/></linearGradient>
+    <linearGradient id="gMoon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#f0c75a"/></linearGradient>
+    <linearGradient id="gKey" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8dc98"/><stop offset=".5" stop-color="#d9a744"/><stop offset="1" stop-color="#a87a22"/></linearGradient>
+    <linearGradient id="gFolder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ccaf8"/><stop offset="1" stop-color="#3f9be6"/></linearGradient>
+    <linearGradient id="gArc" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7ec0ff"/><stop offset="1" stop-color="#2f7cf6"/></linearGradient>
+    <symbol id="i-lamp" viewBox="0 0 64 64"><ellipse class="lampglow" cx="32" cy="36" rx="20" ry="9" fill="url(#gGlow)"/><rect x="30.5" y="30" width="3" height="22" rx="1.5" fill="url(#gBrass)"/><ellipse cx="32" cy="54" rx="11" ry="3.6" fill="#8a6428"/><ellipse cx="32" cy="53" rx="10" ry="2.6" fill="url(#gBrass)"/><path d="M22 10h20l8 22H14z" fill="url(#gShade)"/><path d="M14 32h36" stroke="#d9b36a" stroke-width="1.4"/><path d="M22 10h20" stroke="#fff" stroke-width="1.2"/></symbol>
+    <symbol id="i-ac" viewBox="0 0 64 64"><rect x="7" y="14" width="50" height="25" rx="7" fill="url(#gWhite)" stroke="rgba(0,0,0,.08)"/><rect x="13" y="32" width="38" height="3.4" rx="1.7" fill="#8f98a3"/><circle cx="49" cy="21" r="1.8" fill="#2f7cf6"/><path d="M18 44c2 4-2 6 0 10M32 44c2 4-2 6 0 10M46 44c2 4-2 6 0 10" stroke="#7ec0ff" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-curtain" viewBox="0 0 64 64"><rect x="24" y="12" width="16" height="42" fill="#cfe6ff"/><path d="M9 12h18c-4 14-1 28 3 42H9z" fill="url(#gLinen)"/><path d="M55 12H37c4 14 1 28-3 42h21z" fill="url(#gLinen)"/><rect x="6" y="8" width="52" height="4" rx="2" fill="url(#gBrass)"/></symbol>
+    <symbol id="i-puri" viewBox="0 0 64 64"><rect x="19" y="7" width="26" height="50" rx="10" fill="url(#gCyl)" stroke="rgba(0,0,0,.08)"/><g fill="#b9bdc2"><circle cx="26" cy="24" r="1.3"/><circle cx="32" cy="24" r="1.3"/><circle cx="38" cy="24" r="1.3"/><circle cx="26" cy="30" r="1.3"/><circle cx="32" cy="30" r="1.3"/><circle cx="38" cy="30" r="1.3"/><circle cx="26" cy="36" r="1.3"/><circle cx="32" cy="36" r="1.3"/><circle cx="38" cy="36" r="1.3"/><circle cx="26" cy="42" r="1.3"/><circle cx="32" cy="42" r="1.3"/><circle cx="38" cy="42" r="1.3"/></g><rect x="24" y="12" width="16" height="3" rx="1.5" fill="#9aa1a8"/></symbol>
+    <symbol id="i-home" viewBox="0 0 64 64"><rect x="15" y="28" width="34" height="26" rx="2" fill="url(#gWall)"/><rect x="21" y="34" width="9" height="9" rx="1.5" fill="url(#gWin)"/><rect x="35" y="36" width="9" height="18" rx="1.5" fill="#b07a4a"/><circle cx="42" cy="46" r="1" fill="#f2d28e"/><path d="M8 31L32 11l24 20-3 3L32 17 11 34z" fill="url(#gRoof)"/></symbol>
+    <symbol id="i-key" viewBox="0 0 64 64"><circle cx="22" cy="24" r="11" fill="url(#gKey)"/><circle cx="22" cy="24" r="4.5" fill="#fff" fill-opacity=".85"/><path d="M29 31l20 20-3 3-3-3-3 3-3-3 3-3-14-14z" fill="url(#gKey)"/></symbol>
+    <symbol id="i-tv" viewBox="0 0 64 64"><rect x="7" y="12" width="50" height="32" rx="4" fill="#2a2d33"/><rect x="9.5" y="14.5" width="45" height="27" rx="2" fill="url(#gScreen)"/><path d="M12 16l16 0-10 23h-6z" fill="#fff" fill-opacity=".1"/><rect x="26" y="45" width="12" height="5" fill="#9aa0a6"/><rect x="20" y="50" width="24" height="3" rx="1.5" fill="#c1c5ca"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 64 64"><path d="M38 10a22 22 0 1 0 16 34A18 18 0 1 1 38 10z" fill="url(#gMoon)"/><circle cx="48" cy="16" r="1.6" fill="#fff6c8"/><circle cx="54" cy="26" r="1.1" fill="#fff6c8"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 64 64"><g stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"><path d="M32 8v48M11 20l42 24M11 44l42-24"/><path d="M26 12l6 5 6-5M26 52l6-5 6 5"/></g></symbol>
+    <symbol id="i-sun" viewBox="0 0 64 64"><circle cx="32" cy="32" r="11" fill="currentColor"/><g stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M32 6v7M32 51v7M6 32h7M51 32h7M13.6 13.6l5 5M45.4 45.4l5 5M13.6 50.4l5-5M45.4 18.6l5-5"/></g></symbol>
+    <symbol id="i-auto" viewBox="0 0 64 64"><path d="M32 10a22 22 0 1 1-20 13" stroke="currentColor" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M6 18l7 7 7-8" stroke="currentColor" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="32" y="40" font-size="20" font-weight="700" text-anchor="middle" fill="currentColor" font-family="Inter">A</text></symbol>
+    <symbol id="i-drop" viewBox="0 0 64 64"><path d="M32 8C24 22 16 30 16 40a16 16 0 0 0 32 0c0-10-8-18-16-32z" fill="currentColor"/></symbol>
+    <symbol id="i-pend" viewBox="0 0 64 64"><path d="M32 4v14" stroke="#555" stroke-width="2"/><ellipse class="lampglow" cx="32" cy="46" rx="22" ry="10" fill="url(#gGlow)"/><path d="M14 40a18 18 0 0 1 36 0z" fill="url(#gShade)"/><path d="M14 40h36" stroke="#d9b36a" stroke-width="1.6"/><circle cx="32" cy="18" r="3" fill="url(#gBrass)"/></symbol>
+  </defs>
+</svg>
+
+<div id="scene" class="play">
+  <div class="wall"></div>
+  <div class="lampwarm"></div>
+  <div class="light">
+    <i class="pane2" style="left:770px;top:40px;width:150px;height:200px;transform:skewY(18deg)"></i>
+    <i class="pane2" style="left:932px;top:92px;width:150px;height:200px;transform:skewY(18deg)"></i>
+    <i class="pane2" style="left:770px;top:254px;width:150px;height:200px;transform:skewY(18deg)"></i>
+    <i class="pane2" style="left:932px;top:306px;width:150px;height:200px;transform:skewY(18deg)"></i>
+    <i class="bloom"></i>
+    <i class="leaf" style="left:1050px;top:120px;width:60px;height:26px;transform:rotate(-30deg)"></i>
+    <i class="leaf" style="left:1010px;top:160px;width:54px;height:22px;transform:rotate(20deg)"></i>
+    <i class="leaf" style="left:1080px;top:190px;width:70px;height:26px;transform:rotate(-55deg)"></i>
+    <i class="leaf" style="left:1040px;top:230px;width:50px;height:20px;transform:rotate(35deg)"></i>
+    <i class="leaf" style="left:1100px;top:262px;width:64px;height:24px;transform:rotate(-15deg)"></i>
+  </div>
+  <div class="skirt"></div>
+  <div class="table"></div>
+  <div class="light"><i class="tablelight"></i></div>
+
+  <i class="cshadow cs1" style="left:160px;top:600px;width:340px;height:16px"></i>
+  <i class="cshadow cs2" style="left:675px;top:598px;width:170px;height:12px"></i>
+  <i class="cshadow cs3" style="left:930px;top:597px;width:100px;height:11px"></i>
+  <i class="cshadow cs4" style="left:1088px;top:704px;width:96px;height:12px"></i>
+
+  <div class="dev d-mac">
+    <div class="mac-glass"><div class="screen">
+      <div class="mac-desk">
+        <svg class="hills" viewBox="0 0 1280 520" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e98b8a"/><stop offset="1" stop-color="#9a4f86"/></linearGradient>
+            <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4598a"/><stop offset="1" stop-color="#4d2f73"/></linearGradient>
+            <linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3c86"/><stop offset="1" stop-color="#1f1d4a"/></linearGradient>
+          </defs>
+          <path d="M0 230C180 150 320 170 470 230S800 190 960 140 1180 150 1280 120V520H0z" fill="url(#h1)" opacity=".9"/>
+          <path d="M0 320C160 260 300 300 460 330S760 260 940 300 1160 340 1280 280V520H0z" fill="url(#h2)"/>
+          <path d="M0 420C200 370 380 420 560 430S900 380 1080 420 1240 440 1280 430V520H0z" fill="url(#h3)"/>
+        </svg>
+        <div class="menubar"><b>Reside</b><span>Files</span><span>Edit</span><span>Show</span><span>Window</span><span>Help</span><span class="r">Tuesday 18:30</span></div>
+        <div class="win">
+          <aside class="side">
+            <div class="lights"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+            <div class="si sel"><span class="sq warm"><svg><use href="#i-home"/></svg></span>My home<em>12</em></div>
+            <h6>Room</h6>
+            <div class="si"><span class="sq warm"><svg><use href="#i-lamp"/></svg></span>Living room<em>5</em></div>
+            <div class="si"><span class="sq night"><svg><use href="#i-moon"/></svg></span>Bedroom<em>3</em></div>
+            <div class="si"><span class="sq lin"><svg><use href="#i-pend"/></svg></span>The study<em>2</em></div>
+            <div class="si"><span class="sq cool"><svg><use href="#i-puri"/></svg></span>Kitchen<em>4</em></div>
+            <div class="si"><span class="sq cool"><svg><use href="#i-ac"/></svg></span>Toilet<em>1</em></div>
+            <h6>Scene</h6>
+            <div class="si"><span class="sq warm"><svg><use href="#i-home"/></svg></span>Home</div>
+            <div class="si"><span class="sq dark"><svg><use href="#i-tv"/></svg></span>Watch movie</div>
+            <div class="si"><span class="sq night"><svg><use href="#i-moon"/></svg></span>Sleep</div>
+          </aside>
+          <section class="content">
+            <div class="tbar"><div><b>My home</b><small>12 Turn on a device · Inside 23.5°</small></div>
+              <div class="seg well"><span class="on">Overview</span><span>Energy consumption</span><span>Automation</span></div>
+              <span class="tbtn raised">＋</span></div>
+            <div class="body">
+              <div class="keys">
+                <div class="key on"><svg><use href="#i-home"/></svg><div>Home<small>Enabled</small></div></div>
+                <div class="key"><svg><use href="#i-key"/></svg><div>Leave home<small>Close All</small></div></div>
+                <div class="key"><svg><use href="#i-tv"/></svg><div>Watch movie<small>Dim the lights</small></div></div>
+                <div class="key"><svg><use href="#i-moon"/></svg><div>Sleep<small>23:00 Auto</small></div></div>
+              </div>
+              <div class="card raised" style="padding:14px">
+                <h5>layout <span>Tap on a room to view devices</span></h5>
+                <div class="plan">
+                  <div class="room oak" style="left:12px;top:12px;width:318px;height:226px"><i class="lit"></i><b>Living room</b>
+                    <i class="sofa" style="left:40px;top:150px;width:150px;height:40px"></i>
+                    <i class="ctr" style="left:80px;top:100px;width:70px;height:34px;background:linear-gradient(180deg,#a07c58,#87653f)"></i>
+                    <span class="pin on" style="left:210px;top:140px"><svg><use href="#i-lamp"/></svg></span>
+                    <span class="pin on" style="left:250px;top:24px"><svg><use href="#i-ac"/></svg></span>
+                    <span class="pin on" style="left:30px;top:40px"><svg><use href="#i-curtain"/></svg></span>
+                  </div>
+                  <div class="room rug" style="left:338px;top:12px;width:206px;height:180px"><i class="lit"></i><b>Bedroom</b>
+                    <i class="bed" style="left:50px;top:42px;width:96px;height:118px"></i>
+                    <span class="pin" style="left:156px;top:118px"><svg><use href="#i-moon"/></svg></span>
+                  </div>
+                  <div class="room oak" style="left:338px;top:200px;width:206px;height:156px"><i class="lit"></i><b>The study</b>
+                    <i class="desk" style="left:40px;top:84px;width:120px;height:36px"></i>
+                    <span class="pin on" style="left:150px;top:30px"><svg><use href="#i-pend"/></svg></span>
+                  </div>
+                  <div class="room tile" style="left:12px;top:246px;width:190px;height:110px"><b>Kitchen</b>
+                    <i class="ctr" style="left:10px;top:60px;width:160px;height:28px"></i>
+                    <span class="pin" style="left:140px;top:14px"><svg><use href="#i-puri"/></svg></span>
+                  </div>
+                  <div class="room tile" style="left:210px;top:246px;width:120px;height:110px"><b>Toilet</b></div>
+                </div>
+              </div>
+              <div class="right">
+                <div class="card raised">
+                  <h5>Power today <span>More than yesterday −12%</span></h5>
+                  <div class="kwh"><b>6.4</b><span>degrees</span></div>
+                  <div class="bars well" id="bars"></div>
+                  <div class="hrs"><span>0 h</span><span>6</span><span>12</span><span>18</span><span>Now</span></div>
+                </div>
+                <div class="card raised" style="padding-top:12px;padding-bottom:6px">
+                  <h5 style="margin-bottom:4px">Common devices <span>Living room</span></h5>
+                  <div class="dl"><span class="sq warm"><svg><use href="#i-lamp"/></svg></span><div>Lamp on a table<small>60% · Warm light</small></div><i class="tg on"></i></div>
+                  <div class="dl"><span class="sq cool"><svg><use href="#i-ac"/></svg></span><div>Air conditioning<small>Cooling · 23.5°</small></div><i class="tg on"></i></div>
+                  <div class="dl"><span class="sq lin"><svg><use href="#i-curtain"/></svg></span><div>Curtains<small>Open 80%</small></div><i class="tg on"></i></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="dock">
+          <span class="sq warm run"><svg><use href="#i-home"/></svg></span>
+          <span class="sq" style="background:linear-gradient(180deg,#fff,#eef3f8)"><svg viewBox="0 0 64 64"><path d="M8 18a4 4 0 0 1 4-4h14l5 6h21a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" fill="url(#gFolder)"/><path d="M8 26h48" stroke="#fff" stroke-opacity=".5"/></svg></span>
+          <span class="sq" style="background:#fff"><svg viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="14" rx="3" fill="#ff5a4e"/><text x="32" y="18.5" font-size="9" text-anchor="middle" fill="#fff" font-family="Noto Sans SC" font-weight="700">Tuesday</text><text x="32" y="50" font-size="26" text-anchor="middle" fill="#222" font-family="Inter" font-weight="300">20</text></svg></span>
+          <span class="sq" style="background:linear-gradient(180deg,#fff7c9,#ffe27a)"><svg viewBox="0 0 64 64"><rect x="12" y="8" width="40" height="48" rx="3" fill="#fffdf2"/><rect x="12" y="8" width="40" height="9" rx="3" fill="#f5c533"/><g stroke="#e3dcc0" stroke-width="1.6"><path d="M17 26h30M17 33h30M17 40h30M17 47h22"/></g></svg></span>
+          <span class="sq" style="background:linear-gradient(180deg,#ff8aa1,#f0405e)"><svg viewBox="0 0 64 64"><path d="M26 44V18l22-5v26" stroke="#fff" stroke-width="4" fill="none"/><ellipse cx="21" cy="45" rx="6" ry="5" fill="#fff"/><ellipse cx="43" cy="40" rx="6" ry="5" fill="#fff"/></svg></span>
+          <span class="sq" style="background:linear-gradient(180deg,#d6d8dc,#9ea3aa)"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="16" fill="none" stroke="#5d636b" stroke-width="7" stroke-dasharray="5 3.4"/><circle cx="32" cy="32" r="10" fill="#e9ebee"/><circle cx="32" cy="32" r="4" fill="#7a8088"/></svg></span>
+        </div>
+      </div>
+    </div></div>
+    <div class="mac-chin"></div>
+    <div class="mac-neck"></div><div class="mac-foot"></div>
+  </div>
+
+  <div class="dev d-tab">
+    <div class="tab-frame"><div class="screen">
+      <div class="tb">
+        <div class="sbar"><span>18:30</span><span>Wi-Fi · 82%</span></div>
+        <div class="tb-h"><div><small>5 Turn on a device · Humidity 48%</small><b>Living room</b></div>
+          <div class="rseg well"><span class="on">Living room</span><span>Bedroom</span><span>The study</span></div></div>
+        <div class="thermo raised">
+          <div class="dial">
+            <div class="ticks"></div>
+            <svg class="arc" viewBox="0 0 440 440"><path d="M78 362A200 200 0 1 1 362 362" fill="none" stroke="#e3dfd8" stroke-width="10" stroke-linecap="round"/>
+              <path class="v" d="M78 362A200 200 0 1 1 362 362" fill="none" stroke="url(#gArc)" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100" style="--off0:96;stroke-dashoffset:38;filter:drop-shadow(0 0 6px rgba(60,140,255,.6))"/></svg>
+            <div class="ring"></div>
+            <div class="knob"><i class="grip" style="--rot:32deg"></i>
+              <div class="temp"><span class="now">Inside 25.1°</span><div class="big"><span class="n"></span><small>.5°</small></div><span class="mode"><svg class="ic"><use href="#i-snow"/></svg>Refrigerating</span></div>
+            </div>
+          </div>
+          <div class="modes">
+            <div class="key blue"><svg><use href="#i-snow"/></svg>Cooling</div>
+            <div class="key"><svg><use href="#i-sun"/></svg>Heat up</div>
+            <div class="key"><svg><use href="#i-auto"/></svg>Auto</div>
+            <div class="key"><svg><use href="#i-drop"/></svg>Dew removal</div>
+          </div>
+        </div>
+        <div class="tcard raised">
+          <h5>Lighting <span>Warm light · 2700K</span></h5>
+          <div class="dim"><span class="sq warm"><svg><use href="#i-lamp"/></svg></span><label>Lamp on a table</label><div class="slot well" style="--v:60%"><i class="fillw"></i><i class="cap"></i></div><em>60%</em></div>
+          <div class="dim"><span class="sq warm"><svg><use href="#i-pend"/></svg></span><label>Light fixture</label><div class="slot well" style="--v:35%"><i class="fillw"></i><i class="cap"></i></div><em>35%</em></div>
+        </div>
+        <div class="tcard raised">
+          <h5>Curtains <span>Open 80%</span></h5>
+          <div class="curt"><div class="key"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" transform="rotate(180 12 12)" stroke="#666" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></div>
+            <div class="prog well"><i class="l"></i><i class="r"></i><span>80%</span></div>
+            <div class="key"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" stroke="#666" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></div></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tab-stand"></div>
+  </div>
+
+  <div class="dev d-pho">
+    <div class="pho-frame"><div class="screen">
+      <div class="ph">
+        <div class="sbar"><span>18:30</span><span>●●●● 5G</span></div>
+        <div class="ph-h"><div><small>Tuesday · Outside 16° Clear</small><b>My home</b></div><span class="plus raised">＋</span></div>
+        <div class="ph-keys">
+          <div class="key on"><svg><use href="#i-home"/></svg>Home</div>
+          <div class="key"><svg><use href="#i-key"/></svg>Leave home</div>
+          <div class="key"><svg><use href="#i-tv"/></svg>Watch movie</div>
+          <div class="key"><svg><use href="#i-moon"/></svg>Sleep</div>
+        </div>
+        <div class="sec"><b>Living room</b><span>5 A device</span></div>
+        <div class="tiles">
+          <div class="tile-c raised on"><div class="row"><span class="sq warm"><svg><use href="#i-lamp"/></svg></span><i class="tg on"></i></div><b>Lamp on a table</b><small>On · 60%</small></div>
+          <div class="tile-c raised on"><div class="row"><span class="sq cool"><svg><use href="#i-ac"/></svg></span><i class="tg on"></i></div><b>Air conditioning</b><small>Cooling · 23.5°</small></div>
+          <div class="tile-c raised on"><div class="row"><span class="sq lin"><svg><use href="#i-curtain"/></svg></span><i class="tg on"></i></div><b>Curtains</b><small>Open 80%</small></div>
+          <div class="tile-c raised"><div class="row"><span class="sq"><svg><use href="#i-puri"/></svg></span><i class="tg"></i></div><b>Air purifier</b><small>Close · Air Quality Good</small></div>
+        </div>
+        <div class="env well"><div><b>23.5°</b>Inside</div><div><b>48%</b>Humidity</div><div><b>Yu</b>Air</div></div>
+        <div class="tabs">
+          <div class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" fill="currentColor"/></svg>Home</div>
+          <div><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor"/><rect x="13" y="3" width="8" height="8" rx="2" fill="currentColor"/><rect x="3" y="13" width="8" height="8" rx="2" fill="currentColor"/><rect x="13" y="13" width="8" height="8" rx="2" fill="currentColor"/></svg>Room</div>
+          <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>Automation</div>
+          <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="currentColor"/></svg>Profile</div>
+        </div>
+      </div>
+    </div></div>
+    <div class="pho-dock"></div>
+  </div>
+
+  <div class="dev d-wat">
+    <div class="w-strap t"></div>
+    <div class="w-case"><i class="w-crown"></i><i class="w-btn"></i><div class="w-bezel"><div class="screen">
+      <div class="wt">
+        <div class="wt-top"><span>Living room</span><span>18:30</span></div>
+        <div class="wdial">
+          <svg viewBox="0 0 150 150"><path d="M27 123A68 68 0 1 1 123 123" fill="none" stroke="#2a2a2d" stroke-width="9" stroke-linecap="round"/>
+            <path class="warc" d="M27 123A68 68 0 1 1 123 123" fill="none" stroke="url(#gArc)" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="100" style="--off0:96;stroke-dashoffset:38"/></svg>
+          <div class="wknob"><b>23.5°</b><small>Cooling</small></div>
+        </div>
+        <div class="wbtns"><span>−</span><span>＋</span></div>
+      </div>
+    </div></div></div>
+    <div class="w-strap b"></div>
+    <div class="w-puck"></div>
+  </div>
+
+  <button class="replay" id="replay" title="Replay" aria-label="Replay"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+</div>
+<script>
+(function(){
+  var sc=document.getElementById('scene');
+  function fit(){var s=Math.min(innerWidth/1200,innerHeight/750);sc.style.transform='translate(-50%,-50%) scale('+s+')'}
+  fit();addEventListener('resize',fit);
+  var hs=[.18,.12,.1,.1,.14,.32,.48,.36,.3,.42,.62,.86],now=11;
+  document.getElementById('bars').innerHTML=hs.map(function(v,i){return '<i class="'+(i<5?'n':'')+'" style="--h:'+v+';animation-delay:'+(1.0+i*0.06).toFixed(2)+'s"></i>'}).join('');
+  var t;function end(){sc.classList.remove('play')}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)end();else t=setTimeout(end,4800);
+  document.getElementById('replay').onclick=function(){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    sc.classList.remove('play');void sc.offsetWidth;sc.classList.add('play');clearTimeout(t);t=setTimeout(end,4800)};
+})();
+</script>
+</body>
+</html>

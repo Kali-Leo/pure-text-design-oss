@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Woodland Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+@property --frame{syntax:'<color>';inherits:true;initial-value:#7a5638}
+:root{
+  --linen:#f3eee6; --paper:#faf7f2; --ink:#2f2b26; --muted:#8b8277; --line:#e4dccf;
+  --oak:#c9a173; --oak-l:#dcc19c; --walnut:#7a5638; --smoke:#5d4838; --sage:#8e9a84; --clay:#b87b5c; --stone:#d4cbbd; --oat:#dacfbd;
+  --sans:"DM Sans","Noto Sans SC","Noto Sans CJK SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#d9cfc1}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:0;top:0;width:1200px;height:750px;transform-origin:0 0;overflow:hidden;
+  background:
+   radial-gradient(60% 50% at 22% 30%,rgba(255,252,246,.55),transparent 70%),
+   radial-gradient(40% 35% at 70% 20%,rgba(214,201,182,.35),transparent 70%),
+   radial-gradient(30% 40% at 45% 60%,rgba(255,250,240,.35),transparent 70%),
+   radial-gradient(35% 30% at 88% 55%,rgba(205,191,170,.3),transparent 70%),
+   linear-gradient(180deg,#ebe3d7 0%,#e6ddcf 70%,#ddd2c2 100%)}
+
+/* ---------- room ---------- */
+.floor{position:absolute;left:0;right:0;top:700px;bottom:0;background:linear-gradient(180deg,#cdb796,#c2a983);}
+.floor::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 148px,rgba(90,64,40,.18) 148px 149px)}
+.skirt{position:absolute;left:0;right:0;top:694px;height:7px;background:#efe8dd;box-shadow:0 1px 0 rgba(90,64,40,.15)}
+.rug{position:absolute;left:250px;width:760px;top:722px;height:40px;background:#e6dccd;border-radius:3px;box-shadow:0 0 0 6px #d9ccb8 inset}
+.sunw{position:absolute;left:300px;top:20px;width:700px;height:650px;filter:blur(18px)}
+.sun{position:absolute;left:30px;top:20px;width:640px;height:610px;clip-path:polygon(40% 0,100% 0,62% 100%,0 100%);
+  background:linear-gradient(115deg,rgba(255,247,230,0),rgba(255,247,230,.75) 32%,rgba(255,244,222,.62) 70%,rgba(255,246,228,0))}
+.leaves{position:absolute;left:520px;top:30px;width:420px;height:300px;filter:blur(5px);opacity:.55;transform-origin:70% 0}
+.leaves i{position:absolute;width:46px;height:18px;border-radius:50%;background:rgba(110,92,70,.22)}
+.lamp{position:absolute;left:52px;top:0;width:120px;height:250px}
+.glow{position:absolute;left:-80px;top:40px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,170,.55),rgba(255,226,170,0) 65%)}
+.sideboard{position:absolute;left:60px;width:1080px;top:588px;height:110px}
+.sb-top{position:absolute;left:0;right:0;top:0;height:12px;background:linear-gradient(180deg,#7a604b,#5d4838);border-radius:2px}
+.sb-body{position:absolute;left:8px;right:8px;top:12px;height:92px;background:
+  repeating-linear-gradient(90deg,#5a4535 0 9px,#4d3a2c 9px 10px);box-shadow:inset 0 6px 8px -4px rgba(0,0,0,.35)}
+.sb-body::before{content:"";position:absolute;left:33.3%;top:0;bottom:0;width:2px;background:#3d2e23}
+.sb-body::after{content:"";position:absolute;left:66.6%;top:0;bottom:0;width:2px;background:#3d2e23}
+.sb-leg{position:absolute;top:104px;width:10px;height:28px;background:#4a382b;border-radius:0 0 3px 3px}
+.shelf{position:absolute;left:792px;top:360px;width:360px;height:14px;background:linear-gradient(180deg,#7a604b,#5d4838);border-radius:2px;box-shadow:0 14px 18px -10px rgba(60,40,25,.45)}
+.cast{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(50,35,22,.35),transparent);filter:blur(2px)}
+
+/* ---------- devices ---------- */
+.dev{position:absolute}
+.view{position:relative;overflow:hidden}
+.scr{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}
+.wake{position:absolute;inset:0;background:#0d0c0b;pointer-events:none;opacity:0}
+.mon{padding:12px 12px 0;background:#f7f5f1;border-radius:14px 14px 0 0;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.mon .view{border-radius:2px}
+.chin{height:30px;background:linear-gradient(180deg,#e6dccb,#dccfba);border-radius:0 0 14px 14px;box-shadow:0 0 0 1px rgba(0,0,0,.05)}
+.neck{margin:0 auto;width:74px;height:56px;background:linear-gradient(90deg,#cfc2ad,#e2d7c6 50%,#cbbda7)}
+.foot{margin:0 auto;width:150px;height:5px;background:#cdbfa8;border-radius:2px}
+.tab{padding:8px;background:#17171a;border-radius:16px;box-shadow:0 0 0 2px #e3dccf,0 16px 22px -12px rgba(50,35,22,.5)}
+.tab .view{border-radius:9px}
+.stand{position:absolute;left:50%;transform:translateX(-50%);height:12px;background:linear-gradient(180deg,#d9bd96,#c29e72);border-radius:3px}
+.ph{padding:5px;background:#17171a;border-radius:20px;box-shadow:0 0 0 2px #e3dccf,0 14px 18px -10px rgba(50,35,22,.5)}
+.ph .view{border-radius:15px}
+.watchwrap{width:116px;height:210px}
+.band{position:absolute;left:31px;width:54px;background:repeating-linear-gradient(0deg,#c9bca4 0 3px,#bcae95 3px 5px)}
+.band.up{top:0;height:40px;border-radius:8px 8px 0 0}
+.band.dn{top:160px;height:24px}
+.wcase{position:absolute;left:0;top:30px;width:116px;height:138px;padding:9px;background:linear-gradient(145deg,#efe9df,#cfc6b8);border-radius:30px;box-shadow:0 8px 14px -6px rgba(50,35,22,.5)}
+.wcase .view{border-radius:22px;background:#000}
+.puck{position:absolute;left:8px;top:172px;width:100px;height:30px;border-radius:50%/40%;background:linear-gradient(180deg,#d6b991,#b8956a);box-shadow:0 6px 10px -6px rgba(50,35,22,.6)}
+.books{position:absolute;left:968px;top:540px;width:150px}
+.books i{display:block;height:16px;border-radius:2px;margin-top:2px}
+.cup{position:absolute;left:1020px;top:512px;width:36px;height:28px;border-radius:4px 4px 14px 14px;background:linear-gradient(90deg,#3c3631,#57504a 40%,#3c3631)}
+
+/* ---------- shared product type ---------- */
+.price{font-family:"DM Sans",sans-serif;font-weight:400;letter-spacing:.01em}
+.pill{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:0 22px;height:44px;font-size:14px}
+.pill.dark{background:var(--ink);color:var(--linen)}
+.pill.line{box-shadow:0 0 0 1px var(--ink) inset}
+
+/* ---------- desktop: store ---------- */
+.d{width:1280px;height:800px;background:var(--paper);font-size:14px}
+.d-nav{height:72px;display:flex;align-items:center;padding:0 48px;gap:40px}
+.logo{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:500;letter-spacing:.3em}
+.logo i{width:22px;height:22px;border-radius:50%;background:var(--oak);box-shadow:inset -6px -4px 0 rgba(0,0,0,.08)}
+.d-nav nav{display:flex;gap:30px;color:var(--muted);font-size:14px;letter-spacing:.08em}
+.d-nav nav .on{color:var(--ink)}
+.d-nav .r{margin-left:auto;display:flex;gap:26px;align-items:center;color:var(--muted);font-size:13px}
+.bag{display:flex;align-items:center;gap:8px;color:var(--ink)}
+.bag b{width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--linen);font-size:11px;display:grid;place-items:center;font-weight:500}
+.hero{margin:6px 48px 0;height:450px;display:grid;grid-template-columns:380px 1fr;gap:32px}
+.hero .txt{display:flex;flex-direction:column;justify-content:center;padding-bottom:20px}
+.kick{font-size:13px;color:var(--muted);letter-spacing:.2em}
+.hero h1{font-size:48px;font-weight:300;line-height:1.25;letter-spacing:.06em;margin:18px 0 18px}
+.hero p{color:var(--muted);line-height:1.9;font-size:15px;max-width:300px}
+.hero .acts{display:flex;gap:14px;margin-top:30px}
+.scene{position:relative;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#ebe2d5 0 70%,#dccdb6 70%)}
+.scene svg{position:absolute;left:0;top:0}
+.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:30px 48px 0}
+.pc{display:flex;gap:14px;align-items:center}
+.pc .im{width:104px;height:104px;border-radius:18px;background:#eee7dc;display:grid;place-items:center;flex:none}
+.pc .im svg{width:84px;height:84px}
+.pc b{display:block;font-weight:400;font-size:15px;letter-spacing:.06em}
+.pc span{font-size:13px;color:var(--muted)}
+.pc .dots{display:flex;gap:5px;margin-top:8px}
+.pc .dots i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.08) inset}
+
+.rooms{display:flex;align-items:center;gap:12px;margin:34px 48px 0;padding-top:20px;border-top:1px solid var(--line)}
+.rooms b{font-weight:400;font-size:18px;letter-spacing:.1em;margin-right:auto}
+.rooms span{font-size:13px;color:var(--muted);padding:7px 16px;border-radius:999px;box-shadow:0 0 0 1px var(--line) inset}
+.rooms span:nth-of-type(1){background:var(--ink);color:var(--linen);box-shadow:none}
+/* ---------- tablet: planner ---------- */
+.t{width:820px;height:1180px;background:var(--linen);font-size:15px;position:relative}
+.sb{display:flex;justify-content:space-between;padding:14px 30px 0;font-size:13px;font-weight:500}
+.t-h{display:flex;justify-content:space-between;align-items:flex-end;padding:26px 36px 18px}
+.t-h small{display:block;color:var(--muted);font-size:13px;letter-spacing:.15em;margin-bottom:6px}
+.t-h h2{font-size:32px;font-weight:300;letter-spacing:.08em}
+.seg{display:flex;background:#e9e2d7;border-radius:999px;padding:4px}
+.seg span{padding:8px 18px;border-radius:999px;font-size:13px;color:var(--muted)}
+.seg .on{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.plan{margin:0 36px;height:560px;border-radius:24px;background:var(--paper);position:relative;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.plan svg{position:absolute;left:0;top:0}
+.chipbar{position:absolute;left:20px;bottom:18px;display:flex;gap:8px}
+.chipbar span{background:rgba(250,247,242,.9);border-radius:999px;padding:6px 14px;font-size:13px;box-shadow:0 0 0 1px var(--line)}
+.list{margin:22px 36px 0}
+.li{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.li .im{width:56px;height:56px;border-radius:14px;background:#ebe3d7;display:grid;place-items:center}
+.li .im svg{width:48px;height:48px}
+.li>div:not(.im){flex:1}
+.li .im{flex:none}
+.li b{display:block;font-weight:400;letter-spacing:.05em}
+.li span{font-size:13px;color:var(--muted)}
+.li .price{font-size:16px}
+.t-foot{position:absolute;left:36px;right:36px;bottom:34px;display:flex;align-items:center;justify-content:space-between}
+.t-foot div span{display:block;font-size:13px;color:var(--muted)}
+.t-foot div b{font-size:28px;font-weight:300}
+
+/* ---------- phone: product ---------- */
+.p{width:360px;height:740px;background:var(--paper);font-size:14px;position:relative}
+.p .sb{padding:12px 22px 0}
+.p-img{margin:10px 14px 0;height:330px;border-radius:24px;background:linear-gradient(180deg,#ece4d8 0 74%,#e0d3bf 74%);position:relative;overflow:hidden}
+.p-img svg{position:absolute;left:30px;top:56px;width:270px;height:216px}
+.p-img .pg{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.p-img .pg i{width:6px;height:6px;border-radius:50%;background:rgba(47,43,38,.2)}
+.p-img .pg i:first-child{width:18px;border-radius:3px;background:var(--ink)}
+.p-img .top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between}
+.p-img .top i{width:36px;height:36px;border-radius:50%;background:rgba(250,247,242,.85)}
+.p-info{padding:18px 22px 0}
+.p-info .n{display:flex;justify-content:space-between;align-items:baseline}
+.p-info b{font-size:22px;font-weight:400;letter-spacing:.08em}
+.p-info .price{font-size:19px}
+.p-info .sub{font-size:12px;color:var(--muted);margin-top:4px}
+.opt{margin-top:16px}
+.opt .lb{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:9px}
+.opt .lb em{font-style:normal;color:var(--ink)}
+.sws{display:flex;gap:12px;position:relative}
+.sws i{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.08) inset}
+.ring{position:absolute;top:-4px;left:-4px;width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 1.5px var(--ink)}
+.p-bar{position:absolute;left:16px;right:16px;bottom:18px;display:flex;gap:10px}
+.p-bar .hrt{width:50px;height:50px;border-radius:50%;box-shadow:0 0 0 1px var(--line) inset;display:grid;place-items:center;color:var(--muted)}
+.p-bar .pill{flex:1;height:50px;font-size:15px;letter-spacing:.1em}
+.walnut-name{position:relative;display:inline-block}
+
+/* ---------- watch ---------- */
+.w{width:198px;height:242px;background:#1d1b19;color:#efe7da;font-size:14px;position:relative;padding:18px 18px}
+.w .hd{display:flex;justify-content:space-between;font-size:13px;color:#b9ad9c}
+.w .hd b{font-weight:500;color:var(--oak-l)}
+.w .big{font-size:36px;font-weight:300;letter-spacing:.01em;margin-top:26px;line-height:1;white-space:nowrap}
+.w .big span{font-size:17px;color:#b9ad9c}
+.w .what{font-size:13px;color:#cfc4b4;margin-top:8px}
+.w .track{position:absolute;left:18px;right:18px;bottom:30px;height:4px;border-radius:2px;background:#3a3631}
+.w .track b{position:absolute;left:0;top:0;bottom:0;width:72%;border-radius:2px;background:var(--oak)}
+.w .track i{position:absolute;left:72%;top:-4px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#efe7da;box-shadow:0 0 0 3px #1d1b19}
+.w .eta{position:absolute;left:18px;right:18px;bottom:8px;display:flex;justify-content:space-between;font-size:11px;color:#8f8476}
+
+#replay{position:absolute;right:16px;top:14px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(250,247,242,.45);color:rgba(47,43,38,.45);display:grid;place-items:center;cursor:pointer;z-index:30}
+#replay:hover{background:rgba(250,247,242,.9);color:var(--ink)}
+#replay svg{width:14px;height:14px}
+
+/* ---------- motion: a room warming into afternoon ---------- */
+.dim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(150,160,175,.0),rgba(120,128,140,.0));pointer-events:none;z-index:25;opacity:0}
+@keyframes dimOut{from{opacity:1;background:rgba(118,126,140,.34)}to{opacity:0;background:rgba(118,126,140,.34)}}
+@keyframes sunIn{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+@keyframes sway{0%{transform:rotate(-2.4deg) translateX(-8px)}55%{transform:rotate(1deg) translateX(3px)}100%{transform:none}}
+@keyframes glowIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+@keyframes wake{from{opacity:1}to{opacity:0}}
+@keyframes settle{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes zoom{from{transform:scale(1.06)}to{transform:none}}
+@keyframes ringTo{from{transform:translateX(0)}to{transform:translateX(46px)}}
+@keyframes wood{from{--frame:#c9a173}to{--frame:#7a5638}}
+@keyframes txtswap1{0%,100%{opacity:0}}
+@keyframes ride{from{left:38%}to{left:72%}}
+@keyframes rideb{from{width:38%}to{width:72%}}
+@keyframes place{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes fadeTo0{from{opacity:1}to{opacity:0}}
+@keyframes fadeTo1{from{opacity:0}to{opacity:1}}
+.play .dim{animation:dimOut 2.2s cubic-bezier(.4,0,.2,1) both}
+.play .sunw{animation:sunIn 2.6s cubic-bezier(.25,.1,.25,1) .2s both}
+.play .leaves{animation:sway 3.4s cubic-bezier(.37,0,.2,1) .2s both}
+.play .glow{animation:glowIn 1.8s ease-out .3s both}
+.play .wake{animation:wake 1.1s ease var(--d) both}
+.play .st1{animation:settle 1.1s cubic-bezier(.22,.61,.36,1) var(--d) both}
+.play .zm{animation:zoom 2.6s cubic-bezier(.22,.61,.36,1) .7s both}
+.play .ring{animation:ringTo .9s cubic-bezier(.45,0,.2,1) 2.7s both}
+.play .chairP{animation:wood 1s ease 2.75s both}
+.play .nm-a{animation:fadeTo0 .4s ease 2.8s both}
+.play .nm-b{animation:fadeTo1 .4s ease 3.0s both}
+.play .w .track b{animation:rideb 1.6s cubic-bezier(.45,0,.2,1) 2.2s both}
+.play .w .track i{animation:ride 1.6s cubic-bezier(.45,0,.2,1) 2.2s both}
+.play .plc{transform-box:fill-box;transform-origin:center;animation:place .8s cubic-bezier(.22,.61,.36,1) var(--d) both}
+.nm-a{opacity:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- lounge chair, side view; frame colour via --frame -->
+    <symbol id="chair" viewBox="0 0 200 160">
+      <ellipse cx="102" cy="152" rx="78" ry="5" fill="rgba(60,40,25,.14)"/>
+      <path d="M58 98 L44 150" stroke="var(--frame,#c9a173)" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+      <path d="M60 100 L36 34" stroke="var(--frame,#c9a173)" stroke-width="6.5" stroke-linecap="round" opacity=".85"/>
+      <rect x="40" y="26" width="25" height="76" rx="11" fill="#d8ccb8" transform="rotate(-18 52 100)"/>
+      <rect x="44" y="30" width="6" height="66" rx="3" fill="#cdbfa8" transform="rotate(-18 52 100)"/>
+      <rect x="54" y="86" width="112" height="20" rx="9" fill="#dfd4c2"/>
+      <rect x="56" y="98" width="108" height="6" rx="3" fill="#d0c3ae"/>
+      <path d="M150 102 L157 150" stroke="var(--frame,#c9a173)" stroke-width="7.5" stroke-linecap="round"/>
+      <path d="M62 108 L156 108" stroke="var(--frame,#c9a173)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M44 76 Q100 70 168 78" stroke="var(--frame,#c9a173)" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <path d="M154 80 L152 104" stroke="var(--frame,#c9a173)" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="lampF" viewBox="0 0 80 180">
+      <circle cx="40" cy="62" r="44" fill="rgba(255,224,170,.35)"/>
+      <ellipse cx="40" cy="62" rx="27" ry="44" fill="#f8f1e4"/>
+      <g stroke="#e3d6c1" stroke-width="1" fill="none"><path d="M15 44 Q40 48 65 44"/><path d="M13 56 Q40 60 67 56"/><path d="M13 68 Q40 72 67 68"/><path d="M15 80 Q40 84 65 80"/><path d="M19 92 Q40 96 61 92"/><path d="M20 32 Q40 36 60 32"/></g>
+      <path d="M40 106 L40 172 M40 172 L26 178 M40 172 L54 178" stroke="#3b342e" stroke-width="2" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <symbol id="table" viewBox="0 0 160 100">
+      <ellipse cx="80" cy="94" rx="64" ry="4" fill="rgba(60,40,25,.12)"/>
+      <rect x="40" y="52" width="7" height="38" rx="3" fill="#b38a5c"/><rect x="113" y="52" width="7" height="38" rx="3" fill="#b38a5c"/>
+      <rect x="22" y="54" width="9" height="40" rx="4" fill="#c9a173"/><rect x="129" y="54" width="9" height="40" rx="4" fill="#c9a173"/>
+      <rect x="12" y="44" width="136" height="11" rx="5.5" fill="#d4b087"/>
+      <path d="M96 44 C92 30 90 22 96 14 C102 22 100 30 104 44 Z" fill="#3f3934"/>
+      <path d="M97 15 L92 2 M97 13 L104 4" stroke="#5b4a3c" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="vase" viewBox="0 0 80 120">
+      <path d="M40 112 C14 112 12 90 18 74 C24 60 32 56 32 44 L32 34 L48 34 L48 44 C48 56 56 60 62 74 C68 90 66 112 40 112 Z" fill="#d6cdbf"/>
+      <path d="M40 112 C56 112 64 100 63 84 C62 96 54 106 40 108 Z" fill="rgba(0,0,0,.06)"/>
+      <path d="M40 34 C38 22 30 12 22 6 M40 30 C44 18 54 10 62 8 M40 26 C41 16 40 8 38 2" stroke="#6b5847" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <g fill="#8e9a84"><ellipse cx="25" cy="9" rx="4" ry="1.8" transform="rotate(30 25 9)"/><ellipse cx="57" cy="9" rx="4" ry="1.8" transform="rotate(-20 57 9)"/><ellipse cx="33" cy="16" rx="3.5" ry="1.6" transform="rotate(50 33 16)"/></g>
+    </symbol>
+    <symbol id="sofaT" viewBox="0 0 160 90">
+      <ellipse cx="80" cy="84" rx="70" ry="4" fill="rgba(60,40,25,.12)"/>
+      <rect x="8" y="22" width="144" height="38" rx="14" fill="#d3c7b3"/>
+      <rect x="14" y="48" width="132" height="26" rx="10" fill="#dfd5c4"/>
+      <rect x="4" y="40" width="22" height="36" rx="10" fill="#cbbea8"/><rect x="134" y="40" width="22" height="36" rx="10" fill="#cbbea8"/>
+      <rect x="22" y="74" width="5" height="10" rx="2" fill="#7a5638"/><rect x="133" y="74" width="5" height="10" rx="2" fill="#7a5638"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="stage" class="play">
+  <!-- room -->
+  <div class="sunw"><div class="sun"></div></div>
+  <div class="leaves"><i style="left:40px;top:20px;transform:rotate(-30deg)"></i><i style="left:90px;top:44px;transform:rotate(20deg);width:56px"></i><i style="left:150px;top:30px;transform:rotate(-12deg)"></i><i style="left:210px;top:70px;transform:rotate(36deg);width:38px"></i><i style="left:120px;top:96px;transform:rotate(-44deg)"></i><i style="left:260px;top:40px;transform:rotate(8deg);width:60px"></i><i style="left:70px;top:120px;transform:rotate(26deg);width:36px"></i><i style="left:300px;top:110px;transform:rotate(-20deg)"></i><i style="left:190px;top:140px;transform:rotate(14deg);width:40px"></i></div>
+  <div class="glow"></div>
+  <svg class="lamp" viewBox="0 0 120 250" aria-hidden="true">
+    <line x1="60" y1="0" x2="60" y2="96" stroke="#3b342e" stroke-width="1.5"/>
+    <ellipse cx="60" cy="160" rx="54" ry="66" fill="#fbf4e7"/>
+    <ellipse cx="60" cy="160" rx="54" ry="66" fill="url(#lampShade)"/>
+    <g stroke="#e8dcc8" stroke-width="1.2" fill="none">
+      <path d="M14 126 Q60 134 106 126"/><path d="M8 142 Q60 150 112 142"/><path d="M6 158 Q60 166 114 158"/><path d="M7 174 Q60 182 113 174"/><path d="M12 190 Q60 198 108 190"/><path d="M20 206 Q60 213 100 206"/><path d="M24 111 Q60 118 96 111"/><path d="M36 100 Q60 104 84 100"/>
+    </g>
+    <defs><radialGradient id="lampShade" cx="45%" cy="55%" r="60%"><stop offset="0" stop-color="#fff3d6" stop-opacity=".9"/><stop offset=".7" stop-color="#f3e6cf" stop-opacity=".2"/><stop offset="1" stop-color="#d9c8ad" stop-opacity=".6"/></radialGradient></defs>
+    <rect x="52" y="92" width="16" height="6" rx="2" fill="#3b342e"/>
+  </svg>
+
+  <div class="floor"></div><div class="skirt"></div>
+
+  <!-- vase with branch on sideboard -->
+  <svg style="position:absolute;left:92px;top:356px" width="110" height="236" viewBox="0 0 110 236" aria-hidden="true">
+    <g stroke="#5b4a3c" stroke-linecap="round" fill="none">
+      <path d="M52 150 C50 110 40 70 18 20" stroke-width="2"/>
+      <path d="M44 100 C56 80 74 62 98 52" stroke-width="1.6"/>
+      <path d="M34 66 C30 50 34 36 44 22" stroke-width="1.3"/>
+      <path d="M62 82 C64 66 72 56 80 46" stroke-width="1.2"/>
+    </g>
+    <g fill="#8e9a84">
+      <ellipse cx="18" cy="20" rx="7" ry="3" transform="rotate(50 18 20)"/><ellipse cx="44" cy="22" rx="6" ry="2.6" transform="rotate(-40 44 22)"/>
+      <ellipse cx="98" cy="52" rx="7" ry="3" transform="rotate(-20 98 52)"/><ellipse cx="80" cy="46" rx="6" ry="2.5" transform="rotate(-50 80 46)"/>
+      <ellipse cx="72" cy="62" rx="5" ry="2.2" transform="rotate(10 72 62)"/><ellipse cx="28" cy="44" rx="5" ry="2.2" transform="rotate(70 28 44)"/>
+    </g>
+    <path d="M55 232 C24 232 18 206 24 186 C29 170 40 164 40 150 L40 140 L66 140 L66 150 C66 164 78 170 84 186 C90 206 84 232 55 232 Z" fill="#e3dbcf"/>
+    <path d="M55 232 C76 232 87 216 85 198 C84 214 72 226 55 228 Z" fill="rgba(80,60,40,.10)"/>
+    <path d="M30 190 C34 178 40 172 44 168" stroke="rgba(255,255,255,.55)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg>
+
+  <div class="sideboard">
+    <div class="sb-top"></div><div class="sb-body"></div>
+    <i class="sb-leg" style="left:30px"></i><i class="sb-leg" style="right:30px"></i>
+  </div>
+  <div class="shelf"></div>
+  <div class="cast" style="left:250px;top:580px;width:480px;height:16px"></div>
+
+  <!-- desktop -->
+  <div class="dev" style="left:200px;top:110px">
+    <div class="mon"><div class="view" style="width:537.6px;height:336px"><div class="scr d" style="transform:scale(.42)">
+      <div class="d-nav">
+        <div class="logo"><i></i>Treehouse</div>
+        <nav><span class="on">Living room</span><span>Bedroom</span><span>Restaurant</span><span>Light fixtures</span><span>Objects</span><span>Space Combinations</span></nav>
+        <div class="r"><span>Search</span><span>Save</span><span class="bag">Shopping bag <b>2</b></span></div>
+      </div>
+      <section class="hero">
+        <div class="txt st1" style="--d:1.0s">
+          <span class="kick">Autumn · White Oak Series</span>
+          <h1>Enter your room<br>Slow down</h1>
+          <p>Short lines, Feelable wood grain and linen. </p>
+          <div class="acts"><span class="pill dark">See this series</span><span class="pill line">Details</span></div>
+        </div>
+        <div class="scene">
+          <svg class="zm" width="788" height="450" viewBox="0 0 788 420" preserveAspectRatio="xMidYMid slice" style="transform-origin:60% 70%">
+            <defs>
+              <linearGradient id="win" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8ea"/><stop offset="1" stop-color="#efe3cd"/></linearGradient>
+              <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff4dc" stop-opacity="0"/><stop offset=".5" stop-color="#fff4dc" stop-opacity=".55"/><stop offset="1" stop-color="#fff4dc" stop-opacity="0"/></linearGradient>
+            </defs>
+            <rect width="788" height="420" fill="#ebe2d5"/>
+            <rect x="0" y="292" width="788" height="128" fill="#dccdb6"/>
+            <g stroke="rgba(120,90,60,.12)"><line x1="0" y1="330" x2="788" y2="330"/><line x1="0" y1="372" x2="788" y2="372"/></g>
+            <!-- window with slatted screen -->
+            <rect x="470" y="40" width="250" height="230" rx="4" fill="url(#win)"/>
+            <g stroke="#e2d4bd" stroke-width="2"><line x1="532" y1="40" x2="532" y2="270"/><line x1="595" y1="40" x2="595" y2="270"/><line x1="658" y1="40" x2="658" y2="270"/><line x1="470" y1="155" x2="720" y2="155"/></g>
+            <rect x="466" y="36" width="258" height="238" rx="6" fill="none" stroke="#c9a173" stroke-width="6"/>
+            <polygon points="470,270 720,270 600,420 260,420" fill="url(#beam)" opacity=".7"/>
+            <!-- rug -->
+            <ellipse cx="400" cy="358" rx="300" ry="42" fill="#e8dfd0"/>
+            <ellipse cx="400" cy="358" rx="286" ry="36" fill="none" stroke="#d6c9b4" stroke-width="2"/>
+            <!-- floor lamp -->
+            <use href="#lampF" x="100" y="120" width="96" height="216"/>
+            <!-- chair -->
+            <use href="#chair" x="170" y="150" width="270" height="216" class="chairD" style="--frame:#c9a173"/>
+            <!-- low table -->
+            <use href="#table" x="430" y="262" width="200" height="125"/>
+            <!-- plant -->
+            <g transform="translate(690 210)">
+              <path d="M30 112 L18 112 L14 70 L46 70 L42 112 Z" fill="#3f3934"/>
+              <g fill="none" stroke="#7d8a72" stroke-width="2.4" stroke-linecap="round"><path d="M30 70 C28 40 14 24 2 14"/><path d="M30 70 C34 44 46 26 60 18"/><path d="M30 70 C30 46 30 26 32 4"/></g>
+              <g fill="#8e9a84"><ellipse cx="6" cy="16" rx="10" ry="4" transform="rotate(30 6 16)"/><ellipse cx="56" cy="20" rx="10" ry="4" transform="rotate(-30 56 20)"/><ellipse cx="32" cy="8" rx="4" ry="10"/><ellipse cx="18" cy="34" rx="9" ry="3.6" transform="rotate(40 18 34)"/><ellipse cx="44" cy="36" rx="9" ry="3.6" transform="rotate(-40 44 36)"/></g>
+            </g>
+          </svg>
+        </div>
+      </section>
+      <div class="row4">
+        <div class="pc st1" style="--d:1.3s"><div class="im"><svg viewBox="0 0 200 160"><use href="#chair" style="--frame:#c9a173"/></svg></div><div><b>Slow · Recliner</b><span class="price">¥ 4,280</span><div class="dots"><i style="background:#dcc19c"></i><i style="background:#7a5638"></i><i style="background:#4a3a2e"></i></div></div></div>
+        <div class="pc st1" style="--d:1.42s"><div class="im"><svg viewBox="0 0 80 180"><use href="#lampF"/></svg></div><div><b>Cloud · Paper landing lights</b><span class="price">¥ 1,180</span><div class="dots"><i style="background:#f8f1e4"></i><i style="background:#3b342e"></i></div></div></div>
+        <div class="pc st1" style="--d:1.54s"><div class="im"><svg viewBox="0 0 160 100"><use href="#table"/></svg></div><div><b>Low · Ellipse tea table</b><span class="price">¥ 2,640</span><div class="dots"><i style="background:#d4b087"></i><i style="background:#7a5638"></i></div></div></div>
+        <div class="pc st1" style="--d:1.66s"><div class="im"><svg viewBox="0 0 160 90"><use href="#sofaT"/></svg></div><div><b>Ping · Three-person sofa</b><span class="price">¥ 9,860</span><div class="dots"><i style="background:#dacfbd"></i><i style="background:#8e9a84"></i><i style="background:#5d5750"></i></div></div></div>
+      </div>
+      <div class="rooms"><b>Select by room</b><span>Living room</span><span>Bedroom</span><span>Restaurant</span><span>The study</span></div>
+    </div><i class="wake" style="--d:.5s"></i></div></div>
+    <div class="chin"></div>
+    <div class="neck"></div><div class="foot"></div>
+  </div>
+
+  <!-- tablet on shelf -->
+  <div class="dev" style="left:806px;top:48px">
+    <div class="tab"><div class="view" style="width:196.8px;height:283.2px"><div class="scr t" style="transform:scale(.24)">
+      <div class="sb"><span>14:20</span><span>● ● ●  82%</span></div>
+      <div class="t-h"><div><small>Space Combinations</small><h2>Living room · 4.2 × 3.6 m</h2></div><div class="seg"><span class="on">Flat</span><span>Stand up</span></div></div>
+      <div class="plan">
+        <svg width="748" height="560" viewBox="0 0 748 560">
+          <defs><pattern id="oakG" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#cfab80"/><line x1="0" y1="0" x2="0" y2="8" stroke="#c39d71" stroke-width="2"/></pattern></defs>
+          <rect x="60" y="50" width="628" height="440" fill="#f4eee5" stroke="#bdb09c" stroke-width="10"/>
+          <rect x="230" y="44" width="220" height="12" fill="#faf7f2"/><line x1="230" y1="50" x2="450" y2="50" stroke="#bdb09c" stroke-width="2"/>
+          <line x1="230" y1="45" x2="450" y2="45" stroke="#bdb09c" stroke-width="2"/><line x1="230" y1="55" x2="450" y2="55" stroke="#bdb09c" stroke-width="2"/>
+          <g class="plc" style="--d:1.5s"><circle cx="356" cy="300" r="132" fill="#e9dfcf"/><circle cx="356" cy="300" r="120" fill="none" stroke="#dacdb8" stroke-width="2"/></g>
+          <g class="plc" style="--d:1.65s"><rect x="210" y="404" width="300" height="70" rx="16" fill="#d8ccb8"/><rect x="222" y="440" width="276" height="26" rx="10" fill="#cdbfa9"/><rect x="214" y="408" width="26" height="62" rx="10" fill="#c7b9a2"/><rect x="480" y="408" width="26" height="62" rx="10" fill="#c7b9a2"/></g>
+          <g class="plc" style="--d:1.8s"><rect x="290" y="268" width="134" height="64" rx="32" fill="url(#oakG)"/><circle cx="380" cy="292" r="10" fill="#3f3934"/></g>
+          <g class="plc" style="--d:1.95s"><rect x="120" y="70" width="240" height="44" rx="4" fill="#5d4838"/><circle cx="150" cy="92" r="11" fill="#e3dbcf"/></g>
+          <g class="plc" style="--d:2.1s"><circle cx="608" cy="110" r="26" fill="#f8f1e4" stroke="#e3d6c1" stroke-width="2"/><circle cx="608" cy="110" r="44" fill="rgba(255,224,170,.25)"/></g>
+          <g class="plc" style="--d:2.25s"><circle cx="630" cy="430" r="30" fill="#8e9a84"/><circle cx="616" cy="418" r="16" fill="#a3ae98"/><circle cx="644" cy="440" r="14" fill="#7d8a72"/></g>
+          <g class="plc" style="--d:2.4s">
+            <g transform="rotate(-20 520 260)">
+              <rect x="470" y="210" width="100" height="104" rx="14" fill="#dfd4c2"/>
+              <rect x="470" y="210" width="100" height="26" rx="10" fill="#d0c3ae"/>
+              <rect x="462" y="222" width="12" height="92" rx="6" fill="#c9a173"/><rect x="566" y="222" width="12" height="92" rx="6" fill="#c9a173"/>
+              <rect x="452" y="200" width="136" height="124" rx="10" fill="none" stroke="#2f2b26" stroke-width="2" stroke-dasharray="6 6"/>
+              <circle cx="452" cy="200" r="6" fill="#faf7f2" stroke="#2f2b26" stroke-width="2"/><circle cx="588" cy="324" r="6" fill="#faf7f2" stroke="#2f2b26" stroke-width="2"/>
+            </g>
+          </g>
+          <g font-family="DM Sans,sans-serif" font-size="14" fill="#8b8277"><text x="360" y="530" text-anchor="middle">4.2 m</text><text x="30" y="275" text-anchor="middle" transform="rotate(-90 30 275)">3.6 m</text></g>
+        </svg>
+        <div class="chipbar"><span>Selected · Slow · Recliner</span><span>Rotate −20°</span></div>
+      </div>
+      <div class="list">
+        <div class="li"><div class="im"><svg viewBox="0 0 200 160"><use href="#chair" style="--frame:#c9a173"/></svg></div><div><b>Slow · Recliner</b><span>White Oak · Oat and flaxseed</span></div><span class="price">¥ 4,280</span></div>
+        <div class="li"><div class="im"><svg viewBox="0 0 160 90"><use href="#sofaT"/></svg></div><div><b>Ping · Three-person sofa</b><span>Oat and flaxseed</span></div><span class="price">¥ 9,860</span></div>
+        <div class="li"><div class="im"><svg viewBox="0 0 160 100"><use href="#table"/></svg></div><div><b>Low · Ellipse tea table</b><span>White Oak</span></div><span class="price">¥ 2,640</span></div>
+        <div class="li"><div class="im"><svg viewBox="0 0 80 180"><use href="#lampF"/></svg></div><div><b>Cloud · Paper landing lights</b><span>Paper · Black steel</span></div><span class="price">¥ 1,180</span></div>
+      </div>
+      <div class="t-foot"><div><span>Matched 6 Annex</span><b class="price">¥ 18,640</b></div><span class="pill dark" style="height:52px;padding:0 30px">Add to Cart</span></div>
+    </div><i class="wake" style="--d:.85s"></i></div></div>
+    <div class="stand" style="width:150px;bottom:-12px"></div>
+  </div>
+
+  <!-- phone on shelf -->
+  <div class="dev" style="left:1036px;top:136px">
+    <div class="ph"><div class="view" style="width:100.8px;height:207.2px"><div class="scr p" style="transform:scale(.28)">
+      <div class="sb"><span>14:20</span><span>82%</span></div>
+      <div class="p-img">
+        <div class="top"><i></i><i></i></div>
+        <svg viewBox="0 0 200 160" class="chairP"><use href="#chair"/></svg>
+        <div class="pg"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="p-info">
+        <div class="n"><b>Slow · Recliner</b><span class="price">¥ 4,280</span></div>
+        <div class="sub">Width 68 · Deep 76 · Height 72 cm · Details</div>
+        <div class="opt"><div class="lb"><span>wood</span><em class="walnut-name"><span class="nm-a" style="position:absolute;right:0;white-space:nowrap">White Oak</span><span class="nm-b">Pecan</span></em></div>
+          <div class="sws"><i style="background:#dcc19c"></i><i style="background:#7a5638"></i><i style="background:#4a3a2e"></i><b class="ring" style="transform:translateX(46px)"></b></div></div>
+        <div class="opt"><div class="lb"><span>Fabric</span><em>Oat and flaxseed</em></div>
+          <div class="sws"><i style="background:#dacfbd"></i><i style="background:#8e9a84"></i><i style="background:#5d5750"></i><b class="ring"></b></div></div>
+      </div>
+      <div class="p-bar"><span class="hrt">♡</span><span class="pill dark">Add to Cart</span></div>
+    </div><i class="wake" style="--d:1.05s"></i></div></div>
+    <div class="stand" style="width:70px;bottom:-12px"></div>
+  </div>
+
+  <!-- watch on a wooden puck -->
+  <div class="dev watchwrap" style="left:842px;top:388px">
+    <i class="band up"></i><i class="band dn"></i>
+    <div class="puck"></div>
+    <div class="wcase"><div class="view" style="width:98px;height:120px"><div class="scr w" style="transform:scale(.495)">
+      <div class="hd"><span>Delivery</span><b>Today</b></div>
+      <div class="big price">14:00<span> –16:00</span></div>
+      <div class="what">Slow · Recliner Wait 2 Annex</div>
+      <div class="track"><b></b><i></i></div>
+      <div class="eta"><span>Were on our way</span><span>NYO 40 min</span></div>
+    </div><i class="wake" style="--d:1.25s"></i></div></div>
+  </div>
+
+  <div class="books"><i style="background:#cfc4b2;width:140px"></i><i style="background:#8e9a84;width:150px;margin-left:-4px"></i><i style="background:#e4dccf;width:132px;margin-left:6px"></i></div>
+  <div class="cup"></div>
+
+  <div class="dim"></div>
+  <button id="replay" aria-label="Replay"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M12.4 1.6v3h-3"/></svg></button>
+</div>
+
+<script>
+const stage=document.getElementById('stage');
+function fit(){const s=Math.min(innerWidth/1200,innerHeight/750);stage.style.transform=`translate(${(innerWidth-1200*s)/2}px,${(innerHeight-750*s)/2}px) scale(${s})`}
+addEventListener('resize',fit);fit();
+/* all motion ends by ~3.8s; then drop the class (end states equal static styles) */
+let endT=setTimeout(()=>stage.classList.remove('play'),4600);
+document.getElementById('replay').onclick=()=>{clearTimeout(endT);stage.classList.remove('play');void stage.offsetWidth;stage.classList.add('play');endT=setTimeout(()=>stage.classList.remove('play'),4600)};
+</script>
+</body>
+</html>

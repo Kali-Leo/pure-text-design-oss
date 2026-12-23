@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midnight Radio</title>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('play')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900&family=DotGothic16&display=block" rel="stylesheet">
+<style>
+:root{
+  --k:#000;--w:#fff;
+  --ui:'Noto Sans SC',sans-serif;--px:'DotGothic16','Noto Sans SC',monospace;
+  --d50:repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/4px 4px;
+  --d25:repeating-conic-gradient(#000 0 25%,#fff 0 100%) 0 0/4px 4px;
+  --d12:repeating-conic-gradient(#000 0 25%,#fff 0 100%) 0 0/8px 4px;
+  --s50:repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/2px 2px;
+  --stripe:repeating-linear-gradient(#000 0 2px,#fff 2px 4px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#000}
+#stage{position:absolute;left:50%;top:50%;width:1200px;height:750px;overflow:hidden;background:repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/4px 4px;font-family:var(--ui);color:#000}
+.abs{position:absolute}
+svg{shape-rendering:crispEdges}
+
+/* ---------- scene desktop ---------- */
+.mbar{position:absolute;left:0;right:0;top:0;height:26px;background:#fff;border-bottom:2px solid #000;display:flex;align-items:center;gap:22px;padding:0 16px;font-weight:700;font-size:14px;z-index:6}
+.mbar .clk{margin-left:auto;font-family:var(--px);font-weight:400;font-size:15px}
+.dicon{position:absolute;width:96px;text-align:center;z-index:2}
+.dicon .im{position:relative;width:48px;height:48px;margin:0 auto}
+.dicon .im svg{display:block}
+.dicon .lab{display:inline-block;margin-top:4px;background:#fff;font-weight:700;font-size:12px;padding:1px 5px;line-height:1.3}
+.dicon .lab.sel{background:#000;color:#fff}
+.ic-open{position:absolute;inset:0;background:var(--s50);-webkit-mask:var(--msk) center/contain no-repeat;mask:var(--msk) center/contain no-repeat}
+.win{position:absolute;background:#fff;border:2px solid #000;box-shadow:4px 4px 0 #000}
+.tbar{height:24px;border-bottom:2px solid #000;position:relative;display:flex;align-items:center;justify-content:center}
+.tbar.on{background:linear-gradient(#fff 0 4px,transparent 4px calc(100% - 4px),#fff calc(100% - 4px)),var(--stripe)}
+.tbar b{background:#fff;padding:0 10px;font-size:13px;font-weight:700;position:relative}
+.tbar i{position:absolute;left:10px;top:5px;width:14px;height:14px;background:#fff;border:2px solid #000}
+
+/* ---------- devices drawn as 1-bit objects ---------- */
+.dev{position:absolute;z-index:3}
+.body{background:#fff;border:3px solid #000;box-shadow:6px 6px 0 #000;position:relative}
+.sw{position:relative;overflow:hidden;background:#fff;border:2px solid #000}
+.scr{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:#fff;color:#000;font-family:var(--ui)}
+.shade{position:absolute;background:var(--d25)}
+
+/* --- shared retro widgets (drawn at 2 css px per pixel) --- */
+.W{position:absolute;background:#fff;border:2px solid #000;box-shadow:4px 4px 0 #000}
+.T{height:38px;border-bottom:2px solid #000;display:flex;align-items:center;justify-content:center;position:relative}
+.T.on{background:linear-gradient(#fff 0 6px,transparent 6px calc(100% - 6px),#fff calc(100% - 6px)),var(--stripe)}
+.T b{background:#fff;padding:0 14px;font-size:20px;font-weight:700;position:relative;line-height:1}
+.T .cb{position:absolute;left:14px;top:9px;width:20px;height:20px;background:#fff;border:2px solid #000}
+.T .zb{position:absolute;right:14px;top:9px;width:20px;height:20px;background:#fff;border:2px solid #000}
+.T .zb::after{content:"";position:absolute;left:0;top:0;width:10px;height:10px;border-right:2px solid #000;border-bottom:2px solid #000}
+.MB{position:absolute;left:0;right:0;top:0;height:40px;border-bottom:2px solid #000;display:flex;align-items:center;gap:30px;padding:0 22px;font-weight:700;font-size:19px;background:#fff}
+.MB .r{margin-left:auto;font-family:var(--px);font-weight:400;font-size:21px}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;border:2px solid #000;border-radius:12px;background:#fff;font-weight:700;font-size:18px}
+.btn.def{box-shadow:0 0 0 2px #fff,0 0 0 5px #000}
+.prog{height:18px;border:2px solid #000;background:#fff;position:relative}
+.prog i{position:absolute;left:0;top:0;bottom:0;background:var(--d50);border-right:2px solid #000}
+.sbar{position:absolute;top:38px;right:0;bottom:0;width:32px;border-left:2px solid #000;background:var(--d50)}
+.sbar::before,.sbar::after{content:"";position:absolute;left:0;right:0;height:30px;background:#fff;border-bottom:2px solid #000}
+.sbar::before{top:0}
+.sbar::after{bottom:0;border-top:2px solid #000;border-bottom:0}
+.sbar em{position:absolute;left:0;right:0;height:30px;background:#fff;border-top:2px solid #000;border-bottom:2px solid #000}
+.px{font-family:var(--px)}
+.ico-play,.ico-pause{display:block}
+.ico-play{display:none}
+
+/* ===== desktop screen ===== */
+.dsk{width:1280px;height:800px;background:var(--d50)}
+.dsk .ic{position:absolute;width:120px;text-align:center}
+.dsk .ic .lab{display:inline-block;margin-top:6px;background:#fff;font-weight:700;font-size:16px;padding:1px 8px}
+.pl-art{position:absolute;left:24px;top:62px;width:240px;height:240px;border:2px solid #000}
+.pl-meta{position:absolute;left:290px;top:62px;right:24px}
+.pl-meta .ep{font-size:17px;font-weight:500}
+.pl-meta h2{font-size:38px;font-weight:900;line-height:1.15;margin-top:6px}
+.pl-meta .by{font-size:19px;font-weight:700;margin-top:4px}
+.pl-meta .t{display:flex;justify-content:space-between;font-family:var(--px);font-size:20px;margin-top:10px}
+.ctl{display:flex;gap:16px;margin-top:20px}
+.ctl .btn{width:72px;height:52px}
+.ctl .btn.big{width:96px}
+.vol{display:flex;align-items:center;gap:12px;margin-top:22px;font-weight:700;font-size:16px}
+.vol .tr{flex:1;height:6px;background:#000;position:relative}
+.vol .tr b{position:absolute;left:62%;top:-11px;width:18px;height:28px;background:#fff;border:2px solid #000}
+.nx{position:absolute;left:24px;right:24px;bottom:18px;border-top:2px solid #000;padding-top:12px;display:flex;justify-content:space-between;font-size:17px;font-weight:700}
+.nx span{font-weight:500}
+.lst-h{display:grid;grid-template-columns:1fr 70px 90px;padding:6px 46px 6px 16px;border-bottom:2px solid #000;font-size:15px;font-weight:700}
+.row{display:grid;grid-template-columns:28px 1fr 70px 90px;align-items:center;padding:0 46px 0 12px;height:40px;font-size:17px;font-weight:500}
+.row .px{font-size:18px}
+.row.sel{background:#000;color:#fff}
+.row svg{width:22px;height:22px}
+.note{padding:14px 50px 0 18px;font-size:17px;line-height:1.75;font-weight:500}
+.note p+p{margin-top:12px;padding-top:12px;border-top:2px dotted #000}
+.note small{display:block;font-weight:700;font-size:15px}
+.eq{display:flex;justify-content:space-between;padding:14px 22px 0}
+.eq div{display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--px);font-size:14px}
+.eq .tk{width:6px;height:110px;background:#000;position:relative}
+.eq .tk b{position:absolute;left:-10px;width:26px;height:16px;background:#fff;border:2px solid #000}
+
+/* ===== tablet screen ===== */
+.tb{width:820px;height:1180px;background:var(--d50)}
+.t-info{display:flex;justify-content:space-between;padding:8px 22px;border-bottom:2px solid #000;font-size:17px;font-weight:500}
+.t-info::after{content:"";}
+.t-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 34px;padding:30px 70px 0 40px}
+.t-it{text-align:center}
+.t-it .a{width:260px;height:260px;margin:0 auto;border:2px solid #000;box-shadow:4px 4px 0 #000;background:#fff}
+.t-it .lab{display:inline-block;margin-top:12px;font-weight:700;font-size:21px;padding:2px 10px;background:#fff}
+.t-it.sel .lab{background:#000;color:#fff}
+.t-it.sel .a{outline:4px solid #000;outline-offset:4px}
+.t-now{position:absolute;left:24px;right:24px;bottom:22px;height:120px}
+.t-now .in{display:flex;align-items:center;gap:20px;padding:14px 20px}
+.t-now .mini{width:88px;height:88px;border:2px solid #000;flex:none}
+.t-now .tx{flex:1}
+.t-now .tx b{display:block;font-size:24px;font-weight:900}
+.t-now .tx span{font-size:16px;font-weight:500}
+.t-now .prog{margin-top:8px}
+.t-now .btn{width:76px;height:58px;flex:none}
+
+/* ===== phone screen ===== */
+.ph{width:360px;height:740px;background:var(--d50)}
+.ph .MB{height:40px;font-size:18px;gap:0;justify-content:space-between}
+.ph .W .art{position:absolute;left:20px;top:56px;width:296px;height:296px;border:2px solid #000}
+.ph .ti{position:absolute;left:20px;right:20px;top:364px}
+.ph .ti h3{font-size:28px;font-weight:900;line-height:1.2}
+.ph .ti p{font-size:15px;font-weight:500;margin-top:2px}
+.ph .pg{position:absolute;left:20px;right:20px;top:436px}
+.ph .pg .t{display:flex;justify-content:space-between;font-family:var(--px);font-size:16px;margin-top:4px}
+.ph .ct{position:absolute;left:20px;right:20px;top:488px;display:flex;justify-content:space-between}
+.ph .ct .btn{width:86px;height:58px}
+.ph .ct .btn.def{width:104px}
+.ph .vl{position:absolute;left:20px;right:20px;top:566px;display:flex;align-items:center;gap:10px}
+.ph .vl .tr{flex:1;height:6px;background:#000;position:relative}
+.ph .vl .tr b{position:absolute;left:60%;top:-10px;width:16px;height:26px;background:#fff;border:2px solid #000}
+.ph .bt{position:absolute;left:10px;right:10px;bottom:16px;display:flex;gap:10px}
+.ph .bt .btn{flex:1;height:48px;font-size:17px}
+
+/* ===== watch screen ===== */
+.wt{width:198px;height:242px;background:#fff}
+.wt .T{height:30px}
+.wt .T b{font-size:15px;padding:0 8px}
+.wt .T .cb{left:10px;top:6px;width:16px;height:16px}
+.wt .T.on{background:linear-gradient(#fff 0 5px,transparent 5px calc(100% - 5px),#fff calc(100% - 5px)),var(--stripe)}
+.w-b{padding:12px 16px 0}
+.w-b .s{font-size:14px;font-weight:700}
+.w-b h4{font-size:24px;font-weight:900;line-height:1.15;margin-top:2px}
+.w-b .prog{height:14px;margin-top:10px}
+.w-b .row2{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.w-b .row2 .px{font-size:20px}
+.w-b .btn{width:64px;height:46px;border-radius:10px}
+
+/* ---------- cursors & zoom rects ---------- */
+#arrow{position:absolute;left:718px;top:563px;z-index:12;width:24px;height:36px;pointer-events:none}
+#busy{position:absolute;left:588px;top:360px;z-index:12;width:32px;height:44px;visibility:hidden}
+.zr{position:absolute;z-index:11;border:2px solid #000;outline:2px solid #fff;opacity:0;pointer-events:none}
+#replay{position:absolute;right:16px;bottom:14px;z-index:13;font-family:var(--ui);font-weight:700;font-size:12px;background:#fff;border:2px solid #000;border-radius:8px;padding:2px 12px;cursor:pointer;box-shadow:2px 2px 0 #000}
+#replay:active{background:#000;color:#fff}
+
+/* ---------- motion: busy cursor, zoom rects, click to play ---------- */
+@keyframes appear{0%{visibility:hidden}98%,100%{visibility:visible}}
+@keyframes vanish{0%{visibility:visible}98%,100%{visibility:hidden}}
+@keyframes on{0%,100%{opacity:1}}
+.play #busy{animation:vanish .75s steps(1,end) both}
+.play #busy .hand{animation:tick .75s steps(6,end) both;transform-origin:16px 26px}
+@keyframes tick{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.play .ic-open{animation:appear .62s steps(1,end) both}
+.play .lab.sel{animation:selon .4s steps(1,end) both}
+@keyframes selon{0%{background:#fff;color:#000}98%,100%{background:#000;color:#fff}}
+.play .dev{animation:appear var(--t) steps(1,end) both}
+.play .zr{animation:on .09s steps(1,end) none;animation-delay:var(--d)}
+.play #arrow{animation:appear 2.55s steps(1,end) both,move .7s steps(9,end) both 2.55s}
+@keyframes move{from{translate:-150px -210px}97%,to{translate:0 0}}
+.play .hit{animation:hit .16s steps(1,end) 3.28s}
+@keyframes hit{0%,100%{background:#000;color:#fff}}
+.play .hit svg{animation:inv .16s steps(1,end) 3.28s}
+@keyframes inv{0%,100%{filter:invert(1)}}
+.play .ico-play{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);animation:vanish 3.36s steps(1,end) both}
+.play .ico-pause{animation:appear 3.36s steps(1,end) both}
+.play .prog i{animation:fill .6s steps(6,end) both 3.36s}
+@keyframes fill{from{width:0}97%,to{width:46%}}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important}
+  .zr{display:none}
+  #replay{display:none}
+}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="p50" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1"/><rect x="1" y="1" width="1" height="1"/></pattern>
+    <pattern id="p25" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1"/></pattern>
+    <pattern id="p75" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="2"/><rect width="1" height="1" fill="#fff"/></pattern>
+    <pattern id="p12" width="4" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1"/></pattern>
+    <pattern id="wv" width="8" height="4" patternUnits="userSpaceOnUse"><path d="M0 0h2v1h2v1h2v-1h2v1h-2v1h-2v-1h-2v-1h-2z"/></pattern>
+
+    <symbol id="art-city" viewBox="0 0 120 120">
+      <rect width="120" height="120"/>
+      <rect y="44" width="120" height="16" fill="url(#p75)"/><rect y="60" width="120" height="14" fill="#fff"/><rect y="60" width="120" height="14" fill="url(#p50)"/><rect y="74" width="120" height="14" fill="#fff"/><rect y="74" width="120" height="14" fill="url(#p25)"/>
+      <circle cx="88" cy="24" r="15" fill="url(#p25)"/><circle cx="88" cy="24" r="10" fill="#fff"/><circle cx="84" cy="21" r="2"/>
+      <g fill="#fff"><rect x="12" y="10" width="1" height="1"/><rect x="30" y="22" width="1" height="1"/><rect x="52" y="8" width="1" height="1"/><rect x="64" y="30" width="1" height="1"/><rect x="108" y="40" width="1" height="1"/><rect x="20" y="36" width="1" height="1"/></g>
+      <path d="M0 120V70h10v-8h8v8h6V54h14v20h6V40h4v-6h4v6h4v80zM58 120V62h12v-6h10v6h4v58zM86 120V72h8V48h16v24h10v48z"/>
+      <g fill="#fff"><rect x="28" y="58" width="2" height="2"/><rect x="34" y="58" width="2" height="2"/><rect x="28" y="66" width="2" height="2"/><rect x="48" y="46" width="2" height="2"/><rect x="48" y="54" width="2" height="2"/><rect x="52" y="62" width="2" height="2"/><rect x="48" y="78" width="2" height="2"/><rect x="62" y="68" width="2" height="2"/><rect x="66" y="74" width="2" height="2"/><rect x="74" y="66" width="2" height="2"/><rect x="62" y="86" width="2" height="2"/><rect x="98" y="54" width="2" height="2"/><rect x="104" y="54" width="2" height="2"/><rect x="98" y="62" width="2" height="2"/><rect x="104" y="70" width="2" height="2"/><rect x="90" y="80" width="2" height="2"/><rect x="12" y="76" width="2" height="2"/><rect x="4" y="84" width="2" height="2"/><rect x="112" y="80" width="2" height="2"/></g>
+      <rect y="104" width="120" height="16" fill="#fff"/><rect y="104" width="120" height="2"/><rect y="110" width="120" height="10" fill="url(#p50)"/>
+      <g fill="#000"><rect x="10" y="111" width="10" height="2" fill="#fff"/><rect x="40" y="111" width="10" height="2" fill="#fff"/><rect x="70" y="111" width="10" height="2" fill="#fff"/><rect x="100" y="111" width="10" height="2" fill="#fff"/></g>
+    </symbol>
+
+    <symbol id="art-pool" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#fff"/><rect width="120" height="40" fill="url(#p12)"/>
+      <circle cx="74" cy="46" r="24"/>
+      <g fill="#fff"><rect x="48" y="50" width="54" height="2"/><rect x="48" y="56" width="54" height="3"/><rect x="48" y="63" width="54" height="4"/></g>
+      <rect y="70" width="120" height="50" fill="url(#wv)"/><rect y="70" width="120" height="2"/>
+      <path d="M26 104c2-20 4-40 2-58h3c3 18 1 38-1 58z"/>
+      <path d="M29 46c-8-8-20-8-26-2 8-2 16 0 20 6-8-2-16 2-18 8 6-4 14-6 22-6zM30 46c8-8 20-8 26-2-8-2-16 0-20 6 8-2 16 2 18 8-6-4-14-6-22-6zM29 44c-2-8 2-14 6-18-2 6-2 12-4 18z"/>
+    </symbol>
+
+    <symbol id="art-tape" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="url(#p25)"/>
+      <rect x="14" y="28" width="92" height="62" fill="#fff" stroke="#000" stroke-width="3"/>
+      <rect x="22" y="36" width="76" height="22" fill="#fff" stroke="#000" stroke-width="2"/><rect x="26" y="41" width="40" height="2"/><rect x="26" y="47" width="56" height="2"/>
+      <rect x="30" y="62" width="60" height="16" stroke="#000" stroke-width="2" fill="url(#p50)"/>
+      <circle cx="44" cy="70" r="6" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="76" cy="70" r="6" fill="#fff" stroke="#000" stroke-width="2"/>
+      <path d="M36 90l6-8h36l6 8z" fill="#000"/>
+    </symbol>
+
+    <symbol id="art-rain" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#fff"/>
+      <g fill="#000"><rect x="10" y="6" width="1" height="6"/><rect x="30" y="16" width="1" height="6"/><rect x="52" y="4" width="1" height="6"/><rect x="74" y="14" width="1" height="6"/><rect x="96" y="6" width="1" height="6"/><rect x="110" y="22" width="1" height="6"/><rect x="18" y="30" width="1" height="6"/><rect x="88" y="30" width="1" height="6"/><rect x="6" y="50" width="1" height="6"/><rect x="112" y="52" width="1" height="6"/><rect x="40" y="26" width="1" height="6"/><rect x="64" y="28" width="1" height="6"/></g>
+      <path d="M20 66c4-22 22-34 40-34s36 12 40 34c-6-4-12-4-16 0-4-4-12-4-16 0-4-4-12-4-16 0-4-4-12-4-16 0-4-4-10-4-16 0z"/>
+      <path d="M22 62c6-16 20-26 38-26" fill="none" stroke="#fff" stroke-width="2"/>
+      <rect x="59" y="64" width="3" height="34"/><path d="M62 96v4c0 4-6 4-6 0" fill="none" stroke="#000" stroke-width="3"/>
+      <path d="M30 104l30-6 30 6v8l-30-6-30 6z" fill="url(#p50)" stroke="#000" stroke-width="2"/>
+    </symbol>
+
+    <symbol id="art-tv" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="url(#p12)"/>
+      <path d="M44 12l16 18 16-18" fill="none" stroke="#000" stroke-width="3"/>
+      <rect x="16" y="30" width="88" height="70" rx="6" fill="#fff" stroke="#000" stroke-width="3"/>
+      <rect x="24" y="38" width="58" height="52" rx="8" fill="url(#p50)" stroke="#000" stroke-width="2"/>
+      <rect x="34" y="56" width="26" height="6" fill="#fff"/><rect x="40" y="66" width="34" height="4" fill="#fff"/>
+      <circle cx="93" cy="48" r="4" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="93" cy="62" r="4" fill="#fff" stroke="#000" stroke-width="2"/><rect x="88" y="74" width="10" height="2"/><rect x="88" y="80" width="10" height="2"/>
+      <rect x="26" y="100" width="8" height="8"/><rect x="86" y="100" width="8" height="8"/>
+    </symbol>
+
+    <symbol id="art-shop" viewBox="0 0 120 120">
+      <rect width="120" height="120"/>
+      <rect x="10" y="34" width="100" height="86" fill="#fff"/>
+      <g><rect x="10" y="34" width="100" height="14" fill="#fff" stroke="#000" stroke-width="2"/><rect x="10" y="34" width="12" height="14"/><rect x="34" y="34" width="12" height="14"/><rect x="58" y="34" width="12" height="14"/><rect x="82" y="34" width="12" height="14"/></g>
+      <path d="M10 48h100l-6 8H16z" fill="url(#p50)"/>
+      <rect x="18" y="62" width="48" height="40" fill="#fff" stroke="#000" stroke-width="2"/><rect x="22" y="68" width="40" height="2"/><rect x="22" y="80" width="40" height="2"/><rect x="22" y="92" width="40" height="2"/>
+      <rect x="74" y="62" width="28" height="58" fill="url(#p25)" stroke="#000" stroke-width="2"/><rect x="96" y="88" width="3" height="6"/>
+      <rect x="40" y="14" width="40" height="14" fill="#fff"/><rect x="44" y="18" width="32" height="6" fill="url(#p50)"/>
+    </symbol>
+    <!-- pixel icons -->
+    <symbol id="i-radio" viewBox="0 0 24 24"><path d="M14 2h2v2h-2v2h-2v2h10v14H2V8h8V6h2V4h2z"/><path d="M4 10h18v10H4z" fill="#fff"/><path d="M6 12h6v6H6z"/><path d="M7 13h1v1H7zM9 13h1v1H9zM8 14h1v1H8zM10 14h1v1h-1zM7 15h1v1H7zM9 15h1v1H9zM8 16h1v1H8zM10 16h1v1h-1z" fill="#fff"/><path d="M14 12h6v2h-6zM14 16h2v2h-2zM18 16h2v2h-2z"/></symbol>
+    <symbol id="i-hd" viewBox="0 0 24 24"><path d="M1 8h22v10H1z"/><path d="M3 10h18v6H3z" fill="#fff"/><path d="M5 13h8v1H5zM17 12h2v2h-2z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M9 2h6v2h6v3H3V4h6z"/><path d="M11 3h2v1h-2z" fill="#fff"/><path d="M4 8h16l-1 15H5z"/><path d="M6 9h12l-1 12H7z" fill="#fff"/><path d="M8 10h1v10H8zM11 10h2v10h-2zM15 10h1v10h-1z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 16 16"><path d="M4 2h2v1h2v1h2v1h2v1h2v4h-2v1h-2v1H8v1H6v1H4z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 16 16"><path d="M2 2h2v12H2zM14 2v12h-2v-1h-2v-1H8v-1H6V9H5V7h1V5h2V4h2V3h2V2z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 16 16"><path d="M12 2h2v12h-2zM2 2v12h2v-1h2v-1h2v-1h2V9h1V7h-1V5H8V4H6V3H4V2z"/></symbol>
+    <symbol id="i-note" viewBox="0 0 16 16"><path d="M6 1h8v10h-1v1h-2v1H9v-2H8v-1h2V4H8v8H7v2H5v1H3v-1H2v-2h1v-1h2v-1h1z"/></symbol>
+  </defs>
+</svg>
+
+<div id="stage">
+  <div class="mbar">
+    <svg width="18" height="18" viewBox="0 0 24 24"><use href="#i-radio"/></svg>
+    <span>Files</span><span>Edit</span><span>Show</span><span>Radio</span><span>Special</span>
+    <span class="clk">2:14 AM</span>
+  </div>
+  <div class="dicon" style="left:1086px;top:510px"><div class="im"><svg width="48" height="48"><use href="#i-hd"/></svg></div><span class="lab">Hard drive</span></div>
+  <div class="dicon" style="left:1086px;top:640px"><div class="im"><svg width="48" height="48"><use href="#i-trash"/></svg></div><span class="lab">Trash Can</span></div>
+  <div class="dicon" id="srcIcon" style="left:478px;top:560px"><div class="im"><svg width="48" height="48"><use href="#i-radio"/></svg><i class="ic-open" style="--msk:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M4 10h18v10H4z%22/%3E%3C/svg%3E')"></i></div><span class="lab sel">Midnight Radio</span></div>
+  <div class="win" style="left:30px;top:520px;width:230px;height:176px;z-index:1">
+    <div class="tbar"><i></i><b>Note</b></div>
+    <div style="padding:8px 12px;font-size:13px;line-height:1.8;font-weight:500">Friday at 2:00 AM<br>City Night Walk Rule 37 Period<br>Dont fall asleep. <br><span class="px" style="font-size:13px">— 1/3 —</span></div>
+  </div>
+
+  <!-- ===== DESKTOP COMPUTER ===== -->
+  <div class="dev" style="left:34px;top:46px;--t:1.16s">
+    <div class="body" style="padding:22px 22px 0;border-radius:14px;width:564px">
+      <div class="sw" style="width:514px;height:322px">
+        <div class="scr dsk" style="transform:scale(.4)">
+          <div class="MB"><svg width="26" height="26" viewBox="0 0 24 24"><use href="#i-radio"/></svg><span>Files</span><span>Edit</span><span>Show</span><span>Radio</span><span>Special</span><span class="r">2:14 AM</span></div>
+          <div class="ic" style="right:20px;top:62px"><svg width="64" height="64"><use href="#i-hd"/></svg><br><span class="lab">Hard drive</span></div>
+          <div class="ic" style="right:20px;top:690px"><svg width="64" height="64"><use href="#i-trash"/></svg><br><span class="lab">Trash Can</span></div>
+          <!-- listener notes (back) -->
+          <div class="W" style="left:640px;top:470px;width:470px;height:300px">
+            <div class="T"><span class="cb"></span><b>Listener Comments</b></div>
+            <div class="note"><p>“2:00 AM, Now writing my thesis using this computer. ”<small>— Zhou Xiao</small></p><p>“Play a song about rain. ”<small>— Ava</small></p></div>
+            <div class="sbar"><em style="top:40px"></em></div>
+          </div>
+          <!-- equalizer (back) -->
+          <div class="W" style="left:44px;top:570px;width:540px;height:200px">
+            <div class="T"><span class="cb"></span><b>Equalizer</b></div>
+            <div class="eq">
+              <div><span class="tk"><b style="top:40px"></b></span>60</div><div><span class="tk"><b style="top:24px"></b></span>150</div><div><span class="tk"><b style="top:50px"></b></span>400</div><div><span class="tk"><b style="top:62px"></b></span>1k</div><div><span class="tk"><b style="top:44px"></b></span>2.4k</div><div><span class="tk"><b style="top:30px"></b></span>6k</div><div><span class="tk"><b style="top:20px"></b></span>15k</div>
+            </div>
+          </div>
+          <!-- channel list -->
+          <div class="W" style="left:640px;top:70px;width:470px;height:380px">
+            <div class="T"><span class="cb"></span><b>Channel</b><span class="zb"></span></div>
+            <div class="lst-h"><span>Name</span><span>issue</span><span>Duration</span></div>
+            <div class="row"><svg viewBox="0 0 24 24"><use href="#i-radio"/></svg><span>Afternoon Pool</span><span class="px">52</span><span class="px">1:58:00</span></div>
+            <div class="row sel"><svg viewBox="0 0 16 16" fill="#fff"><use href="#i-note"/></svg><span>City Night Walk</span><span class="px">37</span><span class="px">2:00:00</span></div>
+            <div class="row"><svg viewBox="0 0 24 24"><use href="#i-radio"/></svg><span>Recycle Bin</span><span class="px">18</span><span class="px">1:30:00</span></div>
+            <div class="row"><svg viewBox="0 0 24 24"><use href="#i-radio"/></svg><span>Read books in rain</span><span class="px">24</span><span class="px">1:00:00</span></div>
+            <div class="row"><svg viewBox="0 0 24 24"><use href="#i-radio"/></svg><span>Old TV commercials</span><span class="px">09</span><span class="px">0:45:00</span></div>
+            <div class="row"><svg viewBox="0 0 24 24"><use href="#i-radio"/></svg><span>Nightstore</span><span class="px">31</span><span class="px">2:00:00</span></div>
+            <div class="sbar"><em style="top:96px"></em></div>
+          </div>
+          <!-- player (front, active) -->
+          <div class="W" style="left:44px;top:70px;width:560px;height:470px">
+            <div class="T on"><span class="cb"></span><b>Midnight Radio</b><span class="zb"></span></div>
+            <svg class="pl-art"><use href="#art-city"/></svg>
+            <div class="pl-meta">
+              <div class="ep">City Night Walk · Rule 37 Period</div>
+              <h2>North of neon</h2>
+              <div class="by">Linfang Xiaoman</div>
+              <div class="prog" style="margin-top:18px"><i style="width:46%"></i></div>
+              <div class="t"><span>02:14</span><span>04:38</span></div>
+              <div class="ctl"><span class="btn"><svg width="22" height="22"><use href="#i-prev"/></svg></span><span class="btn big def"><svg class="ico-play" width="24" height="24"><use href="#i-play"/></svg><svg class="ico-pause" width="24" height="24"><use href="#i-pause"/></svg></span><span class="btn"><svg width="22" height="22"><use href="#i-next"/></svg></span></div>
+              <div class="vol"><span>Volume</span><span class="tr"><b></b></span></div>
+            </div>
+            <div class="nx">Next song<span>“Last train” · Alan</span></div>
+          </div>
+        </div>
+      </div>
+      <div style="height:66px;position:relative">
+        <div style="position:absolute;left:24px;top:24px;width:20px;height:20px;border:2px solid #000;background:var(--d25)"></div>
+        <div style="position:absolute;right:40px;top:28px;width:150px;height:10px;border:2px solid #000;background:#000;border-radius:3px"></div>
+        <div style="position:absolute;right:40px;top:44px;width:150px;height:4px;background:var(--d50)"></div>
+      </div>
+      <div class="shade" style="right:-3px;top:30px;bottom:30px;width:8px;border-left:2px solid #000"></div>
+    </div>
+    <div style="width:260px;height:18px;margin:0 auto;border:3px solid #000;border-top:0;background:var(--d25);box-shadow:6px 6px 0 #000"></div>
+  </div>
+
+  <!-- ===== TABLET ===== -->
+  <div class="dev" style="left:850px;top:46px;--t:1.62s">
+    <div class="body" style="padding:16px;border-radius:24px">
+      <div class="sw" style="width:282.8px;height:405.2px;border-radius:6px">
+        <div class="scr tb" style="transform:scale(.34)">
+          <div class="MB" style="font-size:22px;height:48px"><svg width="30" height="30" viewBox="0 0 24 24"><use href="#i-radio"/></svg><span>Files</span><span>Show</span><span>Radio</span><span class="r" style="font-size:24px">2:14 AM</span></div>
+          <div class="W" style="left:20px;top:72px;right:24px;height:880px">
+            <div class="T on" style="height:46px"><span class="cb" style="top:11px;width:24px;height:24px"></span><b style="font-size:23px">Channel</b><span class="zb" style="top:11px;width:24px;height:24px"></span></div>
+            <div class="t-info"><span>6 A channel</span><span>Downloaded 3 Period</span><span>This weeks new 2 Period</span></div>
+            <div class="t-grid">
+              <div class="t-it"><svg class="a"><use href="#art-pool"/></svg><br><span class="lab">Afternoon Pool</span></div>
+              <div class="t-it sel"><svg class="a"><use href="#art-city"/></svg><br><span class="lab">City Night Walk</span></div>
+              <div class="t-it"><svg class="a"><use href="#art-tape"/></svg><br><span class="lab">Recycle Bin</span></div>
+              <div class="t-it"><svg class="a"><use href="#art-rain"/></svg><br><span class="lab">Read books in rain</span></div>
+            </div>
+            <div class="sbar" style="top:84px;width:36px"><em style="top:40px;height:120px"></em></div>
+          </div>
+          <div class="W t-now">
+            <div class="in">
+              <svg class="mini"><use href="#art-city"/></svg>
+              <div class="tx"><b>North of neon</b><span>Linfang Xiaoman · City Night Walk Rule 37 Period</span><div class="prog"><i style="width:46%"></i></div></div>
+              <span class="btn def"><svg class="ico-play" width="26" height="26"><use href="#i-play"/></svg><svg class="ico-pause" width="26" height="26"><use href="#i-pause"/></svg></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PHONE ===== -->
+  <div class="dev" style="left:626px;top:288px;--t:2.08s">
+    <div class="body" style="padding:10px;border-radius:26px">
+      <div class="sw" style="width:165.6px;height:340.4px;border-radius:14px">
+        <div class="scr ph" style="transform:scale(.46)">
+          <div class="MB"><svg width="24" height="24" viewBox="0 0 24 24"><use href="#i-radio"/></svg><span>Midnight Radio</span><span class="r">2:14</span></div>
+          <div class="W" style="left:10px;top:52px;width:340px;height:606px">
+            <div class="T on"><span class="cb"></span><b>Playing</b></div>
+            <svg class="art"><use href="#art-city"/></svg>
+            <div class="ti"><h3>North of neon</h3><p>Linfang Xiaoman · City Night Walk Rule 37 Period</p></div>
+            <div class="pg"><div class="prog"><i style="width:46%"></i></div><div class="t"><span>02:14</span><span>-02:24</span></div></div>
+            <div class="ct"><span class="btn"><svg width="22" height="22"><use href="#i-prev"/></svg></span><span class="btn def hit"><svg class="ico-play" width="26" height="26"><use href="#i-play"/></svg><svg class="ico-pause" width="26" height="26"><use href="#i-pause"/></svg></span><span class="btn"><svg width="22" height="22"><use href="#i-next"/></svg></span></div>
+            <div class="vl"><svg width="18" height="18" viewBox="0 0 16 16"><path d="M2 5h3l4-3v12l-4-3H2z"/></svg><span class="tr"><b></b></span></div>
+          </div>
+          <div class="bt"><span class="btn">Channel</span><span class="btn">Save</span><span class="btn">Leave a message</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== WATCH ===== -->
+  <div class="dev" style="left:318px;top:532px;--t:2.54s">
+    <div style="position:absolute;left:36px;top:-40px;width:88px;height:46px;border:3px solid #000;border-bottom:0;background:#fff;box-shadow:6px 0 0 #000"><i style="position:absolute;left:38px;top:8px;width:6px;height:10px;background:#000"></i><i style="position:absolute;left:38px;top:26px;width:6px;height:10px;background:#000"></i></div>
+    <div style="position:absolute;left:36px;top:190px;width:88px;height:40px;border:3px solid #000;border-top:0;background:#fff;box-shadow:6px 0 0 #000"><i style="position:absolute;left:0;right:0;top:12px;height:6px;background:var(--d50)"></i></div>
+    <div class="body" style="padding:12px;border-radius:34px">
+      <div class="sw" style="width:130.7px;height:159.7px;border-radius:20px">
+        <div class="scr wt" style="transform:scale(.66)">
+          <div class="T on"><span class="cb"></span><b>Radio</b></div>
+          <div class="w-b">
+            <div class="s">City Night Walk</div>
+            <h4>North of neon</h4>
+            <div class="prog"><i style="width:46%"></i></div>
+            <div class="row2"><span class="px">02:14</span><span class="btn def"><svg class="ico-play" width="22" height="22"><use href="#i-play"/></svg><svg class="ico-pause" width="22" height="22"><use href="#i-pause"/></svg></span></div>
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;right:-9px;top:66px;width:8px;height:26px;border:3px solid #000;border-left:0;background:#fff"></div>
+    </div>
+  </div>
+
+  <svg id="busy" viewBox="0 0 16 22" aria-hidden="true"><path d="M4 0h8v4H4zM4 18h8v4H4z" fill="url(#p50)" stroke="#000" stroke-width="1"/><circle cx="8" cy="11" r="7" fill="#fff" stroke="#000" stroke-width="1.6"/><g class="hand"><path d="M8 11V6" stroke="#000" stroke-width="1.6"/></g><path d="M8 11h3" stroke="#000" stroke-width="1.6"/></svg>
+  <svg id="arrow" viewBox="0 0 12 19" aria-hidden="true"><path d="M.5.5v15l3.5-3.5 2.5 6 2.2-1-2.5-5.8H11z" fill="#fff" stroke="#000" stroke-width="1"/></svg>
+  <button id="replay" type="button">Replay</button>
+</div>
+
+<script>
+(function(){
+  var st=document.getElementById('stage'),root=document.documentElement,tm;
+  function fit(){var s=Math.min(innerWidth/1200,innerHeight/750);st.style.transform='translate(-50%,-50%) scale('+s+')'}
+  addEventListener('resize',fit);fit();
+  // zoom rectangles: from the radio icon out to each device, a few frames each
+  var src={x:502,y:562,w:48,h:48};
+  document.querySelectorAll('.dev').forEach(function(d){
+    var t=parseFloat(getComputedStyle(d).getPropertyValue('--t')),n=6,dur=.4;
+    var body=d.querySelector('.body'),L=d.offsetLeft+body.offsetLeft,T=d.offsetTop+body.offsetTop,W=body.offsetWidth,H=body.offsetHeight;
+    for(var k=1;k<=n;k++){
+      var f=k/n,e=f*f,z=document.createElement('div');z.className='zr';
+      z.style.cssText='left:'+(src.x+(L-src.x)*e)+'px;top:'+(src.y+(T-src.y)*e)+'px;width:'+(src.w+(W-src.w)*e)+'px;height:'+(src.h+(H-src.h)*e)+'px;--d:'+(t-dur+(k-1)*dur/n).toFixed(3)+'s';
+      st.appendChild(z);
+    }
+  });
+  var rm=matchMedia('(prefers-reduced-motion: reduce)');
+  function end(){root.classList.remove('play')}
+  function play(){if(rm.matches)return;root.classList.remove('play');void root.offsetWidth;root.classList.add('play');clearTimeout(tm);tm=setTimeout(end,4400)}
+  document.getElementById('replay').addEventListener('click',play);
+  if(root.classList.contains('play'))tm=setTimeout(end,4400);
+})();
+</script>
+</body>
+</html>

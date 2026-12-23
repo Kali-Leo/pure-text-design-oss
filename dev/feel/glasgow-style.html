@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>White willow tea room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=block" rel="stylesheet">
+<link data-cjk href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600&family=ZCOOL+XiaoWei&display=block" rel="stylesheet">
+<style>
+:root{--iv:#F4EFE6;--iv2:#ECE5D8;--paper:#F8F4EC;--blk:#1E1A1C;--rose:#C65F7E;--rose2:#E4A2B5;--rose3:#9C3A5C;--lil:#8A6F9E;--lil2:#C5B4D3;--sage:#71825A;--sage2:#B9C4A4;--silv:#B8B5BC;--mute:#7C7368}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--iv)}
+body{font-family:"Noto Serif SC",serif;color:var(--blk);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:0;top:0;width:1200px;height:750px;transform-origin:0 0;overflow:hidden;background:var(--iv)}
+.js{font-family:"Josefin Sans",sans-serif}
+.xw{font-family:"ZCOOL XiaoWei","Noto Serif SC",serif}
+.tall{display:inline-block;transform:scaleY(1.28);transform-origin:50% 60%}
+#bg{position:absolute;inset:0}
+#bg .bloom,#bg .leaf{transform-box:fill-box}
+
+.dev{position:absolute}
+.frame{position:absolute;left:0;top:0;transform-origin:0 0}
+.scr{position:relative;overflow:hidden;background:var(--paper)}
+.desk{left:302px;top:132px;width:596px;height:470px}
+.desk .frame{scale:.45}
+.mon{width:1316px;background:var(--blk);padding:18px 18px 0;border-radius:6px}
+.mon .scr{width:1280px;height:800px}
+.mon .chin{height:52px;display:flex;align-items:center;justify-content:center;gap:8px}
+.mon .chin i{width:10px;height:10px;background:var(--silv)}
+.neck{position:absolute;left:628px;top:868px;width:60px;height:150px;background:var(--blk)}
+.foot{position:absolute;left:478px;top:1010px;width:360px;height:16px;background:var(--blk)}
+.foot::before{content:"";position:absolute;left:150px;top:-26px;width:60px;height:10px;background:linear-gradient(90deg,var(--silv) 0 10px,transparent 10px 25px,var(--silv) 25px 35px,transparent 35px 50px,var(--silv) 50px 60px)}
+.tab{left:40px;top:220px;width:258px;height:368px}
+.tab .frame{scale:.3}
+.tabf{width:860px;background:var(--blk);padding:20px;border-radius:10px}
+.tabf .scr{width:820px;height:1180px}
+.pho{left:960px;top:222px;width:186px;height:372px}
+.pho .frame{scale:.485}
+.phf{width:384px;background:var(--blk);padding:12px;border-radius:30px}
+.phf .scr{width:360px;height:740px;border-radius:20px}
+.wat{left:752px;top:500px;width:134px;height:232px}
+.wat .frame{scale:.54}
+.wf{position:relative;width:248px;height:430px}
+.wf .st{position:absolute;left:52px;width:144px;height:120px;background:var(--lil);}
+.wf .st::after{content:"";position:absolute;left:62px;top:20px;width:20px;bottom:20px;background:repeating-linear-gradient(180deg,var(--iv) 0 10px,transparent 10px 20px)}
+.wf .st.t{top:0}.wf .st.b{bottom:0}
+.wf .case{position:absolute;left:0;top:84px;width:248px;height:262px;background:var(--blk);border-radius:40px;padding:10px 25px}
+.wf .case .scr{width:198px;height:242px;border-radius:32px;background:var(--blk)}
+.wf .crown{position:absolute;right:-10px;top:104px;width:14px;height:48px;background:var(--silv)}
+
+.sq3{display:inline-flex;gap:3px;vertical-align:middle}
+.sq3 i{width:6px;height:6px;background:var(--blk)}
+.rule{display:flex;align-items:center;gap:10px}
+.rule::after{content:"";flex:1;height:1px;background:var(--blk)}
+.btn{background:var(--blk);color:var(--iv);display:flex;align-items:center;justify-content:center;gap:12px;letter-spacing:.3em}
+.btn .sq3 i{background:var(--rose2)}
+
+.m{position:absolute;inset:0;padding:0 30px}
+.m::before,.m::after{content:"";position:absolute;top:96px;bottom:84px;width:1px;background:var(--blk)}
+.m::before{left:16px}.m::after{right:16px}
+.m-st{height:30px;display:flex;justify-content:space-between;align-items:center;font:400 12px "Josefin Sans";padding:0 4px}
+.m-hd{text-align:center;padding-top:6px;position:relative}
+.m-hd svg{width:34px;height:34px;display:block;margin:0 auto}
+.m-hd h1{font:400 30px "ZCOOL XiaoWei";letter-spacing:.34em;margin:10px 0 0 .34em}
+.m-hd .sub{font:400 11px "Noto Serif SC";letter-spacing:.4em;color:var(--mute);margin-top:10px}
+.m-card{margin-top:16px;border:2px solid var(--blk);height:116px;display:flex;position:relative;background:var(--paper)}
+.m-card .gl{width:96px;border-right:2px solid var(--blk);position:relative;background:#EFE7F1}
+.m-card .gl svg{position:absolute;inset:0;width:100%;height:100%}
+.m-card .tx{padding:12px 14px;flex:1}
+.m-card .k{font:400 10px "Noto Serif SC";letter-spacing:.3em;color:var(--rose3)}
+.m-card .ct{font:400 20px "ZCOOL XiaoWei";letter-spacing:.12em;margin-top:4px}
+.m-card .cd{font:400 11px "Noto Serif SC";color:var(--mute);margin-top:4px}
+.m-card .p{position:absolute;right:12px;bottom:10px;font:400 20px "Josefin Sans"}
+.m-card .p small{font-size:12px}
+.m-sec{margin-top:16px;font:500 13px "Noto Serif SC";letter-spacing:.3em}
+.m-row{display:flex;align-items:baseline;height:31px;font:400 14px "Noto Serif SC";gap:8px}
+.m-row .ld{flex:1;border-bottom:1px dotted rgba(30,26,28,.4);transform:translateY(-4px)}
+.m-row b{font:400 15px "Josefin Sans"}
+.m-row small{font:400 10px "Noto Serif SC";color:var(--mute)}
+.m-hours{margin-top:22px;text-align:center;font:400 11px "Noto Serif SC";letter-spacing:.3em;color:var(--mute)}
+.m-hours div{margin-top:8px}
+.m-cta{position:absolute;left:30px;right:30px;bottom:72px;height:50px;font:400 15px "Noto Serif SC"}
+.m-tab{position:absolute;left:0;right:0;bottom:0;height:60px;border-top:1px solid var(--blk);display:flex;justify-content:space-around;align-items:center;font:400 12px "Noto Serif SC";letter-spacing:.2em;color:var(--mute)}
+.m-tab .on{color:var(--blk);position:relative}
+.m-tab .on::before{content:"";position:absolute;left:50%;top:-12px;width:6px;height:6px;margin-left:-3px;background:var(--rose)}
+
+.t{position:absolute;inset:0;padding:0 46px}
+.t::before{content:"";position:absolute;left:22px;top:0;bottom:0;width:1px;background:var(--blk)}
+.t::after{content:"";position:absolute;right:22px;top:0;bottom:0;width:1px;background:var(--blk)}
+.t-hd{display:flex;align-items:flex-end;justify-content:space-between;padding-top:46px;height:116px}
+.t-hd h2{font:400 40px "ZCOOL XiaoWei";letter-spacing:.3em}
+.t-hd span{font:400 14px "Noto Serif SC";letter-spacing:.3em;color:var(--mute);padding-bottom:6px}
+.t-days{display:flex;gap:10px;margin-top:22px}
+.t-days>div{flex:1;height:112px;border:1px solid var(--blk);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:400 13px "Noto Serif SC";letter-spacing:.2em;background:var(--paper)}
+.t-days b{font:300 38px "Josefin Sans";letter-spacing:0;line-height:1}
+.t-days .on{background:var(--rose);color:var(--iv);border-color:var(--rose3)}
+.t-days .off{color:#b9b0a4;border-color:#cfc6b8}
+.t-lab{font:500 14px "Noto Serif SC";letter-spacing:.32em;margin:26px 0 12px;display:flex;align-items:center;gap:12px}
+.t-rooms{display:flex;gap:16px}
+.room{flex:1;height:262px;border:1px solid var(--blk);background:var(--paper);display:flex;flex-direction:column;position:relative}
+.room .gl{height:170px;border-bottom:1px solid var(--blk);position:relative}
+.room .gl svg{position:absolute;inset:0;width:100%;height:100%}
+.room .nm{padding:12px 14px 0;font:400 22px "ZCOOL XiaoWei";letter-spacing:.2em}
+.room .ds{padding:2px 14px;font:400 12px "Noto Serif SC";color:var(--mute)}
+.room.on{outline:4px solid var(--blk);outline-offset:-1px}
+.room.on::after{content:"Selected";position:absolute;right:10px;bottom:12px;font:400 12px "Noto Serif SC";letter-spacing:.2em;background:var(--blk);color:var(--iv);padding:4px 8px}
+.plan{height:318px;border:2px solid var(--blk);position:relative;background:var(--paper)}
+.plan svg{position:absolute;inset:0}
+.t-slots{display:flex;gap:10px}
+.t-slots div{flex:1;height:58px;border:1px solid var(--blk);display:grid;place-items:center;font:400 17px "Josefin Sans";background:var(--paper)}
+.t-slots .on{background:var(--blk);color:var(--iv)}
+.t-slots .x{color:#bdb4a8;border-color:#d6cec0;text-decoration:line-through}
+.t-ft{position:absolute;left:46px;right:46px;bottom:40px;display:flex;align-items:center;gap:18px;border-top:1px solid var(--blk);padding-top:18px}
+.t-ft .s{font:400 15px "Noto Serif SC";line-height:1.6}
+.t-ft .s b{font:400 22px "ZCOOL XiaoWei";letter-spacing:.12em;display:block}
+.t-ft .btn{margin-left:auto;width:230px;height:62px;font:400 17px "Noto Serif SC"}
+
+.d{position:absolute;inset:0;display:grid;grid-template-columns:118px 1fr 300px}
+.d-side{background:var(--blk);color:var(--iv);display:flex;flex-direction:column;align-items:center;padding-top:30px;position:relative}
+.d-side svg{width:44px;height:44px}
+.d-side .v{writing-mode:vertical-rl;font:400 30px "ZCOOL XiaoWei";letter-spacing:.5em;margin-top:22px}
+.d-side .nav{margin-top:auto;margin-bottom:30px;display:flex;flex-direction:column;gap:18px;font:400 13px "Noto Serif SC";letter-spacing:.2em;color:#a99f93;align-items:flex-start}
+.d-side .nav span{display:flex;align-items:center;gap:8px}
+.d-side .nav span::before{content:"";width:6px;height:6px;background:#5a5052}
+.d-side .nav .on{color:var(--iv)}
+.d-side .nav .on::before{background:var(--rose2)}
+.d-side::after{content:"";position:absolute;right:10px;top:0;bottom:0;width:1px;background:#4a4244}
+.d-main{padding:30px 30px 0;position:relative}
+.d-hd{display:flex;align-items:flex-end;gap:20px}
+.d-hd h2{font:400 34px "ZCOOL XiaoWei";letter-spacing:.3em}
+.d-hd .dt{font:400 14px "Noto Serif SC";letter-spacing:.2em;color:var(--mute);padding-bottom:4px}
+.stats{display:flex;gap:12px;margin-top:20px}
+.stats div{flex:1;border:1px solid var(--blk);height:84px;padding:10px 14px;font:400 12px "Noto Serif SC";letter-spacing:.2em;color:var(--mute);position:relative;background:var(--paper)}
+.stats b{display:block;font:300 36px/1.2 "Josefin Sans";color:var(--blk);letter-spacing:0;margin-top:4px}
+.stats div::after{content:"";position:absolute;right:8px;top:8px;width:6px;height:6px;background:var(--c,var(--blk))}
+.sched{margin-top:20px;position:relative}
+.sh{display:grid;grid-template-columns:96px repeat(8,1fr);font:400 12px "Josefin Sans";color:var(--mute);height:22px;border-bottom:1px solid var(--blk)}
+.sr{display:grid;grid-template-columns:96px 1fr;height:45px;border-bottom:1px solid rgba(30,26,28,.14);align-items:center}
+.sr .lb{font:400 13px "Noto Serif SC";letter-spacing:.1em}
+.sr .lb small{font:400 11px "Josefin Sans";color:var(--mute);margin-left:4px}
+.sr .tl{position:relative;height:100%;background:repeating-linear-gradient(90deg,rgba(30,26,28,.1) 0 1px,transparent 1px 12.5%)}
+.bk{position:absolute;top:8px;bottom:8px;border:1px solid var(--blk);font:400 11px "Noto Serif SC";padding:0 6px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;transform-origin:left}
+.bk.w{background:var(--sage2)}.bk.r{background:var(--rose2)}.bk.l{background:var(--lil2)}
+.bk.sel{background:var(--blk);color:var(--iv)}
+.now{position:absolute;top:-6px;bottom:0;width:2px;background:var(--rose);left:calc(96px + (100% - 96px) * .52)}
+.now::before{content:"15:10";position:absolute;top:-16px;left:-14px;font:600 11px "Josefin Sans";color:var(--rose3)}
+.d-det{border-left:1px solid var(--blk);padding:30px 26px 0;position:relative;background:var(--iv)}
+.d-det .k{font:400 12px "Noto Serif SC";letter-spacing:.3em;color:var(--mute)}
+.d-det h3{font:400 28px "ZCOOL XiaoWei";letter-spacing:.2em;margin-top:10px}
+.d-det .gl{height:150px;border:1px solid var(--blk);margin-top:16px;position:relative;background:#EFE7F1}
+.d-det .gl svg{position:absolute;inset:0;width:100%;height:100%}
+.d-det dl{margin-top:16px;display:grid;grid-template-columns:62px 1fr;gap:10px 8px;font:400 13px "Noto Serif SC"}
+.d-det dt{color:var(--mute);letter-spacing:.2em}
+.d-det .note{margin-top:14px;padding:10px 12px;border:1px dashed rgba(30,26,28,.5);font:400 12px/1.7 "Noto Serif SC";color:#4a4244}
+.prep{margin-top:16px;display:flex;flex-direction:column;gap:9px;font:400 13px "Noto Serif SC"}
+.prep .k{margin-bottom:2px}
+.prep span{display:flex;align-items:center;gap:10px}
+.prep span::before{content:"";width:11px;height:11px;border:1px solid var(--blk)}
+.prep .ok::before{background:var(--rose)}
+.d-det .acts{position:absolute;left:26px;right:26px;bottom:26px;display:flex;gap:10px}
+.d-det .acts div{flex:1;height:46px;display:flex;align-items:center;justify-content:center;font:400 14px "Noto Serif SC";letter-spacing:.3em;border:1px solid var(--blk)}
+
+.w{position:absolute;inset:0;color:var(--iv);text-align:center}
+.w svg{position:absolute;left:9px;top:20px;width:180px;height:180px}
+.w .n{position:absolute;left:0;right:0;top:70px;font:400 12px "Noto Serif SC";letter-spacing:.3em;color:var(--rose2)}
+.w .tm{position:absolute;left:0;right:0;top:90px;font:300 40px "Josefin Sans";letter-spacing:.02em}
+.w .s{position:absolute;left:0;right:0;top:136px;font:400 10px "Noto Serif SC";letter-spacing:.2em;color:#b0a69a}
+.w .bt{position:absolute;left:0;right:0;bottom:12px;font:400 11px "Noto Serif SC";letter-spacing:.3em;color:var(--iv)}
+
+#replay{position:absolute;right:16px;bottom:14px;width:30px;height:30px;border:1px solid var(--blk);background:var(--iv);cursor:pointer;opacity:.5;display:grid;place-items:center;z-index:9}
+#replay:hover{opacity:1}
+#replay svg{width:14px;height:14px;fill:none;stroke:var(--blk);stroke-width:1.5}
+
+:root{--grace:cubic-bezier(.42,0,.2,1)}
+@keyframes grow{from{stroke-dashoffset:var(--len,600)}to{stroke-dashoffset:0}}
+@keyframes bloom{0%{transform:scale(0) rotate(-120deg);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes leaf{from{transform:scale(0)}to{transform:none}}
+@keyframes sq{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes wipeY{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes barx{from{transform:scaleX(0)}to{transform:none}}
+
+.play .stem{animation:grow 1.8s var(--grace) both}
+.play .bloom{animation:bloom 1.1s var(--grace) both;transform-origin:center}
+.play .leaf{animation:leaf .7s var(--grace) both;transform-origin:50% 100%}
+.play .sqa{animation:sq .25s steps(1) both}
+.play .lead{animation:grow 1.6s var(--grace) both}
+.play .dev{animation:rise 1.5s var(--grace) both}
+.play .tab{animation-delay:.9s}.play .desk{animation-delay:.7s}.play .pho{animation-delay:1.05s}.play .wat{animation-delay:1.25s}
+.play .a-up{animation:up .9s var(--grace) both}
+.play .a-wipe{animation:wipeY 1.2s var(--grace) both}
+.play .a-bar{animation:barx .8s var(--grace) both}
+
+@media (prefers-reduced-motion:reduce){
+  .play *,.play *::before,.play *::after{animation:none!important}
+}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+
+  <symbol id="rose" viewBox="-50 -50 100 100">
+    <circle r="46" fill="#C65F7E"/>
+    <circle r="34" fill="#E4A2B5"/>
+    <path d="M0 -40 A40 40 0 0 1 40 0 A34 34 0 0 1 0 34 A27 27 0 0 1 -27 0 A21 21 0 0 1 0 -21 A15 15 0 0 1 15 0 A9 9 0 0 1 0 9" fill="none" stroke="#F8F2EE" stroke-width="3.2" stroke-linecap="round"/>
+    <circle r="4" fill="#9C3A5C"/>
+  </symbol>
+  <symbol id="rose-l" viewBox="-50 -50 100 100">
+    <circle r="46" fill="#8A6F9E"/>
+    <circle r="34" fill="#C5B4D3"/>
+    <path d="M0 -40 A40 40 0 0 1 40 0 A34 34 0 0 1 0 34 A27 27 0 0 1 -27 0 A21 21 0 0 1 0 -21 A15 15 0 0 1 15 0 A9 9 0 0 1 0 9" fill="none" stroke="#F8F2EE" stroke-width="3.2" stroke-linecap="round"/>
+    <circle r="4" fill="#5E4670"/>
+  </symbol>
+
+  <symbol id="glass" viewBox="0 0 100 160" preserveAspectRatio="none">
+    <rect width="100" height="160" fill="#F1EAF2"/>
+    <g fill="#C5B4D3" opacity=".9"><rect x="8" y="8" width="12" height="12"/><rect x="80" y="8" width="12" height="12"/><rect x="8" y="140" width="12" height="12"/><rect x="80" y="140" width="12" height="12"/></g>
+    <g fill="#B9C4A4"><path d="M50 150 L50 76" stroke="#71825A" stroke-width="3"/><ellipse cx="42" cy="104" rx="5" ry="12" transform="rotate(-30 42 104)"/><ellipse cx="58" cy="112" rx="5" ry="12" transform="rotate(30 58 112)"/></g>
+    <use href="#rose" x="28" y="34" width="44" height="44"/>
+    <g fill="none" stroke="#1E1A1C" stroke-width="2"><rect x="1" y="1" width="98" height="158"/><path d="M1 24 H99 M1 136 H99 M24 1 V159 M76 1 V159"/></g>
+  </symbol>
+  <symbol id="glass-l" viewBox="0 0 100 160" preserveAspectRatio="none">
+    <rect width="100" height="160" fill="#ECE6F0"/>
+    <g fill="#8A6F9E" opacity=".55"><rect x="24" y="1" width="52" height="23"/><rect x="24" y="136" width="52" height="23"/></g>
+    <g fill="#B8B5BC"><rect x="4" y="30" width="16" height="100"/><rect x="80" y="30" width="16" height="100"/></g>
+    <use href="#rose-l" x="30" y="50" width="40" height="40"/>
+    <path d="M50 92 V132" stroke="#71825A" stroke-width="3"/>
+    <g fill="none" stroke="#1E1A1C" stroke-width="2"><rect x="1" y="1" width="98" height="158"/><path d="M1 24 H99 M1 136 H99 M24 1 V159 M76 1 V159 M24 70 H76"/></g>
+  </symbol>
+  <symbol id="glass-w" viewBox="0 0 100 160" preserveAspectRatio="none">
+    <rect width="100" height="160" fill="#F5F2EA"/>
+    <g fill="#B9C4A4"><rect x="30" y="10" width="10" height="10"/><rect x="45" y="10" width="10" height="10"/><rect x="60" y="10" width="10" height="10"/></g>
+    <path d="M30 150 V40 M50 150 V30 M70 150 V40" stroke="#71825A" stroke-width="2.5"/>
+    <g fill="#B9C4A4"><ellipse cx="26" cy="70" rx="4" ry="10"/><ellipse cx="34" cy="90" rx="4" ry="10"/><ellipse cx="46" cy="60" rx="4" ry="10"/><ellipse cx="54" cy="84" rx="4" ry="10"/><ellipse cx="66" cy="72" rx="4" ry="10"/><ellipse cx="74" cy="96" rx="4" ry="10"/></g>
+    <g fill="none" stroke="#1E1A1C" stroke-width="2"><rect x="1" y="1" width="98" height="158"/><path d="M1 30 H99 M1 130 H99"/></g>
+  </symbol>
+</svg>
+
+<div id="stage" class="play">
+
+  <svg id="bg" viewBox="0 0 1200 750" width="1200" height="750">
+    <rect width="1200" height="750" fill="#F4EFE6"/>
+
+    <rect x="0" y="0" width="1200" height="70" fill="#ECE5D8"/>
+    <path d="M0 64 H1200 M0 70 H1200" stroke="#1E1A1C" stroke-width="1.5"/>
+    <g id="frieze"></g>
+
+    <g id="doorL"></g>
+    <g id="doorR"></g>
+
+    <g id="stems"></g>
+
+    <path d="M0 470 H1200" stroke="#B8AFC0" stroke-width="1"/>
+    <path d="M0 476 H1200" stroke="#B8AFC0" stroke-width="1"/>
+
+    <rect x="0" y="604" width="1200" height="146" fill="#EAE2D3"/>
+    <rect x="0" y="598" width="1200" height="12" fill="#FBF8F2"/>
+    <path d="M0 610 H1200" stroke="#1E1A1C" stroke-width="2"/>
+    <path d="M0 640 H1200" stroke="#1E1A1C" stroke-width="1"/>
+    <g id="inlay"></g>
+    <rect x="70" y="640" width="6" height="110" fill="#1E1A1C"/><rect x="1124" y="640" width="6" height="110" fill="#1E1A1C"/>
+  </svg>
+
+  <div class="dev desk"><div class="frame">
+    <div class="mon"><div class="scr">
+      <div class="d">
+        <div class="d-side">
+          <svg viewBox="-50 -50 100 100"><use href="#rose" x="-50" y="-50" width="100" height="100"/></svg>
+          <div class="v">White willow tea room</div>
+          <div class="nav"><span class="on">Today</span><span>Book</span><span>Menu</span><span>Guest</span><span>Settings</span></div>
+        </div>
+        <div class="d-main">
+          <div class="d-hd"><h2>Todays reservation</h2><span class="dt">October 24th · Saturday</span></div>
+          <div class="stats">
+            <div class="a-up" style="animation-delay:1.7s;--c:var(--blk)">Book<b>42</b></div>
+            <div class="a-up" style="animation-delay:1.8s;--c:var(--sage)">Arrived at store<b>18</b></div>
+            <div class="a-up" style="animation-delay:1.9s;--c:var(--rose)">Available seats<b>9</b></div>
+            <div class="a-up" style="animation-delay:2s;--c:var(--lil)">Afternoon Tea Suite Group<b>27</b></div>
+          </div>
+          <div class="sched">
+            <div class="sh"><span></span><span>11:00</span><span>12:00</span><span>13:00</span><span>14:00</span><span>15:00</span><span>16:00</span><span>17:00</span><span>18:00</span></div>
+            <div class="sr"><span class="lb">Whitehall<small>1</small></span><span class="tl"><i class="bk w a-bar" style="left:0%;width:18%;animation-delay:2s">Mrs. Zhou · 2</i><i class="bk w a-bar" style="left:37.5%;width:18.75%;animation-delay:2.05s">Mr. Xu · 4</i><i class="bk w a-bar" style="left:68.75%;width:18.75%;animation-delay:2.1s">Ms. Fang · 2</i></span></div>
+            <div class="sr"><span class="lb">Whitehall<small>2</small></span><span class="tl"><i class="bk w a-bar" style="left:6.25%;width:25%;animation-delay:2.05s">Ms. Zhao · 3</i><i class="bk w a-bar" style="left:50%;width:18.75%;animation-delay:2.1s">Mr. He · 2</i></span></div>
+            <div class="sr"><span class="lb">Whitehall<small>3</small></span><span class="tl"><i class="bk w a-bar" style="left:25%;width:18.75%;animation-delay:2.1s">Ms. Liang · 2</i><i class="bk w a-bar" style="left:62.5%;width:25%;animation-delay:2.15s">Book Club · 6</i></span></div>
+            <div class="sr"><span class="lb">Rose Hall<small>1</small></span><span class="tl"><i class="bk r a-bar" style="left:12.5%;width:18.75%;animation-delay:2.15s">Ms. Shen · 2</i><i class="bk r a-bar" style="left:43.75%;width:25%;animation-delay:2.2s">Memorial Day · 2</i></span></div>
+            <div class="sr"><span class="lb">Rose Hall<small>2</small></span><span class="tl"><i class="bk r a-bar" style="left:31.25%;width:18.75%;animation-delay:2.2s">Mr. Lu · 2</i><i class="bk r a-bar" style="left:62.5%;width:18.75%;animation-delay:2.25s">Miss Tang · 3</i></span></div>
+            <div class="sr"><span class="lb">Rose Hall<small>3</small></span><span class="tl"><i class="bk r a-bar" style="left:0%;width:25%;animation-delay:2.25s">Birthday party · 8</i><i class="bk r a-bar" style="left:56.25%;width:18.75%;animation-delay:2.3s">Ms. Gu · 2</i></span></div>
+            <div class="sr"><span class="lb">Bank Hall<small>1</small></span><span class="tl"><i class="bk l a-bar" style="left:18.75%;width:18.75%;animation-delay:2.3s">Mr. Han · 2</i><i class="bk l a-bar" style="left:50%;width:18.75%;animation-delay:2.35s">Miss Ye · 2</i></span></div>
+            <div class="sr"><span class="lb">Bank Hall<small>2</small></span><span class="tl"><i class="bk l a-bar" style="left:37.5%;width:25%;animation-delay:2.35s">Business tea · 4</i></span></div>
+            <div class="sr"><span class="lb">Bank Hall<small>3</small></span><span class="tl"><i class="bk l a-bar" style="left:25%;width:18.75%;animation-delay:2.38s">Ms. Money · 3</i><i class="bk l a-bar" style="left:75%;width:18.75%;animation-delay:2.4s">Mr. Luo · 2</i></span></div>
+            <div class="sr"><span class="lb">Bank Hall<small>4</small></span><span class="tl"><i class="bk l a-bar" style="left:6.25%;width:18.75%;animation-delay:2.4s">Ms. Meng · 2</i><i class="bk sel a-bar" style="left:56.25%;width:18.75%;animation-delay:2.45s">Mr. Lin · 2</i></span></div>
+            <i class="now a-wipe" style="animation-delay:2.5s"></i>
+          </div>
+        </div>
+        <div class="d-det">
+          <div class="k">Bank Hall · 4 Table 1 · 15:30</div>
+          <h3>Mr. Lin · Gentlemen</h3>
+          <div class="gl"><svg viewBox="0 0 100 160" preserveAspectRatio="none"><use href="#glass-l" width="100" height="160"/></svg></div>
+          <dl>
+            <dt>Set</dt><dd>Rose Afternoon Tea · Two servings</dd>
+            <dt>Tea</dt><dd>Details, Rose Oolong</dd>
+            <dt>Phone</dt><dd class="js">138 •••• 2046</dd>
+          </dl>
+          <div class="note">Happy Anniversary. Please place a white rose on the table, Scone with rich cream. </div>
+          <div class="prep"><div class="k">Prepare list</div><span class="ok">One white rose</span><span class="ok">Cream cream plus</span><span>Handwritten card</span></div>
+          <div class="acts"><div class="btn">Store</div><div>Change date</div></div>
+        </div>
+      </div>
+    </div><div class="chin"><i></i><i></i><i></i></div></div>
+    <div class="neck"></div><div class="foot"></div>
+  </div></div>
+
+  <div class="dev tab"><div class="frame">
+    <div class="tabf"><div class="scr">
+      <div class="t">
+        <div class="t-hd"><h2>Book a seat</h2><span>White willow tea room · Store</span></div>
+        <div class="t-days">
+          <div class="off">Tuesday<b>20</b></div><div>Wednesday<b>21</b></div><div>Thursday<b>22</b></div><div>Friday<b>23</b></div><div class="on">Saturday<b>24</b></div><div>Sunday<b>25</b></div><div>Monday<b>26</b></div>
+        </div>
+        <div class="t-lab rule">Choose room</div>
+        <div class="t-rooms">
+          <div class="room a-up" style="animation-delay:1.8s"><div class="gl"><svg viewBox="0 0 100 160" preserveAspectRatio="none"><use href="#glass-w" width="100" height="160"/></svg></div><div class="nm">Whitehall</div><div class="ds">Twelve seats · The long window</div></div>
+          <div class="room a-up" style="animation-delay:1.9s"><div class="gl"><svg viewBox="0 0 100 160" preserveAspectRatio="none"><use href="#glass" width="100" height="160"/></svg></div><div class="nm">Rose Hall</div><div class="ds">8 seats · Fireplace</div></div>
+          <div class="room on a-up" style="animation-delay:2s"><div class="gl"><svg viewBox="0 0 100 160" preserveAspectRatio="none"><use href="#glass-l" width="100" height="160"/></svg></div><div class="nm">Bank Hall</div><div class="ds">10 seats · Mirror Hall</div></div>
+        </div>
+        <div class="t-lab rule">Bank Hall · Select a table</div>
+        <div class="plan">
+          <svg viewBox="0 0 724 314" width="724" height="314">
+
+            <g stroke="#1E1A1C" stroke-width="2" fill="#EFE7F1"><rect x="250" y="0" width="224" height="22"/></g>
+            <path d="M278 0 V22 M306 0 V22 M334 0 V22 M362 0 V22 M390 0 V22 M418 0 V22 M446 0 V22" stroke="#1E1A1C" stroke-width="1"/>
+
+            <rect x="684" y="110" width="40" height="94" fill="#1E1A1C"/><rect x="694" y="130" width="20" height="54" fill="#C65F7E"/>
+
+            <g id="tables"></g>
+            <g font-family="Noto Serif SC" font-size="13" fill="#7C7368" letter-spacing="3"><text x="14" y="300">Enter</text><text x="600" y="300">● Established ○ Select</text></g>
+          </svg>
+        </div>
+        <div class="t-lab rule">Select time</div>
+        <div class="t-slots"><div class="x">14:00</div><div>14:30</div><div class="x">15:00</div><div class="on">15:30</div><div>16:00</div><div>16:30</div><div class="x">17:00</div></div>
+        <div class="t-ft">
+          <div class="s"><b>October 24th · 15:30</b>Bank Hall 4 Table 1 · Gentlemen · Rose Afternoon Tea</div>
+          <div class="btn"><span class="sq3"><i></i><i></i><i></i></span>Confirm Reservation</div>
+        </div>
+      </div>
+    </div></div>
+  </div></div>
+
+  <div class="dev pho"><div class="frame">
+    <div class="phf"><div class="scr">
+      <div class="m">
+        <div class="m-st"><span>9:41</span><span>●●●</span></div>
+        <div class="m-hd">
+          <svg viewBox="-50 -50 100 100" class="bloom" style="animation-delay:2s"><use href="#rose" x="-50" y="-50" width="100" height="100"/></svg>
+          <h1><span class="tall">White willow tea room</span></h1>
+          <div class="sub">Afternoon tea · Lunch · Tea time</div>
+        </div>
+        <div class="m-card a-up" style="animation-delay:1.9s">
+          <div class="gl"><svg viewBox="0 0 100 160" preserveAspectRatio="none"><use href="#glass" width="100" height="160"/></svg></div>
+          <div class="tx"><div class="k">Todays set</div><div class="ct">Rose Afternoon Tea</div><div class="cd">Two servings · Three-tier pastry rack</div></div>
+          <div class="p"><small>¥</small>268</div>
+        </div>
+        <div class="m-sec rule">Tea</div>
+        <div class="m-row a-up" style="animation-delay:2s">Details<span class="ld"></span><b>58</b></div>
+        <div class="m-row a-up" style="animation-delay:2.06s">Counts red tea<span class="ld"></span><b>48</b></div>
+        <div class="m-row a-up" style="animation-delay:2.12s">Rose Oolong<small>Store Rules</small><span class="ld"></span><b>52</b></div>
+        <div class="m-row a-up" style="animation-delay:2.18s">Silver Needle<span class="ld"></span><b>66</b></div>
+        <div class="m-sec rule">Cookies</div>
+        <div class="m-row a-up" style="animation-delay:2.24s">Scone · Luxurious cream<span class="ld"></span><b>38</b></div>
+        <div class="m-row a-up" style="animation-delay:2.3s">lemon tart<span class="ld"></span><b>42</b></div>
+        <div class="m-hours"><span class="sq3"><i></i><i style="background:var(--rose)"></i><i></i></span><div>11:00 to 19:00 · Details</div></div>
+        <div class="m-cta btn"><span class="sq3"><i></i><i></i><i></i></span>Book a seat</div>
+        <div class="m-tab"><span class="on">Menu</span><span>Book</span><span>Profile</span></div>
+      </div>
+    </div></div>
+  </div></div>
+
+  <div class="dev wat"><div class="frame">
+    <div class="wf">
+      <i class="st t"></i><i class="st b"></i>
+      <div class="case"><i class="crown"></i>
+        <div class="scr">
+          <div class="w">
+            <svg viewBox="-90 -90 180 180" id="wring"></svg>
+            <div class="n">Gingerol</div>
+            <div class="tm">02:41</div>
+            <div class="s">95°C · First brew</div>
+            <div class="bt">▪ Pause</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+
+  <button id="replay" aria-label="Replay"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.1-5M5 4v4h4"/></svg></button>
+</div>
+
+<script>
+const st=document.getElementById('stage');
+function fit(){const s=Math.min(innerWidth/1200,innerHeight/750);st.style.transform='scale('+s+')';st.style.left=(innerWidth-1200*s)/2+'px';st.style.top=(innerHeight-750*s)/2+'px'}
+addEventListener('resize',fit);fit();
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e}
+
+(function(){const g=document.getElementById('frieze');let n=0;
+  for(let x=30;x<1200;x+=120){
+    const cx=x;
+    for(let r=0;r<3;r++)for(let c=0;c<3;c++){
+      el('rect',{x:cx+c*9,y:20+r*9,width:6,height:6,fill:(r===1&&c===1)?'#C65F7E':'#1E1A1C',class:'sqa',style:'animation-delay:'+(1.0+n*.012).toFixed(3)+'s'},g);n++}
+    el('path',{d:`M${cx+60} 12 V58`,stroke:'#1E1A1C','stroke-width':1},g);
+    el('path',{d:`M${cx+66} 12 V58`,stroke:'#1E1A1C','stroke-width':1},g);
+  }
+})();
+
+function door(id,x0){const g=document.getElementById(id);const w=96,y0=96,h=500;
+  el('rect',{x:x0,y:y0,width:w,height:h,fill:'#F1EBF0'},g);
+
+  const cols=['#C5B4D3','#E4A2B5','#B9C4A4','#C5B4D3'];
+  for(let i=0;i<10;i++){el('rect',{x:x0+8,y:y0+12+i*48,width:14,height:14,fill:cols[i%4],class:'sqa',style:'animation-delay:'+(1.3+i*.06).toFixed(2)+'s'},g);el('rect',{x:x0+w-22,y:y0+12+i*48,width:14,height:14,fill:cols[(i+2)%4],class:'sqa',style:'animation-delay:'+(1.33+i*.06).toFixed(2)+'s'},g)}
+
+  const rg=el('g',{class:'bloom',style:'animation-delay:1.9s'},g);
+  el('use',{href:'#rose-l',x:x0+w/2-24,y:y0+60,width:48,height:48},rg);
+  el('path',{d:`M${x0+w/2} ${y0+108} V${y0+h-20}`,stroke:'#71825A','stroke-width':2.5,class:'stem','stroke-dasharray':'400',style:'--len:400;animation-delay:.9s'},g);
+
+  const L=`M${x0} ${y0}H${x0+w}V${y0+h}H${x0}Z M${x0+30} ${y0}V${y0+h} M${x0+w-30} ${y0}V${y0+h} M${x0} ${y0+40}H${x0+w} M${x0+30} ${y0+130}H${x0+w-30} M${x0} ${y0+h-40}H${x0+w}`;
+  el('path',{d:L,fill:'none',stroke:'#1E1A1C','stroke-width':3,class:'lead','stroke-dasharray':'2600',style:'--len:2600;animation-delay:.2s'},g);
+}
+door('doorL',-20);door('doorR',1124);
+
+(function(){const g=document.getElementById('stems');
+  const S=[[118,150,'#rose',.35],[262,118,'#rose-l',.45],[350,96,'#rose',.55],[934,102,'#rose',.6],[1012,140,'#rose-l',.5],[1098,170,'#rose',.4]];
+  S.forEach(([x,top,sym,d],i)=>{
+    const len=600-top;
+    el('path',{d:`M${x} 600 V${top+26}`,stroke:'#71825A','stroke-width':3,class:'stem','stroke-dasharray':len,style:`--len:${len};animation-delay:${d}s`},g);
+
+    el('ellipse',{cx:x-9,cy:top+70,rx:5,ry:15,fill:'#71825A',transform:`rotate(-28 ${x-9} ${top+70})`},el('g',{class:'leaf',style:`animation-delay:${d+1.0}s`},g));
+    el('ellipse',{cx:x+9,cy:top+92,rx:5,ry:15,fill:'#8A9B6C',transform:`rotate(28 ${x+9} ${top+92})`},el('g',{class:'leaf',style:`animation-delay:${d+1.1}s`},g));
+    const rg=el('g',{class:'bloom',style:`animation-delay:${d+1.2}s`},g);
+    el('use',{href:sym,x:x-26,y:top,width:52,height:52},rg);
+
+    for(let k=0;k<3;k++)el('rect',{x:x-3,y:400+k*10,width:6,height:6,fill:'#1E1A1C',class:'sqa',style:`animation-delay:${(d+.6+k*.08).toFixed(2)}s`},g);
+  });
+})();
+
+(function(){const g=document.getElementById('inlay');let n=0;
+  for(let x=140;x<1100;x+=160){for(let k=0;k<3;k++){el('rect',{x:x+k*12,y:668,width:7,height:7,fill:k===1?'#C65F7E':'#1E1A1C',class:'sqa',style:'animation-delay:'+(1.6+n*.03).toFixed(2)+'s'},g);n++}
+  el('path',{d:`M${x-30} 690 H${x+66}`,stroke:'#B8AFC0','stroke-width':1},g)}
+})();
+
+(function(){const g=document.getElementById('tables');
+  const T=[[90,70,'b'],[250,70,'o'],[410,70,'b'],[570,70,'s'],[90,200,'o'],[250,200,'b'],[410,200,'o'],[570,200,'b']];
+  T.forEach(([x,y,s],i)=>{
+    const fill=s==='s'?'#C65F7E':s==='b'?'#CFC6D6':'#F8F4EC';
+    const gg=el('g',{class:'a-up',style:`animation-delay:${(2.0+i*.06).toFixed(2)}s`},g);
+
+    [[x+20,y-26,'t'],[x+20,y+66,'b'],[x-26,y+20,'l'],[x+66,y+20,'r']].forEach(([a,b,o])=>{
+      el('rect',{x:a,y:b,width:16,height:16,fill:'#F8F4EC',stroke:'#1E1A1C','stroke-width':1.5},gg);
+      const bar=o==='t'?[a-2,b-6,20,5]:o==='b'?[a-2,b+17,20,5]:o==='l'?[a-6,b-2,5,20]:[a+17,b-2,5,20];
+      el('rect',{x:bar[0],y:bar[1],width:bar[2],height:bar[3],fill:'#1E1A1C'},gg)});
+    el('rect',{x:x,y:y,width:56,height:56,fill,stroke:'#1E1A1C','stroke-width':2},gg);
+    el('text',{x:x+28,y:y+34,'text-anchor':'middle','font-family':'Josefin Sans','font-size':17,fill:s==='s'?'#F8F4EC':'#1E1A1C'},gg).textContent=i+1;
+  });
+})();
+
+(function(){const s=document.getElementById('wring');
+  for(let i=0;i<12;i++){const a0=(i*30-90+2)*Math.PI/180,a1=((i+1)*30-90-2)*Math.PI/180;const R=84,r=72;
+    const p=`M${R*Math.cos(a0)} ${R*Math.sin(a0)} A${R} ${R} 0 0 1 ${R*Math.cos(a1)} ${R*Math.sin(a1)} L${r*Math.cos(a1)} ${r*Math.sin(a1)} A${r} ${r} 0 0 0 ${r*Math.cos(a0)} ${r*Math.sin(a0)}Z`;
+    el('path',{d:p,fill:i<8?'#C65F7E':'#3a3236',class:'sqa',style:'animation-delay:'+(2.0+i*.08).toFixed(2)+'s'},s)}
+  el('circle',{r:64,fill:'none',stroke:'#4a4244','stroke-width':1},s);
+})();
+
+let settleT;function settle(){clearTimeout(settleT);settleT=setTimeout(()=>st.classList.remove('play'),4400)}settle();
+document.getElementById('replay').onclick=()=>{st.classList.remove('play');void st.offsetWidth;st.classList.add('play');settle()};
+</script>
+</body>
+</html>

@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>White Cloud Music Hall</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ede7da; --paper2:#f4f0e6; --red:#d43f28; --black:#151515; --gold:#c69c45; --indigo:#22386b; --gray:#8e8a82; --hair:#cfc8b8;
+  --sans:"Noto Sans SC","Noto Sans CJK SC",sans-serif; --num:"Jost","Noto Sans SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--paper)}
+body{font-family:var(--sans);color:var(--black);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:0;top:0;width:1200px;height:750px;transform-origin:0 0;overflow:hidden;background:var(--paper)}
+.ink{position:absolute;left:0;top:0;width:1200px;height:750px}
+.num{font-family:var(--num)}
+
+/* ---------- devices: flat, printed ---------- */
+.devs{position:absolute;inset:0}
+.dev{position:absolute}
+.view{position:relative;overflow:hidden;background:var(--paper2)}
+.scr{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:var(--paper2)}
+.mon{padding:8px;background:var(--black)}
+.neck{width:16px;height:66px;margin:0 auto;background:var(--black)}
+.foot{width:170px;height:9px;margin:0 auto;background:var(--black)}
+.tab{padding:10px;background:var(--black);border-radius:16px}
+.tab .view{border-radius:4px}
+.ph{padding:7px;background:var(--black);border-radius:22px}
+.ph .view{border-radius:15px}
+.wwrap{width:143px}
+.wband{position:absolute;left:36px;width:71px;height:52px;background:var(--black)}
+.wband.up{top:-44px}
+.wband.dn{bottom:-44px}
+.wcase{position:relative;padding:10px;background:var(--black);border-radius:36px}
+.wcase .view{border-radius:26px;background:#000}
+
+/* ---------- desktop: season ---------- */
+.d{width:1280px;height:800px;background:var(--paper2);position:relative}
+.d-top{position:absolute;left:40px;right:40px;top:0;height:64px;display:flex;align-items:center;gap:40px;border-bottom:3px solid var(--black)}
+.mark{display:flex;align-items:center;gap:12px;font-weight:900;font-size:21px;letter-spacing:.08em}
+.mark svg{width:34px;height:34px}
+.d-top nav{display:flex;gap:30px;font-size:14px;font-weight:700;letter-spacing:.12em}
+.d-top nav .on{color:var(--red)}
+.d-top .r{margin-left:auto;display:flex;gap:22px;font-size:13px;font-weight:500;align-items:center}
+.d-top .r b{background:var(--black);color:var(--paper2);padding:7px 14px;font-weight:700;letter-spacing:.1em}
+.feat{position:absolute;left:40px;top:92px;width:452px;height:602px}
+.feat svg{display:block}
+.sea{position:absolute;left:532px;top:88px;right:40px}
+.sea .yr{display:flex;align-items:flex-end;gap:16px}
+.sea .yr .num{font-size:86px;font-weight:700;line-height:.8;letter-spacing:-.03em}
+.sea .yr div{font-weight:900;font-size:26px;line-height:1.1;letter-spacing:.06em;padding-bottom:2px}
+.sea .yr div small{display:block;font-size:12px;font-weight:500;letter-spacing:.2em;color:var(--gray)}
+.filt{display:flex;gap:0;margin-top:20px;border:2px solid var(--black);width:max-content}
+.filt span{padding:6px 16px;font-size:12.5px;font-weight:700;letter-spacing:.1em;border-right:2px solid var(--black)}
+.filt span:last-child{border-right:0}
+.filt .on{background:var(--black);color:var(--paper2)}
+.list{margin-top:18px;border-top:3px solid var(--black)}
+.row{display:grid;grid-template-columns:116px 1fr 54px 92px;align-items:center;gap:18px;height:84px;border-bottom:1px solid var(--hair)}
+.row .dt{font-family:var(--num);font-weight:700;font-size:36px;letter-spacing:-.02em;line-height:1}
+.row .dt small{display:block;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.15em;color:var(--gray);margin-top:6px}
+.row .tt b{display:block;font-size:18px;font-weight:900;letter-spacing:.04em}
+.row .tt span{font-size:12.5px;color:#4a4740;letter-spacing:.06em}
+.row svg{width:54px;height:72px;display:block}
+.row .bt{text-align:center;font-weight:700;font-size:13px;letter-spacing:.15em;padding:9px 0;background:var(--black);color:var(--paper2)}
+.row .bt.so{background:none;color:var(--gray);box-shadow:inset 0 0 0 2px var(--hair)}
+.row.next .dt{color:var(--red)}
+.row.next .bt{background:var(--red)}
+
+/* ---------- tablet: concert ---------- */
+.t{width:820px;height:1180px;background:var(--paper2);position:relative}
+.t-top{position:absolute;left:36px;right:36px;top:24px;height:52px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--black);font-weight:900;font-size:18px;letter-spacing:.08em}
+.t-top .num{font-weight:500;font-size:15px;letter-spacing:.05em}
+.t-pos{position:absolute;left:36px;top:100px;width:360px;height:480px}
+.t-info{position:absolute;left:428px;top:100px;right:36px}
+.t-info .dt{font-family:var(--num);font-size:92px;font-weight:700;line-height:.82;letter-spacing:-.04em;color:var(--red)}
+.t-info .dw{font-size:15px;font-weight:700;letter-spacing:.2em;margin-top:14px}
+.t-info h2{font-size:38px;font-weight:900;letter-spacing:.04em;line-height:1.15;margin-top:26px}
+.t-info .by{font-size:15px;font-weight:500;margin-top:6px;letter-spacing:.1em}
+.prog{margin-top:22px;border-top:2px solid var(--black)}
+.prog div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--hair);font-size:14px}
+.prog div b{font-weight:700}
+.prog div span{color:var(--gray)}
+.seat{position:absolute;left:36px;right:36px;top:612px}
+.seat .hd{display:flex;justify-content:space-between;align-items:baseline;border-top:3px solid var(--black);padding-top:10px}
+.seat .hd b{font-size:20px;font-weight:900;letter-spacing:.1em}
+.seat .hd span{font-size:13px;font-weight:500;color:var(--gray);letter-spacing:.1em}
+.seat svg{display:block;margin-top:6px}
+.legend{display:flex;gap:22px;font-size:13px;font-weight:500;margin-top:4px}
+.legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px}
+.legend b{font-family:var(--num);font-weight:700;margin-left:4px}
+.t-buy{position:absolute;left:36px;right:36px;bottom:34px;display:flex;align-items:center;justify-content:space-between}
+.t-buy .sel{font-size:14px;font-weight:700;letter-spacing:.08em}
+.t-buy .sel .num{font-size:30px;margin-left:10px}
+.t-buy .go{background:var(--black);color:var(--paper2);font-weight:900;letter-spacing:.3em;padding:16px 46px;font-size:16px}
+
+/* ---------- phone: ticket ---------- */
+.p{width:360px;height:740px;background:var(--paper2);position:relative}
+.p-pos{position:absolute;left:0;top:0;width:360px;height:330px}
+.p-body{position:absolute;left:22px;right:22px;top:346px}
+.p-body h3{font-size:24px;font-weight:900;letter-spacing:.06em}
+.p-body .by{font-size:12px;font-weight:500;letter-spacing:.12em;color:#4a4740;margin-top:2px}
+.tk{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:14px;border-top:3px solid var(--black)}
+.tk div{padding:8px 0 8px;border-bottom:1px solid var(--hair)}
+.tk div small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.15em;color:var(--gray)}
+.tk div b{font-family:var(--num);font-size:26px;font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.tk div b.cn{font-family:var(--sans);font-size:20px;font-weight:900}
+.code{position:absolute;left:22px;bottom:26px;width:116px;height:116px}
+.p-note{position:absolute;left:156px;right:22px;bottom:26px;font-size:11px;font-weight:500;letter-spacing:.1em;line-height:1.7;color:#4a4740}
+.p-note b{display:block;font-size:30px;font-family:var(--num);font-weight:700;color:var(--red);letter-spacing:-.02em;line-height:1}
+
+/* ---------- watch ---------- */
+.w{width:198px;height:242px;background:#000;color:var(--paper2);position:relative;overflow:hidden}
+.w svg{position:absolute;left:0;top:0}
+.w .lb{position:absolute;left:18px;top:20px;font-size:13px;font-weight:700;letter-spacing:.25em}
+.w .big{position:absolute;left:16px;top:44px;font-family:var(--num);font-size:64px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.w .sm{position:absolute;left:18px;top:118px;font-size:12px;font-weight:500;letter-spacing:.12em;color:#bdb7aa}
+.w .gt{position:absolute;right:16px;bottom:18px;text-align:right;font-weight:900;font-size:14px;letter-spacing:.1em;line-height:1.3}
+.w .gt .num{font-size:30px;font-weight:700;color:var(--gold);letter-spacing:0}
+
+#replay{position:absolute;left:1158px;top:14px;width:28px;height:28px;border:2px solid rgba(21,21,21,.35);border-radius:50%;background:transparent;color:rgba(21,21,21,.55);display:grid;place-items:center;cursor:pointer;z-index:20}
+#replay:hover{background:var(--black);color:var(--paper2);border-color:var(--black)}
+#replay svg{width:13px;height:13px}
+
+/* ---------- motion: colour passes of a silkscreen print, then shapes lock into the grid ---------- */
+@keyframes pull{0%{clip-path:inset(0 100% 0 0);transform:translate(var(--mx,0),var(--my,0))}75%{clip-path:inset(0 0 0 0);transform:translate(var(--mx,0),var(--my,0))}100%{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes regm{from{opacity:0}to{opacity:1}}
+@keyframes dropY{from{transform:scaleY(0)}to{transform:none}}
+@keyframes wipeX{from{transform:scaleX(0)}to{transform:none}}
+@keyframes slide{from{transform:translate(var(--dx,0),var(--dy,0))}to{transform:none}}
+@keyframes turn{from{transform:rotate(var(--rot,-180deg))}to{transform:none}}
+@keyframes popc{from{transform:scale(0)}to{transform:none}}
+@keyframes rowin{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@keyframes arc{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes on{from{visibility:hidden}to{visibility:visible}}
+.play .pass{animation:pull .62s cubic-bezier(.65,0,.35,1) var(--d) both}
+.play .reg{animation:regm .3s steps(2) both}
+.a-drop,.a-wipe,.a-slide,.a-turn,.a-pop{transform-box:fill-box}
+.a-drop{transform-origin:50% 0}
+.a-wipe{transform-origin:0 50%}
+.a-turn{transform-origin:var(--o,50% 100%)}
+.a-pop{transform-origin:50% 50%}
+.play .a-drop{animation:dropY .5s cubic-bezier(.7,0,.2,1) var(--d) both}
+.play .a-wipe{animation:wipeX .5s cubic-bezier(.7,0,.2,1) var(--d) both}
+.play .a-slide{animation:slide .7s cubic-bezier(.7,0,.2,1) var(--d) both}
+.play .a-turn{animation:turn .8s cubic-bezier(.7,0,.2,1) var(--d) both}
+.play .a-pop{animation:popc .5s cubic-bezier(.7,0,.2,1.25) var(--d) both}
+.play .a-row{animation:rowin .45s cubic-bezier(.7,0,.2,1) var(--d) both}
+.play .a-arc{animation:arc .6s cubic-bezier(.7,0,.2,1) var(--d) both}
+.play .a-on{animation:on .01s steps(1) var(--d) both}
+.a-arc{stroke-dasharray:1 1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<div id="stage" class="play">
+  <!-- registration marks + colour bar (printer's furniture) -->
+  <svg class="ink reg" viewBox="0 0 1200 750" aria-hidden="true">
+    <g fill="none" stroke="#151515" stroke-width="1">
+      <defs><g id="rm"><circle r="7"/><line x1="-12" y1="0" x2="12" y2="0"/><line x1="0" y1="-12" x2="0" y2="12"/></g></defs>
+      <use href="#rm" x="22" y="22"/><use href="#rm" x="1178" y="728"/><use href="#rm" x="22" y="728"/>
+    </g>
+    <g transform="translate(430 718)"><rect width="16" height="16" fill="#c69c45"/><rect x="18" width="16" height="16" fill="#d43f28"/><rect x="36" width="16" height="16" fill="#22386b"/><rect x="54" width="16" height="16" fill="#151515"/><rect x="72" width="16" height="16" fill="#151515" opacity=".5"/><rect x="90" width="16" height="16" fill="#151515" opacity=".2"/></g>
+  </svg>
+
+  <!-- pass 1: gold -->
+  <svg class="ink pass" style="--d:.15s;--mx:7px;--my:-5px" viewBox="0 0 1200 750" aria-hidden="true">
+    <circle cx="838" cy="590" r="132" fill="#c69c45"/>
+    <rect x="40" y="40" width="10" height="150" fill="#c69c45"/>
+  </svg>
+  <!-- pass 2: vermilion -->
+  <svg class="ink pass" style="--d:.45s;--mx:-6px;--my:4px" viewBox="0 0 1200 750" aria-hidden="true">
+    <circle cx="1118" cy="96" r="256" fill="#d43f28"/>
+    <rect x="610" y="700" width="200" height="12" fill="#d43f28"/>
+  </svg>
+  <!-- pass 3: indigo -->
+  <svg class="ink pass" style="--d:.75s;--mx:5px;--my:6px" viewBox="0 0 1200 750" aria-hidden="true">
+    <path d="M1200 750 L1200 560 A190 190 0 0 0 1010 750 Z" fill="#22386b"/>
+    <rect x="652" y="40" width="10" height="150" fill="#22386b"/>
+  </svg>
+  <!-- pass 4: black (rings, disc) -->
+  <svg class="ink pass" id="blackPass" style="--d:1.05s;--mx:-4px;--my:-4px" viewBox="0 0 1200 750" aria-hidden="true">
+    <circle cx="150" cy="700" r="186" fill="#151515"/>
+  </svg>
+
+  <!-- devices print with the black pass -->
+  <div class="devs pass" style="--d:1.05s;--mx:-4px;--my:-4px">
+    <!-- desktop -->
+    <div class="dev" style="left:60px;top:60px">
+      <div class="mon"><div class="view" style="width:576px;height:360px"><div class="scr d" style="transform:scale(.45)">
+        <div class="d-top">
+          <div class="mark"><svg viewBox="0 0 34 34"><circle cx="13" cy="17" r="13" fill="#151515"/><rect x="16" y="8" width="18" height="18" fill="#d43f28"/></svg>White Cloud Music Hall</div>
+          <nav><span class="on">Seasons</span><span>Purchase ticket</span><span>Membership</span><span>venue</span><span>Access</span></nav>
+          <div class="r"><span class="num">2026—27</span><span>Sign in</span><b>Annual Pass</b></div>
+        </div>
+        <div class="feat" id="featD"></div>
+        <div class="sea">
+          <div class="yr"><span class="num">26/27</span><div><small>Rule 58 Seasons</small>Seasonal programs</div></div>
+          <div class="filt"><span class="on">All</span><span>Symphony</span><span>Music inside</span><span>Modern</span><span>Solo</span></div>
+          <div class="list" id="listD"></div>
+        </div>
+      </div></div></div>
+      <div class="neck"></div><div class="foot"></div>
+    </div>
+
+    <!-- tablet -->
+    <div class="dev" style="left:692px;top:60px">
+      <div class="tab"><div class="view" style="width:246px;height:354px"><div class="scr t" style="transform:scale(.3)">
+        <div class="t-top"><span>White Cloud Music Hall</span><span class="num">11 / 07</span></div>
+        <div class="t-pos" id="posT"></div>
+        <div class="t-info">
+          <div class="dt a-on" style="--d:1.9s">11.07</div>
+          <div class="dw a-on" style="--d:2.0s">Saturday 19:00 Hall</div>
+          <h2 class="a-on" style="--d:2.1s">Strings<br>Litanies</h2>
+          <div class="by a-on" style="--d:2.2s">Yusaku Maezawa Works Selection Command Lin Chuan</div>
+          <div class="prog a-on" style="--d:2.3s">
+            <div><b>Piano Requiem</b><span>9′</span></div>
+            <div><b>Horizon of the Dorians</b><span>12′</span></div>
+            <div><b>Strings, Drums and steelpan</b><span>30′</span></div>
+          </div>
+        </div>
+        <div class="seat">
+          <div class="hd"><b>Seat selection</b><span>Stage above</span></div>
+          <svg id="seatT" width="748" height="380" viewBox="0 0 748 380"></svg>
+          <div class="legend"><span><i style="background:#d43f28"></i>S<b>680</b></span><span><i style="background:#c69c45"></i>A<b>480</b></span><span><i style="background:#22386b"></i>B<b>280</b></span><span><i style="background:#8e8a82"></i>C<b>120</b></span><span><i style="background:#151515"></i>Selected</span></div>
+        </div>
+        <div class="t-buy"><div class="sel">A Zone 7 Platoon 14 No. No<span class="num">¥480</span></div><span class="go">Purchase ticket</span></div>
+      </div></div></div>
+    </div>
+
+    <!-- phone -->
+    <div class="dev" style="left:990px;top:212px">
+      <div class="ph"><div class="view" style="width:151.2px;height:310.8px"><div class="scr p" style="transform:scale(.42)">
+        <div class="p-pos" id="posP"></div>
+        <div class="p-body">
+          <h3>Piano Requiem</h3>
+          <div class="by">Yusaku Maezawa Works Selection Shirakawa Symphony</div>
+          <div class="tk">
+            <div><small>Date</small><b>11.07</b></div>
+            <div><small>Showtime</small><b>19:00</b></div>
+            <div><small>Enter</small><b>B</b></div>
+            <div><small>Zone</small><b>A</b></div>
+            <div><small>Platoon</small><b>07</b></div>
+            <div><small>No. No</small><b>14</b></div>
+          </div>
+        </div>
+        <svg class="code" id="codeP" viewBox="0 0 21 21" shape-rendering="crispEdges"></svg>
+        <div class="p-note"><b>¥480</b>Show them on the way in<br>After the show, please enter the curtain</div>
+      </div></div></div>
+    </div>
+
+    <!-- watch -->
+    <div class="dev wwrap" style="left:767px;top:504px">
+      <i class="wband up"></i><i class="wband dn"></i>
+      <div class="wcase"><div class="view" style="width:123px;height:150px"><div class="scr w" style="transform:scale(.6212)">
+        <svg width="198" height="242" viewBox="0 0 198 242">
+          <path class="a-turn" style="--d:2.5s;--o:0 50%;--rot:-180deg" d="M0 150 A92 92 0 0 1 0 242 Z" fill="#d43f28"/>
+          <path d="M0 150 A92 92 0 0 1 0 242 Z" fill="none"/>
+          <rect class="a-wipe" style="--d:2.7s" x="18" y="140" width="90" height="4" fill="#c69c45"/>
+        </svg>
+        <div class="lb">From the beginning</div>
+        <div class="big a-on" style="--d:2.4s">1:24</div>
+        <div class="sm">11.07 19:00 Hall</div>
+        <div class="gt">B The door<br><span class="num">A-7-14</span></div>
+      </div></div></div>
+    </div>
+  </div>
+
+  <button id="replay" aria-label="Replay"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M12.4 1.6v3h-3"/></svg></button>
+</div>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+const C={paper:'#ede7da',p2:'#f4f0e6',red:'#d43f28',black:'#151515',gold:'#c69c45',indigo:'#22386b',gray:'#8e8a82'};
+
+/* black pass: Nagai-like thin rings around the disc */
+const bp=document.getElementById('blackPass');
+let rings='';for(let r=206;r<=346;r+=10){rings+=`<circle cx="150" cy="700" r="${r}" fill="none" stroke="#151515" stroke-width="${(2.6-(r-206)/80).toFixed(2)}"/>`}
+bp.insertAdjacentHTML('beforeend',rings);
+
+/* ---------- posters (300 × 400), each a composition of flat shapes ---------- */
+/* a: animate the build (t0 = start time) */
+function poster(kind,a,t0=0,vb='0 0 300 400'){
+  const A=(cls,d)=>a?` class="${cls}" style="--d:${(t0+d).toFixed(2)}s`:' style="';
+  let s=`<svg viewBox="${vb}" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="${C.paper}"/>`;
+  const title=(t1,t2,dt,tc=C.black)=>`<g${a?` class="a-on" style="--d:${(t0+.9).toFixed(2)}s"`:''}><text x="26" y="342" font-family="Noto Sans SC" font-weight="900" font-size="30" fill="${tc}" letter-spacing="1">${t1}</text><text x="27" y="366" font-family="Noto Sans SC" font-weight="700" font-size="13" fill="${tc}" letter-spacing="2">${t2}</text><text x="274" y="342" text-anchor="end" font-family="Jost" font-weight="700" font-size="26" fill="${tc}">${dt}</text><text x="274" y="366" text-anchor="end" font-family="Jost" font-weight="500" font-size="11" fill="${tc}" letter-spacing="1">19:00</text></g>`;
+  if(kind==='takemitsu'){
+    s+=`<circle cx="196" cy="150" r="88" fill="${C.gold}"${A('a-slide',.15)};--dx:140px"/>`;
+    for(let i=0;i<19;i++){const x=34+i*12.4;s+=`<rect x="${x.toFixed(1)}" y="32" width="2.6" height="${i%5===2?250:236}" fill="${C.black}"${A('a-drop',i*.03)}"/>`}
+    s+=`<rect x="34" y="282" width="232" height="8" fill="${C.red}"${A('a-wipe',.55)}"/>`;
+    s+=title('Yusaku Maezawa','Piano Requiem','11.07');
+  }else if(kind==='brahms'){
+    for(let r=126,k=0;r>0;r-=14,k++){s+=`<circle cx="150" cy="160" r="${r}" fill="${k%2?C.paper:C.black}"${A('a-pop',k*.04)}"/>`}
+    s+=`<path d="M300 210 L300 300 A90 90 0 0 1 210 210 Z" fill="${C.red}"${A('a-turn',.4)};--o:100% 0%"/>`;
+    s+=title('Brahms','First Symphony','11.21');
+  }else if(kind==='debussy'){
+    s+=`<rect width="300" height="300" fill="${C.p2}"/>`;
+    let k=0;for(let row=0;row<5;row++)for(let col=-1;col<5;col++){const cx=col*72+(row%2?36:0)+40,cy=70+row*48;
+      s+=`<g${A('a-pop',k++*.012)}">`;for(let r=36;r>0;r-=9)s+=`<path d="M${cx-r} ${cy} A${r} ${r} 0 0 1 ${cx+r} ${cy} Z" fill="${(r/9)%2?C.indigo:C.p2}"/>`;s+='</g>'}
+    s+=`<rect y="296" width="300" height="104" fill="${C.paper}"/>`;
+    s+=title('Debussy','Ocean · Three symphonic sketches','12.05',C.indigo);
+  }else if(kind==='stravinsky'){
+    const q=[[0,-1,-1],[1,1,-1],[2,1,1],[3,-1,1]];
+    q.forEach(([i,dx,dy])=>{const a0=Math.PI/2*i+Math.PI,a1=a0+Math.PI/2,cx=150+dx*9,cy=160+dy*9,r=104;
+      s+=`<path d="M${cx} ${cy} L${(cx+r*Math.cos(a0)).toFixed(1)} ${(cy+r*Math.sin(a0)).toFixed(1)} A${r} ${r} 0 0 1 ${(cx+r*Math.cos(a1)).toFixed(1)} ${(cy+r*Math.sin(a1)).toFixed(1)} Z" fill="${i%2?C.black:C.red}"${A('a-slide',i*.06)};--dx:${dx*40}px;--dy:${dy*40}px"/>`});
+    s+=`<rect x="136" y="146" width="28" height="28" fill="${C.gold}" transform="rotate(45 150 160)"/>`;
+    s+=title('Stravinsky','Spring Festival','01.16');
+  }else if(kind==='bartok'){
+    let k=0;for(let r=0;r<5;r++)for(let c=0;c<5;c++){const x=46+c*44,y=40+r*44,id=r*5+c;
+      if(id===6||id===18)s+=`<circle cx="${x+15}" cy="${y+15}" r="16" fill="${C.red}"${A('a-pop',k++*.02)}"/>`;
+      else if(id===12)s+=`<circle cx="${x+15}" cy="${y+15}" r="16" fill="${C.gold}"${A('a-pop',k++*.02)}"/>`;
+      else s+=`<rect x="${x}" y="${y}" width="30" height="30" fill="${C.black}"${A('a-pop',k++*.02)}"/>`}
+    s+=title('Bartk','Strings, Drums and steelpan','02.13');
+  }else if(kind==='mahler'){
+    s+=`<rect width="300" height="236" fill="${C.black}"/><path d="M300 236 L300 96 A140 140 0 0 0 160 236 Z" fill="${C.gold}"/><line x1="0" y1="236" x2="210" y2="26" stroke="${C.red}" stroke-width="6"/>`;
+    s+=title('Mller','Symphony No. 5','03.06');
+  }
+  return s+'</svg>';
+}
+
+/* desktop: featured poster + season list */
+document.getElementById('featD').innerHTML=poster('takemitsu',true,1.45);
+const season=[
+  ['11.07','Saturday 19:00','Piano Requiem','Yusaku Maezawa Works Selection Command Lin Chuan','takemitsu','Purchase ticket',1],
+  ['11.21','Saturday 19:00','First Symphony','Brahms Command Mr Zhou Bairey','brahms','Purchase ticket'],
+  ['12.05','Saturday 19:30','Ocean','Debussy / Ravel Command Lin Chuan','debussy','Out of stock'],
+  ['01.16','Saturday 19:00','Spring Festival','Stravinsky Seat Anna·Kovacs','stravinsky','Purchase ticket'],
+  ['02.13','Saturday 19:00','Strings, Drums and steelpan','Bartk White Cloud Chamber Orchestra','bartok','Purchase ticket'],
+  ['03.06','Saturday 19:00','Symphony No. 5','Mller Command Mr Zhou Bairey','mahler','Purchase ticket'],
+];
+document.getElementById('listD').innerHTML=season.map((r,i)=>`<div class="row${r[6]?' next':''} a-row" style="--d:${(1.5+i*.08).toFixed(2)}s">
+  <div class="dt">${r[0]}<small>${r[1]}</small></div><div class="tt"><b>${r[2]}</b><span>${r[3]}</span></div>${poster(r[4],false)}<span class="bt${r[5]==='Out of stock'?' so':''}">${r[5]}</span></div>`).join('');
+
+/* tablet poster + seat map */
+document.getElementById('posT').innerHTML=poster('takemitsu',true,1.5);
+(function(){
+  const g=document.getElementById('seatT');const cx=374,cy=10;let s=`<rect x="${cx-130}" y="0" width="260" height="22" fill="${C.black}"/>`;
+  const bands=[[70,40,C.red],[122,40,C.gold],[174,40,C.indigo],[226,34,C.gray]];
+  const a0=Math.PI*0.14,a1=Math.PI*0.86,secs=5;
+  bands.forEach(([r,w,col],bi)=>{const rr=r+w/2+20;
+    for(let k=0;k<secs;k++){const s0=a0+(a1-a0)*k/secs+.012,s1=a0+(a1-a0)*(k+1)/secs-.012;
+      const p0=[cx+rr*Math.cos(s0),cy+rr*Math.sin(s0)],p1=[cx+rr*Math.cos(s1),cy+rr*Math.sin(s1)];
+      s+=`<path class="a-arc" pathLength="1" style="--d:${(1.9+bi*.18+k*.04).toFixed(2)}s" d="M${p1[0].toFixed(1)} ${p1[1].toFixed(1)} A${rr} ${rr} 0 0 0 ${p0[0].toFixed(1)} ${p0[1].toFixed(1)}" fill="none" stroke="${col}" stroke-width="${w}"/>`}});
+  /* selected seat in A band, centre-left section */
+  const sa=a0+(a1-a0)*2.62/secs, rA=122+20+20;
+  s+=`<rect class="a-pop" style="--d:2.9s" x="${(cx+rA*Math.cos(sa)-9).toFixed(1)}" y="${(cy+rA*Math.sin(sa)-9).toFixed(1)}" width="18" height="18" fill="${C.black}" stroke="${C.p2}" stroke-width="3"/>`;
+  g.innerHTML=s;
+})();
+
+/* phone: ticket poster + code */
+document.getElementById('posP').innerHTML=poster('takemitsu',true,1.6,'0 18 300 276');
+(function(){
+  const g=document.getElementById('codeP');let s='',seed=11;const rnd=()=>((seed=(seed*16807)%2147483647)/2147483647);
+  const finder=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="${C.black}"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="${C.p2}"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="${C.black}"/>`;
+  s+=finder(0,0)+finder(14,0)+finder(0,14);
+  let k=0;for(let y=0;y<21;y++)for(let x=0;x<21;x++){if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))continue;if(rnd()<.5)s+=`<rect class="a-on" style="--d:${(2.2+(y*21+x)*.0022).toFixed(3)}s" x="${x}" y="${y}" width="1" height="1" fill="${x>12&&y>12&&rnd()<.4?C.red:C.black}"/>`}
+  g.innerHTML=s;
+})();
+
+const stage=document.getElementById('stage');
+function fit(){const s=Math.min(innerWidth/1200,innerHeight/750);stage.style.transform=`translate(${(innerWidth-1200*s)/2}px,${(innerHeight-750*s)/2}px) scale(${s})`}
+addEventListener('resize',fit);fit();
+/* last piece lands at ~3.4s; then drop the class (end states equal static styles) */
+let endT=setTimeout(()=>stage.classList.remove('play'),4300);
+document.getElementById('replay').onclick=()=>{clearTimeout(endT);stage.classList.remove('play');void stage.offsetWidth;stage.classList.add('play');endT=setTimeout(()=>stage.classList.remove('play'),4300)};
+</script>
+</body>
+</html>

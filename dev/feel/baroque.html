@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Opera House</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=block" rel="stylesheet">
+<link id="cjk" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&display=block" rel="stylesheet">
+<style>
+:root{
+  --night:#120406; --wine:#2a0a0e; --crimson:#8e1520; --velvet:#6e0f18; --ivory:#f1e6cf; --mute:#b49d84;
+  --gold:#d4a744; --gold-hi:#f6dc8e; --gold-lo:#7a5418;
+  --goldg:linear-gradient(180deg,#fbe7a1 0%,#e0b24e 40%,#9c6a1c 58%,#e8c36a 85%,#a77622 100%);
+  --serif:'Noto Serif SC',serif; --pf:'Playfair Display','Noto Serif SC',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0a0203;overflow:hidden}
+.scene{position:absolute;left:50%;top:50%;width:1200px;height:750px;transform:translate(-50%,-50%);overflow:hidden;font-family:var(--serif);color:var(--ivory);background:#0e0305}
+.layer{position:absolute;inset:0}
+svg{display:block}
+.gold{background:var(--goldg);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* devices */
+.dev{position:absolute}
+.vp{position:absolute;overflow:hidden;background:var(--night)}
+.scr{position:absolute;left:0;top:0;transform-origin:0 0}
+.mon{left:375px;top:150px;width:451px;height:288px;border-radius:6px;padding:8px;background:linear-gradient(180deg,#1d1416,#070203);box-shadow:0 0 0 1.5px #b8862b,0 0 0 3px #1a0b05,0 24px 40px rgba(0,0,0,.7)}
+.mon .vp{left:8px;top:8px;width:435px;height:272px}
+.mon .scr{width:1280px;height:800px;transform:scale(.3398)}
+.tab{left:192px;top:326px;width:225px;height:315px;border-radius:16px;background:linear-gradient(160deg,#2a1d1a,#070203 55%,#1d1412);box-shadow:0 0 0 1.5px #b8862b,0 24px 36px rgba(0,0,0,.7)}
+.tab .vp{left:10px;top:10px;width:205px;height:295px;border-radius:6px}
+.tab .scr{width:820px;height:1180px;transform:scale(.25)}
+.pho{left:834px;top:304px;width:153px;height:297px;border-radius:22px;background:linear-gradient(160deg,#2a1d1a,#070203 55%,#1d1412);box-shadow:0 0 0 1.5px #b8862b,0 24px 36px rgba(0,0,0,.7)}
+.pho .vp{left:8px;top:8px;width:137px;height:281px;border-radius:15px}
+.pho .scr{width:360px;height:740px;transform:scale(.3806)}
+.watch{left:546px;top:556px;width:108px;height:128px;border-radius:30px;background:linear-gradient(150deg,#f6dc8e,#9c6a1c 45%,#3a2408 55%,#e0b24e 85%);box-shadow:0 14px 22px rgba(0,0,0,.7)}
+.watch:before{content:"";position:absolute;inset:3px;border-radius:27px;background:#070203}
+.watch .vp{left:12.5px;top:13px;width:83px;height:102px;border-radius:19px}
+.watch .scr{width:198px;height:242px;transform:scale(.42)}
+.wstrap{position:absolute;left:562px;width:76px;background:repeating-linear-gradient(90deg,#5e0c14 0 3px,#7a1520 3px 6px)}
+.wstrap.top{top:528px;height:32px;border-radius:6px 6px 0 0}
+.wcrown{position:absolute;left:652px;top:600px;width:6px;height:20px;border-radius:2px;background:linear-gradient(90deg,#9c6a1c,#fbe7a1,#9c6a1c)}
+.replay{position:absolute;right:56px;bottom:10px;z-index:20;font:italic 14px/1 var(--pf);letter-spacing:.12em;color:rgba(246,220,142,.4);background:none;border:0;cursor:pointer;padding:6px 8px}
+.replay:hover{color:var(--gold-hi)}
+
+/* ---------- desktop ---------- */
+.d{background:radial-gradient(ellipse 70% 80% at 50% 45%,#2b0a0f,#120406 75%)}
+.d-top{position:absolute;left:0;right:0;top:0;height:84px;display:flex;align-items:center;padding:0 48px}
+.d-brand{display:flex;align-items:center;gap:14px;width:360px}
+.d-brand b{font-size:25px;font-weight:900;letter-spacing:.3em}
+.d-nav{flex:1;display:flex;justify-content:center;gap:48px;font-size:17px;letter-spacing:.3em;color:var(--mute)}
+.d-nav .on{color:var(--gold-hi);position:relative}
+.d-nav .on:after{content:"";position:absolute;left:0;right:.3em;bottom:-12px;height:2px;background:var(--goldg)}
+.d-me{width:360px;text-align:right;font-size:16px;letter-spacing:.2em;color:var(--mute)}
+.d-me i{font:italic 700 18px/1 var(--pf);color:var(--gold-hi);margin-left:6px}
+.d-rule{position:absolute;left:48px;right:48px;top:86px;height:12px}
+.d-list{position:absolute;left:48px;top:122px;width:370px}
+.d-list h3{display:flex;align-items:baseline;gap:12px;font:italic 400 24px/1 var(--pf);color:var(--gold-hi)}
+.d-list h3 span{font:600 15px/1 var(--serif);letter-spacing:.3em;color:var(--mute);font-style:normal}
+.prod{display:flex;gap:18px;align-items:center;height:132px;border-bottom:1px solid rgba(212,167,68,.22);padding:0 16px;margin-top:6px}
+.prod i{font:italic 700 40px/1 var(--pf);width:62px;text-align:center}
+.prod b{display:block;font-size:24px;font-weight:600;letter-spacing:.1em}
+.prod small{display:block;font-size:14px;color:var(--mute);margin-top:9px;letter-spacing:.12em}
+.prod small em{font:italic 15px var(--pf)}
+.prod.on{background:linear-gradient(90deg,rgba(142,21,32,.75),rgba(142,21,32,.15));box-shadow:inset 3px 0 0 var(--gold)}
+.d-hero{position:absolute;left:446px;top:116px;width:500px;height:640px}
+.d-hero .cap{position:absolute;left:0;right:0;bottom:46px;text-align:center}
+.d-hero .cap b{display:block;font-size:72px;font-weight:900;letter-spacing:.2em;padding-left:.2em;line-height:1}
+.d-hero .cap span{display:block;font:italic 400 20px/1 var(--pf);color:var(--ivory);margin-top:14px;letter-spacing:.06em}
+.d-buy{position:absolute;left:978px;top:122px;width:254px}
+.d-buy h4{font-size:20px;font-weight:600;letter-spacing:.3em;color:var(--gold-hi)}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.dates div{border:1px solid rgba(212,167,68,.45);padding:10px 0;text-align:center;font-size:13px;color:var(--mute);letter-spacing:.2em}
+.dates div b{display:block;font:700 26px/1 var(--pf);color:var(--ivory);margin-bottom:6px;letter-spacing:0}
+.dates .on{background:var(--goldg);border-color:transparent;color:#3a2408}
+.dates .on b{color:#1a0b05}
+.tiers{margin-top:20px}
+.tier{display:flex;justify-content:space-between;align-items:center;height:46px;border-bottom:1px solid rgba(212,167,68,.2);font-size:15px;letter-spacing:.14em;padding:0 8px}
+.tier em{font:italic 700 18px/1 var(--pf);color:var(--gold-hi)}
+.tier.on{background:rgba(142,21,32,.7);box-shadow:inset 0 0 0 1px var(--gold)}
+.tier.x{color:#6c5a4c}.tier.x em{color:#6c5a4c}
+.d-sel{margin-top:16px;font-size:14px;color:var(--mute);letter-spacing:.12em;line-height:1.7}
+.d-tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px}
+.d-tot span{font-size:15px;letter-spacing:.3em}
+.d-tot b{font:700 36px/1 var(--pf)}
+.d-go{margin-top:16px;height:54px;background:var(--goldg);color:#1a0b05;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;letter-spacing:.5em;padding-left:.5em;border-radius:27px}
+
+/* ---------- tablet: horseshoe seat map ---------- */
+.t{background:radial-gradient(ellipse at 50% 40%,#2b0a0f,#120406 70%)}
+.t-hd{text-align:center;padding-top:58px}
+.t-hd small{font:italic 400 22px/1 var(--pf);color:var(--gold-hi)}
+.t-hd h1{font-size:58px;font-weight:900;letter-spacing:.3em;padding-left:.3em;margin-top:14px;line-height:1}
+.t-hd p{font-size:18px;letter-spacing:.2em;color:var(--mute);margin-top:16px}
+.t-map{position:absolute;left:0;top:226px}
+.t-leg{position:absolute;left:60px;right:60px;top:790px;display:flex;justify-content:space-between;font-size:15px;letter-spacing:.12em;color:var(--mute)}
+.t-leg span{display:flex;align-items:center;gap:8px}
+.t-leg i{width:14px;height:14px;display:inline-block;border:1.5px solid var(--gold)}
+.t-box{position:absolute;left:60px;right:60px;top:852px;height:150px;border:1px solid rgba(212,167,68,.5);display:flex;align-items:center;gap:26px;padding:0 28px;background:rgba(42,10,14,.6)}
+.t-box .v{width:160px;height:110px;flex:none}
+.t-box b{display:block;font-size:26px;font-weight:600;letter-spacing:.14em}
+.t-box span{display:block;font-size:15px;color:var(--mute);margin-top:10px;letter-spacing:.12em;line-height:1.6}
+.t-bar{position:absolute;left:60px;right:60px;bottom:58px;height:96px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(212,167,68,.4);padding-top:18px}
+.t-bar div{font-size:18px;letter-spacing:.16em}
+.t-bar div em{display:block;font:700 40px/1 var(--pf);font-style:normal;margin-top:6px}
+.t-bar b{height:64px;width:220px;border-radius:32px;background:var(--goldg);color:#1a0b05;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;letter-spacing:.5em;padding-left:.5em}
+
+/* ---------- phone: tonight's ticket ---------- */
+.p{background:radial-gradient(ellipse at 50% 30%,#2b0a0f,#120406 75%)}
+.p-st{display:flex;justify-content:space-between;padding:15px 24px 0;height:40px;font:700 14px/1 var(--pf);color:var(--ivory)}
+.p-tt{display:flex;justify-content:space-between;align-items:baseline;margin:8px 26px 0}
+.p-tt b{font-size:22px;font-weight:900;letter-spacing:.3em}
+.p-tt span{font:italic 15px/1 var(--pf);color:var(--gold-hi)}
+.ticket{position:relative;margin:16px 20px 0;height:520px;background:linear-gradient(180deg,#3a0c13,#1c0609);text-align:center}
+.ticket svg.fr{position:absolute;inset:0}
+.ticket .en{font:italic 400 22px/1 var(--pf);color:var(--gold-hi);padding-top:44px}
+.ticket .zh{font-size:58px;font-weight:900;letter-spacing:.18em;padding-left:.18em;margin-top:12px;line-height:1}
+.ticket .by{font-size:13px;letter-spacing:.3em;color:var(--mute);margin-top:12px}
+.ticket .orn{margin:14px auto 10px}
+.ticket .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 0;margin:0 30px;text-align:left}
+.ticket .grid small{display:block;font-size:11px;letter-spacing:.3em;color:var(--mute)}
+.ticket .grid b{display:block;font-size:16px;font-weight:600;letter-spacing:.08em;margin-top:5px}
+.ticket .grid b em{font:700 18px/1 var(--pf);font-style:normal}
+.ticket .qr{position:absolute;left:50%;bottom:28px;width:120px;height:120px;margin-left:-60px;padding:8px;background:#f1e6cf}
+.p-btns{display:flex;gap:10px;margin:16px 20px 0}
+.p-btns div{flex:1;height:46px;border:1px solid var(--gold);border-radius:23px;display:flex;align-items:center;justify-content:center;font-size:15px;letter-spacing:.25em;color:var(--gold-hi)}
+
+/* ---------- watch ---------- */
+.w{background:#070203;color:var(--ivory);text-align:center}
+.w .a{position:absolute;left:0;right:0;top:56px;font-size:15px;font-weight:600;letter-spacing:.3em;padding-left:.3em;color:var(--gold-hi)}
+.w .b{position:absolute;left:0;right:0;top:80px;font:400 62px/1 var(--pf)}
+.w .c{position:absolute;left:0;right:0;top:156px;font-size:14px;letter-spacing:.16em;color:var(--mute)}
+.w .c em{font:italic 700 16px var(--pf);color:var(--ivory)}
+.w .d2{position:absolute;left:0;right:0;top:184px;font-size:12px;letter-spacing:.2em;color:#9a7f63}
+
+/* ---------- animation: the curtain rises ---------- */
+.gL{transform-box:view-box;transform-origin:46px 0}
+.gR{transform-box:view-box;transform-origin:1154px 0}
+.run .gL,.run .gR{animation:gather 2.3s cubic-bezier(.55,0,.15,1) .45s both}
+@keyframes gather{0%{transform:scaleX(3.6)}8%{transform:scaleX(3.66)}82%{transform:scaleX(.95)}100%{transform:none}}
+.run .cL{animation:cL 2.3s cubic-bezier(.55,0,.15,1) .45s both}
+.run .cR{animation:cR 2.3s cubic-bezier(.55,0,.15,1) .45s both}
+@keyframes cL{0%,8%{d:path("M46 30H200C200 150 200 330 200 430C200 520 200 640 200 750H46Z")}}
+@keyframes cR{0%,8%{d:path("M1154 30H1000C1000 150 1000 330 1000 430C1000 520 1000 640 1000 750H1154Z")}}
+.run .tie{animation:fadein .6s ease 2.45s both}
+@keyframes fadein{from{opacity:0}}
+.run .dim{animation:dim 2.4s ease-in-out .6s both}
+.dim{opacity:0;pointer-events:none}
+@keyframes dim{from{opacity:.82}}
+.beam{transform-box:view-box}
+.run .beam{animation:beam 1.4s cubic-bezier(.3,0,.2,1) var(--bd) both}
+@keyframes beam{0%{opacity:0;transform:rotate(var(--br))}60%{opacity:1}100%{opacity:1;transform:none}}
+.run .glint{animation:glint 1.5s ease-in-out 3s both}
+.glint{transform:translateX(1400px)}
+@keyframes glint{from{transform:translateX(-300px)}}
+@media (prefers-reduced-motion:reduce){
+  .run *,.run *:before,.run *:after{animation:none!important}
+  .replay{display:none}
+}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe7a1"/><stop offset=".4" stop-color="#e0b24e"/><stop offset=".6" stop-color="#9c6a1c"/><stop offset=".85" stop-color="#e8c36a"/><stop offset="1" stop-color="#a77622"/></linearGradient>
+    <linearGradient id="gh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5418"/><stop offset=".3" stop-color="#f6dc8e"/><stop offset=".5" stop-color="#d4a744"/><stop offset=".75" stop-color="#8a5f1a"/><stop offset="1" stop-color="#e0b24e"/></linearGradient>
+    <!-- C-scroll with acanthus leaf -->
+    <g id="scroll">
+      <path d="M0 30C0 12 14 2 30 2C48 2 58 16 54 30C50 42 36 44 30 36C25 29 31 21 38 24" fill="none" stroke="url(#g)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M54 30C64 50 86 56 110 50" fill="none" stroke="url(#g)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M14 14C24 6 40 6 46 16C36 12 24 14 14 22Z" fill="#fbe7a1" opacity=".7"/>
+      <path d="M70 46C78 36 92 36 98 44C90 42 80 44 74 52Z" fill="url(#g)"/>
+      <path d="M84 52C90 44 102 44 108 50C100 50 92 52 88 58Z" fill="url(#g)"/>
+    </g>
+    <!-- cartouche -->
+    <g id="cart">
+      <ellipse cx="0" cy="0" rx="56" ry="38" fill="#5e0c14" stroke="url(#g)" stroke-width="7"/>
+      <ellipse cx="0" cy="0" rx="46" ry="29" fill="none" stroke="#f6dc8e" stroke-width="1.2" opacity=".7"/>
+      <use href="#scroll" transform="translate(-58 -2) scale(-.5 .5) rotate(-30)"/>
+      <use href="#scroll" transform="translate(58 -2) scale(.5) rotate(-30)"/>
+      <path d="M-24 -38C-20 -58 20 -58 24 -38C14 -46 -14 -46 -24 -38Z" fill="url(#g)"/>
+      <path d="M0 -40V-56M-10 -40L-16 -54M10 -40L16 -54" stroke="#7a5418" stroke-width="2"/>
+      <path d="M-14 38C-8 50 8 50 14 38C6 42 -6 42 -14 38Z" fill="url(#g)"/>
+    </g>
+    <!-- lyre -->
+    <g id="lyre">
+      <path d="M-40 60C-62 30 -58 -20 -38 -50C-30 -62 -16 -62 -20 -50C-34 -20 -36 20 -18 54Z" fill="url(#gh)"/>
+      <path d="M40 60C62 30 58 -20 38 -50C30 -62 16 -62 20 -50C34 -20 36 20 18 54Z" fill="url(#gh)"/>
+      <circle cx="-20" cy="-56" r="7" fill="none" stroke="url(#g)" stroke-width="4"/><circle cx="20" cy="-56" r="7" fill="none" stroke="url(#g)" stroke-width="4"/>
+      <rect x="-44" y="-36" width="88" height="9" rx="4" fill="url(#g)"/>
+      <path d="M-36 54H36L30 72H-30Z" fill="url(#g)"/>
+      <g stroke="#fbe7a1" stroke-width="1.2" opacity=".85"><path d="M-21 -27V54M-14 -27V54M-7 -27V54M0 -27V54M7 -27V54M14 -27V54M21 -27V54"/></g>
+    </g>
+    <pattern id="folds" width="34" height="10" patternUnits="userSpaceOnUse">
+      <rect width="34" height="10" fill="url(#foldG)"/>
+    </pattern>
+    <linearGradient id="foldG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2e0407"/><stop offset=".3" stop-color="#7d101b"/><stop offset=".5" stop-color="#b02331"/><stop offset=".7" stop-color="#7d101b"/><stop offset="1" stop-color="#2e0407"/></linearGradient>
+    <linearGradient id="curShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".25" stop-color="#000" stop-opacity=".05"/><stop offset=".75" stop-color="#000" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
+  </defs>
+</svg>
+
+<div class="scene run" id="scene">
+  <!-- ===== stage: painted perspective colonnade, boards, dais ===== -->
+  <svg class="layer" viewBox="0 0 1200 750" aria-hidden="true">
+    <defs>
+      <radialGradient id="back" cx="600" cy="300" r="560" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3a1510"/><stop offset=".5" stop-color="#1a0607"/><stop offset="1" stop-color="#090203"/></radialGradient>
+      <linearGradient id="colG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a2a1c"/><stop offset=".4" stop-color="#7a5236"/><stop offset="1" stop-color="#22110b"/></linearGradient>
+      <radialGradient id="far" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#e8b86a"/><stop offset="1" stop-color="#6a3a1a"/></radialGradient>
+      <linearGradient id="boards" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a140c"/><stop offset="1" stop-color="#5a3018"/></linearGradient>
+      <linearGradient id="dais" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5e0c14"/><stop offset="1" stop-color="#2a0508"/></linearGradient>
+    </defs>
+    <rect width="1200" height="560" fill="url(#back)"/>
+    <!-- vanishing doorway -->
+    <path d="M572 330V266A28 28 0 0 1 628 266V330Z" fill="url(#far)" opacity=".8"/>
+    <g id="colonnade" opacity=".85"></g>
+    <!-- stage boards in perspective -->
+    <path d="M0 560H1200V750H0Z" fill="url(#boards)"/>
+    <g id="planks" stroke="#1a0905" stroke-width="1.2" opacity=".8"></g>
+    <path d="M0 560H1200" stroke="#7a5418" stroke-width="1.5" opacity=".6"/>
+    <!-- light pools -->
+    <g style="mix-blend-mode:screen">
+      <ellipse class="beam" style="--bd:1.5s;--br:0deg" cx="600" cy="540" rx="300" ry="36" fill="#ffd9a0" fill-opacity=".16"/>
+      <ellipse class="beam" style="--bd:1.8s;--br:0deg" cx="300" cy="690" rx="170" ry="30" fill="#ffd9a0" fill-opacity=".18"/>
+      <ellipse class="beam" style="--bd:2.05s;--br:0deg" cx="910" cy="690" rx="140" ry="26" fill="#ffd9a0" fill-opacity=".18"/>
+    </g>
+    <!-- dais for the monitor -->
+    <path d="M320 478H880L900 520H300Z" fill="#3a0a10"/>
+    <path d="M300 520H900V556H300Z" fill="url(#dais)"/>
+    <path d="M300 520H900" stroke="url(#gh)" stroke-width="3"/>
+    <path d="M300 556H900" stroke="url(#gh)" stroke-width="2"/>
+    <g opacity=".9"><use href="#scroll" transform="translate(540 524) scale(.42)"/><use href="#scroll" transform="translate(660 524) scale(-.42 .42)"/></g>
+    <!-- monitor stand: gilded baluster -->
+    <path d="M582 438H618L612 452C626 458 630 470 622 480H578C570 470 574 458 588 452Z" fill="url(#gh)"/>
+    <path d="M560 478H640V486H560Z" fill="url(#g)"/>
+    <!-- easel for the tablet -->
+    <g stroke-linecap="round">
+      <path d="M305 300L262 700" stroke="#3a2408" stroke-width="9"/>
+      <path d="M215 296L170 704" stroke="url(#gh)" stroke-width="8"/>
+      <path d="M395 296L438 704" stroke="url(#gh)" stroke-width="8"/>
+      <path d="M180 640H430" stroke="url(#g)" stroke-width="10"/>
+      <circle cx="215" cy="292" r="7" fill="url(#g)"/><circle cx="395" cy="292" r="7" fill="url(#g)"/>
+    </g>
+    <!-- pedestal for the phone: draped column -->
+    <g>
+      <path d="M842 600H980L972 616H850Z" fill="url(#g)"/>
+      <path d="M856 616H966V716H856Z" fill="url(#colG)"/>
+      <path d="M876 616V716M896 616V716M916 616V716M936 616V716M956 616V716" stroke="#22110b" stroke-width="2" opacity=".6"/>
+      <path d="M846 716H976V730H846Z" fill="url(#g)"/>
+      <path d="M848 604C870 640 900 650 912 620C930 660 960 650 976 606L976 620C960 676 920 680 912 650C896 684 860 668 848 620Z" fill="#8e1520"/>
+      <path d="M912 650L908 690L916 690Z" fill="url(#g)"/>
+    </g>
+    <!-- velvet cushion for the watch -->
+    <g>
+      <ellipse cx="600" cy="712" rx="118" ry="16" fill="#000" opacity=".5"/>
+      <path d="M488 690C488 666 530 658 600 658C670 658 712 666 712 690C712 710 670 716 600 716C530 716 488 710 488 690Z" fill="#7a1520"/>
+      <path d="M496 684C520 670 680 670 704 684" stroke="#b02331" stroke-width="5" fill="none" opacity=".7"/>
+      <path d="M488 690C488 710 530 716 600 716C670 716 712 710 712 690" stroke="url(#g)" stroke-width="3" fill="none"/>
+      <path d="M488 690L478 712L486 712Z M712 690L722 712L714 712Z" fill="url(#g)"/>
+    </g>
+  </svg>
+
+  <!-- ===== devices ===== -->
+  <div class="dev mon">
+    <div class="vp">
+      <div class="scr d">
+        <div class="d-top">
+          <div class="d-brand"><svg width="70" height="52" viewBox="-60 -40 120 80" style="overflow:visible"><g transform="scale(.62)"><use href="#cart"/></g><text x="0" y="8" text-anchor="middle" font-size="24" font-weight="900" fill="#f6dc8e" font-family="Noto Serif SC,serif">Bang</text></svg><b class="gold">The Opera House</b></div>
+          <div class="d-nav"><span class="on">Performances season</span><span>Seat selection</span><span>Programme Book</span><span>Membership</span></div>
+          <div class="d-me">My Wallet<i>2</i></div>
+        </div>
+        <svg class="d-rule" viewBox="0 0 1184 12" preserveAspectRatio="none"><path d="M0 3H560M624 3H1184M0 9H560M624 9H1184" stroke="#b8862b" stroke-width="1"/><path d="M574 6L592 0L610 6L592 12Z" fill="url(#g)"/></svg>
+        <div class="d-list">
+          <h3>2026—27<span>Performances season</span></h3>
+          <div class="prod on"><i class="gold">I</i><div><b>Orpheus</b><small>Monteverdi · <em>Nov 14 — 22</em></small></div></div>
+          <div class="prod"><i class="gold">II</i><div><b>Dido and Aeneas</b><small>Perseus · <em>Dec 18 — 27</em></small></div></div>
+          <div class="prod"><i class="gold">III</i><div><b>Julius·Caesar</b><small>Handel · <em>Jan 22 — Feb 6</em></small></div></div>
+          <div class="prod"><i class="gold">IV</i><div><b>Don Juan</b><small>Mozart · <em>Mar 12 — 28</em></small></div></div>
+        </div>
+        <div class="d-hero">
+          <svg width="500" height="640" viewBox="0 0 500 640">
+            <defs>
+              <radialGradient id="hl" cx="190" cy="300" r="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6a2414"/><stop offset=".55" stop-color="#220809"/><stop offset="1" stop-color="#0c0304"/></radialGradient>
+              <linearGradient id="hb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/></linearGradient>
+              <linearGradient id="plin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9c6a4"/><stop offset=".45" stop-color="#8a7258"/><stop offset="1" stop-color="#1e120c"/></linearGradient>
+              <linearGradient id="capShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0304" stop-opacity="0"/><stop offset=".55" stop-color="#0c0304" stop-opacity=".7"/><stop offset="1" stop-color="#0c0304" stop-opacity=".9"/></linearGradient>
+              <clipPath id="heroClip"><rect x="26" y="26" width="448" height="588"/></clipPath>
+            </defs>
+            <g clip-path="url(#heroClip)">
+              <rect width="500" height="640" fill="url(#hl)"/>
+              <!-- swagged drapery -->
+              <path d="M26 26H474V70C420 140 330 150 250 120C170 150 80 140 26 70Z" fill="url(#folds)"/>
+              <path d="M26 26H474V70C420 140 330 150 250 120C170 150 80 140 26 70Z" fill="url(#curShade)"/>
+              <path d="M474 26V614H400C410 480 440 300 474 26Z" fill="url(#folds)" opacity=".9"/>
+              <path d="M474 26V614H400C410 480 440 300 474 26Z" fill="#000" opacity=".45"/>
+              <!-- diagonal beam -->
+              <path d="M40 26H150L360 614H120Z" fill="url(#hb)"/>
+              <!-- plinth -->
+              <path d="M166 420H330V614H166Z" fill="url(#plin)"/>
+              <path d="M152 404H344V424H152Z" fill="url(#plin)"/>
+              <path d="M152 600H344V614H152Z" fill="url(#plin)"/>
+              <use href="#lyre" transform="translate(248 318) scale(1.2)"/>
+              <rect x="26" y="430" width="448" height="184" fill="url(#capShade)"/>
+            </g>
+            <!-- gilded frame -->
+            <rect x="14" y="14" width="472" height="612" fill="none" stroke="url(#g)" stroke-width="12"/>
+            <rect x="26" y="26" width="448" height="588" fill="none" stroke="#f6dc8e" stroke-width="1" opacity=".6"/>
+            <use href="#scroll" transform="translate(16 16) scale(.6)"/>
+            <use href="#scroll" transform="translate(484 16) scale(-.6 .6)"/>
+            <use href="#scroll" transform="translate(16 624) scale(.6 -.6)"/>
+            <use href="#scroll" transform="translate(484 624) scale(-.6 -.6)"/>
+            <g transform="translate(250 16)"><path d="M-40 0C-30 -14 30 -14 40 0C24 -4 -24 -4 -40 0Z" fill="url(#g)"/></g>
+          </svg>
+          <div class="cap"><b class="gold">Orpheus</b><span>L'Orfeo · Monteverdi · 1607</span></div>
+        </div>
+        <aside class="d-buy">
+          <h4>Purchase ticket</h4>
+          <div class="dates"><div class="on"><b>14</b>Saturday</div><div><b>15</b>Sunday</div><div><b>21</b>Saturday</div><div><b>22</b>Sunday</div></div>
+          <div class="tiers">
+            <div class="tier"><span>Stage</span><em>¥880</em></div>
+            <div class="tier on"><span>VIP room</span><em>¥1,280</em></div>
+            <div class="tier"><span>Two-storey compartment</span><em>¥680</em></div>
+            <div class="tier x"><span>Floor level · Out of stock</span><em>¥280</em></div>
+          </div>
+          <div class="d-sel">VIP room 7 No. No · Rule 1, 2 Seat<br>Facing the stage · Midfield Champagne</div>
+          <div class="d-tot"><span>Total</span><b class="gold">¥2,560</b></div>
+          <div class="d-go">Purchase ticket</div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div class="dev tab">
+    <div class="vp">
+      <div class="scr t">
+        <div class="t-hd"><small>I · L'Orfeo</small><h1 class="gold">Seat selection</h1><p>Orpheus · 11 month 14 day Saturday · 19:30</p></div>
+        <svg class="t-map" width="820" height="560" viewBox="0 0 820 560">
+          <defs><radialGradient id="selG"><stop offset="0" stop-color="#fff2c0"/><stop offset="1" stop-color="#d4a744"/></radialGradient></defs>
+          <!-- stage -->
+          <path d="M260 20H560V82H260Z" fill="url(#folds)"/>
+          <path d="M260 20H560V82H260Z" fill="url(#curShade)"/>
+          <path d="M250 82H570" stroke="url(#gh)" stroke-width="4"/>
+          <text x="410" y="58" text-anchor="middle" font-size="20" letter-spacing="8" fill="#f6dc8e" font-family="Noto Serif SC,serif" font-weight="600">stage</text>
+          <path d="M300 96A110 40 0 0 0 520 96" fill="none" stroke="#b8862b" stroke-width="1.5" stroke-dasharray="4 5"/>
+          <g id="seats"></g>
+          <g id="boxes"></g>
+        </svg>
+        <div class="t-leg"><span><i style="background:#8e1520"></i>Stage ¥880</span><span><i style="background:#d4a744"></i>Layer 1 ¥1,280</span><span><i></i>Layer 2 ¥680</span><span><i style="border-color:#6c5a4c"></i>Floor level Out of stock</span></div>
+        <div class="t-box">
+          <svg class="v" viewBox="0 0 160 110"><rect width="160" height="110" fill="#0c0304"/><path d="M0 0H160V110H0Z" fill="none" stroke="url(#g)" stroke-width="4"/><path d="M20 30H140V96H20Z" fill="#3a1510"/><path d="M20 30H140V44C110 60 50 60 20 44Z" fill="url(#folds)"/><path d="M60 96L80 60L100 96Z" fill="#ffd9a0" opacity=".35"/><use href="#lyre" transform="translate(80 80) scale(.2)"/><path d="M8 110V70C8 60 20 56 30 60M152 110V70C152 60 140 56 130 60" fill="none" stroke="url(#gh)" stroke-width="3"/></svg>
+          <div><b>VIP room · 7 No. No</b><span>four seats · Selected first 1, 2 Seat<br>Facing the stage · Midfield Champagne</span></div>
+        </div>
+        <div class="t-bar"><div>Total<em class="gold">¥2,560</em></div><b>Confirm</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dev pho">
+    <div class="vp">
+      <div class="scr p">
+        <div class="p-st"><span>18:52</span><span>5G</span></div>
+        <div class="p-tt"><b class="gold">Tonight</b><span>Act I · 19:30</span></div>
+        <div class="ticket">
+          <svg class="fr" viewBox="0 0 320 520" preserveAspectRatio="none"><rect x="5" y="5" width="310" height="510" fill="none" stroke="url(#g)" stroke-width="4"/><rect x="13" y="13" width="294" height="494" fill="none" stroke="#b8862b" stroke-width="1"/><use href="#scroll" transform="translate(8 8) scale(.42)"/><use href="#scroll" transform="translate(312 8) scale(-.42 .42)"/><use href="#scroll" transform="translate(8 512) scale(.42 -.42)"/><use href="#scroll" transform="translate(312 512) scale(-.42 -.42)"/></svg>
+          <div class="en">L'Orfeo</div>
+          <div class="zh gold">Orpheus</div>
+          <div class="by">Monteverdi · Five-act opera</div>
+          <svg class="orn" width="140" height="12" viewBox="0 0 140 12"><path d="M0 6H56M84 6H140" stroke="#b8862b"/><path d="M60 6L70 0L80 6L70 12Z" fill="url(#g)"/></svg>
+          <div class="grid">
+            <div><small>Opening</small><b><em>19:30</em></b></div>
+            <div><small>Room</small><b>Layer 1 7 No. No</b></div>
+            <div><small>Seat</small><b>Rule 1, 2 Seat</b></div>
+            <div><small>Enter</small><b>East front hall</b></div>
+          </div>
+          <div class="qr"><svg id="qr" viewBox="0 0 25 25" width="104" height="104" shape-rendering="crispEdges"></svg></div>
+        </div>
+        <div class="p-btns"><div>Programme Book</div><div>Store your clothes</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wstrap top"></div>
+  <div class="dev watch">
+    <div class="vp">
+      <div class="scr w">
+        <svg width="198" height="242" viewBox="0 0 198 242" style="position:absolute;left:0;top:0">
+          <circle cx="99" cy="121" r="90" fill="none" stroke="#2a1208" stroke-width="4"/>
+          <circle cx="99" cy="121" r="90" fill="none" stroke="url(#g)" stroke-width="4" pathLength="100" stroke-dasharray="46 100" transform="rotate(-90 99 121)" stroke-linecap="round"/>
+          <use href="#scroll" transform="translate(70 40) scale(.24)"/><use href="#scroll" transform="translate(128 40) scale(-.24 .24)"/>
+        </svg>
+        <div class="a">Half-time pause</div>
+        <div class="b gold">08:12</div>
+        <div class="c">Act II <em>20:45</em></div>
+        <div class="d2">Champagne · Ground floor lobby</div>
+      </div>
+    </div>
+  </div>
+  <div class="wcrown"></div>
+
+  <!-- ===== spotlights ===== -->
+  <svg class="layer" viewBox="0 0 1200 750" aria-hidden="true" style="mix-blend-mode:screen;pointer-events:none">
+    <defs>
+      <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6b8" stop-opacity=".38"/><stop offset="1" stop-color="#ffe6b8" stop-opacity=".03"/></linearGradient>
+      <filter id="blur4"><feGaussianBlur stdDeviation="4"/></filter>
+    </defs>
+    <path class="beam" style="--bd:1.5s;--br:-5deg;transform-origin:600px 120px" d="M560 120H640L900 560H300Z" fill="url(#cone)" filter="url(#blur4)"/>
+    <path class="beam" style="--bd:1.8s;--br:8deg;transform-origin:250px 110px" d="M220 110H280L470 700H130Z" fill="url(#cone)" filter="url(#blur4)" fill-opacity=".8"/>
+    <path class="beam" style="--bd:2.05s;--br:-8deg;transform-origin:960px 110px" d="M930 110H990L1050 700H790Z" fill="url(#cone)" filter="url(#blur4)" fill-opacity=".8"/>
+  </svg>
+
+  <!-- house dimmer during the opening -->
+  <div class="layer dim" style="background:#050102"></div>
+
+  <!-- ===== curtains, valance, gilded proscenium ===== -->
+  <svg class="layer" viewBox="0 0 1200 750" aria-hidden="true" style="pointer-events:none">
+    <defs>
+      <clipPath id="frameClip"><path d="M0 0H1200V40H0Z M0 0H46V750H0Z M1154 0H1200V750H1154Z"/><ellipse cx="600" cy="40" rx="70" ry="48"/></clipPath>
+      <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff8dc" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    </defs>
+    <!-- side curtains -->
+    <g class="gL">
+      <path class="cL" d="M46 30H200C186 150 106 330 110 430C112 520 150 640 168 750H46Z" fill="url(#folds)"/>
+      <path class="cL" d="M46 30H200C186 150 106 330 110 430C112 520 150 640 168 750H46Z" fill="url(#curShade)"/>
+    </g>
+    <g class="gR">
+      <path class="cR" d="M1154 30H1000C1014 150 1094 330 1090 430C1088 520 1050 640 1032 750H1154Z" fill="url(#folds)"/>
+      <path class="cR" d="M1154 30H1000C1014 150 1094 330 1090 430C1088 520 1050 640 1032 750H1154Z" fill="url(#curShade)"/>
+    </g>
+    <!-- tie-backs -->
+    <g class="tie">
+      <path d="M46 424C80 440 104 436 116 426" fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M114 430C120 446 116 466 110 480" fill="none" stroke="url(#g)" stroke-width="3"/>
+      <path d="M100 480H120L124 520C118 530 102 530 96 520Z" fill="url(#gh)"/>
+      <circle cx="110" cy="478" r="7" fill="url(#g)"/>
+      <path d="M1154 424C1120 440 1096 436 1084 426" fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M1086 430C1080 446 1084 466 1090 480" fill="none" stroke="url(#g)" stroke-width="3"/>
+      <path d="M1080 480H1100L1104 520C1098 530 1082 530 1076 520Z" fill="url(#gh)"/>
+      <circle cx="1090" cy="478" r="7" fill="url(#g)"/>
+    </g>
+    <!-- valance swags with fringe -->
+    <g id="valance"></g>
+    <!-- proscenium -->
+    <rect x="0" y="0" width="1200" height="40" fill="url(#g)"/>
+    <rect x="0" y="0" width="46" height="750" fill="url(#gh)"/>
+    <rect x="1154" y="0" width="46" height="750" fill="url(#gh)"/>
+    <path d="M10 46V740M36 46V740M1164 46V740M1190 46V740" stroke="#5a3a0e" stroke-width="2"/>
+    <path d="M0 34H1200M0 8H1200" stroke="#5a3a0e" stroke-width="2"/>
+    <g id="pil"></g>
+    <g transform="translate(600 46)"><use href="#cart"/></g>
+    <text x="600" y="57" text-anchor="middle" font-size="30" font-weight="900" fill="#f6dc8e" font-family="Noto Serif SC,serif">Bang</text>
+    <!-- glint across the gilding -->
+    <g clip-path="url(#frameClip)" style="mix-blend-mode:overlay">
+      <rect class="glint" x="0" y="-20" width="260" height="800" fill="url(#sheen)" transform="skewX(-20)"/>
+    </g>
+  </svg>
+
+  <button class="replay" id="replay" aria-label="Replay">Replay</button>
+</div>
+
+<script>
+(function(){
+  var sc=document.getElementById('scene');
+  function fit(){var s=Math.min(innerWidth/1200,innerHeight/750);sc.style.transform='translate(-50%,-50%) scale('+s+')'}
+  addEventListener('resize',fit);fit();
+  // the sequence ends by ~4.5s; drop the animation class afterwards (end frames equal the static styles)
+  var tm;function done(){clearTimeout(tm);tm=setTimeout(function(){sc.classList.remove('run')},5200)}
+  done();
+  document.getElementById('replay').onclick=function(){sc.classList.remove('run');void sc.offsetWidth;sc.classList.add('run');done()};
+  var NS='http://www.w3.org/2000/svg';
+  function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+
+  // painted colonnade receding to the vanishing doorway
+  var C=document.getElementById('colonnade'),VX=600,VY=300;
+  function fy(x){return 560+(x-46)*(VY-560)/(VX-46)} function cy(x){return 60+(x-46)*(VY-60)/(VX-46)}
+  [[150,34],[262,26],[338,19],[392,14],[430,10],[458,8],[478,6]].forEach(function(c){
+    [c[0],1200-c[0]-c[1]].forEach(function(x,side){
+      var t=cy(c[0]), b=fy(c[0]), w=c[1];
+      el('rect',{x:x,y:t,width:w,height:b-t,fill:'url(#colG)'},C);
+      el('rect',{x:x-w*.18,y:t,width:w*1.36,height:Math.max(3,w*.28),fill:'#8a6a44'},C);
+      el('rect',{x:x-w*.18,y:b-Math.max(3,w*.28),width:w*1.36,height:Math.max(3,w*.28),fill:'#5a3a24'},C);
+    });
+  });
+  el('path',{d:'M46 60L'+VX+' '+VY+'L1154 60',fill:'none',stroke:'#6a4a2c','stroke-width':2,opacity:.6},C);
+  el('path',{d:'M46 560L'+VX+' '+VY+'L1154 560',fill:'none',stroke:'#6a4a2c','stroke-width':2,opacity:.4},C);
+
+  // stage planks converging
+  var P=document.getElementById('planks');
+  for(var i=-12;i<=12;i++){var xb=600+i*70;el('path',{d:'M'+(600+i*38)+' 560L'+xb+' 750'},P)}
+  [600,628,666,716].forEach(function(y){el('path',{d:'M0 '+y+'H1200',opacity:.5},P)});
+
+  // valance swags with gold fringe and tassels
+  var V=document.getElementById('valance'),xs=[46,415,785,1154];
+  for(var k=0;k<3;k++){
+    var a=xs[k],b=xs[k+1],m=(a+b)/2,w=b-a;
+    var d='M'+a+' 30H'+b+'C'+(b-w*.08)+' 96 '+(m+w*.3)+' 138 '+m+' 140C'+(m-w*.3)+' 138 '+(a+w*.08)+' 96 '+a+' 30Z';
+    el('path',{d:d,fill:'url(#folds)'},V);
+    el('path',{d:d,fill:'url(#curShade)'},V);
+    el('path',{d:'M'+(a+20)+' 50C'+(a+70)+' 96 '+(b-70)+' 96 '+(b-20)+' 50',fill:'none',stroke:'#2e0407','stroke-width':3,opacity:.6},V);
+    el('path',{d:'M'+(a+40)+' 70C'+(a+100)+' 112 '+(b-100)+' 112 '+(b-40)+' 70',fill:'none',stroke:'#2e0407','stroke-width':3,opacity:.5},V);
+    el('path',{d:'M'+b+' 30C'+(b-w*.08)+' 96 '+(m+w*.3)+' 138 '+m+' 140C'+(m-w*.3)+' 138 '+(a+w*.08)+' 96 '+a+' 30',fill:'none',stroke:'url(#g)','stroke-width':9,'stroke-dasharray':'2 3'},V);
+    el('path',{d:'M'+b+' 30C'+(b-w*.08)+' 96 '+(m+w*.3)+' 138 '+m+' 140C'+(m-w*.3)+' 138 '+(a+w*.08)+' 96 '+a+' 30',fill:'none',stroke:'url(#g)','stroke-width':2.5},V);
+  }
+  [415,785].forEach(function(x){
+    el('path',{d:'M'+x+' 30V74',stroke:'url(#g)','stroke-width':3},V);
+    el('circle',{cx:x,cy:76,r:7,fill:'url(#g)'},V);
+    el('path',{d:'M'+(x-8)+' 82H'+(x+8)+'L'+(x+12)+' 118C'+(x+7)+' 127 '+(x-7)+' 127 '+(x-12)+' 118Z',fill:'url(#gh)'},V);
+  });
+
+  // ornament on the pilasters
+  var PL=document.getElementById('pil');
+  for(var y=90;y<720;y+=110){
+    el('use',{href:'#scroll',transform:'translate(8 '+y+') rotate(90) scale(.32)'},PL);
+    el('use',{href:'#scroll',transform:'translate(1192 '+y+') rotate(90) scale(.32 -.32)'},PL);
+  }
+
+  // stalls & horseshoe of boxes
+  var S=document.getElementById('seats'),B=document.getElementById('boxes'),cx=410,cyy=110;
+  for(var r=110,row=0;r<=250;r+=20,row++){
+    var n=Math.round(r*2.2*Math.PI*120/360/18);
+    for(var j=0;j<=n;j++){var ang=(30+120*j/n)*Math.PI/180,x=cx+r*Math.cos(ang),y=cyy+r*Math.sin(ang);
+      var taken=((j*7+row*3)%5===0)||((j+row)%7===0);
+      el('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:5.5,fill:taken?'#3a1216':'#8e1520',stroke:taken?'none':'#d4a744','stroke-width':1},S);
+    }
+  }
+  [[290,'#d4a744',1],[330,'none',2],[370,'none',3]].forEach(function(t,ti){
+    var R=t[0],cnt=22;
+    for(var j=0;j<cnt;j++){
+      var a0=-14+208*j/cnt,a1=-14+208*(j+.86)/cnt,R2=R+26;
+      function pt(rr,aa){aa=aa*Math.PI/180;return (cx+rr*Math.cos(aa)).toFixed(1)+' '+(cyy+rr*Math.sin(aa)).toFixed(1)}
+      var sel=(ti===0&&j===7);
+      var fill=ti===0?(sel?'url(#selG)':'#d4a744'):(ti===1?'#4a1218':'#1e0a0c');
+      var op=ti===0?(sel?1:((j%3===1)?.35:.8)):1;
+      el('path',{d:'M'+pt(R,a0)+'A'+R+' '+R+' 0 0 1 '+pt(R,a1)+'L'+pt(R2,a1)+'A'+R2+' '+R2+' 0 0 0 '+pt(R2,a0)+'Z',fill:fill,opacity:op,stroke:ti===1?'#d4a744':(ti===2?'#6c5a4c':'#2a0a0e'),'stroke-width':sel?3:1},B);
+      if(sel){var mid=(a0+a1)/2;el('circle',{cx:(cx+(R+13)*Math.cos(mid*Math.PI/180)).toFixed(1),cy:(cyy+(R+13)*Math.sin(mid*Math.PI/180)).toFixed(1),r:22,fill:'none',stroke:'#fff2c0','stroke-width':2.5,opacity:.9},B)}
+    }
+  });
+
+  // ticket code
+  var Q=document.getElementById('qr'),seed=17;
+  function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+  function finder(x,y){el('rect',{x:x,y:y,width:7,height:7,fill:'#1a0b05'},Q);el('rect',{x:x+1,y:y+1,width:5,height:5,fill:'#f1e6cf'},Q);el('rect',{x:x+2,y:y+2,width:3,height:3,fill:'#1a0b05'},Q)}
+  for(var yy=0;yy<25;yy++)for(var xx=0;xx<25;xx++){
+    if((xx<8&&yy<8)||(xx>16&&yy<8)||(xx<8&&yy>16))continue;
+    if(rnd()<.48)el('rect',{x:xx,y:yy,width:1,height:1,fill:'#1a0b05'},Q);
+  }
+  finder(0,0);finder(18,0);finder(0,18);
+})();
+</script>
+</body>
+</html>

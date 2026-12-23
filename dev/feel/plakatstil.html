@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blue Mug Coffee</title>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('play')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900&family=Alfa+Slab+One" rel="stylesheet">
+<style>
+:root{
+  --paper:#efe3c6; --ochre:#e2a32f; --red:#c33a2a; --red-d:#94291d; --blue:#22417c; --blue-d:#172d58; --key:#1d1814; --brown:#2b201a;
+  --cn:'Noto Sans SC',sans-serif; --slab:'Alfa Slab One','Noto Sans SC',serif;
+}
+html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(var(--red) 50%,var(--brown) 50%)}
+#stage{position:absolute;left:50%;top:50%;width:1200px;height:750px;transform:translate(-50%,-50%) scale(var(--s,1));background:var(--paper);overflow:hidden;font-family:var(--cn);color:var(--key)}
+#stage *{box-sizing:border-box}
+svg{display:block}
+
+/* ---------- scene ---------- */
+.wall{position:absolute;inset:0 0 202px 0;background:var(--red)}
+.table{position:absolute;left:0;right:0;top:548px;bottom:0;background:var(--brown)}
+.table-edge{position:absolute;left:0;right:0;top:548px;height:4px;background:var(--paper)}
+.sh{position:absolute;background:var(--red-d)}
+.sh-t{position:absolute;background:#16110d}
+.grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.22;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .3  0 0 0 .55 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>")}
+
+/* ---------- devices ---------- */
+.dev{position:absolute}
+.body{position:absolute;inset:0;background:var(--key)}
+.scr{position:absolute;overflow:hidden;transform-origin:0 0}
+.laptop .body{border-radius:14px 14px 4px 4px}
+.laptop .scr{left:14px;top:14px;width:1280px;height:800px;transform:scale(.43)}
+.base{position:absolute;background:var(--key);clip-path:polygon(2% 0,98% 0,100% 100%,0 100%)}
+.base i{position:absolute;left:3%;right:3%;top:0;height:3px;background:#4a3d33}
+.tablet .body{border-radius:22px}
+.tablet .scr{left:12px;top:12px;width:820px;height:1180px;transform:scale(.31)}
+.phone .body{border-radius:28px}
+.phone .scr{left:8px;top:8px;width:360px;height:740px;transform:scale(.47);border-radius:46px}
+.watch .body{border-radius:38px}
+.watch .scr{left:10px;top:10px;width:198px;height:242px;transform:scale(.62);border-radius:50px}
+.strap{position:absolute;left:28px;width:87px;background:#3a2a20}
+.crown{position:absolute;right:-7px;top:62px;width:9px;height:30px;border-radius:3px;background:var(--key)}
+
+/* ---------- shared screen bits ---------- */
+.word{font-weight:900;letter-spacing:-.02em;line-height:1}
+.slab{font-family:var(--slab);font-weight:400;letter-spacing:0;line-height:1}
+.chip{display:inline-flex;align-items:center;justify-content:center;font-weight:700;border:3px solid var(--key)}
+.obj svg{width:100%;height:100%}
+
+/* phone */
+.ph{width:360px;height:740px;background:var(--paper);position:relative}
+.ph .sb{height:34px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font-size:13px;font-weight:700}
+.ph .sb b{display:inline-block;width:22px;height:10px;border:2px solid var(--key);position:relative}
+.ph .sb b:after{content:"";position:absolute;inset:1px 5px 1px 1px;background:var(--key)}
+.ph .hd{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.ph .hd .word{font-size:32px}
+.bag{position:relative;width:30px;height:28px;background:var(--key);border-radius:2px}
+.bag:before{content:"";position:absolute;left:8px;top:-9px;width:10px;height:10px;border:3px solid var(--key);border-bottom:0;border-radius:8px 8px 0 0}
+.bag em{position:absolute;right:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--red);color:var(--paper);font:900 11px/18px var(--cn);text-align:center;font-style:normal}
+.ph .hero{position:relative;margin:0 16px;height:402px;background:var(--ochre)}
+.ph .hero .obj{position:absolute;left:62px;top:26px;width:200px;height:240px}
+.price-dot{position:absolute;border-radius:50%;background:var(--red);color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ph .hero .price-dot{right:16px;top:16px;width:78px;height:78px}
+.ph .hero .price-dot .slab{font-size:25px}
+.ph .hero .price-dot small{font-size:11px;font-weight:700;margin-top:4px}
+.ph .hero h2{position:absolute;left:20px;bottom:46px;margin:0;font-size:38px}
+.ph .hero p{position:absolute;left:21px;bottom:20px;margin:0;font-size:13px;font-weight:700}
+.ph .row{display:flex;gap:12px;margin:12px 16px 0}
+.ph .card{flex:1;height:148px;position:relative;color:var(--paper)}
+.ph .card .obj{position:absolute;right:8px;top:10px;width:84px;height:96px}
+.ph .card h3{position:absolute;left:12px;bottom:30px;margin:0;font-size:19px}
+.ph .card .slab{position:absolute;left:12px;bottom:10px;font-size:16px}
+.ph .tabs{position:absolute;left:0;right:0;bottom:0;height:66px;display:flex;border-top:3px solid var(--key)}
+.ph .tabs span{flex:1;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;position:relative}
+.ph .tabs span.on{font-weight:900}
+.ph .tabs span.on:before{content:"";position:absolute;top:-3px;left:22px;right:22px;height:6px;background:var(--red)}
+
+/* tablet */
+.tb{width:820px;height:1180px;background:var(--paper);position:relative}
+.tb .hd{height:118px;display:flex;align-items:center;padding:0 50px 0 36px;gap:40px}
+.tb .hd .word{font-size:56px;margin-right:auto}
+.tb nav{display:flex;gap:30px;font-size:21px;font-weight:700}
+.tb nav .on{box-shadow:inset 0 -6px 0 var(--red)}
+.tb .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:0 32px}
+.tb .card{height:448px;position:relative}
+.tb .card .obj{position:absolute;left:50%;top:34px;width:240px;height:280px;margin-left:-120px}
+.tb .card h3{position:absolute;left:26px;bottom:52px;margin:0;font-size:40px}
+.tb .card p{position:absolute;left:28px;bottom:24px;margin:0;font-size:16px;font-weight:700}
+.tb .card .slab{position:absolute;right:24px;bottom:26px;font-size:32px}
+.tb .sub{margin:20px 32px 0;height:120px;background:var(--key);color:var(--paper);display:flex;align-items:center;padding:0 32px;gap:20px}
+.tb .sub b{font-size:34px;font-weight:900;color:var(--ochre)}
+.tb .sub span{font-size:17px;font-weight:700;margin-right:auto}
+.tb .sub i{font-style:normal;background:var(--red);height:64px;padding:0 30px;display:flex;align-items:center;font-size:22px;font-weight:900}
+
+/* desktop */
+.dk{width:1280px;height:800px;background:var(--paper);position:relative;display:grid;grid-template-rows:76px 1fr}
+.dk .top{display:flex;align-items:center;padding:0 40px;gap:44px;border-bottom:4px solid var(--key)}
+.dk .top .word{font-size:40px;margin-right:30px}
+.dk .top nav{display:flex;gap:34px;font-size:18px;font-weight:700;margin-right:auto}
+.dk .top nav .on{box-shadow:inset 0 -5px 0 var(--red)}
+.dk .cart{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:900;background:var(--key);color:var(--paper);padding:10px 18px}
+.dk .cart em{font-style:normal;background:var(--red);padding:0 8px}
+.dk .main{display:grid;grid-template-columns:690px 1fr}
+.dk .poster{position:relative;background:var(--ochre)}
+.dk .poster .obj{position:absolute;left:110px;top:40px;width:450px;height:540px}
+.dk .poster .no{position:absolute;left:34px;top:30px;font-size:28px}
+.dk .poster .price-dot{right:44px;top:44px;width:122px;height:122px}
+.dk .poster .price-dot .slab{font-size:40px}
+.dk .poster .price-dot small{font-size:14px;font-weight:700;margin-top:6px}
+.dk .panel{padding:44px 48px 0 48px}
+.dk .eyebrow{font-size:16px;font-weight:900;color:var(--red)}
+.dk h1{margin:10px 0 18px;font-size:72px}
+.dk .notes{display:flex;gap:10px;margin-bottom:30px}
+.dk .notes .chip{height:38px;padding:0 16px;font-size:16px}
+.dk .opt{margin-bottom:22px}
+.dk .opt label{display:block;font-size:14px;font-weight:900;margin-bottom:8px}
+.dk .seg{display:flex}
+.dk .seg span{flex:1;height:48px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;border:3px solid var(--key);margin-left:-3px}
+.dk .seg span:first-child{margin-left:0}
+.dk .seg span.on{background:var(--key);color:var(--paper)}
+.dk .buy{display:flex;align-items:flex-end;gap:12px;margin:30px 0 18px}
+.dk .buy .slab{font-size:60px;line-height:.9}
+.dk .buy small{font-size:16px;font-weight:700;padding-bottom:4px}
+.dk .btn{height:60px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900}
+.dk .btn.red{background:var(--red);color:var(--paper)}
+.dk .btn.line{border:3px solid var(--key);margin-top:12px;font-size:18px}
+
+/* watch */
+.wt{width:198px;height:242px;background:var(--key);color:var(--paper);position:relative;text-align:center}
+.wt .lab{position:absolute;left:0;right:0;top:26px;font-size:18px;font-weight:900;color:var(--ochre)}
+.wt .big{position:absolute;left:0;right:0;top:58px;font-size:66px;line-height:1}
+.wt .bar{position:absolute;left:26px;right:26px;top:150px;height:14px;display:flex;gap:5px}
+.wt .bar i{flex:1;background:#4a3d33;position:relative}
+.wt .bar i.done{background:var(--red)}
+.wt .bar i.now:after{content:"";position:absolute;inset:0 40% 0 0;background:var(--ochre)}
+.wt .steps{position:absolute;left:22px;right:22px;top:172px;display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+.wt .tot{position:absolute;left:0;right:0;bottom:16px;font-size:12px;font-weight:700;color:#a8998a}
+
+/* replay */
+#replay{position:absolute;right:14px;bottom:12px;width:30px;height:30px;border-radius:50%;border:2px solid rgba(239,227,198,.35);background:transparent;color:rgba(239,227,198,.5);font:700 15px/1 var(--cn);cursor:pointer;padding:0;z-index:9}
+#replay:hover{color:var(--paper);border-color:var(--paper)}
+.reduce #replay{display:none}
+
+/* ---------- print-pass animation ---------- */
+@keyframes ink{0%{opacity:0;transform:translate(7px,-5px)}45%{opacity:1;transform:translate(3px,-2px)}100%{opacity:1;transform:none}}
+@keyframes steam{0%{opacity:0;transform:translateY(26px)}100%{opacity:1;transform:none}}
+.play [data-ink]{animation:ink .55s cubic-bezier(.3,.7,.2,1) both}
+.play .steam{animation:steam 1s cubic-bezier(.3,.7,.2,1) 2.7s both}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<div id="stage">
+  <div class="wall" data-ink="r"></div>
+  <div class="table" data-ink="k"></div>
+  <div class="table-edge" data-ink="y"></div>
+
+  <!-- wall shadows -->
+  <div class="sh" data-ink="k" style="left:48px;top:170px;width:278px;height:378px;border-radius:22px 22px 0 0"></div>
+  <div class="sh" data-ink="k" style="left:314px;top:178px;width:578px;height:370px;border-radius:14px 14px 0 0"></div>
+  <div class="sh" data-ink="k" style="left:888px;top:210px;width:185px;height:338px;border-radius:28px 28px 0 0"></div>
+  <div class="sh-t" data-ink="k" style="left:904px;top:552px;width:150px;height:14px;clip-path:polygon(0 0,84% 0,100% 100%,10% 100%)"></div>
+  <div class="sh-t" data-ink="k" style="left:330px;top:731px;width:170px;height:19px;clip-path:polygon(0 0,85% 0,100% 100%,8% 100%)"></div>
+  <div class="sh-t" data-ink="k" style="left:1060px;top:646px;width:150px;height:20px;clip-path:polygon(0 0,80% 0,100% 100%,14% 100%)"></div>
+
+  <!-- tablet -->
+  <div class="dev tablet" style="left:34px;top:158px;width:278px;height:390px">
+    <div class="body" data-ink="k"></div>
+    <div class="scr"><div class="tb">
+      <div class="hd"><span class="word" data-ink="b" style="color:var(--blue)">Blue Jug</span>
+        <nav data-ink="k"><span class="on">beans</span><span>Tools</span><span>Subscriptions</span><span>brewing</span></nav>
+        <span class="bag" data-ink="k"><em>2</em></span></div>
+      <div class="grid">
+        <div class="card" data-ink="y" style="background:var(--ochre)"><div class="obj" data-obj="pot"></div><h3 class="word" data-ink="k">Yaksufi</h3><p data-ink="k">Light Roast · Orange Lily</p><span class="slab" data-ink="k">¥68</span></div>
+        <div class="card" data-ink="r" style="background:var(--red);color:var(--paper)"><div class="obj" data-obj="cup"></div><h3 class="word" data-ink="k" style="color:var(--paper)">Mantener</h3><p data-ink="k" style="color:var(--paper)">Deep Roast · Chocolate pine tree</p><span class="slab" data-ink="y" style="color:var(--ochre)">¥72</span></div>
+        <div class="card" data-ink="b" style="background:var(--blue);color:var(--paper)"><div class="obj" data-obj="bag"></div><h3 class="word" data-ink="y" style="color:var(--paper)">Boshan Small Grain</h3><p data-ink="y" style="color:var(--paper)">Mid · Nuts Sugar, red</p><span class="slab" data-ink="y" style="color:var(--ochre)">¥58</span></div>
+        <div class="card" data-ink="y" style="background:#e6d7b2"><div class="obj" data-obj="drip"></div><h3 class="word" data-ink="k">ceramic filter cup</h3><p data-ink="k">One to two</p><span class="slab" data-ink="r" style="color:var(--red)">¥96</span></div>
+      </div>
+      <div class="sub" data-ink="k"><b>every two weeks A bag of new beans</b><span>Pause anytime · Mail at home</span><i>Start subscribing</i></div>
+    </div></div>
+  </div>
+
+  <!-- laptop -->
+  <div class="dev laptop" style="left:300px;top:166px;width:578px;height:372px">
+    <div class="body" data-ink="k"></div>
+    <div class="scr"><div class="dk">
+      <div class="top" data-ink="k"><span class="word" style="color:var(--blue)">Blue Jug</span>
+        <nav><span class="on">beans</span><span>Tools</span><span>Subscriptions</span><span>Cook the manual</span></nav>
+        <span class="cart">Shopping bag <em>2</em></span></div>
+      <div class="main">
+        <div class="poster" data-ink="y">
+          <span class="no slab" data-ink="k">No.07</span>
+          <div class="obj" data-obj="pot"></div>
+          <div class="price-dot" data-ink="r"><span class="slab">¥68</span><small>250 g</small></div>
+        </div>
+        <div class="panel">
+          <div class="eyebrow" data-ink="r">Ethiopia · Washing treatment</div>
+          <h1 class="word" data-ink="k">Yaksufi</h1>
+          <div class="notes" data-ink="k"><span class="chip">Orange</span><span class="chip">Lily</span><span class="chip">Honey</span></div>
+          <div class="opt" data-ink="k"><label>Baking</label><div class="seg"><span class="on">Light Roast</span><span>Mid</span><span>Deep Roast</span></div></div>
+          <div class="opt" data-ink="k"><label>Polishing</label><div class="seg"><span class="on">beans</span><span>Pour-over</span><span>Italian</span></div></div>
+          <div class="buy" data-ink="k"><span class="slab">¥68</span><small>/ 250 g</small></div>
+          <div class="btn red" data-ink="r">Add to shopping bag</div>
+          <div class="btn line" data-ink="k">Every two weeks, order a bag · 90% off</div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+  <div class="base" data-ink="k" style="left:278px;top:538px;width:622px;height:16px"><i></i></div>
+
+  <!-- phone -->
+  <div class="dev phone" style="left:872px;top:196px;width:185px;height:364px">
+    <div class="body" data-ink="k"></div>
+    <div class="scr"><div class="ph">
+      <div class="sb" data-ink="k"><span>08:30</span><b></b></div>
+      <div class="hd"><span class="word" data-ink="b" style="color:var(--blue)">Blue Jug</span><span class="bag" data-ink="k"><em>2</em></span></div>
+      <div class="hero" data-ink="y">
+        <div class="obj" data-obj="pot"></div>
+        <div class="price-dot" data-ink="r"><span class="slab">¥68</span><small>250 g</small></div>
+        <h2 class="word" data-ink="k">Yaksufi</h2>
+        <p data-ink="k">New beans this week · Light Roast</p>
+      </div>
+      <div class="row">
+        <div class="card" data-ink="r" style="background:var(--red)"><div class="obj" data-obj="cup"></div><h3 class="word" data-ink="k" style="color:var(--paper)">Mantener</h3><span class="slab" data-ink="y" style="color:var(--ochre)">¥72</span></div>
+        <div class="card" data-ink="b" style="background:var(--blue)"><div class="obj" data-obj="bag"></div><h3 class="word" data-ink="y">Boshan Small Grain</h3><span class="slab" data-ink="y" style="color:var(--ochre)">¥58</span></div>
+      </div>
+      <div class="tabs" data-ink="k"><span class="on">beans</span><span>brewing</span><span>Subscriptions</span><span>Profile</span></div>
+    </div></div>
+  </div>
+
+  <!-- watch -->
+  <div class="dev watch" style="left:232px;top:566px;width:143px;height:170px">
+    <div class="strap" data-ink="k" style="top:-14px;height:20px"></div>
+    <div class="body" data-ink="k"></div>
+    <div class="crown" data-ink="k"></div>
+    <div class="scr"><div class="wt" data-ink="k">
+      <div class="lab">Water injection</div>
+      <div class="big slab" style="color:var(--paper)">1:42</div>
+      <div class="bar"><i class="done"></i><i class="now"></i><i></i></div>
+      <div class="steps" style="color:var(--paper)"><span>Steaming</span><span>Water injection</span><span>Drip</span></div>
+      <div class="tot">Total 3:00</div>
+    </div></div>
+  </div>
+
+  <!-- still-life cup -->
+  <div class="obj" data-obj="bigcup" style="position:absolute;left:1046px;top:530px;width:150px;height:120px"></div>
+  <svg class="steam" style="position:absolute;left:1046px;top:262px" width="150" height="280" viewBox="0 0 150 280" fill="none" stroke="#efe3c6" stroke-linecap="round">
+    <path d="M58 270 C 20 220, 96 196, 58 146 S 30 70, 70 20" stroke-width="16"/>
+    <path d="M100 262 C 76 226, 128 208, 104 170 S 86 118, 112 86" stroke-width="12"/>
+  </svg>
+
+  <div class="grain"></div>
+  <button id="replay" title="Replay" aria-label="Replay">↻</button>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const K='#1d1814',P='#efe3c6',Y='#e2a32f',R='#c33a2a',B='#22417c',BD='#172d58',BR='#2b201a';
+// flat object drawings, every shape tagged with its printing plate
+const OBJ={
+ pot:`<svg viewBox="0 0 200 240">
+  <path data-ink="b" fill="${B}" d="M60 66 Q100 26 140 66Z"/>
+  <path data-ink="b" fill="${B}" d="M64 104 Q30 98 12 58 L27 51 Q44 82 68 86Z"/>
+  <path data-ink="b" fill="${B}" d="M58 70 L142 70 L170 216 L30 216Z"/>
+  <path data-ink="b" fill="${BD}" d="M58 70 L80 70 L60 216 L30 216Z"/>
+  <path data-ink="y" fill="${P}" d="M106 82 L117 82 L131 206 L120 206Z"/>
+  <path data-ink="k" fill="none" stroke="${K}" stroke-width="13" stroke-linecap="round" d="M142 94 Q192 98 187 142 Q183 182 160 198"/>
+  <rect data-ink="k" fill="${K}" x="54" y="64" width="92" height="10" rx="3"/>
+  <path data-ink="k" fill="${K}" d="M27 214 L173 214 Q175 230 160 230 L40 230 Q25 230 27 214Z"/>
+  <path data-ink="k" fill="${K}" d="M8 60 L24 50 L29 58 L13 68Z"/>
+  <circle data-ink="k" fill="${K}" cx="100" cy="36" r="10"/>
+ </svg>`,
+ cup:`<svg viewBox="0 0 200 200">
+  <path data-ink="y" fill="none" stroke="${P}" stroke-width="9" stroke-linecap="round" d="M84 52 C70 36 98 26 84 8"/>
+  <path data-ink="y" fill="none" stroke="${P}" stroke-width="9" stroke-linecap="round" d="M112 54 C100 40 126 32 112 14"/>
+  <ellipse data-ink="b" fill="${B}" cx="100" cy="176" rx="88" ry="15"/>
+  <path data-ink="y" fill="none" stroke="${P}" stroke-width="12" d="M150 96 Q186 98 182 124 Q178 148 146 146"/>
+  <path data-ink="y" fill="${P}" d="M36 72 L164 72 L152 152 Q148 170 128 170 L72 170 Q52 170 48 152Z"/>
+  <path data-ink="y" fill="#d9c79c" d="M130 72 L164 72 L152 152 Q148 170 128 170 L118 170 Z"/>
+  <rect data-ink="b" fill="${B}" x="38" y="86" width="124" height="14"/>
+  <ellipse data-ink="k" fill="${BR}" cx="100" cy="72" rx="64" ry="9"/>
+ </svg>`,
+ bigcup:`<svg viewBox="0 0 200 160">
+  <ellipse data-ink="b" fill="${BD}" cx="98" cy="138" rx="96" ry="16"/>
+  <ellipse data-ink="b" fill="${B}" cx="98" cy="132" rx="96" ry="16"/>
+  <path data-ink="y" fill="none" stroke="${P}" stroke-width="13" d="M152 46 Q196 48 190 80 Q184 108 146 104"/>
+  <path data-ink="y" fill="${P}" d="M30 20 L166 20 L154 108 Q150 128 128 128 L68 128 Q46 128 42 108Z"/>
+  <path data-ink="y" fill="#d9c79c" d="M128 20 L166 20 L154 108 Q150 128 128 128 L116 128Z"/>
+  <rect data-ink="b" fill="${B}" x="33" y="36" width="130" height="15"/>
+  <ellipse data-ink="k" fill="${BR}" cx="98" cy="20" rx="68" ry="10"/>
+ </svg>`,
+ bag:`<svg viewBox="0 0 200 240">
+  <path data-ink="y" fill="${Y}" d="M48 52 L152 52 L164 222 L36 222Z"/>
+  <path data-ink="y" fill="#c48a24" d="M128 52 L152 52 L164 222 L140 222Z"/>
+  <path data-ink="k" fill="${K}" d="M44 30 L156 30 L154 56 L46 56Z"/>
+  <circle data-ink="r" fill="${R}" cx="96" cy="128" r="36"/>
+  <ellipse data-ink="k" fill="${BR}" cx="96" cy="128" rx="13" ry="18"/>
+  <path data-ink="y" stroke="${R}" stroke-width="4" fill="none" d="M96 112 Q90 128 96 144"/>
+ </svg>`,
+ drip:`<svg viewBox="0 0 200 240">
+  <path data-ink="y" fill="none" stroke="${P}" stroke-width="10" stroke-linecap="round" d="M100 46 C86 30 112 20 100 4"/>
+  <rect data-ink="b" fill="${B}" x="56" y="174" width="88" height="56"/>
+  <rect data-ink="b" fill="${BD}" x="116" y="174" width="28" height="56"/>
+  <path data-ink="r" fill="${R}" d="M28 64 L172 64 L124 160 L76 160Z"/>
+  <path data-ink="r" fill="#9a2c1f" d="M140 64 L172 64 L124 160 L110 160Z"/>
+  <path data-ink="k" fill="none" stroke="${K}" stroke-width="10" d="M170 78 Q196 82 190 104 Q186 122 160 120"/>
+  <rect data-ink="k" fill="${K}" x="24" y="58" width="152" height="10"/>
+  <rect data-ink="k" fill="${K}" x="58" y="160" width="84" height="14"/>
+ </svg>`
+};
+$$('[data-obj]').forEach(el=>el.innerHTML=OBJ[el.dataset.obj]);
+
+// plates print in order yellow → red → blue → key; each sweeps left to right like a press roller
+const PASS={y:.15,r:.8,b:1.45,k:2.1};
+const st=$('#stage');
+function stamp(){
+  const s=st.getBoundingClientRect(), k=s.width/1200;
+  $$('[data-ink]').forEach(el=>{
+    const x=(el.getBoundingClientRect().left-s.left)/k;
+    el.style.animationDelay=(PASS[el.dataset.ink]+Math.max(0,Math.min(1,x/1200))*.5).toFixed(3)+'s';
+  });
+}
+function fit(){document.documentElement.style.setProperty('--s',Math.min(innerWidth/1200,innerHeight/750))}
+fit();addEventListener('resize',fit);
+const root=document.documentElement;let t;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)root.classList.add('reduce');
+function play(){clearTimeout(t);root.classList.remove('play');void st.offsetWidth;stamp();root.classList.add('play');t=setTimeout(()=>root.classList.remove('play'),4300)}
+if(root.classList.contains('play')){stamp();t=setTimeout(()=>root.classList.remove('play'),4300)}
+$('#replay').onclick=play;
+</script>
+</body>
+</html>

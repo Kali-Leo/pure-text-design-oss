@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set up a stall</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Long+Cang&display=swap" rel="stylesheet">
+<script>
+if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.className = 'pending';
+</script>
+<style>
+@property --lift { syntax: '<length>'; inherits: false; initial-value: 0px; }
+
+:root{
+  --ink:#111;
+  --paper:#FFFBF2;
+  --cream:#FFF0CF;
+  --pink:#FF90E8;
+  --yellow:#FFD23F;
+  --mint:#72E3AE;
+  --blue:#86AEFF;
+  --orange:#FF7A45;
+  --lav:#CDB8FF;
+  --f:"Archivo","Noto Sans SC","Noto Sans CJK SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--cream);overflow:hidden;font-family:var(--f);color:var(--ink);-webkit-font-smoothing:antialiased}
+svg{display:block}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.num{font-stretch:112%;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+
+.scene{position:absolute;left:50%;top:50%;width:1200px;height:750px;transform:translate(-50%,-50%) scale(var(--s,1));overflow:hidden;background:var(--cream)}
+.world{position:absolute;inset:0}
+.pending .world{visibility:hidden}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(17,17,17,.075) 2px,transparent 2px),linear-gradient(90deg,rgba(17,17,17,.075) 2px,transparent 2px);background-size:30px 30px;background-position:-1px -1px}
+.bgp{position:absolute}
+.bgp > *{position:absolute;inset:0}
+.sun{border-radius:50%;background:var(--yellow);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink)}
+.slab{border-radius:24px;background:var(--pink);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);rotate:-8deg}
+.band{border-radius:28px;background:var(--blue);border:3px solid var(--ink);rotate:-5deg}
+
+.sb{--s:4px;box-shadow:calc(var(--s) + var(--lift)) calc(var(--s) + var(--lift)) 0 var(--ink);translate:calc(-1 * var(--lift)) calc(-1 * var(--lift))}
+.box{background:#fff;border:2.5px solid var(--ink);border-radius:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border:2.5px solid var(--ink);border-radius:10px;font-weight:800;font-size:17px;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;border:2px solid var(--ink);border-radius:999px;font-size:13px;font-weight:800;background:#fff;white-space:nowrap}
+.y{background:var(--yellow)} .pk{background:var(--pink)} .mt{background:var(--mint)} .bl{background:var(--blue)} .or{background:var(--orange)} .lv{background:var(--lav)} .w{background:#fff}
+.k{background:var(--ink);color:#fff}
+.mark{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--pink);color:var(--ink);font-size:24px;font-weight:900;border:2.5px solid var(--ink);rotate:-6deg;flex:none}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;font-size:28px;letter-spacing:.04em;white-space:nowrap}
+.av{width:36px;height:36px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center;font-size:15px;font-weight:900;flex:none}
+
+.dev{position:absolute}
+.shell{position:relative;width:max-content;background:#fff;border:3px solid var(--ink);--s:10px;z-index:2}
+.scr{position:relative;border:2.5px solid var(--ink);overflow:hidden;background:var(--paper)}
+.screen{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}
+
+.desk{left:212px;top:88px;z-index:2}
+.desk .shell{border-radius:18px;padding:11px}
+.desk .scr{width:606.6px;height:381px;border-radius:8px}
+.desk .screen{width:1280px;height:800px;transform:scale(.47)}
+.neck{position:absolute;left:282px;top:404px;width:70px;height:46px;background:var(--yellow);border:3px solid var(--ink);border-top:0;--s:8px;z-index:1}
+.foot{position:absolute;left:207px;top:448px;width:220px;height:20px;background:#fff;border:3px solid var(--ink);border-radius:10px;--s:8px;z-index:1}
+
+.tab{left:866px;top:92px;z-index:3}
+.tab .shell{border-radius:30px;padding:13px}
+.tab .scr{width:279.7px;height:400.3px;border-radius:16px}
+.tab .screen{width:820px;height:1180px;transform:scale(.335)}
+
+.ph{left:76px;top:296px;z-index:5}
+.ph .shell{border-radius:36px;padding:8px}
+.ph .scr{width:185px;height:375px;border-radius:28px}
+.ph .screen{width:360px;height:740px;transform:scale(.5)}
+
+.wt{left:690px;top:535px;z-index:4}
+.wt .shell{border-radius:50px;padding:10px}
+.wt .scr{width:139.64px;height:169.56px;border-radius:34px}
+.wt .screen{width:198px;height:242px;transform:scale(.68)}
+.strap{position:absolute;left:24.8px;width:116px;height:66px;background:var(--blue);border:3px solid var(--ink);border-radius:16px;z-index:1}
+.strap.up{top:-52px}
+.strap.dn{top:182px}
+.strap.dn i{position:absolute;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--cream);border:2.5px solid var(--ink)}
+.crown{position:absolute;right:-12px;top:52px;width:13px;height:36px;background:var(--yellow);border:3px solid var(--ink);border-radius:5px;z-index:1}
+.side-btn{position:absolute;right:-9px;top:104px;width:10px;height:26px;background:#fff;border:3px solid var(--ink);border-radius:4px;z-index:1}
+.buzz{position:relative}
+.zz{position:absolute;opacity:0;z-index:6}
+.zz i{position:absolute;height:5px;background:var(--ink);border-radius:3px}
+
+.d{background:var(--paper)}
+.d-side{position:absolute;left:0;top:0;bottom:0;width:232px;background:var(--ink);color:#fff;padding:28px 18px}
+.d-side .logo{padding-left:4px}
+.d-nav{margin-top:42px;display:flex;flex-direction:column;gap:6px}
+.d-nav a{display:flex;align-items:center;gap:14px;height:50px;padding:0 16px;border-radius:10px;font-size:18px;font-weight:700;color:#fff}
+.d-nav a.on{background:var(--pink);color:var(--ink);box-shadow:4px 4px 0 #fff}
+.badge{margin-left:auto;background:var(--yellow);color:var(--ink);font-size:13px;font-weight:900;min-width:26px;height:26px;padding:0 6px;border-radius:999px;display:grid;place-items:center}
+.d-me{position:absolute;left:18px;right:18px;bottom:24px;display:flex;align-items:center;gap:12px;padding:12px;border:2px solid #fff;border-radius:12px}
+.d-me b{display:block;font-size:16px}
+.d-me small{font-size:13px;color:#bbb;font-weight:600}
+.d-main{position:absolute;left:232px;top:0;right:0;bottom:0;padding:28px 32px}
+.d-head{display:flex;align-items:flex-start;justify-content:space-between;height:64px}
+.d-head h1{font-size:36px;font-weight:900;line-height:1;letter-spacing:-.01em}
+.d-head p{font-size:16px;font-weight:500;color:#3b3b3b;margin-top:12px}
+.d-tools{display:flex;gap:14px}
+.search{display:flex;align-items:center;gap:10px;width:250px;height:48px;padding:0 14px;background:#fff;border:2.5px solid var(--ink);border-radius:10px;color:#6b6b6b;font-size:16px;font-weight:500}
+.search .ic{width:20px;height:20px;color:var(--ink)}
+.d-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:28px}
+.stat{position:relative;height:116px;padding:16px 18px}
+.stat .lb{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700}
+.stat .v{position:absolute;left:18px;bottom:16px;font-size:40px;font-weight:900;line-height:1}
+.stk{position:absolute;right:-12px;top:-16px;background:var(--ink);color:var(--yellow);font-weight:900;font-size:17px;padding:6px 10px;border-radius:8px;border:2.5px solid var(--ink);rotate:7deg;--s:3px;z-index:2}
+.d-low{display:grid;grid-template-columns:1fr 344px;gap:20px;margin-top:24px;height:512px}
+.d-left{display:flex;flex-direction:column;gap:20px}
+.chart{height:290px;padding:18px 22px 14px}
+.c-head{display:flex;align-items:center;justify-content:space-between}
+.c-head h3{font-size:20px;font-weight:900}
+.c-head small{font-size:14px;font-weight:600;color:#555;margin-left:10px}
+.seg{display:flex;border:2.5px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff}
+.seg span{padding:5px 12px;font-size:14px;font-weight:800;border-left:2.5px solid var(--ink)}
+.seg span:first-child{border-left:0}
+.seg .on{background:var(--ink);color:#fff}
+.plot{position:relative;height:176px;margin:20px 0 0 52px}
+.gl{position:absolute;left:0;right:0;border-top:2px dashed rgba(17,17,17,.22)}
+.gl span{position:absolute;right:calc(100% + 10px);top:-9px;font-size:12px;font-weight:700;color:#666;white-space:nowrap}
+.gl.base{border-top:2.5px solid var(--ink)}
+.bars{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;padding:0 6px}
+.bar{width:24px;background:var(--pink);border:2.5px solid var(--ink);border-bottom:0;border-radius:6px 6px 0 0}
+.bar.today{background:var(--yellow)}
+.bar-tip{position:absolute;right:-12px;top:-4px;background:var(--ink);color:#fff;font-size:13px;font-weight:900;padding:4px 8px;border-radius:6px;--s:0px}
+.xl{display:flex;justify-content:space-between;padding:0 6px;margin:6px 0 0 52px}
+.xl span{width:24px;text-align:center;font-size:12px;font-weight:700;color:#555}
+.xl span:last-child{color:var(--ink);font-weight:900}
+.best{flex:1;padding:14px 22px}
+.best .c-head a{font-size:15px;font-weight:800;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.b-row{display:grid;grid-template-columns:40px 1fr 60px 190px 56px;align-items:center;gap:14px;height:45px;border-top:2px solid var(--ink)}
+.b-row:first-of-type{margin-top:10px}
+.thumb{width:36px;height:36px;border:2px solid var(--ink);border-radius:8px;display:grid;place-items:center;overflow:hidden}
+.b-row b{font-size:16px;font-weight:800}
+.b-row .pr{font-size:16px;font-weight:800}
+.meter{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800}
+.trk{flex:1;height:14px;border:2px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden}
+.trk i{display:block;height:100%;background:var(--pink);border-right:2px solid var(--ink)}
+.orders{display:flex;flex-direction:column;overflow:hidden}
+.o-head{display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:60px;border-bottom:2.5px solid var(--ink);flex:none}
+.o-head h3{font-size:20px;font-weight:900}
+.live{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800}
+.live i{width:12px;height:12px;border-radius:50%;background:var(--mint);border:2px solid var(--ink)}
+.o-list{height:280px;overflow:hidden;flex:none}
+.o-row{display:flex;align-items:center;gap:12px;height:56px;padding:0 20px;border-bottom:2px solid var(--ink)}
+.o-mid{flex:1;min-width:0}
+.o-mid b{display:block;font-size:16px;font-weight:800;line-height:1.2}
+.o-mid span{font-size:13px;color:#555;font-weight:500}
+.o-r{text-align:right}
+.o-r b{font-size:17px;font-weight:900}
+.o-r span{display:block;font-size:12px;color:#666;font-weight:600}
+.o-row.y .o-mid span,.o-row.y .o-r span{color:#3a3000}
+.ins{overflow:hidden;max-height:60px}
+.pay{margin:auto 16px 16px;background:var(--ink);color:#fff;border-radius:12px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between}
+.pay small{font-size:13px;color:#cfcfcf;font-weight:600}
+.pay b{display:block;font-size:30px;font-weight:900;line-height:1.1;margin-top:4px}
+.pay .btn{height:42px;font-size:15px;background:var(--yellow);color:var(--ink);border-color:var(--yellow);padding:0 16px}
+
+.t{background:var(--paper)}
+.t-top{height:80px;display:flex;align-items:center;gap:18px;padding:0 32px;border-bottom:3px solid var(--ink);background:#fff}
+.t-search{flex:1;height:50px;border:2.5px solid var(--ink);border-radius:999px;display:flex;align-items:center;gap:10px;padding:0 18px;font-size:17px;color:#6b6b6b;background:var(--paper)}
+.t-search .ic{color:var(--ink);width:22px;height:22px}
+.icon-btn{width:50px;height:50px;border:2.5px solid var(--ink);border-radius:12px;display:grid;place-items:center;background:#fff;position:relative;--s:3px;flex:none}
+.icon-btn .dot{position:absolute;right:-8px;top:-8px;min-width:24px;height:24px;border-radius:999px;background:var(--pink);border:2px solid var(--ink);font-size:13px;font-weight:900;display:grid;place-items:center}
+.t-banner{position:relative;height:240px;border-bottom:3px solid var(--ink);background:var(--yellow);overflow:hidden}
+.t-banner .st1{position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent 0 26px,rgba(17,17,17,.10) 26px 52px)}
+.t-banner .c1{position:absolute;right:70px;top:-60px;width:260px;height:260px;border-radius:50%;background:var(--pink);border:3px solid var(--ink)}
+.t-banner .c2{position:absolute;right:300px;top:120px;width:90px;height:90px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.t-info{position:relative;padding:86px 40px 0}
+.t-av{position:absolute;left:40px;top:-74px;width:144px;height:144px;border-radius:50%;border:3px solid var(--ink);background:var(--pink);display:grid;place-items:center;--s:5px}
+.t-info h2{font-size:46px;font-weight:900;line-height:1.05}
+.t-info p{font-size:19px;line-height:1.55;margin-top:12px;color:#2c2c2c;max-width:600px}
+.t-meta{display:flex;gap:10px;margin-top:16px}
+.t-meta .tag{height:32px;font-size:15px;padding:0 14px}
+.t-act{position:absolute;right:40px;top:22px;display:flex;gap:12px}
+.t-act .btn{height:52px;font-size:18px;--s:4px}
+.t-tabs{display:flex;gap:10px;padding:28px 40px 0}
+.chip{height:44px;padding:0 18px;border:2.5px solid var(--ink);border-radius:999px;display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;background:#fff}
+.chip small{font-size:14px;font-weight:700;opacity:.55}
+.chip.on{background:var(--ink);color:#fff}
+.chip.on small{opacity:.7}
+.t-feat{margin:26px 40px 0;height:340px;display:grid;grid-template-columns:340px 1fr;border:3px solid var(--ink);border-radius:16px;background:#fff;--s:6px}
+.ft-thumb{border-right:3px solid var(--ink);background:#fff;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;padding:34px;border-radius:13px 0 0 13px}
+.zi{display:grid;place-items:center;font-family:"Long Cang",cursive;font-size:104px;line-height:1;border:2px solid #F3A6DF;margin:-1px;background:linear-gradient(#F7C6EB,#F7C6EB) center/100% 2px no-repeat,linear-gradient(#F7C6EB,#F7C6EB) center/2px 100% no-repeat}
+.zi span{translate:0 6px}
+.ft-body{padding:26px 28px;position:relative;display:flex;flex-direction:column}
+.hot{align-self:flex-start;rotate:-4deg;height:32px;font-size:15px;padding:0 12px}
+.ft-body h4{font-size:34px;font-weight:900;margin-top:14px;line-height:1.1}
+.ft-body p{font-size:17px;line-height:1.5;color:#333;margin-top:8px}
+.rate{font-size:15px;font-weight:800;margin-top:8px}
+.price-row{display:flex;align-items:baseline;gap:10px;margin-top:auto}
+.price{font-size:46px;font-weight:900;line-height:1}
+.price-row del{font-size:18px;color:#777;font-weight:700}
+.buy-wrap{position:relative;margin-top:14px;height:64px}
+.buy{position:absolute;inset:0;border:3px solid var(--ink);border-radius:12px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px;font-weight:900;background:var(--mint);--s:5px}
+.buy .ic{width:26px;height:26px;stroke-width:3}
+.buy .pre{position:absolute;inset:-3px;border:3px solid var(--ink);border-radius:12px;background:var(--yellow);display:flex;align-items:center;justify-content:center;opacity:0}
+.tap{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:#fff;border:6px solid var(--ink);opacity:0;z-index:3;box-shadow:var(--lift) var(--lift) 0 var(--ink);translate:calc(-1 * var(--lift)) calc(-1 * var(--lift))}
+.tap::after{content:"";position:absolute;inset:22px;border-radius:50%;background:var(--pink);border:5px solid var(--ink)}
+.t-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:28px 40px 0}
+.pc{border:3px solid var(--ink);border-radius:16px;background:#fff;overflow:hidden;--s:6px}
+.pc .th{height:220px;border-bottom:3px solid var(--ink);position:relative;overflow:hidden}
+
+.p{background:var(--paper)}
+.p-isl{position:absolute;top:11px;left:50%;width:96px;height:28px;margin-left:-48px;background:var(--ink);border-radius:999px;z-index:6}
+.p-stat{height:48px;display:flex;align-items:center;justify-content:space-between;padding:4px 26px 0 32px;font-size:15px;font-weight:800}
+.sig{display:flex;align-items:flex-end;gap:2px;height:12px}
+.sig i{width:3.5px;background:var(--ink);border-radius:1px}
+.bat{width:24px;height:12px;border:2px solid var(--ink);border-radius:4px;padding:1.5px;position:relative}
+.bat i{display:block;height:100%;width:70%;background:var(--ink);border-radius:1px}
+.p-head{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.p-head .logo{font-size:21px;gap:10px}
+.p-head .mark{width:32px;height:32px;font-size:17px;border-radius:8px}
+.p-head .r{display:flex;gap:10px;align-items:center}
+.p-head .icon-btn{width:40px;height:40px;border-radius:10px}
+.p-head .icon-btn .ic{width:20px;height:20px}
+.p-head .icon-btn .pip{position:absolute;right:6px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--orange);border:2px solid var(--ink)}
+.p-today{padding:18px 20px 0}
+.p-today .lb{font-size:15px;font-weight:700}
+.p-today .v{font-size:60px;font-weight:900;font-stretch:115%;letter-spacing:-.02em;line-height:1;margin-top:6px}
+.p-today .row{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;font-weight:600;color:#333}
+.p-goal{margin:18px 18px 0;padding:14px 16px}
+.g-top{display:flex;justify-content:space-between;font-size:15px;font-weight:900}
+.track{height:24px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden;margin-top:10px}
+.track i{display:block;height:100%;width:79%;background:repeating-linear-gradient(-45deg,var(--pink) 0 8px,#FF6FDA 8px 16px);border-right:2.5px solid var(--ink)}
+.g-sub{font-size:13px;font-weight:600;color:#444;margin-top:8px}
+.p-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 18px 0}
+.act{height:72px;border:2.5px solid var(--ink);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:14px;font-weight:800;--s:3px}
+.act .ic{width:22px;height:22px}
+.p-sec{display:flex;justify-content:space-between;align-items:center;margin:18px 18px 10px;font-size:18px;font-weight:900}
+.p-sec a{font-size:14px;font-weight:800}
+.p-ord{margin:0 18px;border-radius:14px;overflow:hidden;height:155px}
+.p-ord .lst{margin-top:-2px}
+.po{display:flex;align-items:center;gap:10px;height:50px;padding:0 12px;border-top:2px solid var(--ink)}
+.po .av{width:30px;height:30px;font-size:13px;border-width:2px}
+.po .mid{flex:1;min-width:0}
+.po .mid b{display:block;font-size:14px;font-weight:800;line-height:1.2}
+.po .mid span{font-size:12px;color:#555;font-weight:500}
+.po .amt{font-size:16px;font-weight:900}
+.p-tab{position:absolute;left:0;right:0;bottom:0;height:70px;border-top:2.5px solid var(--ink);background:#fff;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding-bottom:10px}
+.tb{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:800;color:#666}
+.tb.on{color:var(--ink)}
+.tb .ic{width:22px;height:22px}
+.tb-plus{width:52px;height:52px;border-radius:14px;background:var(--yellow);border:2.5px solid var(--ink);display:grid;place-items:center;justify-self:center;margin-top:-26px;--s:3px}
+.tb-plus .ic{width:26px;height:26px;stroke-width:3}
+.p-home{position:absolute;left:50%;bottom:6px;width:120px;height:5px;margin-left:-60px;border-radius:3px;background:var(--ink)}
+.toast{position:absolute;top:44px;left:12px;right:12px;height:62px;display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--yellow);border:2.5px solid var(--ink);border-radius:14px;rotate:-1.5deg;z-index:5}
+.toast .mark{width:36px;height:36px;font-size:18px;rotate:0deg;background:var(--ink);color:var(--pink);border-radius:9px}
+.toast .tx{flex:1;min-width:0}
+.toast .tx b{display:block;font-size:14px;font-weight:900;line-height:1.25}
+.toast .tx span{font-size:12px;font-weight:700;color:#3a3000}
+.toast .amt{font-size:21px;font-weight:900}
+
+.wch{background:var(--paper)}
+.w-face{position:absolute;inset:0;padding:22px 20px}
+.w-face .t1{font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px}
+.w-face .t1 .mark{width:22px;height:22px;font-size:12px;border-width:2px;border-radius:6px}
+.w-face .time{font-size:58px;font-weight:900;font-stretch:100%;letter-spacing:-.03em;line-height:1;margin-top:16px;white-space:nowrap}
+.w-face .date{font-size:14px;font-weight:700;margin-top:6px;color:#333}
+.w-chip{position:absolute;left:18px;right:18px;bottom:18px;height:40px;background:#fff;border:2.5px solid var(--ink);border-radius:12px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:13px;font-weight:800}
+.w-chip b{font-size:18px;font-weight:900}
+.w-note{position:absolute;inset:0;background:var(--pink);padding:22px 20px}
+.wn-top{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:900}
+.wn-top span{display:flex;align-items:center;gap:6px}
+.wn-top .mark{width:22px;height:22px;font-size:12px;border-width:2px;border-radius:6px;background:var(--ink);color:var(--pink)}
+.wn-top small{font-size:12px;font-weight:800}
+.wn-amt{font-size:58px;font-weight:900;font-stretch:104%;letter-spacing:-.03em;line-height:1;margin-top:16px;white-space:nowrap}
+.wn-who{font-size:14px;font-weight:800;margin-top:8px}
+
+.replay{position:absolute;right:12px;bottom:12px;width:30px;height:30px;border:2px solid var(--ink);border-radius:8px;background:#fff;box-shadow:2px 2px 0 var(--ink);display:grid;place-items:center;cursor:pointer;opacity:.5;z-index:50;color:var(--ink);transition:opacity .15s}
+.replay:hover{opacity:1}
+.replay:active{translate:2px 2px;box-shadow:none}
+.replay .ic{width:16px;height:16px;stroke-width:2.6}
+
+.play .world{animation:thud .26s linear .62s both}
+.play .bgp{animation:bgpop .46s cubic-bezier(.34,1.56,.5,1) var(--d) both}
+.play .dev{animation:drop .52s cubic-bezier(.55,0,.3,1) var(--d) both}
+.play .dev .lf{animation:landlift .52s cubic-bezier(.55,0,.3,1) var(--d) both}
+.play .st{animation:stamp .34s cubic-bezier(.3,0,.3,1) var(--d) both}
+.play .cut{animation:cut .01s steps(1,end) var(--d) both}
+.play .bar{animation:rise .42s steps(6,end) calc(1.5s + var(--i) * .035s) both}
+.play .fx{animation:fillx .5s steps(8,end) var(--d) both}
+.play .tap{animation:tap 1s cubic-bezier(.4,0,.2,1) 1.95s both}
+.play .buy{animation:press .34s cubic-bezier(.3,0,.3,1) 2.42s both}
+.play .buy .pre{animation:hold 2.56s steps(1,end) both}
+.play .buzz{animation:buzz .42s linear 2.7s both}
+.play .zz{animation:zz .62s linear 2.7s both}
+.play .w-note{animation:slamup .4s cubic-bezier(.3,1.45,.5,1) 2.7s both}
+.play .toast{animation:slap .42s cubic-bezier(.3,0,.3,1) 2.86s both}
+.play .ins{animation:ins .3s cubic-bezier(.3,1.3,.5,1) var(--d) both}
+.play .bump{animation:stamp .34s cubic-bezier(.3,0,.3,1) var(--d) both,bump .3s cubic-bezier(.3,0,.3,1) 3.12s forwards}
+
+@keyframes thud{0%{transform:none}35%{transform:translateY(4px)}70%{transform:translateY(-1.5px)}100%{transform:none}}
+@keyframes bgpop{0%{transform:scale(0) rotate(-24deg)}100%{transform:none}}
+@keyframes drop{0%{opacity:0;transform:translateY(-120px) rotate(-3deg)}1%{opacity:1}62%{transform:translateY(5px)}80%{transform:translateY(-2px)}100%{transform:none}}
+@keyframes landlift{0%{--lift:22px}62%{--lift:-3px}80%{--lift:1px}100%{--lift:0px}}
+@keyframes stamp{0%{opacity:0;--lift:14px}1%{opacity:1}68%{--lift:-2px}100%{--lift:0px}}
+@keyframes cut{0%{opacity:0}100%{opacity:1}}
+@keyframes rise{0%{clip-path:inset(100% 0 0 0)}100%{clip-path:inset(0 0 0 0)}}
+@keyframes fillx{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+@keyframes tap{0%{opacity:0;--lift:48px}12%{opacity:1;--lift:26px}42%{--lift:24px}50%{--lift:0px}62%{--lift:0px}78%{opacity:1;--lift:26px}100%{opacity:0;--lift:48px}}
+@keyframes press{0%{--lift:0px}30%{--lift:-5px}70%{--lift:-5px}100%{--lift:0px}}
+@keyframes hold{0%{opacity:1}100%{opacity:0}}
+@keyframes buzz{0%,100%{transform:none}12%{transform:translateX(-5px) rotate(-3deg)}25%{transform:translateX(5px) rotate(3deg)}37%{transform:translateX(-4px) rotate(-2deg)}50%{transform:translateX(4px) rotate(2deg)}62%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+@keyframes zz{0%{opacity:0}1%{opacity:1;transform:scale(.8)}32%{transform:scale(.8)}33%{transform:scale(1.12)}64%{opacity:1;transform:scale(1.12)}65%{opacity:0}100%{opacity:0}}
+@keyframes slamup{0%{transform:translateY(105%)}100%{transform:none}}
+@keyframes slap{0%{opacity:0;transform:translateY(-40px) scale(1.14);--lift:16px}1%{opacity:1}65%{transform:translateY(2px) scale(.99);--lift:-2px}100%{transform:none;--lift:0px}}
+@keyframes ins{0%{max-height:0}100%{max-height:60px}}
+@keyframes bump{0%{--lift:0px}40%{--lift:9px}100%{--lift:0px}}
+
+@media (prefers-reduced-motion: reduce){
+  .replay{display:none}
+}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4z"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14c2.8 0 4.5 2 4.5 5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8 16v-5M12 16V7M16 16v-3"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2.5"/><path d="M3 10h18M15.5 15h2"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.4" fill="currentColor"/><circle cx="15" cy="17" r="2.4" fill="currentColor"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h3l2 11h10l2-8H7"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="16.5" cy="19.5" r="1.4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-coupon" viewBox="0 0 24 24"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM10 7v10"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4M4.5 4v5h5"/></symbol>
+    <symbol id="cat" viewBox="0 0 100 100">
+      <path d="M17 44 20 10l22 17q8-2 16 0l22-17 3 34q8 16 0 31-11 17-33 17T17 75q-8-15 0-31z"/>
+      <path d="M27 45l15 5M73 45l-15 5" fill="none"/>
+      <path d="M30 55a6.5 6.5 0 0 0 13 0zM57 55a6.5 6.5 0 0 0 13 0z" fill="#111"/>
+      <path d="M46 64h8l-4 4z" fill="#FF90E8"/>
+      <path d="M40 72q5 5 10 0 5 5 10 0" fill="none"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="scene" id="scene">
+ <div class="world">
+
+  <div class="grid"></div>
+  <div class="bgp" style="--d:0s;left:-14px;top:-74px;width:450px;height:450px"><div class="sun"></div></div>
+  <div class="bgp" style="--d:.1s;left:800px;top:170px;width:340px;height:480px"><div class="slab"></div></div>
+  <div class="bgp" style="--d:.16s;left:-50px;top:612px;width:560px;height:220px"><div class="band"></div></div>
+  <div class="bgp" style="--d:.22s;left:742px;top:6px;width:124px;height:124px">
+    <svg viewBox="0 0 120 120" style="rotate:12deg"><polygon points="60.0,3.0 69.6,18.1 84.7,8.6 86.8,26.4 104.6,24.5 98.7,41.3 115.6,47.3 103.0,60.0 115.6,72.7 98.7,78.7 104.6,95.5 86.8,93.6 84.7,111.4 69.6,101.9 60.0,117.0 50.4,101.9 35.3,111.4 33.2,93.6 15.4,95.5 21.3,78.7 4.4,72.7 17.0,60.0 4.4,47.3 21.3,41.3 15.4,24.5 33.2,26.4 35.3,8.6 50.4,18.1" fill="#FF7A45" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><circle cx="60" cy="60" r="20" fill="#FFFBF2" stroke="#111" stroke-width="3.5"/></svg>
+  </div>
+  <div class="bgp" style="--d:.3s;left:318px;top:650px;width:330px;height:60px">
+    <svg viewBox="0 0 330 60"><path d="M8 30q20-26 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/></svg>
+  </div>
+  <div class="bgp" style="--d:.34s;left:612px;top:24px;width:40px;height:40px">
+    <svg viewBox="-20 -20 40 40"><path d="M0-19C2-4 4-2 19 0 4 2 2 4 0 19-2 4-4 2-19 0-4-2-2-4 0-19z" fill="#111"/></svg>
+  </div>
+  <div class="bgp" style="--d:.38s;left:1132px;top:556px;width:34px;height:34px">
+    <svg viewBox="-20 -20 40 40"><path d="M0-19C2-4 4-2 19 0 4 2 2 4 0 19-2 4-4 2-19 0-4-2-2-4 0-19z" fill="#111"/></svg>
+  </div>
+  <div class="bgp" style="--d:.26s;left:26px;top:404px;width:28px;height:28px">
+    <svg viewBox="-20 -20 40 40"><path d="M0-19C2-4 4-2 19 0 4 2 2 4 0 19-2 4-4 2-19 0-4-2-2-4 0-19z" fill="#FFFBF2" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div class="dev desk" style="--d:.3s">
+    <div class="neck sb lf"></div>
+    <div class="foot sb lf"></div>
+    <div class="shell sb lf">
+      <div class="scr">
+        <div class="screen d">
+          <aside class="d-side cut" style="--d:.95s">
+            <div class="logo"><span class="mark">Apportionment</span>Set up a stall</div>
+            <nav class="d-nav">
+              <a class="on"><svg class="ic"><use href="#i-home"/></svg>Home</a>
+              <a><svg class="ic"><use href="#i-box"/></svg>Product</a>
+              <a><svg class="ic"><use href="#i-receipt"/></svg>Orders<b class="badge">3</b></a>
+              <a><svg class="ic"><use href="#i-users"/></svg>Customer</a>
+              <a><svg class="ic"><use href="#i-chart"/></svg>Data</a>
+              <a><svg class="ic"><use href="#i-wallet"/></svg>Withdrawal</a>
+              <a><svg class="ic"><use href="#i-sliders"/></svg>Settings</a>
+            </nav>
+            <div class="d-me"><span class="av y" style="color:var(--ink)">Nine</span><div><b>Nine</b><small>@ajiu</small></div></div>
+          </aside>
+          <main class="d-main">
+            <div class="d-head">
+              <div class="cut" style="--d:1s">
+                <h1>Good afternoon, Nine</h1>
+                <p>Today has already been sold 47 Single, Thats more than yesterday 9 Single. </p>
+              </div>
+              <div class="d-tools">
+                <div class="search cut" style="--d:1.04s"><svg class="ic"><use href="#i-search"/></svg>Search for merchandise, Orders, Customer</div>
+                <div class="btn y sb st" style="--d:1.08s"><svg class="ic" style="width:20px;height:20px;stroke-width:3"><use href="#i-plus"/></svg>Add new product</div>
+              </div>
+            </div>
+            <div class="d-stats">
+              <div class="stat box pk sb st" style="--d:1.14s">
+                <div class="lb">Todays Income <span class="tag">↑ 18%</span></div>
+                <div class="v num" id="dToday">¥1,284</div>
+                <div class="stk sb st" style="--d:3.12s">+¥39</div>
+              </div>
+              <div class="stat box sb st" style="--d:1.19s">
+                <div class="lb">October income <span class="tag">Goal 79%</span></div>
+                <div class="v num" id="dMonth">¥23,560</div>
+              </div>
+              <div class="stat box sb st" style="--d:1.24s">
+                <div class="lb">Todays order <span class="tag mt">↑ 9 Single</span></div>
+                <div class="v num" id="dOrders">47</div>
+              </div>
+              <div class="stat box sb st" style="--d:1.29s">
+                <div class="lb">Visitor to Shop <span class="tag">Convert 1.5%</span></div>
+                <div class="v num" id="dVisit">3,218</div>
+              </div>
+            </div>
+            <div class="d-low">
+              <div class="d-left">
+                <div class="chart box sb st" style="--d:1.34s">
+                  <div class="c-head">
+                    <div style="display:flex;align-items:baseline"><h3>Near 14 Income</h3><small>Total ¥13,404</small></div>
+                    <div class="seg"><span>7 days</span><span class="on">14 days</span><span>30 days</span></div>
+                  </div>
+                  <div class="plot">
+                    <div class="gl" style="top:0"><span>¥1.5k</span></div>
+                    <div class="gl" style="top:33.33%"><span>¥1k</span></div>
+                    <div class="gl" style="top:66.67%"><span>¥500</span></div>
+                    <div class="gl base" style="top:100%"><span>0</span></div>
+                    <div class="bars">
+                      <i class="bar" style="--i:0;height:72.7px"></i>
+                      <i class="bar" style="--i:1;height:91.5px"></i>
+                      <i class="bar" style="--i:2;height:63.4px"></i>
+                      <i class="bar" style="--i:3;height:106.8px"></i>
+                      <i class="bar" style="--i:4;height:119.7px"></i>
+                      <i class="bar" style="--i:5;height:100.9px"></i>
+                      <i class="bar" style="--i:6;height:82.1px"></i>
+                      <i class="bar" style="--i:7;height:131.4px"></i>
+                      <i class="bar" style="--i:8;height:157.2px"></i>
+                      <i class="bar" style="--i:9;height:115px"></i>
+                      <i class="bar" style="--i:10;height:104.4px"></i>
+                      <i class="bar" style="--i:11;height:134.9px"></i>
+                      <i class="bar" style="--i:12;height:142px"></i>
+                      <i class="bar today" style="--i:13;height:150.6px"></i>
+                    </div>
+                    <div class="bar-tip bump" style="--d:2.05s">¥1,284</div>
+                  </div>
+                  <div class="xl"><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>Today</span></div>
+                </div>
+                <div class="best box sb st" style="--d:1.44s">
+                  <div class="c-head"><div style="display:flex;align-items:center;gap:10px"><h3>Best-selling</h3><span class="tag y">Week</span></div><a>All products →</a></div>
+                  <div class="b-row">
+                    <span class="thumb w"><span style="font-family:'Long Cang',cursive;font-size:28px;line-height:1;translate:0 2px">Yong</span></span>
+                    <b>Ajis handwriting v2</b><span class="pr num">¥39</span>
+                    <span class="meter"><span class="trk"><i class="fx" style="--d:1.62s;width:100%"></i></span>126 Grandpa</span>
+                    <span class="tag mt">Available</span>
+                  </div>
+                  <div class="b-row">
+                    <span class="thumb pk"><svg viewBox="0 0 100 100" width="30" height="30" fill="#fff" stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><use href="#cat"/></svg></span>
+                    <b>Cat stickers pack</b><span class="pr num">¥12</span>
+                    <span class="meter"><span class="trk"><i class="fx" style="--d:1.68s;width:86%"></i></span>108 Grandpa</span>
+                    <span class="tag mt">Available</span>
+                  </div>
+                  <div class="b-row">
+                    <span class="thumb bl" style="font-weight:900;font-size:16px;font-stretch:120%">30</span>
+                    <b>30-day Cartoon Drawing Course</b><span class="pr num">¥199</span>
+                    <span class="meter"><span class="trk"><i class="fx" style="--d:1.74s;width:33%"></i></span>41 Grandpa</span>
+                    <span class="tag mt">Available</span>
+                  </div>
+                </div>
+              </div>
+              <div class="orders box sb st" style="--d:1.39s">
+                <div class="o-head"><h3>New Order</h3><span class="live"><i></i>Real-time</span></div>
+                <div class="o-list">
+                  <div class="ins" style="--d:3.1s">
+                    <div class="o-row y"><span class="av pk">Lin</span><div class="o-mid"><b>Mr. Takahashi</b><span>Ajis handwriting v2</span></div><div class="o-r"><b class="num">¥39</b><span>Just now</span></div></div>
+                  </div>
+                  <div class="o-row"><span class="av mt">Green</span><div class="o-mid"><b>Lime</b><span>Cat stickers pack</span></div><div class="o-r"><b class="num">¥12</b><span>3 Just now</span></div></div>
+                  <div class="o-row"><span class="av bl">Wang</span><div class="o-mid"><b>Wang Yi Yi</b><span>30-day Cartoon Drawing Course</span></div><div class="o-r"><b class="num">¥199</b><span>12 Just now</span></div></div>
+                  <div class="o-row"><span class="av y">Bread</span><div class="o-mid"><b>Bakery</b><span>Expense Tracker Template</span></div><div class="o-r"><b class="num">¥25</b><span>26 Just now</span></div></div>
+                  <div class="o-row"><span class="av or">M</span><div class="o-mid"><b>Momo</b><span>Cat stickers pack ×2</span></div><div class="o-r"><b class="num">¥24</b><span>41 Just now</span></div></div>
+                  <div class="o-row"><span class="av lv">Yeah</span><div class="o-mid"><b>Ache</b><span>Ajis handwriting v2</span></div><div class="o-r"><b class="num">¥39</b><span>1 Just now</span></div></div>
+                </div>
+                <div class="pay">
+                  <div><small>You can withdraw</small><b class="num">¥8,640.50</b></div>
+                  <span class="btn">Withdrawal</span>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dev tab" style="--d:.48s">
+    <div class="shell sb lf">
+      <div class="scr">
+        <div class="screen t">
+          <div class="t-top cut" style="--d:1.02s">
+            <div class="logo"><span class="mark">Apportionment</span>Set up a stall</div>
+            <div class="t-search"><svg class="ic"><use href="#i-search"/></svg>Search the fonts in the stall, stickers, Course</div>
+            <div class="icon-btn sb"><svg class="ic"><use href="#i-cart"/></svg><span class="dot">1</span></div>
+          </div>
+          <div class="t-banner cut" style="--d:1.08s">
+            <div class="st1"></div>
+            <div class="c1"></div>
+            <div class="c2"></div>
+          </div>
+          <div class="t-info">
+            <div class="t-av sb st" style="--d:1.16s">
+              <svg viewBox="0 0 100 100" width="100" height="100" fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><use href="#cat"/></svg>
+            </div>
+            <div class="t-act">
+              <span class="btn k sb st" style="--d:1.24s"><svg class="ic" style="width:20px;height:20px;stroke-width:3"><use href="#i-plus"/></svg>Follow</span>
+              <span class="btn w sb st" style="--d:1.28s">Message</span>
+            </div>
+            <div class="cut" style="--d:1.2s">
+              <h2>Ajis little stall</h2>
+              <p>Handwritten script, Cat stickers and board painting class. Weekly update at 8 PM on Fridays. </p>
+              <div class="t-meta"><span class="tag">1.2 Follow us</span><span class="tag">Thank you 99%</span><span class="tag">22 1 item</span></div>
+            </div>
+          </div>
+          <div class="t-tabs cut" style="--d:1.3s">
+            <span class="chip on">All <small>22</small></span>
+            <span class="chip">Font <small>4</small></span>
+            <span class="chip">stickers <small>9</small></span>
+            <span class="chip">Course <small>3</small></span>
+            <span class="chip">Template <small>6</small></span>
+          </div>
+          <div class="t-feat sb st" style="--d:1.38s">
+            <div class="ft-thumb">
+              <div class="zi"><span>Yong</span></div><div class="zi"><span>and</span></div>
+              <div class="zi"><span>Nine</span></div><div class="zi"><span>year</span></div>
+            </div>
+            <div class="ft-body">
+              <span class="tag pk hot">This weeks hot</span>
+              <h4>Ajis handwriting v2</h4>
+              <p>6,763 A common word, Journalists Diary, Create a poster, All packaging is suitable. </p>
+              <div class="rate">★★★★★ 4.9 · Sold <span class="num" id="tSold">2,141</span></div>
+              <div class="price-row"><span class="price num">¥39</span><del>¥59</del></div>
+              <div class="buy-wrap">
+                <div class="buy sb"><svg class="ic"><use href="#i-check"/></svg>Payment made
+                  <div class="pre">Buy it</div>
+                </div>
+                <div class="tap"></div>
+              </div>
+            </div>
+          </div>
+          <div class="t-grid">
+            <div class="pc sb st" style="--d:1.48s">
+              <div class="th pk">
+                <svg viewBox="-12 -12 124 124" style="position:absolute;left:30px;top:26px;width:150px;rotate:-10deg" stroke-linejoin="round" stroke-linecap="round"><use href="#cat" fill="#fff" stroke="#fff" stroke-width="20"/><use href="#cat" fill="#fff" stroke="#111" stroke-width="5"/></svg>
+                <svg viewBox="-12 -12 124 124" style="position:absolute;left:170px;top:70px;width:120px;rotate:14deg" stroke-linejoin="round" stroke-linecap="round"><use href="#cat" fill="#fff" stroke="#fff" stroke-width="20"/><use href="#cat" fill="#FFD23F" stroke="#111" stroke-width="5"/></svg>
+                <svg viewBox="-12 -12 124 124" style="position:absolute;left:250px;top:4px;width:84px;rotate:-4deg" stroke-linejoin="round" stroke-linecap="round"><use href="#cat" fill="#fff" stroke="#fff" stroke-width="20"/><use href="#cat" fill="#86AEFF" stroke="#111" stroke-width="5"/></svg>
+              </div>
+            </div>
+            <div class="pc sb st" style="--d:1.54s">
+              <div class="th bl" style="display:grid;place-items:center">
+                <div style="font-size:150px;font-weight:900;font-stretch:125%;line-height:1;color:#fff;-webkit-text-stroke:5px #111;paint-order:stroke fill;letter-spacing:-.02em;translate:-20px 4px">30</div>
+                <svg viewBox="0 0 200 40" style="position:absolute;left:40px;bottom:22px;width:240px"><path d="M6 24q22-22 44 0t44 0 44 0 44 0" fill="none" stroke="#FF90E8" stroke-width="12" stroke-linecap="round"/><path d="M6 24q22-22 44 0t44 0 44 0 44 0" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 0"/></svg>
+                <div style="position:absolute;right:30px;top:40px;width:28px;height:150px;background:var(--yellow);border:3px solid var(--ink);border-radius:6px 6px 0 0;rotate:28deg">
+                  <div style="position:absolute;left:-3px;right:-3px;bottom:-34px;height:34px;background:#FFE7C2;border:3px solid var(--ink);clip-path:polygon(0 0,100% 0,50% 100%);border-top:0"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dev wt" style="--d:.84s">
+    <div class="buzz">
+      <div class="strap up sb lf" style="--s:6px"></div>
+      <div class="strap dn sb lf" style="--s:6px"><i style="top:26px"></i><i style="top:44px"></i></div>
+      <div class="crown"></div>
+      <div class="side-btn"></div>
+      <div class="shell sb lf" style="--s:8px">
+        <div class="scr">
+          <div class="screen wch">
+            <div class="w-face cut" style="--d:1.3s">
+              <div class="t1"><span class="mark">Apportionment</span>Set up a stall</div>
+              <div class="time num">14:31</div>
+              <div class="date">10 month 20 day Tuesday</div>
+              <div class="w-chip"><span>Today</span><b class="num">¥1,245</b></div>
+            </div>
+            <div class="w-note">
+              <div class="wn-top"><span><span class="mark">Apportionment</span>New Order</span><small>Just now</small></div>
+              <div class="wn-amt num">+¥39</div>
+              <div class="wn-who">Mr. Takahashi · Ajis handwriting v2</div>
+              <div class="w-chip"><span>Today</span><b class="num">¥1,284</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="zz" style="left:-34px;top:62px;width:30px;height:60px"><i style="left:0;top:4px;width:24px;rotate:-25deg"></i><i style="left:-4px;top:28px;width:26px"></i><i style="left:0;top:52px;width:24px;rotate:25deg"></i></div>
+      <div class="zz" style="right:-40px;top:62px;width:30px;height:60px"><i style="right:0;top:4px;width:24px;rotate:25deg"></i><i style="right:-4px;top:28px;width:26px"></i><i style="right:0;top:52px;width:24px;rotate:-25deg"></i></div>
+    </div>
+  </div>
+
+  <div class="dev ph" style="--d:.66s">
+    <div class="shell sb lf">
+      <div class="scr">
+        <div class="screen p">
+          <div class="p-isl"></div>
+          <div class="p-stat cut" style="--d:1.12s"><span class="num">14:32</span><span style="display:flex;gap:6px;align-items:center"><span class="sig"><i style="height:4px"></i><i style="height:6.5px"></i><i style="height:9px"></i><i style="height:12px"></i></span><span class="bat"><i></i></span></span></div>
+          <div class="p-head cut" style="--d:1.16s">
+            <div class="logo"><span class="mark">Apportionment</span>Set up a stall</div>
+            <div class="r"><span class="icon-btn sb"><svg class="ic"><use href="#i-bell"/></svg><i class="pip"></i></span><span class="av y" style="width:40px;height:40px">Nine</span></div>
+          </div>
+          <div class="p-today cut" style="--d:1.22s">
+            <div class="lb">Todays income</div>
+            <div class="v num" id="pToday">¥1,284</div>
+            <div class="row"><span class="tag mt">↑ 18%</span>Thats more than yesterday ¥196</div>
+          </div>
+          <div class="p-goal box sb st" style="--d:1.3s">
+            <div class="g-top"><span>October goals</span><span class="num">79%</span></div>
+            <div class="track"><i class="fx" style="--d:1.46s"></i></div>
+            <div class="g-sub">¥23,560 / ¥30,000, Still missing ¥6,440</div>
+          </div>
+          <div class="p-acts">
+            <div class="act y sb st" style="--d:1.38s"><svg class="ic"><use href="#i-plus"/></svg>Upload</div>
+            <div class="act bl sb st" style="--d:1.43s"><svg class="ic"><use href="#i-coupon"/></svg>Issue a coupon</div>
+            <div class="act mt sb st" style="--d:1.48s"><svg class="ic"><use href="#i-wallet"/></svg>Withdrawal</div>
+          </div>
+          <div class="p-sec cut" style="--d:1.52s"><span>New Order</span><a>All →</a></div>
+          <div class="p-ord box sb st" style="--d:1.56s">
+            <div class="lst">
+              <div class="ins" style="--d:3s"><div class="po y"><span class="av pk">Lin</span><div class="mid"><b>Mr. Takahashi</b><span>Ajis handwriting v2 · Just now</span></div><span class="amt num">¥39</span></div></div>
+              <div class="po"><span class="av mt">Green</span><div class="mid"><b>Lime</b><span>Cat stickers pack · 3 Just now</span></div><span class="amt num">¥12</span></div>
+              <div class="po"><span class="av bl">Wang</span><div class="mid"><b>Wang Yi Yi</b><span>30-day Cartoon Drawing Course · 12 Just now</span></div><span class="amt num">¥199</span></div>
+              <div class="po"><span class="av y">Bread</span><div class="mid"><b>Bakery</b><span>Expense Tracker Template · 26 Just now</span></div><span class="amt num">¥25</span></div>
+            </div>
+          </div>
+          <div class="p-tab cut" style="--d:1.2s">
+            <span class="tb on"><svg class="ic"><use href="#i-home"/></svg>Home</span>
+            <span class="tb"><svg class="ic"><use href="#i-box"/></svg>Product</span>
+            <span class="tb-plus sb"><svg class="ic"><use href="#i-plus"/></svg></span>
+            <span class="tb"><svg class="ic"><use href="#i-receipt"/></svg>Orders</span>
+            <span class="tb"><svg class="ic"><use href="#i-user"/></svg>Profile</span>
+          </div>
+          <div class="p-home"></div>
+          <div class="toast sb">
+            <span class="mark">Apportionment</span>
+            <div class="tx"><b>Sakamoto bought Aizawas calligraphy v2</b><span>WeChat Pay · Just now</span></div>
+            <span class="amt num">+¥39</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+ </div>
+
+ <button class="replay" id="replay" aria-label="Replay"><svg class="ic"><use href="#i-replay"/></svg></button>
+</div>
+
+<script>
+(function(){
+  var scene = document.getElementById('scene');
+  function fit(){
+    var s = Math.min(window.innerWidth / 1200, window.innerHeight / 750);
+    scene.style.setProperty('--s', s);
+  }
+  fit();
+  window.addEventListener('resize', fit);
+
+  var yen = function(n){ return '¥' + n.toLocaleString('en-US'); };
+  var int = function(n){ return n.toLocaleString('en-US'); };
+  var counters = [
+    { el:'dToday',  fmt:yen, seg:[[1.36,2.06,0,1245],[3.14,3.32,1245,1284]] },
+    { el:'dMonth',  fmt:yen, seg:[[1.4,2.12,0,23521],[3.14,3.32,23521,23560]] },
+    { el:'dOrders', fmt:int, seg:[[1.45,2.0,0,46],[3.14,3.22,46,47]] },
+    { el:'dVisit',  fmt:int, seg:[[1.5,2.14,0,3218]] },
+    { el:'pToday',  fmt:yen, seg:[[1.4,2.1,0,1245],[2.92,3.1,1245,1284]] },
+    { el:'tSold',   fmt:int, seg:[[2.62,2.66,2140,2141]] }
+  ];
+  counters.forEach(function(c){ c.node = document.getElementById(c.el); c.final = c.node.textContent; });
+
+  var raf = 0;
+  function valueAt(c, t){
+    var v = c.seg[0][2];
+    for (var i = 0; i < c.seg.length; i++){
+      var s = c.seg[i];
+      if (t < s[0]) break;
+      var p = Math.min(1, (t - s[0]) / (s[1] - s[0]));
+      p = Math.floor(p * 12) / 12;
+      v = Math.round(s[2] + (s[3] - s[2]) * p);
+    }
+    return v;
+  }
+  function runCounters(){
+    cancelAnimationFrame(raf);
+    var t0 = performance.now();
+    (function tick(){
+      var t = (performance.now() - t0) / 1000;
+      counters.forEach(function(c){ c.node.textContent = c.fmt(valueAt(c, t)); });
+      if (t < 3.6) raf = requestAnimationFrame(tick);
+      else counters.forEach(function(c){ c.node.textContent = c.final; });
+    })();
+  }
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var endTimer = 0;
+
+  function finish(){
+    scene.classList.remove('play');
+    cancelAnimationFrame(raf);
+    counters.forEach(function(c){ c.node.textContent = c.final; });
+  }
+  function play(){
+    if (reduce) return;
+    document.documentElement.className = '';
+    clearTimeout(endTimer);
+    scene.classList.remove('play');
+    void scene.offsetWidth;
+    scene.classList.add('play');
+    runCounters();
+    endTimer = setTimeout(finish, 4200);
+  }
+  document.getElementById('replay').addEventListener('click', play);
+  var started = false;
+  function first(){ if (!started){ started = true; play(); } }
+  if (document.fonts && document.fonts.load) {
+    Promise.all([
+      document.fonts.load('900 40px "Noto Sans SC"', 'Ill pay for it today'),
+      document.fonts.load('900 40px "Archivo"', '¥1,284'),
+      document.fonts.load('100px "Long Cang"', 'Yin and 9 years')
+    ]).then(first, first);
+    setTimeout(first, 1500);
+  } else {
+    first();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Price square</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#e60012; --org:#ff6a00; --org2:#ff9a1f; --yel:#ffe100; --yel2:#fff3a6; --blue:#0b3fb3; --link:#1645b8; --green:#0a8a3a;
+  --g1:#f2f2f2; --g2:#e3e3e3; --g3:#c8c8c8; --g4:#888; --ink:#222;
+  --sans:"Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif; --pop:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#f5d900}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:0;top:0;width:1200px;height:750px;transform-origin:0 0;overflow:hidden;background:#ffe600}
+
+/* ---------- flyer background ---------- */
+.fly{position:absolute;inset:0;background:
+  radial-gradient(circle,rgba(230,0,18,.10) 1.2px,transparent 1.6px) 0 0/9px 9px,#ffe600}
+.fb{position:absolute;font-family:var(--pop);color:var(--red)}
+.band{position:absolute;left:0;right:0;top:0;height:86px;background:var(--red);border-bottom:6px solid #fff;box-shadow:0 6px 0 var(--red)}
+.band .big{position:absolute;left:26px;top:4px;font-family:var(--pop);font-size:64px;color:#fff;letter-spacing:.02em;text-shadow:4px 4px 0 #9b000c;-webkit-text-stroke:2px #9b000c;paint-order:stroke fill}
+.band .date{position:absolute;left:330px;top:16px;color:var(--yel);font:900 22px/1.15 var(--sans)}
+.band .date small{display:block;font-size:14px;color:#fff;font-weight:700}
+.band .tg{position:absolute;top:20px;font:900 15px/1 var(--sans);background:var(--yel);color:var(--red);padding:9px 12px;border-radius:4px;transform:rotate(-3deg)}
+.card{position:absolute;background:#fff;border:3px solid var(--red);padding:6px 9px 4px;box-shadow:3px 3px 0 rgba(0,0,0,.18)}
+.card .c{font-family:var(--pop);font-size:19px;color:#111;line-height:1}
+.card .pr{font:900 italic 34px/1 var(--sans);color:var(--red);letter-spacing:-.02em}
+.card .pr small{font-size:15px;font-style:normal}
+.card .tx{font:700 11px/1.2 var(--sans);color:#444}
+.card.y{background:var(--yel2)}
+.card.b{border-color:var(--blue)}
+.card.b .pr{color:var(--blue)}
+.burst{position:absolute}
+.burst span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font:900 20px/1.05 var(--sans);color:var(--yel)}
+.strip{position:absolute;left:0;right:0;bottom:0;height:44px;background:#111;color:var(--yel);font:900 17px/44px var(--sans);white-space:nowrap;overflow:hidden;letter-spacing:.04em}
+.strip b{color:#fff;margin:0 10px}
+.strip i{font-style:normal;color:var(--red);background:var(--yel);padding:2px 8px;margin:0 8px;border-radius:3px}
+
+/* ---------- devices ---------- */
+.dev{position:absolute}
+.view{position:relative;overflow:hidden;background:#fff}
+.scr{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:#fff}
+.lap{padding:10px 10px 12px;background:#111;border-radius:12px 12px 4px 4px;box-shadow:0 0 0 2px #fff,7px 9px 0 rgba(0,0,0,.28)}
+.lapbase{position:relative;margin:0 -44px;height:16px;background:linear-gradient(#d9d9dc,#a9a9ae);border-radius:0 0 14px 14px;box-shadow:7px 9px 0 rgba(0,0,0,.28)}
+.lapbase::after{content:"";position:absolute;left:50%;top:0;width:90px;height:6px;margin-left:-45px;background:#bdbdc2;border-radius:0 0 6px 6px}
+.tab{padding:10px;background:#151515;border-radius:18px;box-shadow:0 0 0 3px #fff,8px 10px 0 rgba(0,0,0,.28)}
+.tab .view{border-radius:8px}
+.ph{padding:6px;background:#151515;border-radius:22px;box-shadow:0 0 0 3px #fff,7px 9px 0 rgba(0,0,0,.28)}
+.ph .view{border-radius:17px}
+.wt{position:relative;padding:9px;background:#26262a;border-radius:34px;box-shadow:0 0 0 3px #fff,6px 8px 0 rgba(0,0,0,.28)}
+.wt .view{border-radius:26px;background:#000}
+.wband{position:absolute;left:28px;right:28px;height:44px;background:var(--red);box-shadow:0 0 0 3px #fff}
+.wband.up{top:-40px;border-radius:10px 10px 0 0}
+.wband.dn{bottom:-40px;border-radius:0 0 10px 10px}
+
+/* ---------- common UI bits ---------- */
+a,.lk{color:var(--link);text-decoration:none}
+.u{text-decoration:underline}
+.red{color:var(--red)}
+.grn{color:var(--green)}
+.pr{color:var(--red);font-weight:700}
+.new{display:inline-block;font:900 9px/1 var(--sans);color:#fff;background:var(--red);padding:2px 3px;border-radius:2px;vertical-align:1px;margin-left:3px}
+.hot{display:inline-block;font:700 9px/1 var(--sans);color:var(--red);background:var(--yel);border:1px solid var(--red);padding:1px 3px;border-radius:2px;vertical-align:1px}
+.stars{color:#f5a400;letter-spacing:-1px}
+.th{width:40px;height:40px;border:1px solid var(--g2);background:#fff;display:grid;place-items:center;flex:none}
+.th svg{width:32px;height:32px}
+.hd{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding:5px 8px;border:1px solid var(--g3);border-bottom:2px solid var(--org);background:linear-gradient(#fff,#f1f1f1)}
+.hd::before{content:"";width:5px;height:15px;background:var(--org)}
+.hd .more{margin-left:auto;font-size:11px;font-weight:400}
+.rk{display:inline-grid;place-items:center;width:22px;height:22px;font:900 12px/1 var(--sans);color:#fff;background:#999;border-radius:3px;flex:none}
+.rk.r1{background:linear-gradient(#ffd54a,#d99a00);color:#5a3a00}
+.rk.r2{background:linear-gradient(#f0f0f0,#a8a8a8);color:#333}
+.rk.r3{background:linear-gradient(#f2b27a,#b8662a);color:#fff}
+
+/* ---------- desktop ---------- */
+.ds{width:1280px;height:800px;font-size:12px;line-height:1.45;background:#e9e9e9}
+.util{height:22px;background:#f4f4f4;border-bottom:1px solid var(--g2);display:flex;align-items:center;padding:0 40px;gap:12px;font-size:11px;color:#555}
+.util .r{margin-left:auto;display:flex;gap:10px}
+.wrap{width:1200px;margin:0 auto;background:#fff;height:778px;box-shadow:0 0 0 1px var(--g2)}
+.hdr{height:66px;display:flex;align-items:center;gap:18px;padding:0 12px}
+.logo{display:flex;align-items:center;gap:6px}
+.logo .m{width:44px;height:44px;border-radius:8px;background:var(--org);color:#fff;font:900 26px/44px var(--sans);text-align:center;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+.logo b{font:900 24px/1 var(--sans);color:var(--org);letter-spacing:-.02em}
+.logo small{display:block;font-size:10px;color:#666;font-weight:400;letter-spacing:0;margin-top:3px}
+.srch{flex:1}
+.sbox{display:flex;height:34px;border:2px solid var(--org);border-radius:4px;overflow:hidden}
+.sbox .sel{width:100px;background:#f6f6f6;border-right:1px solid var(--g3);display:flex;align-items:center;padding:0 8px;font-size:12px}
+.sbox .in{flex:1;display:flex;align-items:center;padding:0 10px;color:#999}
+.sbox .go{width:80px;background:linear-gradient(#ff8a1f,#f05a00);color:#fff;font-weight:900;display:grid;place-items:center;font-size:14px}
+.kw{font-size:11px;margin-top:3px;color:#555;white-space:nowrap;overflow:hidden}
+.kw a{margin-right:8px}
+.pt{width:220px;height:50px;border:2px solid var(--red);border-radius:4px;background:linear-gradient(135deg,#fff7b0,#ffe100);display:flex;align-items:center;justify-content:center;gap:6px;font-weight:900;color:var(--red);font-size:13px;line-height:1.1}
+.pt b{font-size:30px;font-style:italic}
+.nav{display:flex;height:34px;background:linear-gradient(#ff8c26,#f05a00);border-bottom:3px solid #c84300}
+.nav span{flex:1;text-align:center;color:#fff;font-weight:700;font-size:13px;line-height:34px;border-right:1px solid rgba(255,255,255,.35);text-shadow:0 1px 0 rgba(0,0,0,.2)}
+.nav span.on{background:#fff;color:var(--org);text-shadow:none;border-radius:4px 4px 0 0;margin-top:2px;line-height:32px}
+.tick{height:24px;display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px dotted var(--g3);font-size:12px;overflow:hidden;white-space:nowrap}
+.tick .lb{background:var(--red);color:#fff;font-weight:700;padding:1px 6px;font-size:11px;flex:none}
+.tick .tx{color:var(--red)}
+.cols{display:grid;grid-template-columns:196px 1fr 236px;gap:10px;padding:8px 10px}
+.cat{border:1px solid var(--g3)}
+.cat h3{font-size:13px;background:linear-gradient(#5d6f8a,#3b4b66);color:#fff;padding:4px 8px}
+.cat dl{padding:4px 8px;border-bottom:1px dotted var(--g3)}
+.cat dt{font-weight:700;font-size:12px}
+.cat dt::before{content:"▶";color:var(--org);font-size:9px;margin-right:4px;vertical-align:1px}
+.cat dd{font-size:11px;line-height:1.55}
+.cat dd a{margin-right:5px}
+.bnr{height:148px;position:relative;overflow:hidden;background:linear-gradient(100deg,#e60012 0 55%,#ff6a00 100%);border:1px solid #b5000e}
+.bnr .t1{position:absolute;left:16px;top:10px;color:var(--yel);font:900 40px/1 var(--sans);letter-spacing:-.02em;text-shadow:3px 3px 0 #8f000b}
+.bnr .t2{position:absolute;left:18px;top:58px;color:#fff;font:700 13px/1.3 var(--sans)}
+.bnr .items{position:absolute;left:16px;bottom:10px;display:flex;gap:8px}
+.bnr .it{width:110px;background:#fff;border-radius:3px;padding:3px 5px;display:flex;gap:4px;align-items:center;font-size:10px;line-height:1.2}
+.bnr .it svg{width:28px;height:28px;flex:none}
+.bnr .it b{display:block;color:var(--red);font-size:13px}
+.bnr .bst{position:absolute;right:18px;top:12px;width:124px;height:124px}
+.dots{display:flex;gap:3px;margin:4px 0 8px}
+.dots span{flex:1;text-align:center;font-size:11px;border:1px solid var(--g3);background:#f6f6f6;padding:1px 0}
+.dots span.on{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
+.tabs{display:flex;gap:2px;margin-top:6px;border-bottom:2px solid var(--org)}
+.tabs span{padding:3px 12px;font-size:12px;border:1px solid var(--g3);border-bottom:0;background:linear-gradient(#fff,#e9e9e9);border-radius:4px 4px 0 0}
+.tabs span.on{background:var(--org);color:#fff;border-color:var(--org);font-weight:700}
+table{border-collapse:collapse;width:100%}
+.rt td{border-bottom:1px solid var(--g2);padding:3px 4px;vertical-align:middle;font-size:12px}
+.rt tr:nth-child(even) td{background:#fafafa}
+.rt .nm a{font-weight:700}
+.rt .nm small{display:block;color:#666;font-size:10.5px}
+.rt .p{text-align:right;white-space:nowrap}
+.rt .p b{color:var(--red);font-size:15px}
+.rt .s{white-space:nowrap;font-size:11px;color:#555}
+.dn{color:var(--green);font-weight:700;font-size:11px}
+.upc{color:var(--red);font-weight:700;font-size:11px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ls li{list-style:none;font-size:11.5px;padding:2px 4px;border-bottom:1px dotted var(--g3);white-space:nowrap;overflow:hidden}
+.ls li .tm{color:#888;margin-right:4px}
+.box{border:1px solid var(--g3);padding:6px 8px;margin-bottom:8px}
+.box h4{font-size:12px;border-bottom:1px solid var(--g2);padding-bottom:3px;margin-bottom:5px}
+.btn-o{display:block;text-align:center;font-weight:900;color:#fff;background:linear-gradient(#ff8a1f,#f05a00);border:1px solid #c84300;border-radius:4px;padding:5px 0;font-size:13px;margin:5px 0}
+.mb{height:44px;margin-bottom:5px;border-radius:3px;display:flex;align-items:center;padding:0 10px;gap:8px;color:#fff;font-weight:900;font-size:15px;line-height:1.1;position:relative;overflow:hidden}
+.mb small{display:block;font-size:10px;font-weight:700;opacity:.95}
+.mb em{margin-left:auto;font-style:normal;background:var(--yel);color:var(--red);font-size:11px;padding:2px 5px;border-radius:2px}
+.badge{display:inline-block;min-width:18px;padding:0 4px;height:16px;border-radius:8px;background:var(--red);color:#fff;font-size:10px;font-weight:700;text-align:center;line-height:16px}
+
+/* ---------- tablet ---------- */
+.ts{width:820px;height:1180px;font-size:14px;line-height:1.45}
+.t-top{height:56px;background:linear-gradient(#ff8c26,#f05a00);display:flex;align-items:center;gap:10px;padding:0 14px}
+.t-top .m{width:36px;height:36px;border-radius:6px;background:#fff;color:var(--org);font:900 21px/36px var(--sans);text-align:center}
+.t-top .s{flex:1;height:36px;border-radius:4px;background:#fff;display:flex;align-items:center;padding:0 12px;color:#999;font-size:14px}
+.t-top .i{color:#fff;font-size:12px;font-weight:700;text-align:center;line-height:1.1}
+.crumb{font-size:12px;padding:6px 14px;background:#f6f6f6;border-bottom:1px solid var(--g2);white-space:nowrap;overflow:hidden}
+.ttl{padding:10px 14px 4px;font-size:21px;font-weight:900;line-height:1.3}
+.ttl .tags{display:flex;gap:5px;margin-bottom:4px}
+.ttl .tags span{font-size:11px;font-weight:700;padding:2px 6px;border-radius:2px}
+.pd{display:grid;grid-template-columns:330px 1fr;gap:14px;padding:6px 14px}
+.pimg{border:1px solid var(--g2);height:270px;display:grid;place-items:center;position:relative}
+.pimg svg{width:220px;height:220px}
+.pimg .rib{position:absolute;left:-1px;top:10px;background:var(--red);color:#fff;font:900 13px/1 var(--sans);padding:6px 10px 6px 8px;clip-path:polygon(0 0,100% 0,88% 50%,100% 100%,0 100%)}
+.thumbs{display:flex;gap:6px;margin-top:6px}
+.thumbs i{width:48px;height:48px;border:1px solid var(--g2);display:block}
+.thumbs i:first-child{border:2px solid var(--org)}
+.pbox{border:2px solid var(--red);border-radius:6px;padding:10px 12px;background:#fffdf2}
+.pbox .lb{font-size:12px;color:#555}
+.pbox .big{font:900 46px/1 var(--sans);color:var(--red);letter-spacing:-.02em;margin:2px 0}
+.pbox .big small{font-size:18px}
+.chg{display:inline-block;background:var(--green);color:#fff;font-weight:900;font-size:13px;padding:2px 8px;border-radius:3px}
+.pbox .meta{display:flex;justify-content:space-between;font-size:12px;margin-top:6px;border-top:1px dotted var(--g3);padding-top:6px}
+.btn-r{display:block;text-align:center;color:#fff;font-weight:900;font-size:16px;padding:10px 0;border-radius:5px;background:linear-gradient(#ff3b3b,#d4000f);border:1px solid #a3000b;margin-top:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.btn-w{display:block;text-align:center;font-weight:700;font-size:13px;padding:7px 0;border-radius:5px;background:linear-gradient(#fff,#ececec);border:1px solid var(--g3);margin-top:6px}
+.sat{display:flex;gap:6px;align-items:center;font-size:12px;margin-top:8px}
+.ttabs{display:flex;margin:10px 14px 0;border-bottom:3px solid var(--org)}
+.ttabs span{flex:1;text-align:center;font-weight:700;font-size:13px;padding:7px 0;background:linear-gradient(#fff,#ededed);border:1px solid var(--g3);border-bottom:0;margin-right:2px;border-radius:5px 5px 0 0}
+.ttabs span.on{background:var(--org);color:#fff;border-color:var(--org)}
+.shops{margin:0 14px}
+.shops th{font-size:11px;background:#f0f0f0;border:1px solid var(--g3);padding:4px;font-weight:700}
+.shops td{font-size:12.5px;border:1px solid var(--g2);padding:5px 6px;white-space:nowrap}
+.shops td.p{color:var(--red);font-weight:900;font-size:15px;text-align:right}
+.shops tr.top td{background:#fff8d6}
+.trend{margin:10px 14px 0;display:grid;grid-template-columns:1fr 250px;gap:10px}
+.trend .ch{border:1px solid var(--g3);height:150px;position:relative}
+.trend .ch svg{position:absolute;inset:0}
+.spec td{border:1px solid var(--g2);font-size:11.5px;padding:3px 6px}
+.spec td:first-child{background:#f4f4f4;font-weight:700;width:80px}
+
+.rel{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 14px 0}
+.rel div{border:1px solid var(--g2);padding:6px;font-size:12px;line-height:1.3;display:flex;flex-direction:column;gap:2px}
+.rel .th{width:100%;height:76px;border:0;background:#f7f7f7}
+.rel .th svg{width:56px;height:56px}
+.rel b{color:var(--red);font-size:14px}
+.rel .new{align-self:flex-start;margin:0}
+/* ---------- phone ---------- */
+.ps{width:360px;height:740px;font-size:12px;line-height:1.4;background:#f2f2f2}
+.p-top{background:linear-gradient(#ff8c26,#f05a00);padding:24px 8px 8px}
+.p-top .r1{display:flex;align-items:center;gap:6px;color:#fff;font-weight:900;font-size:17px}
+.p-top .r1 .m{width:26px;height:26px;border-radius:5px;background:#fff;color:var(--org);text-align:center;line-height:26px;font-size:15px}
+.p-top .r1 .ic{margin-left:auto;display:flex;gap:10px;font-size:10px;font-weight:700;text-align:center}
+.p-top .s{margin-top:6px;height:32px;border-radius:4px;background:#fff;color:#999;display:flex;align-items:center;padding:0 10px;font-size:13px}
+.p-nt{display:flex;gap:6px;align-items:center;background:#fff7c2;border-bottom:1px solid #f1d65a;padding:4px 8px;font-size:11px;white-space:nowrap;overflow:hidden}
+.p-nt b{background:var(--red);color:#fff;padding:0 4px;font-size:10px}
+.icg{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;padding:6px 2px;gap:4px 0}
+.icg div{text-align:center;font-size:10.5px}
+.icg i{display:block;width:36px;height:36px;margin:0 auto 2px;border-radius:9px;position:relative}
+.icg i::after{content:"";position:absolute;inset:9px;border:3px solid #fff;border-radius:4px}
+.p-bnr{margin:6px 8px;height:84px;border-radius:6px;background:linear-gradient(100deg,#e60012,#ff6a00);position:relative;overflow:hidden;color:#fff}
+.p-bnr b{position:absolute;left:10px;top:8px;font:900 24px/1 var(--sans);color:var(--yel);text-shadow:2px 2px 0 #8f000b}
+.p-bnr span{position:absolute;left:11px;top:40px;font-size:11px;font-weight:700;line-height:1.3}
+.p-bnr .bst{position:absolute;right:6px;top:4px;width:76px;height:76px}
+.p-rank{background:#fff;margin:0 0 6px}
+.p-rank .ptab{display:flex;border-bottom:2px solid var(--org)}
+.p-rank .ptab span{flex:1;text-align:center;padding:6px 0;font-weight:700;font-size:12px;color:#666}
+.p-rank .ptab span.on{background:var(--org);color:#fff}
+.pr-row{display:flex;gap:6px;align-items:center;padding:5px 8px;border-bottom:1px solid var(--g2)}
+.pr-row .th{width:44px;height:44px}
+.pr-row .nm{flex:1;min-width:0}
+.pr-row .nm b{display:block;font-size:12px;color:var(--link);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr-row .nm span{font-size:10.5px;color:#666}
+.pr-row .pp{text-align:right}
+.pr-row .pp b{display:block;color:var(--red);font-size:14px}
+.pr-row .pp span{font-size:10px}
+.p-tb{position:absolute;left:0;right:0;bottom:0;height:52px;background:#fff;border-top:1px solid var(--g3);display:flex}
+.p-tb div{flex:1;text-align:center;font-size:10px;color:#666;padding-top:6px;position:relative}
+.p-tb i{display:block;width:20px;height:20px;margin:0 auto 2px;border-radius:4px;border:2px solid currentColor}
+.p-tb .on{color:var(--org)}
+.p-tb .badge{position:absolute;top:2px;left:50%;margin-left:4px;font-style:normal}
+
+/* ---------- watch ---------- */
+.ws{width:198px;height:242px;background:#000;color:#fff;position:relative;padding:12px 14px;font-size:13px}
+.ws .top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#bbb}
+.ws .top b{background:var(--org);color:#fff;padding:2px 6px;border-radius:3px;font-size:11px}
+.ws .stamp{display:inline-block;margin-top:8px;font:900 22px/1 var(--sans);color:var(--yel);background:var(--red);padding:4px 8px;border-radius:4px;transform:rotate(-4deg)}
+.ws .nm{margin-top:8px;font-size:13px;font-weight:700}
+.ws .pz{font:900 34px/1.1 var(--sans);color:#fff;letter-spacing:-.02em}
+.ws .pz small{font-size:16px}
+.ws .df{font-size:12px;color:#4ade80;font-weight:700}
+.ws .df span{color:#bbb;font-weight:400;margin-left:4px}
+.ws .bt{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:6px}
+.ws .bt span{flex:1;text-align:center;padding:7px 0;border-radius:16px;font-weight:700;font-size:12px;background:#2a2a2a}
+.ws .bt span:first-child{background:var(--org)}
+
+#replay{position:absolute;right:14px;top:14px;width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:rgba(255,255,255,.75);display:grid;place-items:center;cursor:pointer;z-index:30}
+#replay:hover{background:#fff;color:#000}
+#replay svg{width:13px;height:13px}
+
+/* ---------- motion: snappy, stamped, loaded block by block ---------- */
+@keyframes stamp{0%{opacity:0;transform:scale(1.5) rotate(var(--r,0deg))}60%{opacity:1;transform:scale(.94) rotate(var(--r,0deg))}100%{opacity:1;transform:rotate(var(--r,0deg))}}
+@keyframes slap{0%{opacity:0;transform:translateY(-40px) scale(1.12) rotate(calc(var(--r,0deg) * -3))}55%{opacity:1;transform:translateY(4px) scale(.98) rotate(var(--r,0deg))}100%{opacity:1;transform:rotate(var(--r,0deg))}}
+@keyframes ld{from{visibility:hidden}to{visibility:visible}}
+@keyframes spin{0%{transform:scale(0) rotate(-120deg)}70%{transform:scale(1.12) rotate(8deg)}100%{transform:none}}
+@keyframes blink{0%,49%{opacity:0}50%,100%{opacity:1}}
+@keyframes tickin{from{transform:translateX(420px)}to{transform:none}}
+@keyframes strip{from{transform:translateX(0)}to{transform:translateX(-380px)}}
+@keyframes flash{0%{background:#fff200}100%{background:transparent}}
+.play .stp{animation:stamp .32s cubic-bezier(.2,.8,.3,1.2) var(--d,0s) both}
+.play .dev{animation:slap .5s cubic-bezier(.2,.9,.3,1.15) var(--d,0s) both}
+.play .ld{animation:ld .01s steps(1) var(--d,0s) both}
+.play .spn{animation:spin .45s cubic-bezier(.2,.8,.3,1.2) var(--d,0s) both}
+.play .nw{animation:blink .22s steps(1) var(--d,2.4s) 4 both}
+.play .tick .tx{animation:tickin 1s linear 1.9s both}
+.play .strip .run{animation:strip 3.2s linear .4s both}
+.play .fl{animation:flash .6s ease-out var(--d,2.6s) both}
+.dev{transform:rotate(var(--r,0deg))}
+.stp{transform:rotate(var(--r,0deg))}
+.strip .run{display:inline-block;transform:translateX(-380px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="hp" viewBox="0 0 40 40"><path d="M8 24 V18 a12 12 0 0 1 24 0 V24" fill="none" stroke="#333" stroke-width="3"/><rect x="5" y="21" width="8" height="13" rx="3" fill="#222"/><rect x="27" y="21" width="8" height="13" rx="3" fill="#222"/><rect x="7" y="24" width="4" height="7" rx="1.5" fill="#e60012"/></symbol>
+    <symbol id="tv" viewBox="0 0 40 40"><rect x="3" y="7" width="34" height="21" rx="1.5" fill="#222"/><rect x="5" y="9" width="30" height="17" fill="#3b7bd9"/><path d="M5 22 L14 15 L20 19 L27 12 L35 18 V26 H5Z" fill="#7fb2ff"/><rect x="17" y="28" width="6" height="4" fill="#555"/><rect x="11" y="32" width="18" height="2" fill="#555"/></symbol>
+    <symbol id="vac" viewBox="0 0 40 40"><circle cx="20" cy="21" r="15" fill="#e8e8ea" stroke="#999" stroke-width="1.5"/><circle cx="20" cy="21" r="10" fill="#fff" stroke="#bbb"/><circle cx="20" cy="14" r="3" fill="#333"/><rect x="15" y="25" width="10" height="2" rx="1" fill="#0a8a3a"/></symbol>
+    <symbol id="cam" viewBox="0 0 40 40"><rect x="4" y="12" width="32" height="20" rx="3" fill="#222"/><rect x="8" y="9" width="9" height="5" rx="1" fill="#222"/><circle cx="22" cy="22" r="8" fill="#444" stroke="#888" stroke-width="2"/><circle cx="22" cy="22" r="4" fill="#1b2e4a"/><circle cx="31" cy="15" r="1.5" fill="#e60012"/></symbol>
+    <symbol id="pc" viewBox="0 0 40 40"><rect x="7" y="9" width="26" height="17" rx="1.5" fill="#333"/><rect x="9" y="11" width="22" height="13" fill="#9fd0ff"/><path d="M3 28 H37 L34 32 H6 Z" fill="#aaa"/></symbol>
+    <symbol id="fry" viewBox="0 0 40 40"><rect x="8" y="6" width="24" height="28" rx="7" fill="#222"/><rect x="11" y="19" width="18" height="12" rx="3" fill="#3a3a3a" stroke="#555"/><rect x="16" y="23" width="8" height="2.5" rx="1" fill="#ff6a00"/><circle cx="20" cy="12" r="3" fill="#ff6a00"/></symbol>
+    <symbol id="rice" viewBox="0 0 40 40"><ellipse cx="20" cy="15" rx="15" ry="6" fill="#f2f2f2" stroke="#999"/><path d="M5 15 V28 a15 6 0 0 0 30 0 V15" fill="#fff" stroke="#999"/><rect x="16" y="22" width="8" height="5" rx="1" fill="#0b3fb3"/></symbol>
+    <symbol id="sw" viewBox="0 0 40 40"><rect x="14" y="2" width="12" height="36" rx="3" fill="#444"/><rect x="9" y="10" width="22" height="22" rx="7" fill="#222"/><rect x="12" y="13" width="16" height="16" rx="4" fill="#0f2b4f"/><path d="M16 22 L19 19 L22 23 L25 17" stroke="#4ade80" stroke-width="1.6" fill="none"/></symbol>
+    <symbol id="wat" viewBox="0 0 40 40"><rect x="9" y="5" width="22" height="30" rx="3" fill="#f4f6f9" stroke="#999"/><rect x="12" y="9" width="16" height="6" rx="1" fill="#2b7cd3"/><circle cx="20" cy="25" r="5" fill="#cfe6ff" stroke="#999"/></symbol>
+    <symbol id="crown" viewBox="0 0 20 14"><path d="M1 3 L5 8 L10 1 L15 8 L19 3 L17 13 H3 Z" fill="currentColor"/></symbol>
+    <symbol id="bst" viewBox="0 0 100 100"><polygon fill="currentColor" points="50,0 57,18 73,6 72,26 92,22 82,38 100,46 84,57 96,73 76,74 78,94 61,84 52,100 44,83 27,95 27,75 7,76 17,59 0,50 17,41 7,24 27,25 25,5 43,17"/></symbol>
+  </defs>
+</svg>
+
+<div id="stage" class="play">
+  <!-- ======= flyer background ======= -->
+  <div class="fly"></div>
+  <div class="band stp" style="--d:0s">
+    <div class="big">Price Alerts</div>
+    <div class="date">10/20 <small>Daily 10:00 · 22:00 Update</small></div>
+    <span class="tg" style="left:610px">Global 2,840 Store Home</span>
+    <span class="tg" style="left:760px;transform:rotate(2deg);background:#fff">Todays discount 1,206 Annex</span>
+  </div>
+
+  <div class="card stp" style="left:16px;top:108px;--r:-3deg;--d:.06s"><div class="c">TV</div><div class="pr"><small>¥</small>3,899</div><div class="tx">55 inches · 41 Price comparison</div></div>
+  <div class="card y stp" style="left:12px;top:206px;--r:2deg;--d:.12s"><div class="c">Earphones</div><div class="pr"><small>¥</small>21,480</div></div>
+  <div class="card b stp" style="left:14px;top:610px;--r:-2deg;--d:.18s"><div class="c">The rice cooker</div><div class="pr"><small>¥</small>899</div></div>
+  <div class="card stp" style="left:330px;top:640px;--r:3deg;--d:.22s"><div class="c">Air fryer</div><div class="pr"><small>¥</small>329</div><div class="tx">Thank you 1,024 items</div></div>
+  <div class="card y stp" style="left:540px;top:636px;--r:-2deg;--d:.26s"><div class="c">Dust Mop</div><div class="pr"><small>¥</small>2,699</div></div>
+  <div class="card stp" style="left:735px;top:560px;--r:4deg;--d:.30s"><div class="c">Camera</div><div class="pr"><small>¥</small>6,288</div><div class="tx">bundle · 33 Home</div></div>
+  <div class="card b stp" style="left:1060px;top:650px;--r:-3deg;--d:.34s"><div class="c">Notebook</div><div class="pr"><small>¥</small>5,499</div></div>
+  <div class="card y stp" style="left:1092px;top:108px;--r:3deg;--d:.38s"><div class="c">Watch</div><div class="pr"><small>¥</small>1,599</div></div>
+
+  <div class="burst spn" style="left:938px;top:84px;width:150px;height:150px;color:var(--red);--d:.5s"><svg viewBox="0 0 100 100" width="150" height="150"><use href="#bst"/></svg><span>Global<br>Lowest price</span></div>
+
+  <div class="strip"><span class="run"> <b>★</b>Noise headphones <i>↓1,320</i> <b>★</b>4K TV <i>↓600</i> <b>★</b>Dust Mop Robot <i>↓300</i> <b>★</b>Mirrorless camera <i>↓512</i> <b>★</b>Air fryer <i>↓70</i> <b>★</b>The rice cooker <i>↓110</i> <b>★</b>Smartwatch <i>↓200</i> <b>★</b>Water Filter <i>↓150</i> <b>★</b>Notebook computer <i>↓400</i> <b>★</b>Display <i>↓260</i></span></div>
+
+  <!-- ======= laptop ======= -->
+  <div class="dev" style="left:66px;top:118px;--r:-1.5deg;--d:.35s;z-index:2">
+    <div class="lap"><div class="view" style="width:614.4px;height:384px"><div class="scr ds" style="transform:scale(.48)">
+      <div class="util ld" style="--d:.8s"><span>Welcome to the Price Comparison Square! </span><a class="u">Sign in</a>|<a class="u">Register for free</a>|<a>Help</a>|<a>Navigation Map</a><div class="r"><span>Todays update <b class="red">128,406</b> Price item</span><a>Mobile version</a><a>English</a></div></div>
+      <div class="wrap">
+        <div class="hdr ld" style="--d:.86s">
+          <div class="logo"><span class="m">Compare</span><div><b>Price square</b><small>Price · Rating · Ranking One-stop comparison</small></div></div>
+          <div class="srch"><div class="sbox"><span class="sel">All Categories ▼</span><span class="in">Enter product name, Model…</span><span class="go">Search</span></div>
+            <div class="kw">Hotspots: <a>Noise headphones</a><a>4K TV</a><a>Dust Mop Robot</a><a>Air fryer</a><a>Mirrorless camera</a><a>The rice cooker</a><a>Display</a><a>Water Filter</a><a>Smartwatch</a></div></div>
+          <div class="pt"><span>Membership<br>Points</span><b>10</b><span>Multiply<br>In Progress</span></div>
+        </div>
+        <div class="nav ld" style="--d:.92s"><span class="on">Home</span><span>Appliances</span><span>Desktop</span><span>Camera</span><span>Phone</span><span>Game</span><span>Life</span><span>Car</span><span>Makeup</span><span>Travel</span><span>Internet connection</span><span>Insurance</span></div>
+        <div class="tick ld" style="--d:.98s"><span class="lb">Update now</span><span class="tx">[Discount]Soundwave WH-X5 Wireless headphones Web-wide minimum price update ¥21,480 (↓1,320) 10/20 14:02 [New arrivals]FlyLight 14 2026 Section Start comparing</span></div>
+        <div class="cols">
+          <aside class="cat ld" style="--d:1.1s" id="catBox"><h3>Product Categories</h3></aside>
+          <main>
+            <div class="bnr ld" style="--d:1.04s">
+              <div class="t1">Autumn Home Day</div>
+              <div class="t2">10/20 — 10/31 Join the store 2,840 Home Daily 2 Sub-prices</div>
+              <div class="items">
+                <div class="it"><svg viewBox="0 0 40 40"><use href="#tv"/></svg><div>55 Inches 4K<b>¥3,899</b></div></div>
+                <div class="it"><svg viewBox="0 0 40 40"><use href="#vac"/></svg><div>Dust Mop Robot<b>¥2,699</b></div></div>
+                <div class="it"><svg viewBox="0 0 40 40"><use href="#fry"/></svg><div>Air fryer<b>¥329</b></div></div>
+              </div>
+              <div class="bst" style="color:#ffe100"><svg viewBox="0 0 100 100" width="124" height="124"><use href="#bst"/></svg><span style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:900 17px/1.05 var(--sans);color:#e60012">Highest<b style="font-size:32px">Drop 50%</b></span></div>
+            </div>
+            <div class="dots ld" style="--d:1.1s"><span class="on">1 Home Day</span><span>2 Seasonal change</span><span>3 New arrivals</span><span>4 Review</span><span>5 Internet connection</span></div>
+            <div class="hd ld" style="--d:1.16s">Top Ranks <span style="font-size:11px;font-weight:400;color:#666">Update per hour (14:00) </span><a class="more">More rankings ▶</a></div>
+            <div class="tabs ld" style="--d:1.2s"><span class="on">Overview</span><span>Appliances</span><span>Desktop</span><span>Camera</span><span>Phone</span><span>Life</span></div>
+            <table class="rt" id="rankD"></table>
+          </main>
+          <aside>
+            <div class="box ld" style="--d:1.12s"><h4>Member login</h4><span class="btn-o">Sign in</span><div style="font-size:11px"><a class="u">Register for free</a> (30 s)  <a>Forgot password</a></div></div>
+            <div class="box ld" style="--d:1.18s"><h4>My Follow <span class="badge fl">3</span></h4>
+              <div style="font-size:11px;line-height:1.6"><span class="red">▼Discount</span> <a>Soundwave WH-X5</a> <b class="red">¥21,480</b><br><span class="red">▼Discount</span> <a>Clear Light 55U8</a> <b class="red">¥3,899</b><br><span class="red">▼Discount</span> <a>Star Ring S6</a> <b class="red">¥1,599</b></div></div>
+            <div class="mb ld" style="--d:1.24s;background:linear-gradient(90deg,#0b3fb3,#2a7bff)"><div>Broadband Price<small>Maximum rebate ¥600</small></div><em>Limited time offer</em></div>
+            <div class="mb ld" style="--d:1.28s;background:linear-gradient(90deg,#0a8a3a,#45c06a)"><div>Travel comparison<small>Hotel · Air tickets · Ticket</small></div><em>NEW</em></div>
+            <div class="mb ld" style="--d:1.32s;background:linear-gradient(90deg,#7a1fa2,#c04fe0)"><div>Second-hand recycling<small>30 Quick Estimate</small></div></div>
+            <div class="mb ld" style="--d:1.36s;background:linear-gradient(90deg,#e0137a,#ff5aa8)"><div>Credit card comparison<small>Points · Annual fee · Rewards</small></div><em>Popularity</em></div>
+            <div class="box ld" style="--d:1.42s"><h4>Product Reviews</h4><ul class="ls" style="margin:0"><li><span class="hot">Review</span> Noise headphones 6 App review</li><li><span class="hot">Review</span> Dust Mop Measure it 30 days</li><li><span class="hot">Review</span> 55 In-Home TV How</li><li><span class="hot">Review</span> Air fryer Capacity comparison</li></ul></div>
+          </aside>
+        </div>
+      </div>
+    </div></div></div>
+    <div class="lapbase"></div>
+  </div>
+
+  <!-- ======= tablet ======= -->
+  <div class="dev" style="left:700px;top:112px;--r:2.5deg;--d:.5s;z-index:3">
+    <div class="tab"><div class="view" style="width:246px;height:354px"><div class="scr ts" style="transform:scale(.3)">
+      <div class="t-top ld" style="--d:.95s"><span class="m">Compare</span><span class="s">WH-X5</span><span class="i">Follow<br>3</span><span class="i">Menu</span></div>
+      <div class="crumb ld" style="--d:1.0s"><a>Home</a> ＞ <a>Appliances</a> ＞ <a>Audio</a> ＞ <a>Earphones</a> ＞ Wireless headphones</div>
+      <div class="ttl ld" style="--d:1.06s"><div class="tags"><span style="background:var(--red);color:#fff">Popularity 1 bits</span><span style="background:var(--yel);color:var(--red);border:1px solid var(--red)">Sale underway</span><span class="nw" style="background:#0b3fb3;color:#fff;--d:2.3s">NEW</span></div>Soundwave WH-X5 Wireless headphones 2026 Section (Black) </div>
+      <div class="pd">
+        <div class="ld" style="--d:1.14s"><div class="pimg"><span class="rib">Discount</span><svg viewBox="0 0 40 40"><use href="#hp"/></svg></div><div class="thumbs"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="ld" style="--d:1.2s">
+          <div class="pbox">
+            <div class="lb">lowest price (Tax-inclusive) </div>
+            <div class="big"><small>¥</small><span class="cnt" data-from="22800" data-to="21480" data-t="2.2">21,480</span></div>
+            <span class="chg">↓ ¥1,320</span> <span style="font-size:12px;color:#555">Today</span>
+            <div class="meta"><span><a class="u">28 Home store</a> Compare prices</span><span>Highest <s>¥26,800</s></span></div>
+            <span class="btn-r">Go to the cheapest store ▶</span>
+            <span class="btn-w">🔔 Price Alert</span>
+          </div>
+          <div class="sat"><span class="stars">★★★★★</span><b>4.52</b><a class="u"> (326 Review) </a></div>
+          <div class="sat"><span class="hot">Satisfaction</span> Headphones <b class="red">Rule 1 bits</b> <span class="hot">Follow</span> <b>12,480</b> people</div>
+        </div>
+      </div>
+      <div class="ttabs ld" style="--d:1.3s"><span class="on">Price comparison</span><span>Features</span><span>Rating 326</span><span>Ask and Answer 48</span><span>Trend</span></div>
+      <table class="shops ld" style="--d:1.36s" id="shopT"></table>
+      <div class="trend ld" style="--d:1.5s">
+        <div class="ch"><svg viewBox="0 0 520 150" preserveAspectRatio="none"><g stroke="#e3e3e3"><line x1="0" y1="30" x2="520" y2="30"/><line x1="0" y1="70" x2="520" y2="70"/><line x1="0" y1="110" x2="520" y2="110"/></g><polyline points="0,22 60,24 110,26 160,40 210,42 260,44 300,62 350,64 400,66 440,92 480,96 520,118" fill="none" stroke="#e60012" stroke-width="3"/><circle cx="520" cy="118" r="5" fill="#e60012"/><text x="8" y="16" font-size="12" fill="#666">Price Trend (3 months) </text><text x="430" y="140" font-size="12" fill="#e60012" font-weight="700">¥21,480</text></svg></div>
+        <table class="spec"><tr><td>Type</td><td>Headphones</td></tr><tr><td>Noise reduction</td><td>Active Noise Reduction</td></tr><tr><td>Battery life</td><td>40 hours</td></tr><tr><td>Weight</td><td>254 g</td></tr><tr><td>Interface</td><td>USB-C</td></tr><tr><td>Sale</td><td>2026/09</td></tr></table>
+      </div>
+      <div class="hd ld" style="--d:1.58s;margin:12px 14px 0">A human-like commodity <a class="more">More ▶</a></div>
+      <div class="rel ld" style="--d:1.64s">
+        <div><span class="th"><svg viewBox="0 0 40 40"><use href="#hp"/></svg></span><a>Soundwave WH-X4</a><b>¥14,980</b><span class="stars">★★★★☆</span></div>
+        <div><span class="th"><svg viewBox="0 0 40 40"><use href="#hp"/></svg></span><a>Music Q30 Pro</a><b>¥8,690</b><span class="stars">★★★★☆</span></div>
+        <div><span class="th"><svg viewBox="0 0 40 40"><use href="#hp"/></svg></span><a>Clear Voice NC700</a><b>¥17,800</b><span class="stars">★★★★★</span></div>
+        <div><span class="th"><svg viewBox="0 0 40 40"><use href="#hp"/></svg></span><a>Listen Lightly Air 3</a><b>¥5,280</b><span class="stars">★★★★☆</span><span class="new">NEW</span></div>
+        <div><span class="th"><svg viewBox="0 0 40 40"><use href="#hp"/></svg></span><a>Soundwave WF-X5</a><b>¥12,400</b><span class="stars">★★★★☆</span></div>
+      </div>
+    </div></div></div>
+  </div>
+
+  <!-- ======= phone ======= -->
+  <div class="dev" style="left:996px;top:286px;--r:-3deg;--d:.62s;z-index:4">
+    <div class="ph"><div class="view" style="width:151.2px;height:310.8px"><div class="scr ps" style="transform:scale(.42)">
+      <div class="p-top ld" style="--d:1.0s"><div class="r1"><span class="m">Compare</span>Price square<div class="ic"><span>Follow</span><span>Cart</span></div></div><div class="s">🔍 Search for commodities, Model</div></div>
+      <div class="p-nt ld" style="--d:1.06s"><b>Update now</b>Noise headphones WH-X5 Web-wide minimum price update ¥21,480</div>
+      <div class="icg ld" style="--d:1.12s" id="icg"></div>
+      <div class="p-bnr ld" style="--d:1.2s"><b>Autumn Home Day</b><span>Join the store 2,840 Home<br>10/20 — 10/31</span><div class="bst" style="color:#ffe100"><svg viewBox="0 0 100 100" width="76" height="76"><use href="#bst"/></svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font:900 11px/1.05 var(--sans);color:#e60012;left:0;top:0">Highest<br>Drop 50%</span></div></div>
+      <div class="p-rank ld" style="--d:1.28s"><div class="ptab"><span class="on">Overview</span><span>Appliances</span><span>Digital</span><span>Life</span></div><div id="rankP"></div></div>
+      <div class="p-tb"><div class="on"><i></i>Home</div><div><i></i>Categories</div><div><i></i>Ranking</div><div><i></i>Follow<em class="badge fl" style="--d:2.7s">3</em></div><div><i></i>Profile</div></div>
+    </div></div></div>
+  </div>
+
+  <!-- ======= watch ======= -->
+  <div class="burst spn" style="left:52px;top:462px;width:210px;height:210px;color:var(--red);--d:.7s;z-index:4"><svg viewBox="0 0 100 100" width="210" height="210"><use href="#bst"/></svg></div>
+  <div class="dev" style="left:94px;top:500px;--r:6deg;--d:.8s;z-index:5">
+    <i class="wband up"></i><i class="wband dn"></i>
+    <div class="wt"><div class="view" style="width:118.8px;height:145.2px"><div class="scr ws" style="transform:scale(.6)">
+      <div class="top"><b>Price square</b><span>14:02</span></div>
+      <div class="stamp spn" style="--d:2.1s">Discount! </div>
+      <div class="nm">Soundwave WH-X5 Noise headphones</div>
+      <div class="pz"><small>¥</small><span class="cnt" data-from="22800" data-to="21480" data-t="2.2">21,480</span></div>
+      <div class="df">↓ 1,320<span>Its the bottom of the net · 28 Home</span></div>
+      <div class="bt"><span>View</span><span>later</span></div>
+    </div></div></div>
+  </div>
+
+  <button id="replay" aria-label="Replay"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M12.4 1.6v3h-3"/></svg></button>
+</div>
+
+<script>
+/* ---------- data ---------- */
+const R=[
+ ['hp','Soundwave WH-X5 Wireless headphones','Headphones · 40 Were going on an hour',21480,4.52,326,28,'dn','↓1,320'],
+ ['tv','Clear Light 55U8 4K LCD TV 55 inches','Mini LED · 144Hz',3899,4.38,812,41,'dn','↓600'],
+ ['vac','CleanPath R9 Dust Mop Robot Automatic dust collection','Laser Navigation · Tow and tow',2699,4.41,205,19,'s','—'],
+ ['cam','Movie Z50 II Mirrorless camera bundle','2,090 Million Pixels · 4K Video',6288,4.67,148,33,'dn','↓512'],
+ ['pc','FlyLight 14 Notebook computer 16GB/1TB','14 inches · 1.2 kg',5499,4.29,97,25,'upc','↑200'],
+ ['fry','Crunchy AF-6 Air fryer 6L','View Window · Swipe to open',329,4.18,1024,52,'dn','↓70'],
+ ['rice','Mie fragrance IH The rice cooker 4L','IH Heat · 24 Hourly appointment',899,4.55,431,37,'s','—'],
+ ['sw','Star Ring S6 Smartwatch','Oxygen level · 14 Battery Life',1599,4.33,256,30,'dn','↓200'],
+ ['wat','Water Filter Pro RO-600 Water Filter','600G · Double water',1299,4.21,88,14,'upc','↑50'],
+];
+const yen=n=>'¥'+n.toLocaleString('en-US');
+const st=v=>'★★★★★'.slice(0,Math.round(v))+'☆☆☆☆☆'.slice(0,5-Math.round(v));
+const crown=c=>`<svg width="20" height="14" style="color:${c};vertical-align:-2px"><use href="#crown"/></svg>`;
+document.getElementById('rankD').innerHTML=R.map((r,i)=>`<tr class="ld" style="--d:${(1.26+i*.07).toFixed(2)}s">
+ <td style="width:30px;text-align:center">${i<3?crown(['#d99a00','#9a9a9a','#b8662a'][i])+'<br>':''}<span class="rk r${i+1}">${i+1}</span></td>
+ <td style="width:46px"><span class="th"><svg viewBox="0 0 40 40"><use href="#${r[0]}"/></svg></span></td>
+ <td class="nm"><a>${r[1]}</a>${i===0||i===4?'<span class="new nw" style="--d:'+(2.3+i*.05)+'s">NEW</span>':''}${i===1?' <span class="hot">Popularity</span>':''}<small>${r[2]}</small></td>
+ <td class="s"><span class="stars">${st(r[4])}</span> ${r[4]}<br><a>Rating ${r[5].toLocaleString('en-US')}</a></td>
+ <td class="p"><span style="font-size:10px;color:#666">Lowest price</span><br><b${i===0?' class="cnt" data-from="22800" data-to="21480" data-t="2.2"':''}>${yen(r[3])}</b></td>
+ <td class="s" style="text-align:center"><a class="u">${r[6]} Store Home</a><br><span class="${r[7]==='s'?'':r[7]}">${r[8]}</span></td></tr>`).join('');
+
+const cats=[['Appliances','TV Freezer Washing machine Air conditioning Vacuum cleaner The rice cooker Water Filter'],['Desktop','Notebook Desktop computer Display Keyboard Mouse Storage'],['Camera','Mirrorless Camera SLR Camera Tripod Storage card'],['Phone','Phone Tablet Smartwatch Earphones Battery pack'],['Game','main machine App Controller Nearby'],['Life','Furniture Kitchenware Bed Storage pets'],['Car','Tire Car DVR Car charging'],['Services','Internet connection Insurance Travel Credit card Recycling']];
+document.getElementById('catBox').insertAdjacentHTML('beforeend',cats.map(c=>`<dl><dt>${c[0]}</dt><dd>${c[1].split(' ').map(x=>`<a>${x}</a>`).join('')}</dd></dl>`).join('')+'<div style="padding:5px 8px;font-size:11px"><a class="u">All Categories ▶</a></div>');
+
+const shops=[['Digital Harbor Store',21480,'Free shipping','○ Available','+214','Today'],['Music Specialized Store',21580,'Free shipping','○ Available','+215','Today'],['ElectroCity Official',21600,'¥10','○ Available','+648','Next day'],['Shop Now Digital',21790,'Free shipping','△ Fewer','+217','2 days'],['Preferred Electrical',21880,'Free shipping','○ Available','+218','Today'],['SoundSea Audio Library',21990,'¥15','○ Available','+219','Next day'],['Gyeonggi Province Digital',22100,'Free shipping','○ Available','+221','Next day']];
+document.getElementById('shopT').innerHTML='<tr><th>Ranking</th><th>Shop</th><th>Price</th><th>Shipping cost</th><th>Inventory</th><th>Points</th><th>Delivery</th></tr>'+shops.map((s,i)=>`<tr class="${i===0?'top':''} ld" style="--d:${(1.4+i*.06).toFixed(2)}s"><td style="text-align:center"><span class="rk ${i<3?'r'+(i+1):''}">${i+1}</span></td><td><a class="u">${s[0]}</a></td><td class="p">${yen(s[1])}</td><td>${s[2]}</td><td class="${s[3][0]==='○'?'grn':'red'}">${s[3]}</td><td>${s[4]}</td><td>${s[5]}</td></tr>`).join('');
+
+const ic=[['Appliances','#ff6a00'],['Desktop','#0b3fb3'],['Camera','#222'],['Phone','#0a8a3a'],['Game','#7a1fa2'],['Life','#e0137a'],['Car','#555'],['Travel','#00a0c6'],['Internet connection','#2a7bff'],['Insurance','#e60012']];
+document.getElementById('icg').innerHTML=ic.map(x=>`<div><i style="background:${x[1]}"></i>${x[0]}</div>`).join('');
+document.getElementById('rankP').innerHTML=R.slice(0,6).map((r,i)=>`<div class="pr-row ld" style="--d:${(1.34+i*.07).toFixed(2)}s"><span class="rk ${i<3?'r'+(i+1):''}">${i+1}</span><span class="th"><svg viewBox="0 0 40 40"><use href="#${r[0]}"/></svg></span><div class="nm"><b>${r[1]}</b><span><span class="stars">${st(r[4])}</span> ${r[4]} (${r[5]}) </span></div><div class="pp"><b>${yen(r[3])}</b><span class="${r[7]==='s'?'':r[7]}">${r[8]}</span></div></div>`).join('');
+
+/* ---------- price counters (stepped, like a live board) ---------- */
+const stage=document.getElementById('stage');
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+let timers=[];
+const fmt=n=>n.toLocaleString('en-US');
+function settleCounters(){document.querySelectorAll('.cnt').forEach(c=>c.textContent=fmt(+c.dataset.to))}
+function runCounters(){
+  timers.forEach(clearTimeout);timers=[];
+  if(RM.matches){settleCounters();return}
+  document.querySelectorAll('.cnt').forEach(c=>{const a=+c.dataset.t,f=+c.dataset.from,to=+c.dataset.to;c.textContent=fmt(f);
+    for(let k=1;k<=12;k++)timers.push(setTimeout(()=>c.textContent=fmt(Math.round((f+(to-f)*k/12)/10)*10),(a+k*.055)*1000))});
+}
+function fit(){const s=Math.min(innerWidth/1200,innerHeight/750);stage.style.transform=`translate(${(innerWidth-1200*s)/2}px,${(innerHeight-750*s)/2}px) scale(${s})`}
+addEventListener('resize',fit);fit();
+runCounters();
+/* everything settles by ~3.7s; then drop the class (end states equal static styles) */
+let endT=setTimeout(()=>{stage.classList.remove('play');settleCounters()},4300);
+document.getElementById('replay').onclick=()=>{clearTimeout(endT);stage.classList.remove('play');void stage.offsetWidth;stage.classList.add('play');runCounters();endT=setTimeout(()=>{stage.classList.remove('play');settleCounters()},4300)};
+</script>
+</body>
+</html>

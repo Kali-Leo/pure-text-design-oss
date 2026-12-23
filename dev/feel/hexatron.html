@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HEXCORE War Nuclear Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link id="cjk" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#03060C; --panel:rgba(8,20,36,.86); --line:#17405F; --line2:#24618A;
+  --cy:#2CE6FF; --cy2:#7DF3FF; --bl:#3B7BFF; --vi:#8A5CFF; --wh:#E8F7FF; --dim:#6F8AA6; --dim2:#3E5872;
+  --warn:#FFB020; --hot:#FF4D6D;
+  --tech:"Chakra Petch","Noto Sans SC",sans-serif;
+  --mono:"Share Tech Mono","Noto Sans SC",monospace;
+  --cn:"Noto Sans SC",sans-serif;
+  --hexP:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34.64' height='60' viewBox='0 0 34.64 60'%3E%3Cpath d='M17.32 0 L34.64 10 L34.64 30 L17.32 40 L0 30 L0 10 Z M17.32 40 L17.32 60' fill='none' stroke='%232CE6FF' stroke-width='1'/%3E%3C/svg%3E");
+}
+@property --rv{syntax:"<percentage>";inherits:false;initial-value:120%}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#01030700}
+body{background:#010307}
+.viewport{position:fixed;inset:0;overflow:hidden}
+.viewport>.stage{position:absolute;left:50%;top:50%;margin:-375px 0 0 -600px}
+.stage{width:1200px;height:750px;position:relative;overflow:hidden;flex:none;font-family:var(--cn);color:var(--wh);
+  background:radial-gradient(ellipse 55% 50% at 50% 40%,#0C2C4D 0%,#061527 45%,#03060C 80%)}
+
+/* ---------- background ---------- */
+.floor{position:absolute;left:-600px;right:-600px;top:470px;height:900px;transform-origin:50% 0;transform:perspective(520px) rotateX(68deg);
+  background:var(--hexP) center top/52px 90px;opacity:.55;
+  -webkit-mask-image:radial-gradient(ellipse 40% 60% at 50% 0%,#000 0%,rgba(0,0,0,.6) 40%,transparent var(--rv));
+          mask-image:radial-gradient(ellipse 40% 60% at 50% 0%,#000 0%,rgba(0,0,0,.6) 40%,transparent var(--rv))}
+.horizon{position:absolute;left:0;right:0;top:462px;height:20px;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(44,230,255,.55),transparent 70%);filter:blur(2px)}
+.hglow{position:absolute;left:200px;right:200px;top:470px;height:1px;background:linear-gradient(90deg,transparent,var(--cy),transparent)}
+.wallhex{position:absolute;inset:0;background:var(--hexP) center/26px 45px;opacity:.06;
+  -webkit-mask-image:radial-gradient(ellipse 60% 60% at 50% 35%,#000,transparent 75%);mask-image:radial-gradient(ellipse 60% 60% at 50% 35%,#000,transparent 75%)}
+.rings{position:absolute;left:600px;top:290px;width:0;height:0}
+.rings svg{position:absolute;left:-380px;top:-380px;width:760px;height:760px;overflow:visible}
+.ring{fill:none;stroke:var(--cy)}
+.fl{position:absolute;opacity:.9}
+.fl svg{display:block;width:100%;height:100%;overflow:visible}
+.streak{position:absolute;height:1px;background:linear-gradient(90deg,transparent,rgba(125,243,255,.8),transparent);transform:rotate(-24deg)}
+.scan{position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--cy2) 20%,#fff 50%,var(--cy2) 80%,transparent);box-shadow:0 0 18px 4px rgba(44,230,255,.5);opacity:0;z-index:15}
+
+/* ---------- devices ---------- */
+.dev{position:absolute}
+.vp{position:relative;overflow:hidden;width:calc(var(--w)*var(--s)*1px);height:calc(var(--h)*var(--s)*1px)}
+.scr{position:absolute;left:0;top:0;width:calc(var(--w)*1px);height:calc(var(--h)*1px);transform:scale(var(--s));transform-origin:0 0;overflow:hidden}
+.mon{left:272px;top:58px;--w:1280;--h:800;--s:.5}
+.mon .bz{padding:7px 7px 16px;background:linear-gradient(#10161F,#06090E);border-radius:8px;box-shadow:0 0 0 1px #233142 inset,0 0 40px rgba(44,230,255,.18),0 30px 60px rgba(0,0,0,.6);position:relative}
+.mon .bz::after{content:"";position:absolute;left:46%;right:46%;bottom:6px;height:2px;border-radius:2px;background:var(--cy);box-shadow:0 0 8px var(--cy)}
+.mon .neck{width:70px;height:62px;margin:0 auto;background:linear-gradient(90deg,#0A0F16,#1C2633 50%,#0A0F16);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.mon .foot{width:300px;height:14px;margin:0 auto;background:linear-gradient(#1E2936,#080C12);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);position:relative}
+.mon .foot::after{content:"";position:absolute;left:30%;right:30%;top:0;height:1px;background:var(--cy);box-shadow:0 0 10px 2px rgba(44,230,255,.6)}
+.tab{left:34px;top:262px;--w:820;--h:1180;--s:.3}
+.tab .bz,.ph .bz{padding:11px;background:#07090D;border-radius:22px;box-shadow:0 0 0 1px #2A3A4D inset,-2px 0 0 0 rgba(44,230,255,.25),0 0 30px rgba(44,230,255,.12),0 30px 50px rgba(0,0,0,.6)}
+.tab .vp{border-radius:9px}
+.ph{left:972px;top:300px;--w:360;--h:740;--s:.45}
+.ph .bz{padding:7px;border-radius:28px;box-shadow:0 0 0 1px #2A3A4D inset,2px 0 0 0 rgba(44,230,255,.25),0 0 30px rgba(44,230,255,.12),0 30px 50px rgba(0,0,0,.6)}
+.ph .vp{border-radius:22px}
+.wt{left:788px;top:540px;--w:198;--h:242;--s:.52}
+.wt .case{position:relative;padding:8px;background:linear-gradient(150deg,#2B3442,#0B0F15 60%);border-radius:30px;box-shadow:0 0 0 1px #3A4A5E inset,0 0 24px rgba(44,230,255,.15),0 20px 40px rgba(0,0,0,.7)}
+.wt .case::after{content:"";position:absolute;right:-5px;top:46px;width:6px;height:22px;border-radius:3px;background:#2B3442;box-shadow:0 0 6px rgba(44,230,255,.5)}
+.wt .band{position:absolute;left:20px;width:76px;height:56px;background:repeating-linear-gradient(0deg,#0B0F15 0 5px,#141B25 5px 7px)}
+.wt .band.t{top:-44px;border-radius:12px 12px 0 0}.wt .band.b{bottom:-44px;border-radius:0 0 12px 12px}
+.wt .vp{border-radius:24px}
+
+/* ---------- shared UI ---------- */
+.S{background:#04080F;color:var(--wh);font-family:var(--cn)}
+.S::before{content:"";position:absolute;inset:0;background:var(--hexP) 0 0/34.64px 60px;opacity:.05;pointer-events:none}
+.pnl{--c:16px;position:absolute;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c));
+  background:linear-gradient(150deg,rgba(44,230,255,.75),var(--line) 30%,var(--line) 70%,rgba(44,230,255,.5))}
+.pnl::before{content:"";position:absolute;inset:1.5px;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c));
+  background:linear-gradient(180deg,rgba(10,30,52,.95),rgba(5,13,24,.96))}
+.pnl > *{position:absolute}
+.ph-h{left:22px;top:14px;display:flex;align-items:center;gap:10px;font:700 15px/1 var(--cn);letter-spacing:2px}
+.ph-h::before{content:"";width:10px;height:11px;background:var(--cy);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);box-shadow:0 0 8px var(--cy)}
+.ph-h small{font:400 12px/1 var(--mono);color:var(--dim);letter-spacing:1px}
+.tick{right:20px;top:16px;display:flex;gap:3px}
+.tick i{width:3px;height:10px;background:var(--dim2)}
+.tick i:nth-child(-n+3){background:var(--cy)}
+.hx{position:absolute;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,rgba(44,230,255,.9),var(--line2) 45%,rgba(44,230,255,.4))}
+.hx::before{content:"";position:absolute;inset:2px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:radial-gradient(circle at 50% 30%,#0E2C49,#06121F 80%)}
+.hx > *{position:relative}
+.hx.on{background:linear-gradient(160deg,#BFFAFF,var(--cy) 40%,#1793C9)}
+.hx.on::before{background:radial-gradient(circle at 50% 35%,#18A9D6,#0B4E7E 70%,#08345A)}
+.hxin{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:4px}
+.num{font-family:var(--tech);font-weight:600;letter-spacing:.5px}
+.u{font:500 .45em/1 var(--tech);color:var(--cy2);margin-left:2px}
+.lab{font:500 12px/1 var(--cn);color:var(--dim);letter-spacing:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;font:600 12px/1 var(--cn);letter-spacing:1px;color:var(--cy2);background:rgba(44,230,255,.1);border:1px solid rgba(44,230,255,.45);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--cy);box-shadow:0 0 6px var(--cy)}
+svg.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.glow{filter:drop-shadow(0 0 4px rgba(44,230,255,.8))}
+
+/* desktop */
+.D .top{position:absolute;left:0;right:0;top:0;height:58px;display:flex;align-items:center;padding:0 22px;gap:14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(14,40,66,.7),rgba(4,8,15,.4))}
+.D .logo{display:flex;align-items:center;gap:10px}
+.D .logo b{font:700 20px/1 var(--tech);letter-spacing:4px}
+.D .logo span{font:500 13px/1 var(--cn);color:var(--dim);letter-spacing:3px;padding-left:12px;border-left:1px solid var(--line2)}
+.D .dvc{margin-left:40px;display:flex;align-items:center;gap:8px;font:500 13px/1 var(--cn);color:var(--dim)}
+.D .dvc b{color:var(--wh);font:600 14px/1 var(--tech);letter-spacing:1px}
+.D .modes{margin-left:auto;display:flex;gap:6px}
+.D .modes span{padding:9px 18px;font:600 13px/1 var(--cn);letter-spacing:2px;color:var(--dim);border:1px solid var(--line2);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.D .modes .on{color:#00131C;background:linear-gradient(90deg,var(--cy2),var(--cy));border-color:var(--cy);box-shadow:0 0 18px rgba(44,230,255,.6)}
+.D .win{display:flex;gap:14px;margin-left:24px;color:var(--dim)}
+.D .nav{position:absolute;left:0;top:58px;bottom:0;width:86px;border-right:1px solid var(--line);display:grid;align-content:start;justify-items:center;gap:18px;padding-top:24px;background:rgba(4,10,18,.6)}
+.D .nav div{display:grid;justify-items:center;gap:6px;font:500 11px/1 var(--cn);color:var(--dim);letter-spacing:1px}
+.D .nav .hb{width:42px;height:48px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:rgba(44,230,255,.06);position:relative}
+.D .nav .hb::after{content:"";position:absolute;inset:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%,0 25%,2px 26%,2px 74%,50% calc(100% - 2px),calc(100% - 2px) 74%,calc(100% - 2px) 26%,50% 2px,2px 26%,0 25%);background:var(--line2)}
+.D .nav .on{color:var(--cy)}
+.D .nav .on .hb{background:rgba(44,230,255,.22);color:var(--cy2)}
+.D .nav .on .hb::after{background:var(--cy)}
+.D .nav svg{width:20px;height:20px}
+.D .flower{left:88px;top:58px;width:384px;height:370px}
+.D .flower .hx{width:122px;height:141px;margin:-70.5px 0 0 -61px}
+.D .flower .num{font-size:30px}
+.D .flower .on .num{font-size:52px;text-shadow:0 0 14px rgba(125,243,255,.8)}
+.D .flower .on .lab{color:#C9F8FF}
+.D .orb{left:40px;top:40px;width:480px;height:420px;pointer-events:none}
+.D .side{left:24px;top:70px;display:grid;gap:7px}
+.D .side i{display:block;width:10px;height:1px;background:var(--dim2)}
+.D .side i:nth-child(5n+1){width:18px;background:var(--line2)}
+.D .foot1{left:22px;right:22px;bottom:16px;display:flex;justify-content:space-between;font:400 12px/1 var(--mono);color:var(--dim);letter-spacing:1px}
+.D .foot1 b{color:var(--cy);font-weight:400}
+.D .kb{left:22px;top:52px}
+.D .pal{right:24px;top:50px;width:130px;height:120px}
+.D .pal .hx{width:38px;height:44px;margin:-22px 0 0 -19px}
+.D .pal .hx::before{inset:0;background:var(--k)}
+.D .pal .hx.sel{background:#fff;box-shadow:none}
+.D .pal .hx.sel::before{inset:3px}
+.D .eff{right:24px;bottom:18px;display:flex;align-items:center;gap:10px;font:500 12px/1 var(--cn);color:var(--dim)}
+.D .slider{width:120px;height:4px;background:var(--line);position:relative}
+.D .slider::before{content:"";position:absolute;left:0;top:0;bottom:0;width:78%;background:linear-gradient(90deg,var(--bl),var(--cy))}
+.D .slider::after{content:"";position:absolute;left:78%;top:-5px;width:12px;height:14px;margin-left:-6px;background:var(--wh);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.D .lg{right:22px;top:15px;display:flex;gap:16px;font:500 12px/1 var(--cn);color:var(--dim)}
+.D .lg span{display:flex;align-items:center;gap:6px}
+.D .lg i{width:14px;height:3px}
+.D .chart{left:18px;top:44px}
+.D .fan{left:22px;right:22px;display:grid;grid-template-columns:72px 1fr 92px;align-items:center;gap:14px;font:500 13px/1 var(--cn);color:var(--dim)}
+.D .fan .bar{display:flex;gap:3px;height:16px}
+.D .fan .bar i{flex:1;background:#0E2236;clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%)}
+.D .fan .bar i.l{background:linear-gradient(180deg,var(--cy2),var(--cy))}
+.D .fan .bar i.w{background:linear-gradient(180deg,#FFD27A,var(--warn))}
+.D .fan b{font:600 20px/1 var(--tech);color:var(--wh);text-align:right}
+.D .fan b small{font:500 11px/1 var(--tech);color:var(--dim);margin-left:3px}
+.D .mg{position:absolute;top:44px;width:150px;height:160px}
+.D .mg svg{position:absolute;inset:0;overflow:visible}
+.D .mg .t{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:5px}
+.D .boost{right:24px;top:56px;width:220px;height:130px;display:grid;place-content:center;justify-items:center;gap:10px;
+  clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);
+  background:linear-gradient(160deg,rgba(125,243,255,.95),rgba(44,230,255,.55) 40%,rgba(59,123,255,.6));color:#001018}
+.D .boost::before{content:"";position:absolute;inset:2px;clip-path:inherit;background:radial-gradient(circle at 50% 30%,rgba(44,230,255,.55),rgba(8,52,90,.95) 75%)}
+.D .boost > *{position:relative;color:var(--wh)}
+.D .boost b{font:900 22px/1 var(--cn);letter-spacing:6px;text-shadow:0 0 12px rgba(125,243,255,.9)}
+.D .boost small{font:400 12px/1 var(--mono);color:var(--cy2);letter-spacing:2px}
+
+/* tablet */
+.T .top{position:absolute;left:0;right:0;top:0;height:96px;display:flex;align-items:center;gap:14px;padding:0 36px;border-bottom:1px solid var(--line)}
+.T .top b{font:700 26px/1 var(--tech);letter-spacing:5px}
+.T .top .chip{font-size:16px;padding:9px 16px}
+.T .top .clock{margin-left:auto;font:400 24px/1 var(--mono);color:var(--dim);letter-spacing:2px}
+.T .gauge{position:absolute;left:60px;top:126px;width:700px;height:640px}
+.T .gauge svg{position:absolute;inset:0;overflow:visible}
+.T .gauge .c{position:absolute;inset:0;display:grid;place-content:center;justify-items:center}
+.T .gauge .big{font:600 190px/1 var(--tech);letter-spacing:-4px;text-shadow:0 0 30px rgba(44,230,255,.7)}
+.T .gauge .fps{font:600 30px/1 var(--tech);color:var(--cy);letter-spacing:12px;margin-top:6px}
+.T .gauge .low{margin-top:22px;font:500 20px/1 var(--cn);color:var(--dim);letter-spacing:2px}
+.T .gauge .low b{font:600 26px/1 var(--tech);color:var(--wh);margin-left:8px}
+.T .pair{left:36px;width:362px;height:190px}
+.T .pair .lab{left:24px;top:24px;font-size:17px}
+.T .pair .v{left:24px;top:62px;font:600 80px/1 var(--tech)}
+.T .pair .v .u{font-size:34px}
+.T .pair svg{right:20px;bottom:24px}
+.T .acts{position:absolute;left:0;right:0;top:1000px;display:flex;justify-content:center;gap:40px}
+.T .acts div{display:grid;justify-items:center;gap:12px;font:500 18px/1 var(--cn);color:var(--dim);letter-spacing:3px}
+.T .acts .hx{position:relative;width:110px;height:126px}
+.T .acts .hx .hxin svg{width:40px;height:40px;color:var(--cy2)}
+.T .acts .rec{color:var(--wh)}
+
+/* phone */
+.P .sb{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font:600 13px/1 var(--tech);position:relative}
+.P .sb i{width:22px;height:10px;border:1.5px solid var(--wh);border-radius:2px;position:relative}
+.P .sb i::after{content:"";position:absolute;inset:1.5px 5px 1.5px 1.5px;background:var(--cy)}
+.P .hd{position:relative;display:flex;align-items:center;gap:10px;padding:10px 18px}
+.P .hd b{font:700 20px/1 var(--tech);letter-spacing:2px}
+.P .hd .chip{margin-left:auto}
+.P .lbl{position:relative;margin:16px 20px 10px;display:flex;align-items:center;justify-content:space-between;font:700 13px/1 var(--cn);letter-spacing:2px}
+.P .lbl small{font:400 11px/1 var(--mono);color:var(--dim)}
+.P .modes{position:relative;height:120px;margin:0 10px}
+.P .modes .hx{width:96px;height:110px;top:5px}
+.P .modes .hxin svg{width:26px;height:26px;color:var(--cy2)}
+.P .modes .lab{font-size:13px;color:var(--wh)}
+.P .modes .on .lab{color:#fff}
+.P .stats{position:relative;margin:6px 16px 0;height:96px;--c:12px}
+.P .stats .s{top:18px;width:33.3%;display:grid;justify-items:center;gap:8px}
+.P .stats .num{font-size:28px}
+.P .stats .sep{top:22px;width:1px;height:52px;background:var(--line2)}
+.P .light{position:relative;margin:0 16px;height:196px;--c:12px}
+.P .light .pal{left:16px;top:44px;width:150px;height:140px}
+.P .light .pal .hx{width:44px;height:50px;margin:-25px 0 0 -22px}
+.P .light .pal .hx::before{inset:0;background:var(--k)}
+.P .light .pal .hx.sel{background:#fff}
+.P .light .pal .hx.sel::before{inset:3px}
+.P .light .info{left:186px;top:54px;display:grid;gap:10px}
+.P .light .info b{font:700 18px/1 var(--cn);letter-spacing:2px}
+.P .light .info span{font:400 12px/1.4 var(--cn);color:var(--dim)}
+.P .light .slider{left:186px;top:140px;width:136px;height:4px;background:var(--line)}
+.P .light .slider::before{content:"";position:absolute;left:0;top:0;bottom:0;width:78%;background:linear-gradient(90deg,var(--bl),var(--cy))}
+.P .light .slider::after{content:"";position:absolute;left:78%;top:-6px;width:13px;height:16px;margin-left:-6px;background:var(--wh);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.P .light .pct{left:186px;top:156px;font:600 15px/1 var(--tech);color:var(--cy2)}
+.P .go{position:relative;margin:16px 16px 0;height:58px;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--wh);
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);background:linear-gradient(160deg,rgba(125,243,255,.95),rgba(44,230,255,.55) 40%,rgba(59,123,255,.6))}
+.P .go::before{content:"";position:absolute;inset:1.5px;clip-path:inherit;background:radial-gradient(circle at 50% 0%,rgba(44,230,255,.5),rgba(8,52,90,.95) 80%)}
+.P .go > *{position:relative}
+.P .go b{font:900 16px/1 var(--cn);letter-spacing:5px;text-shadow:0 0 10px rgba(125,243,255,.9)}
+.P .go small{font:400 11px/1 var(--mono);color:var(--cy2)}
+.P .tb{position:absolute;left:0;right:0;bottom:0;height:66px;display:flex;justify-content:space-around;align-items:center;border-top:1px solid var(--line);background:rgba(4,10,18,.9)}
+.P .tb div{display:grid;justify-items:center;gap:4px;font:500 10.5px/1 var(--cn);color:var(--dim)}
+.P .tb svg{width:22px;height:22px}
+.P .tb .on{color:var(--cy)}
+
+/* watch */
+.W{background:#000}
+.W svg{position:absolute;inset:0}
+.W .c{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:2px}
+.W .m{font:700 11px/1 var(--cn);color:var(--cy);letter-spacing:3px}
+.W .v{font:600 54px/1 var(--tech);text-shadow:0 0 14px rgba(44,230,255,.7)}
+.W .v .u{font-size:22px}
+.W .g{font:500 11px/1 var(--tech);color:var(--dim);letter-spacing:3px}
+.W .f{position:absolute;left:0;right:0;bottom:16px;text-align:center;font:600 13px/1 var(--tech);color:var(--cy2);letter-spacing:1px}
+
+.replay{position:absolute;right:22px;bottom:20px;z-index:20;width:30px;height:34px;border:0;padding:0;cursor:pointer;opacity:.45;transition:opacity .2s;color:var(--cy2);
+  background:rgba(44,230,255,.12);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center}
+.replay:hover{opacity:1}
+.replay svg{width:14px;height:14px}
+
+.play .floor{animation:floorOn 1.6s .15s cubic-bezier(.3,.6,.2,1) both}
+.play .horizon,.play .hglow{animation:flick .8s .2s steps(1) both}
+.play .wallhex{animation:fadeIn 1.2s .3s both}
+.play .scan{animation:scan .9s 0s cubic-bezier(.5,0,.5,1) both}
+.play .r1{animation:spinIn 1.5s .2s cubic-bezier(.16,.9,.3,1) both}
+.play .r2{animation:spinIn2 1.5s .32s cubic-bezier(.16,.9,.3,1) both}
+.play .r3{animation:spinIn 1.5s .44s cubic-bezier(.16,.9,.3,1) both}
+.play .fl{animation:fadeIn 1s .6s both}
+.play .streak{animation:streak .9s .5s cubic-bezier(.3,.7,.3,1) both}
+.play .mon{animation:holo .8s .85s linear both}
+.play .tab{animation:holo .8s 1.15s linear both}
+.play .ph{animation:holo .8s 1.35s linear both}
+.play .wt{animation:holo .8s 1.55s linear both}
+.play .pop{animation:pop .42s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(1.55s + var(--i)*.07s)}
+.play .draw{animation:draw 1.1s 1.8s cubic-bezier(.4,0,.2,1) both}
+.play .draw2{animation:draw 1.4s 1.75s cubic-bezier(.4,0,.2,1) both}
+.play .seg i{animation:segOn .01s both;animation-delay:calc(1.9s + var(--j)*.035s)}
+.play .glint{animation:glint .9s 2.75s cubic-bezier(.4,0,.2,1) both}
+.play .boost::after{animation:pulse 1s 2.9s ease-out both}
+.glint{position:absolute;inset:0;pointer-events:none;z-index:5;background:linear-gradient(105deg,transparent 40%,rgba(200,250,255,.18) 48%,rgba(255,255,255,.35) 50%,rgba(200,250,255,.18) 52%,transparent 60%);background-size:250% 100%;background-position:100% 0;opacity:0}
+@keyframes floorOn{from{--rv:0%;opacity:.0}20%{opacity:.8}to{--rv:120%;opacity:.55}}
+@keyframes flick{0%{opacity:0}30%{opacity:1}40%{opacity:.2}55%{opacity:1}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes scan{0%{transform:translateY(0);opacity:0}10%{opacity:1}85%{opacity:1}100%{transform:translateY(750px);opacity:0}}
+@keyframes spinIn{from{transform:rotate(-90deg) scale(.55);opacity:0}40%{opacity:1}to{transform:none;opacity:1}}
+@keyframes spinIn2{from{transform:rotate(120deg) scale(1.3);opacity:0}40%{opacity:1}to{transform:none;opacity:1}}
+@keyframes streak{from{transform:rotate(-24deg) translateX(-300px);opacity:0}50%{opacity:1}to{transform:rotate(-24deg);opacity:1}}
+@keyframes holo{
+  0%{opacity:0;clip-path:inset(49.5% -40% 49.5% -40%);filter:brightness(3) saturate(0)}
+  12%{opacity:1}
+  45%{clip-path:inset(-40% -40% -40% -40%);filter:brightness(2) saturate(.4)}
+  55%{opacity:.35}62%{opacity:1}70%{opacity:.6}78%{opacity:1;filter:brightness(1.3)}
+  100%{opacity:1;clip-path:inset(-40% -40% -40% -40%);filter:none}}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
+@keyframes draw{from{stroke-dashoffset:100}}
+@keyframes segOn{from{opacity:.15}}
+@keyframes glint{0%{opacity:1;background-position:100% 0}90%{opacity:1}100%{opacity:0;background-position:-50% 0}}
+@keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
+.D .boost::after{content:"";position:absolute;inset:0;clip-path:inherit;border:0;background:radial-gradient(circle,rgba(125,243,255,.5),transparent 70%);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.replay{display:none}}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="kbg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2CE6FF"/><stop offset=".5" stop-color="#3B7BFF"/><stop offset="1" stop-color="#8A5CFF"/></linearGradient>
+    <linearGradient id="cyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DF3FF"/><stop offset="1" stop-color="#2CE6FF"/></linearGradient>
+    <linearGradient id="area1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2CE6FF" stop-opacity=".35"/><stop offset="1" stop-color="#2CE6FF" stop-opacity="0"/></linearGradient>
+    <linearGradient id="area2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A5CFF" stop-opacity=".3"/><stop offset="1" stop-color="#8A5CFF" stop-opacity="0"/></linearGradient>
+    <filter id="neon" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+</svg>
+
+<div class="viewport"><div class="stage play" id="stage">
+
+  <div class="wallhex"></div>
+  <div class="rings"><svg viewBox="-380 -380 760 760">
+    <g class="r1"><polygon class="ring" points="0,-330 285.8,-165 285.8,165 0,330 -285.8,165 -285.8,-165" stroke-width="1" stroke-dasharray="2 10" opacity=".55"/>
+      <polygon class="ring" points="0,-300 259.8,-150 259.8,150 0,300 -259.8,150 -259.8,-150" stroke-width="1.5" opacity=".25"/></g>
+    <g class="r2"><polygon class="ring" points="-345,0 -172.5,-298.8 172.5,-298.8 345,0 172.5,298.8 -172.5,298.8" stroke-width="2" stroke-dasharray="120 40 20 40" opacity=".35"/></g>
+    <g class="r3"><polygon class="ring" points="0,-372 322.2,-186 322.2,186 0,372 -322.2,186 -322.2,-186" stroke-width="1" opacity=".18"/>
+      <g stroke="#2CE6FF" stroke-width="2" opacity=".6"><path d="M0 -372 v16 M322.2 -186 l-14 8 M322.2 186 l-14 -8 M0 372 v-16 M-322.2 186 l14 -8 M-322.2 -186 l14 8"/></g></g>
+  </svg></div>
+  <div class="floor"></div>
+  <div class="horizon"></div><div class="hglow"></div>
+  <div class="streak" style="left:60px;top:120px;width:260px"></div>
+  <div class="streak" style="left:880px;top:200px;width:300px"></div>
+  <div class="streak" style="left:960px;top:60px;width:160px;opacity:.6"></div>
+  <div class="fl" style="left:96px;top:70px;width:70px;height:80px"><svg viewBox="-50 -58 100 116"><polygon points="0,-50 43.3,-25 43.3,25 0,50 -43.3,25 -43.3,-25" fill="rgba(44,230,255,.08)" stroke="#2CE6FF" stroke-width="2"/><polygon points="0,-30 26,-15 26,15 0,30 -26,15 -26,-15" fill="none" stroke="#2CE6FF" stroke-width="1" opacity=".5"/></svg></div>
+  <div class="fl" style="left:200px;top:24px;width:30px;height:34px;filter:blur(1px)"><svg viewBox="-50 -58 100 116"><polygon points="0,-50 43.3,-25 43.3,25 0,50 -43.3,25 -43.3,-25" fill="rgba(44,230,255,.35)"/></svg></div>
+  <div class="fl" style="left:1010px;top:110px;width:96px;height:110px"><svg viewBox="-50 -58 100 116"><polygon points="0,-50 43.3,-25 43.3,25 0,50 -43.3,25 -43.3,-25" fill="rgba(59,123,255,.08)" stroke="#3B7BFF" stroke-width="1.5" stroke-dasharray="6 4"/></svg></div>
+  <div class="fl" style="left:1120px;top:250px;width:26px;height:30px;filter:blur(1.5px)"><svg viewBox="-50 -58 100 116"><polygon points="0,-50 43.3,-25 43.3,25 0,50 -43.3,25 -43.3,-25" fill="rgba(125,243,255,.5)"/></svg></div>
+  <div class="fl" style="left:940px;top:30px;width:20px;height:23px"><svg viewBox="-50 -58 100 116"><polygon points="0,-50 43.3,-25 43.3,25 0,50 -43.3,25 -43.3,-25" fill="none" stroke="#7DF3FF" stroke-width="6"/></svg></div>
+  <div class="fl" style="left:40px;top:200px;width:22px;height:25px;filter:blur(1px)"><svg viewBox="-50 -58 100 116"><polygon points="0,-50 43.3,-25 43.3,25 0,50 -43.3,25 -43.3,-25" fill="rgba(138,92,255,.6)"/></svg></div>
+
+  <div class="dev mon"><div class="bz"><div class="vp"><div class="scr S D">
+    <div class="top">
+      <div class="logo"><svg width="30" height="34" viewBox="-50 -58 100 116"><polygon points="0,-54 46.8,-27 46.8,27 0,54 -46.8,27 -46.8,-27" fill="none" stroke="#2CE6FF" stroke-width="7"/><polygon points="0,-26 22.5,-13 22.5,13 0,26 -22.5,13 -22.5,-13" fill="#2CE6FF"/></svg><b>HEXCORE</b><span>War Nuclear Center</span></div>
+      <div class="dvc"><span class="dot"></span><b>Warhead X17</b>Connected · firmware 3.2.1</div>
+      <div class="modes"><span>Silence</span><span>Balance</span><span class="on">Raging</span></div>
+      <div class="win"><svg class="ic" width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14"/></svg><svg class="ic" width="16" height="16" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+    </div>
+    <div class="nav">
+      <div class="on"><span class="hb"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg></span>Overview</div>
+      <div><span class="hb"><svg class="ic" viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 8-9"/></svg></span>Performance</div>
+      <div><span class="hb"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2"/><circle cx="12" cy="12" r="3.5"/></svg></span>Lighting effects</div>
+      <div><span class="hb"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M12 10c0-5 4-6 5-4s-2 4-5 4zM14 12c5 0 6 4 4 5s-4-2-4-5zM12 14c0 5-4 6-5 4s2-4 5-4zM10 12c-5 0-6-4-4-5s4 2 4 5z"/></svg></span>Cooling</div>
+      <div><span class="hb"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="1"/><path d="M7 11h1M11 11h1M15 11h1M8 14h8"/></svg></span>Macro key</div>
+      <div><span class="hb"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2l2 3 3.5-.5.5 3.5 3 2-2 3 .5 3.5-3.5.5-2 3-2-3-3.5-.5.5-3.5-3-2 3-2-.5-3.5L10 5z"/></svg></span>Settings</div>
+    </div>
+
+    <div class="pnl" style="left:104px;top:76px;width:560px;height:470px">
+      <div class="ph-h">Core status<small>// CORE.01</small></div>
+      <div class="tick"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <svg class="orb" viewBox="0 0 480 420"><g fill="none" stroke="#2CE6FF"><polygon points="240,6 442,123 442,357 240,474" stroke-width="1" opacity=".0"/><path d="M240 12 L433 123.5 M47 123.5 L240 12" stroke-width="1" stroke-dasharray="3 6" opacity=".45"/><path d="M47 296.5 L240 408 L433 296.5" stroke-width="1" stroke-dasharray="3 6" opacity=".45"/><path d="M433 140 V280 M47 140 V280" stroke-width="2" opacity=".5"/></g></svg>
+      <div class="side"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="flower">
+        <div class="hx on pop" style="left:192px;top:185px;--i:0"><div class="hxin"><span class="num" data-to="144">144</span><span class="lab">FPS FPS</span></div></div>
+        <div class="hx pop" style="left:256px;top:74px;--i:1"><div class="hxin"><span class="num"><span data-to="72">72</span><span class="u">°C</span></span><span class="lab">Processor</span></div></div>
+        <div class="hx pop" style="left:320px;top:185px;--i:2"><div class="hxin"><span class="num"><span data-to="68">68</span><span class="u">°C</span></span><span class="lab">GPU</span></div></div>
+        <div class="hx pop" style="left:256px;top:296px;--i:3"><div class="hxin"><span class="num"><span data-to="185">185</span><span class="u">W</span></span><span class="lab">Full power</span></div></div>
+        <div class="hx pop" style="left:128px;top:296px;--i:4"><div class="hxin"><span class="num"><span data-to="3200">3200</span></span><span class="lab">Fan RPM</span></div></div>
+        <div class="hx pop" style="left:64px;top:185px;--i:5"><div class="hxin"><span class="num"><span data-to="2.61" data-d="2">2.61</span><span class="u">GHz</span></span><span class="lab">GPU frequency</span></div></div>
+        <div class="hx pop" style="left:128px;top:74px;--i:6"><div class="hxin"><span class="num"><span data-to="4.8" data-d="1">4.8</span><span class="u">GHz</span></span><span class="lab">Processor frequency</span></div></div>
+      </div>
+      <div class="foot1"><span>overclocking <b>+8%</b></span><span>Voltage <b>1.32V</b></span><span>Go <b>02:41:16</b></span></div>
+    </div>
+
+    <div class="pnl" style="left:682px;top:76px;width:578px;height:226px">
+      <div class="ph-h">Lighting effects<small>// RGB.ZONE 4</small></div>
+      <div class="tick"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <svg class="kb" id="kb" width="380" height="136" viewBox="0 0 380 136"></svg>
+      <div class="pal">
+        <div class="hx sel" style="left:65px;top:60px;--k:#2CE6FF"></div>
+        <div class="hx" style="left:65px;top:18px;--k:#3B7BFF"></div>
+        <div class="hx" style="left:102px;top:39px;--k:#8A5CFF"></div>
+        <div class="hx" style="left:102px;top:81px;--k:#FF4D6D"></div>
+        <div class="hx" style="left:65px;top:102px;--k:#FFB020"></div>
+        <div class="hx" style="left:28px;top:81px;--k:#35F29A"></div>
+        <div class="hx" style="left:28px;top:39px;--k:#E8F7FF"></div>
+      </div>
+      <div class="eff">Gleaming Stream<span class="slider"></span></div>
+    </div>
+
+    <div class="pnl" style="left:682px;top:320px;width:578px;height:226px">
+      <div class="ph-h">Temperature curve<small>// 60s</small></div>
+      <div class="lg"><span><i style="background:var(--cy)"></i>Processor</span><span><i style="background:var(--vi)"></i>GPU</span></div>
+      <svg class="chart" width="542" height="168" viewBox="0 0 542 168">
+        <g stroke="#17405F" stroke-width="1"><path d="M30 20 H540 M30 62 H540 M30 104 H540 M30 146 H540"/></g>
+        <g font-family="Share Tech Mono" font-size="11" fill="#6F8AA6"><text x="0" y="24">90°</text><text x="0" y="66">70°</text><text x="0" y="108">50°</text><text x="0" y="150">30°</text></g>
+        <path d="M30 104 L60 98 L90 92 L120 80 L150 76 L180 70 L210 72 L240 62 L270 58 L300 64 L330 56 L360 60 L390 52 L420 58 L450 54 L480 60 L510 57 L540 58 V146 H30Z" fill="url(#area1)"/>
+        <path d="M30 120 L60 116 L90 110 L120 104 L150 98 L180 96 L210 92 L240 88 L270 84 L300 86 L330 80 L360 82 L390 78 L420 76 L450 80 L480 74 L510 76 L540 75 V146 H30Z" fill="url(#area2)"/>
+        <path class="draw2" pathLength="100" stroke-dasharray="100" d="M30 104 L60 98 L90 92 L120 80 L150 76 L180 70 L210 72 L240 62 L270 58 L300 64 L330 56 L360 60 L390 52 L420 58 L450 54 L480 60 L510 57 L540 58" fill="none" stroke="#2CE6FF" stroke-width="2.5" filter="url(#neon)"/>
+        <path class="draw2" pathLength="100" stroke-dasharray="100" d="M30 120 L60 116 L90 110 L120 104 L150 98 L180 96 L210 92 L240 88 L270 84 L300 86 L330 80 L360 82 L390 78 L420 76 L450 80 L480 74 L510 76 L540 75" fill="none" stroke="#8A5CFF" stroke-width="2.5" filter="url(#neon)"/>
+        <g transform="translate(540 58)"><polygon points="0,-7 6,-3.5 6,3.5 0,7 -6,3.5 -6,-3.5" fill="#04080F" stroke="#7DF3FF" stroke-width="2"/></g>
+        <g transform="translate(330 56)"><path d="M0 0 V90" stroke="#2CE6FF" stroke-dasharray="2 3" opacity=".5"/></g>
+      </svg>
+    </div>
+
+    <div class="pnl" style="left:104px;top:564px;width:560px;height:218px">
+      <div class="ph-h">Fan<small>// FAN.CURVE Auto</small></div>
+      <div class="fan" style="top:60px"><span>Processor</span><span class="bar seg" data-n="24" data-l="15" data-w="2"></span><b>2840<small>RPM</small></b></div>
+      <div class="fan" style="top:110px"><span>GPU</span><span class="bar seg" data-n="24" data-l="17" data-w="3"></span><b>3200<small>RPM</small></b></div>
+      <div class="fan" style="top:160px"><span>Case</span><span class="bar seg" data-n="24" data-l="10" data-w="0"></span><b>1460<small>RPM</small></b></div>
+    </div>
+
+    <div class="pnl" style="left:682px;top:564px;width:578px;height:218px">
+      <div class="ph-h">Resources<small>// MEM</small></div>
+      <div class="mg" style="left:20px"><svg viewBox="-80 -85 160 170"><polygon points="0,-70 60.6,-35 60.6,35 0,70 -60.6,35 -60.6,-35" fill="none" stroke="#17405F" stroke-width="7"/><polygon class="draw" pathLength="100" stroke-dasharray="62 100" points="0,-70 60.6,-35 60.6,35 0,70 -60.6,35 -60.6,-35 0,-70" fill="none" stroke="url(#cyg)" stroke-width="7" filter="url(#neon)"/></svg><div class="t"><span class="num" style="font-size:30px"><span data-to="62">62</span><span class="u">%</span></span><span class="lab">Memory</span></div></div>
+      <div class="mg" style="left:176px"><svg viewBox="-80 -85 160 170"><polygon points="0,-70 60.6,-35 60.6,35 0,70 -60.6,35 -60.6,-35" fill="none" stroke="#17405F" stroke-width="7"/><polygon class="draw" pathLength="100" stroke-dasharray="71 100" points="0,-70 60.6,-35 60.6,35 0,70 -60.6,35 -60.6,-35 0,-70" fill="none" stroke="#8A5CFF" stroke-width="7" filter="url(#neon)"/></svg><div class="t"><span class="num" style="font-size:30px"><span data-to="71">71</span><span class="u">%</span></span><span class="lab">RAM</span></div></div>
+      <div class="boost"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" style="color:var(--cy2)"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg><b>Instantly speed up</b><small>Release 1.8 GB</small></div>
+    </div>
+    <div class="glint"></div>
+  </div></div><div class="neck"></div><div class="foot"></div></div></div>
+
+  <div class="dev tab"><div class="bz"><div class="vp"><div class="scr S T">
+    <div class="top"><svg width="34" height="38" viewBox="-50 -58 100 116"><polygon points="0,-54 46.8,-27 46.8,27 0,54 -46.8,27 -46.8,-27" fill="none" stroke="#2CE6FF" stroke-width="7"/><polygon points="0,-26 22.5,-13 22.5,13 0,26 -22.5,13 -22.5,-13" fill="#2CE6FF"/></svg><b>HEXCORE</b><span class="chip"><span class="dot"></span>Games</span><span class="clock">21:47</span></div>
+    <div class="gauge">
+      <svg viewBox="-350 -320 700 640">
+        <polygon points="0,-300 259.8,-150 259.8,150 0,300 -259.8,150 -259.8,-150" fill="none" stroke="#17405F" stroke-width="2"/>
+        <polygon points="0,-270 233.8,-135 233.8,135 0,270 -233.8,135 -233.8,-135" fill="none" stroke="#17405F" stroke-width="16"/>
+        <polygon class="draw" pathLength="100" stroke-dasharray="80 100" points="0,-270 233.8,-135 233.8,135 0,270 -233.8,135 -233.8,-135 0,-270" fill="none" stroke="url(#cyg)" stroke-width="16" filter="url(#neon)"/>
+        <polygon points="0,-230 199.2,-115 199.2,115 0,230 -199.2,115 -199.2,-115" fill="rgba(44,230,255,.06)" stroke="#2CE6FF" stroke-width="1.5" opacity=".6"/>
+        <g stroke="#2CE6FF" stroke-width="3" opacity=".8"><path d="M0 -318 v24 M275 -159 l-20 12 M275 159 l-20 -12 M0 318 v-24 M-275 159 l20 -12 M-275 -159 l20 12"/></g>
+        <g fill="#6F8AA6" font-family="Share Tech Mono" font-size="18"><text x="-330" y="-180">// FPS</text><text x="230" y="250">CAP 165</text></g>
+      </svg>
+      <div class="c"><span class="big num" data-to="144">144</span><span class="fps">FPS</span><span class="low">1% slow frame<b>118</b></span></div>
+    </div>
+    <div class="pnl pair" style="top:790px"><span class="lab">Processor</span><span class="v num"><span data-to="72">72</span><span class="u">°C</span></span>
+      <svg width="140" height="60" viewBox="0 0 140 60"><path class="draw" pathLength="100" stroke-dasharray="100" d="M0 44 L20 40 L40 30 L60 34 L80 22 L100 26 L120 16 L140 18" fill="none" stroke="#2CE6FF" stroke-width="3" filter="url(#neon)"/></svg></div>
+    <div class="pnl pair" style="top:790px;left:422px"><span class="lab">GPU</span><span class="v num"><span data-to="68">68</span><span class="u">°C</span></span>
+      <svg width="140" height="60" viewBox="0 0 140 60"><path class="draw" pathLength="100" stroke-dasharray="100" d="M0 48 L20 44 L40 40 L60 36 L80 34 L100 28 L120 30 L140 24" fill="none" stroke="#8A5CFF" stroke-width="3" filter="url(#neon)"/></svg></div>
+    <div class="acts">
+      <div><span class="hx"><span class="hxin"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="1"/><circle cx="12" cy="12.5" r="3.5"/><path d="M9 6l1.5-2h3L15 6"/></svg></span></span>Take a screenshot</div>
+      <div class="rec"><span class="hx on"><span class="hxin"><svg viewBox="0 0 24 24" width="40" height="40"><circle cx="12" cy="12" r="6" fill="#FF4D6D"/></svg></span></span>Record 03:12</div>
+      <div><span class="hx"><span class="hxin"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg></span></span>Speed up</div>
+    </div>
+  </div></div></div></div>
+
+  <div class="dev ph"><div class="bz"><div class="vp"><div class="scr S P">
+    <div class="sb"><span>21:47</span><i></i></div>
+    <div class="hd"><svg width="24" height="27" viewBox="-50 -58 100 116"><polygon points="0,-54 46.8,-27 46.8,27 0,54 -46.8,27 -46.8,-27" fill="none" stroke="#2CE6FF" stroke-width="8"/><polygon points="0,-26 22.5,-13 22.5,13 0,26 -22.5,13 -22.5,-13" fill="#2CE6FF"/></svg><b>Warhead X17</b><span class="chip"><span class="dot"></span>Connected</span></div>
+    <div class="lbl">Performance mode<small>MODE</small></div>
+    <div class="modes">
+      <div class="hx pop" style="left:12px;--i:1"><div class="hxin"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l4 6M21 9l-4 6"/></svg><span class="lab">Silence</span></div></div>
+      <div class="hx pop" style="left:122px;--i:2"><div class="hxin"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v18M5 8h14M7 8l-3 7h6zM17 8l-3 7h6z"/></svg><span class="lab">Balance</span></div></div>
+      <div class="hx on pop" style="left:232px;--i:3"><div class="hxin"><svg class="ic" viewBox="0 0 24 24" style="color:#fff"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg><span class="lab">Raging</span></div></div>
+    </div>
+    <div class="pnl stats">
+      <div class="s" style="left:0"><span class="num"><span data-to="72">72</span><span class="u">°</span></span><span class="lab">Processor</span></div>
+      <div class="sep" style="left:33.3%"></div>
+      <div class="s" style="left:33.3%"><span class="num"><span data-to="68">68</span><span class="u">°</span></span><span class="lab">GPU</span></div>
+      <div class="sep" style="left:66.6%"></div>
+      <div class="s" style="left:66.6%"><span class="num" style="color:var(--cy2)" data-to="144">144</span><span class="lab">FPS</span></div>
+    </div>
+    <div class="lbl">Lighting effects<small>RGB</small></div>
+    <div class="pnl light">
+      <div class="ph-h" style="top:14px">Full keyboard<small>// ZONE 4</small></div>
+      <div class="pal">
+        <div class="hx sel" style="left:75px;top:70px;--k:#2CE6FF"></div>
+        <div class="hx" style="left:75px;top:22px;--k:#3B7BFF"></div>
+        <div class="hx" style="left:117px;top:46px;--k:#8A5CFF"></div>
+        <div class="hx" style="left:117px;top:94px;--k:#FF4D6D"></div>
+        <div class="hx" style="left:75px;top:118px;--k:#FFB020"></div>
+        <div class="hx" style="left:33px;top:94px;--k:#35F29A"></div>
+        <div class="hx" style="left:33px;top:46px;--k:#E8F7FF"></div>
+      </div>
+      <div class="info"><b>Gleaming Stream</b><span>Green · Blue · Purple Gradient transition<br>Speed 3</span></div>
+      <div class="slider"></div>
+      <div class="pct">78%</div>
+    </div>
+    <div class="go"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" style="color:var(--cy2)"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg><b>Instantly speed up</b><small>Release 1.8 GB</small></div>
+    <div class="tb">
+      <div class="on"><svg class="ic" viewBox="0 0 24 24"><polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5"/><circle cx="12" cy="12" r="3"/></svg>main machine</div>
+      <div><svg class="ic" viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 8-9"/></svg>Performance</div>
+      <div><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg>Lighting effects</div>
+      <div><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profile</div>
+    </div>
+  </div></div></div></div>
+
+  <div class="dev wt"><div class="band t"></div><div class="band b"></div><div class="case"><div class="vp"><div class="scr W">
+    <svg viewBox="-99 -121 198 242">
+      <polygon points="0,-92 79.7,-46 79.7,46 0,92 -79.7,46 -79.7,-46" fill="none" stroke="#17405F" stroke-width="9"/>
+      <polygon class="draw" pathLength="100" stroke-dasharray="68 100" points="0,-92 79.7,-46 79.7,46 0,92 -79.7,46 -79.7,-46 0,-92" fill="none" stroke="url(#cyg)" stroke-width="9" filter="url(#neon)"/>
+      <g stroke="#2CE6FF" stroke-width="2" opacity=".7"><path d="M0 -106 v8 M0 106 v-8"/></g>
+    </svg>
+    <div class="c"><span class="m">Raging</span><span class="v num"><span data-to="68">68</span><span class="u">°</span></span><span class="g">GPU</span></div>
+    <div class="f"><span data-to="144">144</span> FPS</div>
+  </div></div></div></div>
+
+  <div class="scan"></div>
+  <button class="replay" id="replay" aria-label="Replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button>
+</div></div>
+<script>
+const st=document.getElementById('stage');
+function fit(){const s=Math.min(innerWidth/1200,innerHeight/750);st.style.transform='scale('+s+')'}
+addEventListener('resize',fit);fit();
+
+(function(){const kb=document.getElementById('kb');let h='';const rows=[[14,1],[14,1],[13,1.2],[12,1.4],[8,1]];let y=4;
+ rows.forEach((r,ri)=>{const n=r[0];let x=4;const w=ri==4?30:24;for(let i=0;i<n;i++){let kw=w;if(ri==4&&i==3)kw=118;if(ri==2&&i==12)kw=38;if(ri==3&&(i==0||i==11))kw=40;h+=`<rect x="${x}" y="${y}" width="${kw}" height="22" rx="2" fill="url(#kbg)" opacity="${.55+.45*Math.sin((x+y)/60)**2}" stroke="#04080F" stroke-width="1.5"/>`;x+=kw+3}y+=26});
+ kb.innerHTML=`<rect x="0" y="0" width="380" height="136" rx="6" fill="#06101C" stroke="#17405F"/>`+h.replace(/<rect x="(\d+)" y="(\d+)"/g,(m,a,b)=>`<rect x="${+a+2}" y="${+b+2}"`)+`<rect x="0" y="0" width="380" height="136" rx="6" fill="none" stroke="#2CE6FF" stroke-opacity=".35"/>`;
+ kb.setAttribute('filter','url(#neon)');})();
+
+document.querySelectorAll('.seg').forEach(b=>{const n=+b.dataset.n,l=+b.dataset.l,w=+b.dataset.w;let h='';for(let i=0;i<n;i++){const c=i<l?'l':(i<l+w?'w':'');h+=`<i class="${c}" style="--j:${i}"></i>`}b.innerHTML=h});
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let gen=0;
+function count(){if(reduce)return;const g=++gen;document.querySelectorAll('[data-to]').forEach(el=>{const to=+el.dataset.to,d=+(el.dataset.d||0),t0=performance.now()+1600,dur=1200;
+  function f(){if(g!==gen)return;const p=Math.min(1,Math.max(0,(performance.now()-t0)/dur));const e=1-Math.pow(1-p,3);el.textContent=(to*e).toFixed(d);if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)})}
+count();
+window.__T=()=>{gen++;document.querySelectorAll('[data-to]').forEach(el=>{el.textContent=(+el.dataset.to).toFixed(+(el.dataset.d||0))})};
+let done;function play(){clearTimeout(done);st.classList.remove('play');void st.offsetWidth;st.classList.add('play');count();done=setTimeout(settle,4600)}
+function settle(){st.classList.remove('play');window.__T()}
+done=setTimeout(settle,4600);
+document.getElementById('replay').onclick=play;
+</script>
+</body>
+</html>

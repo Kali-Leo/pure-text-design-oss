@@ -1,0 +1,21 @@
+{
+  "name": "pure-text-design-dev",
+  "private": true,
+  "description": "Local server for Pure Text Design",
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1156.0",
+    "@aws-sdk/s3-request-presigner": "3.1156.0",
+    "better-auth": "1.7.14",
+    "esbuild": "0.28.2",
+    "jose": "6.1.0",
+    "pg": "8.16.3",
+    "acorn": "8.19.0"
+  },
+  "devDependencies": {
+    "neon": "8.11.4"
+  },
+  "scripts": {
+    "start": "node claude-bridge.mjs",
+    "check": "sh check.sh"
+  }
+}

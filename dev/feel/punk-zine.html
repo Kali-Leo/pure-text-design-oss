@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Printer</title>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('play')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;900&family=Noto+Serif+SC:wght@400;900&family=Long+Cang&family=ZCOOL+QingKe+HuangYou&family=Special+Elite&display=block" rel="stylesheet">
+<style>
+:root{
+  --ink:#111;--paper:#eeebe3;--paper2:#e2ded3;--pink:#ff2e88;--yel:#ffe14a;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 14 -8.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --type:'Special Elite','Noto Serif SC',serif;
+  --serif:'Noto Serif SC',serif;
+  --sans:'Noto Sans SC',sans-serif;
+  --hand:'Long Cang','Noto Sans SC',cursive;
+  --block:'ZCOOL QingKe HuangYou','Noto Sans SC',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#1b1a18}
+#stage{position:absolute;left:50%;top:50%;width:1200px;height:750px;transform-origin:50% 50%;overflow:hidden;background:#cfcbc1}
+.abs{position:absolute}
+
+/* ---------- wall of pasted photocopies ---------- */
+#wall{position:absolute;inset:0}
+#wall::after{content:"";position:absolute;inset:0;background:var(--noise),var(--grain);opacity:.55;pointer-events:none;mix-blend-mode:multiply}
+.sheet{position:absolute;background:var(--paper);box-shadow:0 1px 0 rgba(0,0,0,.2),inset 0 0 40px rgba(0,0,0,.18)}
+.sheet.dark{background:#161513;color:#eeebe3}
+.sheet.y{background:var(--yel)}
+.sheet.p{background:var(--pink)}
+.big{font-family:var(--sans);font-weight:900;line-height:.86;letter-spacing:-.02em}
+.dots{background-image:radial-gradient(#111 38%,transparent 41%);background-size:9px 9px}
+.dots2{background-image:radial-gradient(#111 28%,transparent 31%);background-size:6px 6px}
+.lines{background:repeating-linear-gradient(0deg,#111 0 3px,transparent 3px 9px)}
+.torn-b{clip-path:polygon(0 0,100% 0,100% 88%,96% 92%,91% 87%,86% 95%,80% 89%,74% 97%,69% 90%,62% 94%,55% 88%,49% 96%,42% 90%,36% 98%,30% 91%,23% 95%,17% 89%,10% 97%,5% 90%,0 94%)}
+.torn-r{clip-path:polygon(0 0,92% 0,97% 6%,90% 13%,98% 21%,92% 30%,99% 38%,91% 47%,97% 55%,90% 63%,99% 71%,93% 80%,98% 89%,91% 100%,0 100%)}
+.torn-t{clip-path:polygon(0 8%,6% 2%,12% 9%,19% 0,27% 7%,33% 1%,41% 9%,48% 2%,56% 8%,62% 0,70% 7%,77% 2%,85% 9%,92% 1%,100% 6%,100% 100%,0 100%)}
+.tape{position:absolute;width:86px;height:26px;background:rgba(236,232,214,.78);box-shadow:0 1px 2px rgba(0,0,0,.25);clip-path:polygon(2% 0,98% 6%,100% 30%,97% 55%,100% 100%,3% 94%,0 70%,3% 40%);z-index:5}
+.tape.blk{background:rgba(20,20,20,.92)}
+.tape.pk{background:rgba(255,46,136,.85)}
+.pin{position:absolute;width:74px;height:20px;z-index:6}
+
+/* ---------- devices ---------- */
+.dev{position:absolute;transform:rotate(var(--r));z-index:3}
+.scrwrap{position:relative;overflow:hidden;background:var(--paper)}
+.scr{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:var(--paper);color:var(--ink)}
+.scr::after{content:"";position:absolute;inset:0;background:var(--noise);opacity:.35;pointer-events:none;mix-blend-mode:multiply;z-index:50}
+.laptop .lid{background:#151515;border-radius:16px 16px 4px 4px;padding:11px 11px 22px;box-shadow:6px 9px 0 rgba(0,0,0,.35)}
+.laptop .base{height:15px;margin:0 -34px;background:linear-gradient(#2a2a2a,#0e0e0e);border-radius:2px 2px 12px 12px;position:relative}
+.laptop .base::before{content:"";position:absolute;left:50%;top:0;width:90px;height:6px;margin-left:-45px;background:#000;border-radius:0 0 8px 8px}
+.sticker{position:absolute;z-index:6;font-family:var(--sans);font-weight:900}
+.tablet .body{background:#141414;border-radius:24px;padding:13px;box-shadow:6px 9px 0 rgba(0,0,0,.35)}
+.tablet .scrwrap{border-radius:8px}
+.phone .body{background:#141414;border-radius:28px;padding:9px;box-shadow:6px 9px 0 rgba(0,0,0,.35)}
+.phone .scrwrap{border-radius:20px}
+.watch .body{background:#141414;border-radius:38px;padding:10px;box-shadow:5px 7px 0 rgba(0,0,0,.35);position:relative;z-index:2}
+.watch .scrwrap{border-radius:28px;background:#121212}
+.watch .strap{position:absolute;left:30px;width:104px;background:#1d1d1d;background-image:repeating-linear-gradient(90deg,transparent 0 6px,rgba(255,255,255,.05) 6px 7px)}
+.watch .crown{position:absolute;right:-7px;top:62px;width:9px;height:30px;background:#2a2a2a;border-radius:3px}
+
+/* ---------- shared product bits ---------- */
+.rn{display:inline-block;font-style:normal;line-height:1;padding:.08em .1em .02em;margin:0 .02em;vertical-align:middle}
+.r-a{background:#111;color:#eeebe3;font-family:var(--sans);font-weight:900;transform:rotate(-4deg)}
+.r-b{background:var(--yel);color:#111;font-family:var(--serif);font-weight:900;transform:rotate(3deg)}
+.r-c{background:#fff;color:#111;font-family:var(--block);transform:rotate(-2deg);box-shadow:inset 0 0 0 2px #111}
+.r-d{background:var(--pink);color:#111;font-family:var(--sans);font-weight:900;transform:rotate(5deg)}
+.r-e{background:#d9d4c7;color:#111;font-family:var(--serif);font-weight:900;transform:rotate(-6deg)}
+.r-f{background:#fff;color:var(--pink);font-family:var(--sans);font-weight:900;transform:rotate(2deg) scale(1.08)}
+.typ{font-family:var(--type)}
+.hand{font-family:var(--hand)}
+.mk{color:var(--pink);font-family:var(--hand)}
+.hl{background:linear-gradient(transparent 38%,var(--yel) 38% 88%,transparent 88%)}
+
+/* ===== desktop ===== */
+.dsk{width:1280px;height:800px}
+.d-top{position:absolute;left:0;top:0;right:0;height:66px;background:#111;color:#eeebe3;display:flex;align-items:center;padding:0 22px 0 18px;gap:26px}
+.d-top .logo{font-size:30px;white-space:nowrap}
+.d-file{font-family:var(--type);font-size:16px;flex:1}
+.d-file span{opacity:.55;margin-left:14px;font-size:14px}
+.btn{display:inline-block;font-family:var(--sans);font-weight:900;font-size:15px;padding:9px 16px;border:2.5px solid #111}
+.btn.ghost{background:#eeebe3;color:#111;transform:rotate(-1.5deg)}
+.btn.hot{background:var(--pink);color:#111;transform:rotate(1.5deg);box-shadow:3px 3px 0 #eeebe3;margin-left:10px}
+.d-tools{position:absolute;left:0;top:66px;bottom:0;width:96px;background:var(--paper2);border-right:3px solid #111;padding:16px 10px;display:flex;flex-direction:column;gap:12px}
+.tool{background:var(--paper);border:2px solid #111;height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--sans);font-weight:900;font-size:13px}
+.tool svg{width:34px;height:30px}
+.tool:nth-child(odd){transform:rotate(-2deg)}
+.tool:nth-child(even){transform:rotate(1.5deg)}
+.tool.on{background:var(--yel);box-shadow:3px 3px 0 #111}
+.d-desk{position:absolute;left:96px;top:66px;width:894px;bottom:0;background:#bcb8ad;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:24px 24px}
+.spread{position:absolute;left:104px;top:34px;width:686px;height:500px;display:flex;gap:6px;transform:rotate(-.6deg)}
+.pg{position:relative;width:340px;height:500px;background:#f3f0e8;box-shadow:0 2px 0 rgba(0,0,0,.25),inset 0 0 30px rgba(0,0,0,.14);padding:22px 22px 18px;overflow:hidden}
+.pg .fol{position:absolute;bottom:12px;font-family:var(--type);font-size:12px}
+.pl .fol{left:22px}.pr .fol{right:22px}
+.hd{font-size:54px;white-space:nowrap;margin-left:-4px}
+.byl{font-family:var(--type);font-size:12px;margin:12px 0 10px;letter-spacing:.02em}
+.photo{position:relative;width:186px;height:142px;background:#fff;border:3px solid #111;transform:rotate(-3deg);margin:4px 0 0 2px}
+.photo svg{width:100%;height:100%;display:block}
+.cap{position:absolute;left:214px;top:154px;width:104px;font-family:var(--type);font-size:12px;line-height:1.5}
+.qa{font-family:var(--serif);font-size:13.5px;line-height:1.72;margin-top:16px}
+.qa b{font-family:var(--sans);font-weight:900;background:#111;color:#f3f0e8;padding:0 3px;margin-right:4px;font-size:12px}
+.sel{position:absolute;border:2px dashed var(--pink);z-index:4}
+.sel i{position:absolute;width:10px;height:10px;background:#fff;border:2px solid var(--pink)}
+.sel .tl{left:-6px;top:-6px}.sel .tr{right:-6px;top:-6px}.sel .bl{left:-6px;bottom:-6px}.sel .br{right:-6px;bottom:-6px}
+.sel .pill{position:absolute;left:30px;top:-34px;background:#111;color:#f3f0e8;font-family:var(--sans);font-weight:500;font-size:12px;padding:4px 10px;white-space:nowrap}
+.wk{background:#111;color:#f3f0e8;display:inline-block;font-family:var(--sans);font-weight:900;font-size:40px;padding:6px 12px 8px;transform:rotate(-2deg);margin:-2px 0 0 -6px}
+.wk-sub{font-family:var(--type);font-size:13px;margin:8px 0 6px}
+.gig{position:relative;border-bottom:2px dashed #111;padding:10px 0 9px;display:grid;grid-template-columns:62px 1fr auto;gap:2px 10px;align-items:baseline}
+.gig .dt{font-family:var(--type);font-size:13px;line-height:1.3}
+.gig .vn{font-family:var(--sans);font-weight:900;font-size:17px}
+.gig .ln{grid-column:2;font-family:var(--serif);font-size:13px}
+.gig .pr{font-family:var(--type);font-size:16px;grid-row:1/3;grid-column:3}
+.coupon{margin-top:16px;border:2.5px dashed #111;padding:10px 12px;display:flex;align-items:center;gap:10px;font-family:var(--sans);font-weight:900;font-size:15px;transform:rotate(1deg);background:#fff}
+.coupon small{display:block;font-family:var(--type);font-weight:400;font-size:12px}
+.thumbs{position:absolute;left:104px;right:104px;bottom:58px;display:flex;gap:14px;align-items:flex-end}
+.th{width:62px;height:42px;background:#f3f0e8;box-shadow:inset 0 0 8px rgba(0,0,0,.2);position:relative;display:flex}
+.th::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid #bbb}
+.th.on{outline:3px solid #111;outline-offset:2px;background:var(--yel)}
+.th em{position:absolute;top:48px;left:0;right:0;text-align:center;font-family:var(--type);font-style:normal;font-size:11px}
+.d-stat{position:absolute;left:0;right:0;bottom:0;height:30px;border-top:2px solid #111;background:var(--paper2);font-family:var(--type);font-size:12px;display:flex;align-items:center;gap:22px;padding:0 16px}
+.d-side{position:absolute;right:0;top:66px;bottom:0;width:290px;background:var(--paper);border-left:3px solid #111;padding:16px 18px}
+.side-h{display:flex;align-items:baseline;justify-content:space-between}
+.side-h b{font-family:var(--hand);font-weight:400;font-size:36px;line-height:1}
+.side-h span{font-family:var(--type);font-size:13px}
+.scraps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 16px}
+.scrap{height:66px;background:#fff;border:2px solid #111;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.scrap:nth-child(3n+1){transform:rotate(-2deg)}.scrap:nth-child(3n+2){transform:rotate(1.5deg)}.scrap:nth-child(3n){transform:rotate(-.5deg)}
+.rule{height:10px;background:#111;margin:0 -18px 14px;clip-path:polygon(0 30%,8% 0,17% 40%,26% 10%,35% 50%,44% 0,52% 40%,61% 10%,70% 50%,80% 0,89% 40%,100% 10%,100% 100%,0 100%)}
+.set-h{font-family:var(--sans);font-weight:900;font-size:18px;margin-bottom:10px}
+.sl{display:grid;grid-template-columns:44px 1fr 34px;align-items:center;gap:8px;font-family:var(--sans);font-weight:500;font-size:13px;margin-bottom:11px}
+.sl .tr{height:6px;background:#111;position:relative;border-radius:3px}
+.sl .tr i{position:absolute;top:-8px;width:20px;height:20px;background:var(--yel);border:2.5px solid #111;transform:rotate(45deg)}
+.sl em{font-family:var(--type);font-style:normal;font-size:12px;text-align:right}
+.chips{display:flex;gap:6px;margin:4px 0 12px}
+.chip{border:2px solid #111;padding:3px 9px;font-family:var(--sans);font-weight:500;font-size:13px}
+.chip.on{background:#111;color:var(--paper)}
+.kv{display:flex;justify-content:space-between;font-family:var(--type);font-size:14px;border-bottom:1px dashed #111;padding:6px 0}
+.shop{margin-top:14px;background:var(--yel);border:2.5px solid #111;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;transform:rotate(-1deg)}
+.shop b{font-family:var(--sans);font-weight:900;font-size:15px;display:block}
+.shop small{font-family:var(--type);font-size:12px}
+.shop span{background:#111;color:var(--yel);font-family:var(--sans);font-weight:900;font-size:13px;padding:5px 10px}
+
+/* ===== phone ===== */
+.ph{width:360px;height:740px}
+.p-stat{height:30px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-family:var(--type);font-size:13px}
+.p-head{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 0 14px;height:58px}
+.p-head .logo{font-size:30px}
+.p-head .mk{font-size:23px;transform:rotate(-4deg)}
+.p-tabs{display:flex;gap:22px;padding:6px 20px 0;font-family:var(--sans);font-weight:900;font-size:17px;height:40px}
+.p-tabs span{opacity:.45}
+.p-tabs .on{opacity:1;position:relative}
+.p-tabs .on::after{content:"";position:absolute;left:-4px;right:-6px;bottom:-4px;height:7px;background:var(--pink);transform:rotate(-2deg);z-index:-1}
+.cover{position:relative;margin:12px 0 0 22px;width:316px;height:318px;background:#f6f3eb;box-shadow:0 2px 0 rgba(0,0,0,.3),inset 0 0 30px rgba(0,0,0,.16);transform:rotate(-2deg);overflow:hidden;border:2px solid #111}
+.cover .bigz{position:absolute;left:14px;top:10px;font-family:var(--sans);font-weight:900;font-size:150px;line-height:1;background:#111;color:#f6f3eb;padding:0 8px 6px;transform:rotate(-3deg)}
+.cover .no{position:absolute;left:186px;top:22px;font-family:var(--type);font-size:42px;line-height:1}
+.cover .no2{position:absolute;left:188px;top:70px;font-family:var(--type);font-size:12px;line-height:1.5;width:110px}
+.cover .ph-photo{position:absolute;left:150px;top:118px;width:150px;height:118px;border:2.5px solid #111;background:#fff;transform:rotate(4deg)}
+.cover .toc{position:absolute;left:16px;top:196px;font-family:var(--serif);font-size:13.5px;line-height:1.75;width:140px}
+.cover .toc b{font-family:var(--sans);font-weight:900}
+.price{position:absolute;right:12px;bottom:12px;width:82px;height:82px;border-radius:50%;background:var(--yel);border:2.5px solid #111;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(12deg);font-family:var(--sans);font-weight:900;font-size:24px;line-height:1}
+.price small{font-size:12px;font-weight:500;margin-top:3px}
+.minis{display:flex;gap:14px;padding:22px 18px 0}
+.mini{flex:1}
+.mini .cv{height:128px;border:2px solid #111;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:8px}
+.mini .cv.k{background:#141414;color:#f3f0e8;transform:rotate(1.5deg)}
+.mini .cv.p{background:var(--pink);transform:rotate(-1.5deg)}
+.mini .cv b{font-family:var(--sans);font-weight:900;font-size:30px;line-height:.95}
+.mini p{font-family:var(--type);font-size:12px;margin-top:8px}
+.p-bar{position:absolute;left:0;right:0;bottom:0;height:70px;background:#111;color:#eeebe3;display:flex;align-items:center;justify-content:space-around;font-family:var(--sans);font-weight:500;font-size:12px;clip-path:polygon(0 10%,7% 0,15% 9%,24% 2%,33% 10%,42% 1%,51% 9%,60% 0,69% 8%,78% 1%,88% 9%,100% 2%,100% 100%,0 100%)}
+.p-bar div{display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:6px}
+.p-bar svg{width:24px;height:22px}
+.p-bar .make{width:54px;height:54px;border-radius:50%;background:var(--pink);color:#111;justify-content:center;font-weight:900;font-size:13px;border:3px solid #eeebe3;margin-top:-16px;padding:0}
+.p-bar .make b{font-size:26px;line-height:.8}
+
+/* ===== tablet ===== */
+.tb{width:820px;height:1180px;background:#bcb8ad}
+.t-top{height:70px;background:#111;color:#eeebe3;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-family:var(--type);font-size:20px}
+.t-top .r{display:flex;gap:12px}
+.t-top .r span{font-family:var(--sans);font-weight:900;font-size:16px;border:2px solid #eeebe3;padding:5px 14px}
+.t-top .r span.y{background:var(--yel);color:#111;border-color:var(--yel)}
+.t-page{position:absolute;left:42px;top:102px;width:736px;height:930px;background:#f4f1e9;box-shadow:0 3px 0 rgba(0,0,0,.3),inset 0 0 50px rgba(0,0,0,.14);transform:rotate(.7deg);padding:34px 44px;overflow:hidden}
+.t-page .kick{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--type);font-size:16px;border-bottom:3px solid #111;padding-bottom:10px}
+.t-page .kick .mk{font-size:28px;transform:rotate(-3deg)}
+.chord{position:relative;height:190px;margin-top:22px;display:flex;align-items:center}
+.chord .say{font-family:var(--hand);font-size:60px;line-height:1;flex:1;white-space:nowrap}
+.chord .nm{font-size:58px;margin-right:22px}
+.chord svg{width:150px;height:186px;flex:none}
+.chord:nth-of-type(2) .say{padding-left:30px}
+.chord:nth-of-type(3) .say{padding-left:70px}
+.now{margin-top:30px;font-family:var(--sans);font-weight:900;font-size:76px;line-height:1;white-space:nowrap}
+.now .rn{padding:.06em .12em .1em}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:24px;font-family:var(--type);font-size:16px}
+.foot .stamp{border:3px solid var(--pink);color:var(--pink);font-family:var(--sans);font-weight:900;font-size:20px;padding:4px 12px;transform:rotate(-6deg)}
+.t-bot{position:absolute;left:0;right:0;bottom:0;height:120px;background:#111;display:flex;align-items:center;gap:16px;padding:0 30px}
+.t-bot .pp{width:58px;height:78px;background:#e8e4da;position:relative}
+.t-bot .pp em{position:absolute;bottom:-1px;left:0;right:0;text-align:center;font-family:var(--type);font-style:normal;font-size:13px}
+.t-bot .pp.on{outline:4px solid var(--pink);outline-offset:3px}
+.t-bot .nx{margin-left:auto;font-family:var(--sans);font-weight:900;font-size:20px;color:#111;background:var(--yel);padding:12px 22px;transform:rotate(-2deg)}
+
+/* ===== watch ===== */
+.wt{width:198px;height:242px;background:#121212;color:#eeebe3}
+.wt::after{opacity:.0}
+.w-top{display:flex;justify-content:space-between;align-items:center;padding:20px 22px 0}
+.w-top .logo{font-size:17px}
+.w-top .typ{font-size:13px}
+@property --n{syntax:'<integer>';inherits:true;initial-value:64}
+.w-num{--n:64;counter-reset:n var(--n);text-align:center;margin-top:6px;line-height:1}
+.w-num b{font-family:var(--sans);font-weight:900;font-size:86px;letter-spacing:-.03em}
+.w-num b::before{content:counter(n)}
+.w-num span{font-family:var(--type);font-size:15px;opacity:.7;margin-left:2px}
+.w-bar{display:flex;gap:4px;padding:2px 24px 0}
+.w-bar i{flex:1;height:16px;background:#3a3a3a;transform:skewX(-12deg)}
+.w-bar i.f{background:var(--pink)}
+.w-foot{text-align:center;font-family:var(--sans);font-weight:500;font-size:13px;margin-top:12px;opacity:.85}
+
+/* ---------- replay ---------- */
+#replay{position:absolute;right:14px;bottom:12px;z-index:30;font-family:var(--type);font-size:12px;color:#eeebe3;background:#111;border:0;padding:4px 10px 3px;cursor:pointer;opacity:.55;transform:rotate(-2deg)}
+#replay:hover{opacity:1}
+
+/* ---------- photocopier pass ---------- */
+#scan{position:absolute;inset:0;z-index:20;pointer-events:none;background:#d6d2c8;clip-path:inset(0 0 0 100%)}
+#lamp{position:absolute;top:-20px;bottom:-20px;width:70px;left:-90px;z-index:21;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(214,255,226,.55) 35%,#f6fff8 50%,rgba(214,255,226,.55) 65%,transparent);filter:blur(1px)}
+
+/* ---------- motion: photocopy + stop‑motion paste‑up ---------- */
+.play #scan{animation:scan 1s linear both}
+.play #lamp{animation:lamp 1s linear both}
+@keyframes scan{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
+@keyframes lamp{0%{left:-90px;opacity:1}96%{opacity:1}100%{left:1220px;opacity:0}}
+.play .dev{animation:slap .42s steps(4,end) both;animation-delay:var(--d)}
+@keyframes slap{
+  0%{opacity:0;transform:translate(var(--fx),-40px) rotate(calc(var(--r) + 9deg)) scale(1.18)}
+  25%{opacity:1}
+  97%,100%{opacity:1;transform:rotate(var(--r))}}
+.play #wall{animation:jolt 2.2s steps(1,end) both .9s}
+@keyframes jolt{
+  0%,17%,33%,50%,66%,72%,100%{transform:none}
+  18%{transform:translate(3px,-2px)}22%{transform:translate(-2px,1px)}
+  34%{transform:translate(-3px,2px)}38%{transform:translate(2px,-1px)}
+  51%{transform:translate(2px,3px)}55%{transform:translate(-1px,-1px)}
+  67%{transform:translate(-2px,2px)}70%{transform:translate(1px,0)}}
+.play .tape,.play .pin,.play .sticker{animation:tap .24s steps(3,end) both;animation-delay:var(--t,2.3s)}
+@keyframes tap{0%{opacity:0;transform:var(--tf,none) scale(1.6)}40%{opacity:1}97%,100%{opacity:1;transform:var(--tf,none)}}
+.play .logo .rn{animation:cut .16s steps(2,end) both;animation-delay:calc(2.45s + var(--i,0)*.11s)}
+@keyframes cut{0%{opacity:0;scale:1.7}97%,100%{opacity:1;scale:1}}
+.play .ring{animation:ring .7s steps(7,end) both 2.85s}
+@keyframes ring{from{stroke-dashoffset:520}97%,to{stroke-dashoffset:0}}
+.play .w-num{animation:count 1.5s steps(16,end) both 2.1s}
+@keyframes count{from{--n:0}97%,to{--n:64}}
+.play .w-bar i{animation:cut .12s steps(2,end) both;animation-delay:calc(2.1s + var(--i,0)*.12s)}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important}
+  #replay{display:none}
+}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="3" cy="3" r="1.9" fill="#111"/></pattern>
+    <pattern id="ht2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="2.5" cy="2.5" r="1" fill="#111"/></pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <mask id="fm"><rect width="200" height="150" fill="url(#fade)"/></mask>
+    <symbol id="gtr" viewBox="0 0 200 150">
+      <rect width="200" height="150" fill="#fff"/>
+      <rect width="200" height="150" fill="url(#ht)" mask="url(#fm)"/>
+      <rect x="0" y="118" width="200" height="32" fill="url(#ht2)"/>
+      <g fill="#111">
+        <polygon points="74,33 68,14 82,22 83,4 93,19 102,2 104,21 118,10 112,31 104,44 82,44"/>
+        <circle cx="93" cy="35" r="13"/>
+        <polygon points="80,48 108,46 116,104 74,104"/>
+        <polygon points="76,102 93,102 84,150 64,150"/>
+        <polygon points="97,102 114,100 134,150 114,150"/>
+        <polygon points="104,52 118,50 150,70 146,78 116,64"/>
+        <polygon points="80,52 70,58 76,90 100,98 102,90 84,84"/>
+      </g>
+      <g transform="rotate(-28 106 90)">
+        <ellipse cx="96" cy="92" rx="26" ry="17" fill="#fff" stroke="#111" stroke-width="5"/>
+        <ellipse cx="84" cy="92" rx="10" ry="14" fill="#111"/>
+        <circle cx="100" cy="92" r="5" fill="#111"/>
+        <rect x="118" y="88" width="66" height="8" fill="#111"/>
+        <rect x="180" y="85" width="16" height="14" fill="#111"/>
+      </g>
+      <g fill="#fff"><rect x="150" y="16" width="3" height="3"/><rect x="160" y="30" width="3" height="3"/><rect x="40" y="22" width="3" height="3"/><rect x="28" y="60" width="3" height="3"/></g>
+    </symbol>
+    <symbol id="chord" viewBox="0 0 150 186">
+      <g stroke="#111" stroke-linecap="round" fill="none">
+        <path d="M14 26 L136 24" stroke-width="7"/>
+        <path d="M14 62 L136 61 M14 98 L137 97 M13 134 L136 134 M14 170 L136 171" stroke-width="2.5"/>
+        <path d="M14 26 L13 170 M38 25 L38 171 M62 25 L63 170 M86 25 L86 170 M110 24 L111 171 M135 24 L135 171" stroke-width="2.5"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="stage">
+  <div id="wall">
+    <!-- pasted layers -->
+    <div class="sheet torn-r" style="left:-20px;top:-30px;width:340px;height:300px;transform:rotate(-4deg)">
+      <div class="big abs" style="left:30px;top:44px;font-size:180px;color:#111;opacity:.9">Saturday</div>
+      <div class="abs dots" style="left:0;top:220px;width:340px;height:80px;opacity:.75"></div>
+    </div>
+    <div class="sheet dark torn-b" style="left:250px;top:-40px;width:300px;height:170px;transform:rotate(3deg)">
+      <div class="big abs" style="left:18px;top:56px;font-size:96px;color:#eeebe3;font-family:'Special Elite';font-weight:400;letter-spacing:.02em">LOUD</div>
+    </div>
+    <div class="sheet y torn-b" style="left:520px;top:-26px;width:290px;height:260px;transform:rotate(-2deg)">
+      <div class="abs dots2" style="inset:0;opacity:.5"></div>
+      <div class="big abs" style="left:24px;top:60px;font-size:110px;color:#111">Woo</div>
+      <div class="abs typ" style="left:150px;top:80px;font-size:22px;line-height:1.25;color:#111">B2<br>20:30<br>¥40</div>
+    </div>
+    <div class="sheet torn-t" style="left:780px;top:-20px;width:440px;height:240px;transform:rotate(2.5deg)">
+      <div class="abs lines" style="left:0;top:40px;width:440px;height:200px;opacity:.85"></div>
+      <div class="big abs" style="left:150px;top:62px;font-size:120px;color:#111;background:#eeebe3;padding:0 10px">DIY</div>
+    </div>
+    <div class="sheet torn-r" style="left:-30px;top:250px;width:290px;height:300px;transform:rotate(2deg);background:#dcd7cb">
+      <div class="abs dots" style="left:20px;top:30px;width:220px;height:220px;border-radius:50%;opacity:.8"></div>
+    </div>
+    <div class="sheet p torn-t" style="left:780px;top:430px;width:300px;height:360px;transform:rotate(-5deg)">
+      <div class="abs dots2" style="inset:0;opacity:.35"></div>
+      <div class="big abs" style="left:14px;top:150px;font-size:150px;color:#111">Shut up</div>
+    </div>
+    <div class="sheet torn-t" style="left:1040px;top:200px;width:200px;height:600px;transform:rotate(-1.5deg)">
+      <div class="abs typ" style="left:24px;top:40px;font-size:15px;line-height:1.7;color:#111;width:150px">Download now<br>Change a book now<br>————<br>Sunday 15:00<br>TianTai</div>
+      <div class="abs dots" style="left:0;top:300px;width:200px;height:300px;opacity:.6"></div>
+    </div>
+    <!-- bottom-left flyer -->
+    <div class="sheet torn-t" style="left:30px;top:452px;width:560px;height:330px;transform:rotate(-1.2deg);background:#f1eee6">
+      <div class="abs" style="left:24px;top:30px;font-size:68px;line-height:1;white-space:nowrap">
+        <i class="rn r-a">From</i><i class="rn r-b">Im so glad to see you</i><i class="rn r-c" style="margin-left:10px">Move</i><i class="rn r-d">Hand</i>
+      </div>
+      <svg class="abs" style="left:384px;top:30px;width:150px;height:113px;transform:rotate(4deg);border:3px solid #111"><use href="#gtr"/></svg>
+      <div class="abs typ" style="left:30px;top:132px;font-size:18px;line-height:1.5;color:#111;width:300px">Saturday 20:30 · Basement B2<br>Noise Sisters / Noise<br>Ticket ¥40 · Student ¥30</div>
+      <div class="abs hand" style="left:300px;top:150px;font-size:36px;color:var(--pink);transform:rotate(-7deg)">earphones!</div>
+    </div>
+    <div class="sheet dark" style="left:440px;top:640px;width:330px;height:140px;transform:rotate(3deg)">
+      <div class="abs" style="left:22px;top:24px;font-family:var(--block);font-size:46px;color:var(--yel)">Only one night</div>
+    </div>
+    <!-- safety pins & staples on wall -->
+    <svg class="pin" style="left:332px;top:470px;transform:rotate(-24deg);--tf:rotate(-24deg);--t:2.7s" viewBox="0 0 74 20"><path d="M6 10 Q6 3 13 3 L60 3 Q70 3 70 10 Q70 17 60 17 L18 17" fill="none" stroke="#777" stroke-width="2.5"/><path d="M6 10 L54 15" stroke="#999" stroke-width="2"/><rect x="0" y="5" width="13" height="10" rx="2" fill="#555"/></svg>
+    <svg class="pin" style="left:1062px;top:640px;transform:rotate(58deg);--tf:rotate(58deg);--t:2.8s" viewBox="0 0 74 20"><path d="M6 10 Q6 3 13 3 L60 3 Q70 3 70 10 Q70 17 60 17 L18 17" fill="none" stroke="#777" stroke-width="2.5"/><path d="M6 10 L54 15" stroke="#999" stroke-width="2"/><rect x="0" y="5" width="13" height="10" rx="2" fill="#555"/></svg>
+
+    <!-- ===== LAPTOP ===== -->
+    <div class="dev laptop" style="left:34px;top:44px;--r:-1.6deg;--d:.95s;--fx:-30px">
+      <div class="lid">
+        <div class="scrwrap" style="width:563px;height:352px">
+          <div class="scr dsk" style="transform:scale(.44)">
+            <header class="d-top">
+              <div class="logo"><i class="rn r-f" style="--i:0">Resume</i><i class="rn r-b" style="--i:1">India</i><i class="rn r-c" style="--i:2">Machine</i></div>
+              <div class="d-file">Boo #07 · Rule 4–5 page<span>Saved 21:06</span></div>
+              <span class="btn ghost">Preview</span><span class="btn hot">Print 100 Grandpa →</span>
+            </header>
+            <aside class="d-tools">
+              <div class="tool on"><svg viewBox="0 0 34 30"><circle cx="8" cy="22" r="5" fill="none" stroke="#111" stroke-width="3"/><circle cx="20" cy="24" r="5" fill="none" stroke="#111" stroke-width="3"/><path d="M11 18 L30 3 M17 20 L26 4" stroke="#111" stroke-width="3"/></svg>Cut</div>
+              <div class="tool"><svg viewBox="0 0 34 30"><rect x="11" y="10" width="12" height="18" fill="#111"/><rect x="12" y="2" width="10" height="8" fill="none" stroke="#111" stroke-width="2.5"/></svg>glue</div>
+              <div class="tool"><svg viewBox="0 0 34 30"><circle cx="15" cy="15" r="11" fill="none" stroke="#111" stroke-width="4"/><circle cx="15" cy="15" r="4" fill="#111"/><path d="M24 22 L34 26" stroke="#111" stroke-width="4"/></svg>tape</div>
+              <div class="tool"><svg viewBox="0 0 34 30"><path d="M4 26 L8 18 L26 2 L32 8 L14 24 Z" fill="#111"/></svg>Pens, markers</div>
+              <div class="tool"><svg viewBox="0 0 34 30"><rect x="13" y="2" width="8" height="12" fill="#111"/><rect x="5" y="14" width="24" height="7" fill="#111"/><rect x="3" y="24" width="28" height="4" fill="none" stroke="#111" stroke-width="2"/></svg>signature stamp</div>
+              <div class="tool"><svg viewBox="0 0 34 30"><text x="2" y="25" font-family="Noto Sans SC" font-weight="900" font-size="22" fill="#111">chars</text><rect x="20" y="6" width="12" height="20" fill="#111"/></svg>Cut Words</div>
+            </aside>
+            <main class="d-desk">
+              <div class="spread">
+                <div class="pg pl">
+                  <div class="hd"><i class="rn r-a">Woo</i><i class="rn r-b">Sound</i><i class="rn r-c">Sister</i><i class="rn r-d">Sister</i></div>
+                  <div class="byl">Interview · Man/Ahma · Shoot/Black</div>
+                  <div class="photo"><svg><use href="#gtr"/></svg><div class="tape" style="left:50px;top:-12px;transform:rotate(-4deg);--tf:rotate(-4deg);--t:2.35s"></div></div>
+                  <div class="sel" style="left:18px;top:150px;width:200px;height:158px"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><span class="pill">Rotate −3° · Print again · Delete</span></div>
+                  <div class="cap">They are in the basement B2 We rehearsed for two years. </div>
+                  <div class="mk abs" style="left:226px;top:216px;font-size:26px;transform:rotate(-8deg);line-height:1">← Its so loud!!</div>
+                  <div class="qa">
+                    <p><b>Question</b>Why are you in a band? </p>
+                    <p><b>Answer</b>Because nobody asked us to perform. </p>
+                    <p><b>Question</b>Can play chords? </p>
+                    <p><b>Answer</b>three. Its good enough. </p>
+                    <p><b>Question</b>You want to say something to the neighbors? </p>
+                    <p><b>Answer</b>Sorry, Well do it next week. </p>
+                  </div>
+                  <div class="fol">Boo #07 — 4</div>
+                </div>
+                <div class="pg pr">
+                  <div class="wk">Details</div>
+                  <div class="wk-sub">Three rounds, Its not expensive. </div>
+                  <div class="gig"><div class="dt">Friday<br>21:00</div><div class="vn">Recycling Bin Livehouse</div><div class="pr">¥40</div><div class="ln">Electrical Shock / Line 3</div></div>
+                  <div class="gig"><div class="dt">Saturday<br>20:30</div><div class="vn">Basement B2</div><div class="pr">¥40</div><div class="ln">Noise Sisters / Noise · Student ¥30</div>
+                    <svg class="abs" style="left:-14px;top:-6px;width:320px;height:80px;overflow:visible" viewBox="0 0 320 80"><path class="ring" d="M60 8 C150 -8 300 0 312 30 C322 62 200 80 90 74 C20 70 -6 52 8 30 C20 12 70 4 140 6" fill="none" stroke="#ff2e88" stroke-width="4" stroke-linecap="round" stroke-dasharray="520"/></svg>
+                    <span class="mk abs" style="right:-8px;top:-30px;font-size:28px;transform:rotate(8deg)">Watch this!!</span></div>
+                  <div class="gig" style="border-bottom:0"><div class="dt">Sunday<br>15:00</div><div class="vn">Tiantai Change Editions</div><div class="pr">Free</div><div class="ln">Download now, Change a book now</div></div>
+                  <div class="coupon"><svg width="30" height="26" viewBox="0 0 34 30"><circle cx="8" cy="22" r="5" fill="none" stroke="#111" stroke-width="3"/><circle cx="20" cy="24" r="5" fill="none" stroke="#111" stroke-width="3"/><path d="M11 18 L30 3 M17 20 L26 4" stroke="#111" stroke-width="3"/></svg><div>Use this voucher Saturday entry discount ¥10<small>Cut off, Dont take a photo. </small></div></div>
+                  <div class="fol">5</div>
+                </div>
+              </div>
+              <div class="thumbs">
+                <div class="th"><em>Cover</em></div><div class="th"><em>2–3</em></div><div class="th on"><em>4–5</em></div><div class="th"><em>6–7</em></div><div class="th"><em>8–9</em></div><div class="th"><em>10–11</em></div><div class="th"><em>12–13</em></div><div class="th"><em>Back cover</em></div>
+              </div>
+              <div class="d-stat"><span>16 page · A5 Fold in half</span><span>Zoom 100%</span><span style="margin-left:auto">ink cartridge ▮▮▮▯</span></div>
+            </main>
+            <aside class="d-side">
+              <div class="side-h"><b>Materials pile</b><span>37 Films</span></div>
+              <div class="scraps">
+                <div class="scrap" style="background:var(--yel)"><b style="font-family:var(--sans);font-weight:900;font-size:40px">Woo</b></div>
+                <div class="scrap" style="background:#111"><b style="font-family:var(--serif);font-weight:900;font-size:44px;color:#fff">! </b></div>
+                <div class="scrap"><svg width="80" height="62"><use href="#gtr"/></svg></div>
+                <div class="scrap"><svg width="60" height="20" viewBox="0 0 74 20"><path d="M6 10 Q6 3 13 3 L60 3 Q70 3 70 10 Q70 17 60 17 L18 17" fill="none" stroke="#111" stroke-width="3"/><path d="M6 10 L54 15" stroke="#111" stroke-width="2.5"/><rect x="0" y="5" width="13" height="10" rx="2" fill="#111"/></svg></div>
+                <div class="scrap" style="background:var(--pink)"><b style="font-family:'Special Elite';font-size:26px">LIVE</b></div>
+                <div class="scrap"><svg width="56" height="40" viewBox="0 0 56 40"><rect x="2" y="2" width="52" height="34" rx="3" fill="none" stroke="#111" stroke-width="3"/><circle cx="18" cy="17" r="6" fill="none" stroke="#111" stroke-width="3"/><circle cx="38" cy="17" r="6" fill="none" stroke="#111" stroke-width="3"/><path d="M12 36 L16 28 L40 28 L44 36" fill="none" stroke="#111" stroke-width="3"/></svg></div>
+                <div class="scrap"><b style="font-family:var(--block);font-size:28px;border:3px solid #111;padding:0 4px;transform:rotate(-8deg)">¥40</b></div>
+                <div class="scrap" style="background:#111"><svg width="56" height="40" viewBox="0 0 56 40"><path d="M4 30 C14 8 30 4 46 16 M38 6 L47 17 L34 22" fill="none" stroke="#ff2e88" stroke-width="4" stroke-linecap="round"/></svg></div>
+                <div class="scrap"><b class="hand" style="font-size:30px">Its so loud</b></div>
+              </div>
+              <div class="rule"></div>
+              <div class="set-h">Print settings</div>
+              <div class="sl">Concentration<div class="tr"><i style="left:76%"></i></div><em>Deep</em></div>
+              <div class="sl">Particles<div class="tr"><i style="left:58%"></i></div><em>Bold</em></div>
+              <div class="sl">Slanted<div class="tr"><i style="left:24%"></i></div><em>2°</em></div>
+              <div class="chips"><span class="chip on">A5 Fold in half</span><span class="chip">A4</span><span class="chip">B5</span></div>
+              <div class="kv"><span>Number of items</span><span>100</span></div>
+              <div class="kv"><span>Pin</span><span>2 Min</span></div>
+              <div class="shop"><div><b>Old Wang Tuwen</b><small>0.3 km · NYO ¥36</small></div><span>Order now</span></div>
+            </aside>
+          </div>
+        </div>
+      </div>
+      <div class="base"></div>
+      <div class="sticker" style="left:-14px;top:330px;background:var(--pink);font-size:15px;padding:3px 8px;transform:rotate(-9deg);--tf:rotate(-9deg);--t:2.5s;border:2px solid #111">DIY</div>
+      <div class="tape" style="left:-28px;top:-6px;transform:rotate(-38deg);--tf:rotate(-38deg);--t:2.3s"></div>
+      <div class="tape blk" style="right:-30px;top:-2px;transform:rotate(33deg);--tf:rotate(33deg);--t:2.4s"></div>
+    </div>
+
+    <!-- ===== PHONE ===== -->
+    <div class="dev phone" style="left:628px;top:282px;--r:4deg;--d:1.55s;--fx:20px">
+      <div class="body">
+        <div class="scrwrap" style="width:180px;height:370px">
+          <div class="scr ph" style="transform:scale(.5)">
+            <div class="p-stat"><span>21:07</span><span>▮▮▮ 62%</span></div>
+            <div class="p-head"><div class="logo"><i class="rn r-f" style="--i:3">Resume</i><i class="rn r-b" style="--i:4">India</i><i class="rn r-c" style="--i:5">Machine</i></div><span class="mk">Today 3 This new issue</span></div>
+            <div class="p-tabs"><span class="on">New Issue</span><span>Nearby</span><span>Exchange</span></div>
+            <div class="cover">
+              <div class="bigz">Boo</div>
+              <div class="no">#07</div>
+              <div class="no2">October · 16 page<br>Manual printing 100 Grandpa</div>
+              <svg class="ph-photo"><use href="#gtr"/></svg>
+              <div class="toc"><b>Noise Sisters</b> Interview<br><b>Three chords</b> Learn on your own<br><b>Details</b> Three rounds</div>
+              <div class="price">¥8<small>Changeable</small></div>
+              <div class="tape" style="left:110px;top:-10px;width:96px;transform:rotate(3deg);--tf:rotate(3deg);--t:2.55s"></div>
+            </div>
+            <div class="minis">
+              <div class="mini"><div class="cv k"><b>Basement<br><span style="font-family:'Special Elite';font-weight:400;font-size:16px">Summer issue</span></b></div><p>¥5 · 32 People want</p></div>
+              <div class="mini"><div class="cv p"><b>Leave me alone<br><span style="font-family:'Special Elite';font-weight:400;font-size:16px">#2</span></b></div><p>¥6 · Changeable</p></div>
+            </div>
+            <div class="p-bar">
+              <div><svg viewBox="0 0 24 22"><rect x="3" y="2" width="14" height="18" fill="#eeebe3"/><rect x="7" y="5" width="14" height="16" fill="none" stroke="#eeebe3" stroke-width="2"/></svg>New Issue</div>
+              <div><svg viewBox="0 0 24 22"><path d="M12 21 C4 12 4 8 4 7 A8 6 0 0 1 20 7 C20 8 20 12 12 21Z" fill="none" stroke="#eeebe3" stroke-width="2.5"/><circle cx="12" cy="8" r="3" fill="#eeebe3"/></svg>Nearby</div>
+              <div class="make"><b>+</b>Create a book</div>
+              <div><svg viewBox="0 0 24 22"><path d="M3 7 L18 7 L14 3 M21 15 L6 15 L10 19" fill="none" stroke="#eeebe3" stroke-width="2.5"/></svg>Exchange</div>
+              <div><svg viewBox="0 0 24 22"><circle cx="12" cy="7" r="5" fill="#eeebe3"/><path d="M3 21 C4 14 20 14 21 21" fill="#eeebe3"/></svg>Profile</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tape pk" style="left:52px;top:-12px;width:92px;transform:rotate(-6deg);--tf:rotate(-6deg);--t:2.45s"></div>
+    </div>
+
+    <!-- ===== TABLET ===== -->
+    <div class="dev tablet" style="left:836px;top:30px;--r:-2.4deg;--d:1.25s;--fx:30px">
+      <div class="body">
+        <div class="scrwrap" style="width:312px;height:448.4px">
+          <div class="scr tb" style="transform:scale(.38)">
+            <div class="t-top"><span>← Boo #07</span><span>6 / 16</span><div class="r"><span>Save</span><span class="y">Change a book</span></div></div>
+            <div class="t-page">
+              <div class="kick"><span>Boo #07 · Learn Section</span><span class="mk">Remove and stick to the wall</span></div>
+              <div class="chord"><div class="say">This is a chord</div><i class="rn r-a nm">A</i><svg viewBox="0 0 150 186"><use href="#chord"/><g fill="#111"><circle cx="62" cy="80" r="10"/><circle cx="86" cy="80" r="10"/><circle cx="110" cy="80" r="10"/></g><g font-family="Special Elite" font-size="18" text-anchor="middle"><text x="14" y="16">×</text><text x="38" y="16">o</text><text x="135" y="16">o</text></g></svg></div>
+              <div class="chord"><div class="say">This is another one</div><i class="rn r-d nm">D</i><svg viewBox="0 0 150 186"><use href="#chord"/><g fill="#111"><circle cx="86" cy="80" r="10"/><circle cx="110" cy="116" r="10"/><circle cx="135" cy="80" r="10"/></g><g font-family="Special Elite" font-size="18" text-anchor="middle"><text x="14" y="16">×</text><text x="38" y="16">×</text><text x="62" y="16">o</text></g></svg></div>
+              <div class="chord"><div class="say">This is the third one</div><i class="rn r-b nm">E</i><svg viewBox="0 0 150 186"><use href="#chord"/><g fill="#111"><circle cx="38" cy="80" r="10"/><circle cx="62" cy="80" r="10"/><circle cx="86" cy="44" r="10"/></g><g font-family="Special Elite" font-size="18" text-anchor="middle"><text x="14" y="16">o</text><text x="110" y="16">o</text><text x="135" y="16">o</text></g></svg></div>
+              <div class="now"><i class="rn r-a">Now join a group</i><i class="rn r-d">Band</i><span style="font-family:var(--serif)">. </span></div>
+              <div class="foot"><span>* Its either wrong or wrong. </span><span class="stamp">Boo Read and Done</span></div>
+              <div class="tape" style="left:-20px;top:10px;transform:rotate(-40deg);--tf:rotate(-40deg);--t:2.4s"></div>
+              <div class="tape" style="right:-20px;top:10px;transform:rotate(38deg);--tf:rotate(38deg);--t:2.5s"></div>
+            </div>
+            <div class="t-bot">
+              <div class="pp"><em>4</em></div><div class="pp"><em>5</em></div><div class="pp on"><em>6</em></div><div class="pp"><em>7</em></div><div class="pp"><em>8</em></div>
+              <span class="nx">Next page →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tape blk" style="left:118px;top:-12px;width:100px;transform:rotate(2deg);--tf:rotate(2deg);--t:2.35s"></div>
+    </div>
+
+    <!-- ===== WATCH ===== -->
+    <div class="dev watch" style="z-index:2;left:948px;top:520px;--r:7deg;--d:1.85s;--fx:10px">
+      <div class="strap" style="top:-120px;height:132px"></div>
+      <div class="strap" style="top:186px;height:140px"></div>
+      <div class="body">
+        <div class="scrwrap" style="width:142.6px;height:174.2px">
+          <div class="scr wt" style="transform:scale(.72)">
+            <div class="w-top"><div class="logo"><i class="rn r-f" style="--i:6">Resume</i><i class="rn r-b" style="--i:7">India</i><i class="rn r-c" style="--i:8">Medium</i></div><span class="typ">21:07</span></div>
+            <div class="w-num"><b></b><span>/100</span></div>
+            <div class="w-bar"><i class="f" style="--i:0"></i><i class="f" style="--i:1"></i><i class="f" style="--i:2"></i><i class="f" style="--i:3"></i><i class="f" style="--i:4"></i><i class="f" style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i></div>
+            <div class="w-foot">Old Wang Tuwen · Please continue 2 min</div>
+          </div>
+        </div>
+        <div class="crown"></div>
+      </div>
+      <div class="tape pk" style="left:-26px;top:70px;width:70px;transform:rotate(-70deg);--tf:rotate(-70deg);--t:2.6s"></div>
+    </div>
+  </div>
+
+  <div id="scan"></div>
+  <div id="lamp"></div>
+  <button id="replay" type="button">↻ Replay</button>
+</div>
+
+<script>
+(function(){
+  var st=document.getElementById('stage'),root=document.documentElement,t;
+  function fit(){var s=Math.min(innerWidth/1200,innerHeight/750);st.style.transform='translate(-50%,-50%) scale('+s+')'}
+  addEventListener('resize',fit);fit();
+  var rm=matchMedia('(prefers-reduced-motion: reduce)');
+  function end(){root.classList.remove('play')}
+  function play(){if(rm.matches)return;root.classList.remove('play');void root.offsetWidth;root.classList.add('play');clearTimeout(t);t=setTimeout(end,4300)}
+  document.getElementById('replay').addEventListener('click',play);
+  if(root.classList.contains('play'))t=setTimeout(end,4300);
+})();
+</script>
+</body>
+</html>

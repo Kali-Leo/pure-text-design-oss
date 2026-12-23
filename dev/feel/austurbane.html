@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stone Soup Flavor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=block" rel="stylesheet">
+<link id="cjk" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500&display=block" rel="stylesheet">
+<style>
+:root{
+  --sand:#eee7db; --plaster:#e6ddcf; --stone:#d7cdbd; --ink:#1d1b18; --mute:#7b7266; --line:rgba(29,27,24,.16);
+  --bronze:#8a6a48; --copper:#b07a52; --gold:#b8975a;
+  --serif:'Noto Serif SC',serif; --lat:'Cormorant Garamond','Noto Serif SC',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#d9cfc0;overflow:hidden}
+.scene{position:absolute;left:50%;top:50%;width:1200px;height:750px;transform:translate(-50%,-50%);overflow:hidden;font-family:var(--serif);color:var(--ink);background:#d8cebf}
+.layer{position:absolute;inset:0}
+svg{display:block}
+
+/* devices */
+.dev{position:absolute}
+.vp{position:absolute;overflow:hidden;background:var(--sand)}
+.scr{position:absolute;left:0;top:0;transform-origin:0 0}
+.tab{left:125px;top:225px;width:211px;height:295px;border-radius:16px;background:linear-gradient(135deg,#d9c8ae,#a48a68 50%,#cbb79a);padding:1.5px}
+.tab:before{content:"";position:absolute;inset:1.5px;border-radius:15px;background:#141311}
+.tab .vp{left:9px;top:9px;width:193px;height:277px;border-radius:7px}
+.tab .scr{width:820px;height:1180px;transform:scale(.2354)}
+.lid{left:456px;top:290px;width:389px;height:250px;border-radius:12px 12px 2px 2px;background:linear-gradient(135deg,#d9c8ae,#a48a68 50%,#cbb79a)}
+.lid:before{content:"";position:absolute;inset:1.5px 1.5px 0;border-radius:11px 11px 0 0;background:#141311}
+.lid .vp{left:9px;top:9px;width:371px;height:232px;border-radius:2px}
+.lid .scr{width:1280px;height:800px;transform:scale(.2898)}
+.pho{left:957px;top:184px;width:136px;height:266px;border-radius:21px;background:linear-gradient(135deg,#d9c8ae,#a48a68 50%,#cbb79a)}
+.pho:before{content:"";position:absolute;inset:1.5px;border-radius:20px;background:#141311}
+.pho .vp{left:7px;top:7px;width:122px;height:252px;border-radius:15px}
+.pho .scr{width:360px;height:740px;transform:scale(.3389)}
+.watch{left:660px;top:586px;width:104px;height:124px;border-radius:30px;background:linear-gradient(135deg,#e2cfae,#9c7a52 50%,#d2b994)}
+.watch:before{content:"";position:absolute;inset:2.5px;border-radius:28px;background:#0e0d0c}
+.watch .vp{left:11px;top:11.5px;width:82px;height:101px;border-radius:20px;background:#000}
+.watch .scr{width:198px;height:242px;transform:scale(.4141)}
+.wstrap{position:absolute;left:676px;width:72px;background:linear-gradient(90deg,#cbbfae,#ddd3c4 50%,#cbbfae)}
+.wstrap.top{top:560px;height:30px;border-radius:4px 4px 0 0}
+.wstrap.bot{top:706px;height:18px}
+.wcrown{position:absolute;left:762px;top:630px;width:5px;height:18px;border-radius:2px;background:linear-gradient(90deg,#9c7a52,#ecd9b6,#9c7a52)}
+
+.replay{position:absolute;right:16px;bottom:12px;z-index:9;font:italic 15px/1 var(--lat);letter-spacing:.12em;color:rgba(29,27,24,.35);background:none;border:0;cursor:pointer;padding:6px 8px}
+.replay:hover{color:rgba(29,27,24,.8)}
+
+/* ---------- phone ---------- */
+.p{background:var(--sand)}
+.p-st{display:flex;justify-content:space-between;padding:15px 24px 0;font:500 14px/1 var(--lat);height:40px}
+.p-brand{text-align:center;font:400 15px/1 var(--serif);letter-spacing:.8em;padding-left:.8em;margin-top:8px}
+.p-hi{padding:34px 26px 0}
+.p-hi h2{font:300 30px/1.2 var(--serif);letter-spacing:.06em}
+.p-hi p{font:300 14px/1.6 var(--serif);color:var(--mute);margin-top:12px;letter-spacing:.06em}
+.p-hi p em{font:italic 400 17px/1 var(--lat);color:var(--ink)}
+.p-img{position:relative;margin:28px 26px 0;height:300px;overflow:hidden;background:#e3d8c7}
+.p-prod{display:flex;justify-content:space-between;align-items:baseline;margin:16px 26px 0}
+.p-prod b{font:400 17px/1 var(--serif);letter-spacing:.08em}
+.p-prod span{font:400 19px/1 var(--lat)}
+.p-prod small{display:block;font:300 12px/1 var(--serif);color:var(--mute);margin-top:8px;letter-spacing:.1em}
+.p-btn{margin:20px 26px 0;height:50px;background:var(--ink);color:var(--sand);display:flex;align-items:center;justify-content:center;font:400 15px/1 var(--serif);letter-spacing:.3em}
+.p-nav{position:absolute;left:0;right:0;bottom:0;height:60px;display:flex;justify-content:space-around;align-items:center;font:300 13px/1 var(--serif);letter-spacing:.25em;color:var(--mute)}
+.p-nav .on{color:var(--ink);font-weight:400}
+
+/* ---------- tablet ---------- */
+.t{background:var(--sand)}
+.t-top{display:flex;justify-content:space-between;align-items:center;padding:44px 58px 0;font:400 15px/1 var(--serif);letter-spacing:.6em}
+.t-top span:last-child{font:italic 400 19px/1 var(--lat);letter-spacing:.06em;color:var(--mute)}
+.t-h{padding:84px 58px 0}
+.t-h h1{font:300 76px/1 var(--serif);letter-spacing:.1em}
+.t-h p{font:300 18px/1 var(--serif);color:var(--mute);margin-top:22px;letter-spacing:.2em}
+.t-img{position:relative;margin:54px 58px 0;height:380px;overflow:hidden;background:#d9cfbf}
+.t-list{margin:40px 58px 0}
+.t-row{display:flex;align-items:baseline;height:84px;align-items:center;border-top:1px solid var(--line);gap:24px}
+.t-row:last-child{border-bottom:1px solid var(--line)}
+.t-row i{font:italic 300 24px/1 var(--lat);color:var(--mute);width:40px}
+.t-row b{flex:1;font:400 25px/1 var(--serif);letter-spacing:.1em}
+.t-row span{font:300 16px/1 var(--serif);color:var(--mute);letter-spacing:.1em;width:110px}
+.t-row em{font:400 26px/1 var(--lat);font-style:normal;width:96px;text-align:right}
+.t-row.on b{font-weight:500}
+.t-row.on i{color:var(--copper)}
+.t-row.on{background:linear-gradient(90deg,rgba(176,122,82,.08),transparent 70%)}
+
+/* ---------- desktop ---------- */
+.d{background:var(--sand)}
+.d-nav{position:absolute;left:0;right:0;top:0;height:84px;display:flex;align-items:center;padding:0 56px;font:300 15px/1 var(--serif);letter-spacing:.3em;color:var(--mute)}
+.d-nav .logo{font:400 20px/1 var(--serif);letter-spacing:.8em;color:var(--ink);width:330px}
+.d-nav nav{flex:1;display:flex;gap:46px;justify-content:center}
+.d-nav nav .on{color:var(--ink)}
+.d-nav .me{width:330px;text-align:right;letter-spacing:.15em}
+.d-img{position:absolute;left:56px;top:96px;width:560px;height:648px;overflow:hidden;background:#3a3631}
+.d-cap{position:absolute;left:28px;bottom:26px;color:#efe7da}
+.d-cap b{display:block;font:300 34px/1 var(--serif);letter-spacing:.14em}
+.d-cap span{display:block;font:italic 300 18px/1 var(--lat);margin-top:10px;letter-spacing:.08em;color:#d6cbb9}
+.d-bk{position:absolute;left:676px;top:110px;width:548px}
+.d-bk h2{font:300 40px/1 var(--serif);letter-spacing:.1em}
+.d-bk .s{font:300 15px/1 var(--serif);color:var(--mute);margin-top:14px;letter-spacing:.14em}
+.lbl{font:400 12px/1 var(--lat);letter-spacing:.32em;color:var(--mute);text-transform:uppercase;margin:34px 0 14px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.days div{text-align:center;padding:12px 0 14px;font:300 12px/1 var(--serif);color:var(--mute);letter-spacing:.1em}
+.days div b{display:block;font:400 26px/1 var(--lat);color:var(--ink);margin-top:8px;letter-spacing:0}
+.days .on{background:var(--ink);color:#cfc5b6}
+.days .on b{color:var(--sand)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.slots div{height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);font:400 19px/1 var(--lat)}
+.slots .x{color:#bdb3a5;text-decoration:line-through;text-decoration-thickness:1px}
+.slots .on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.adds{display:flex;gap:14px}
+.add{flex:1;display:flex;gap:12px;align-items:center;border:1px solid var(--line);padding:10px}
+.add .th{width:46px;height:46px;background:#e3d8c7;flex:none;position:relative;overflow:hidden}
+.add b{display:block;font:400 14px/1.3 var(--serif);letter-spacing:.06em}
+.add span{display:block;font:400 15px/1 var(--lat);color:var(--mute);margin-top:4px}
+.add.on{border-color:var(--ink)}
+.d-sum{display:flex;justify-content:space-between;align-items:center;margin-top:30px}
+.d-sum span{font:300 14px/1.6 var(--serif);color:var(--mute);letter-spacing:.08em}
+.d-sum b{font:400 34px/1 var(--lat)}
+.d-go{margin-top:18px;height:56px;background:var(--ink);color:var(--sand);display:flex;align-items:center;justify-content:center;font:400 16px/1 var(--serif);letter-spacing:.4em}
+
+/* ---------- watch ---------- */
+.w{background:#000;color:#ece3d4;text-align:center}
+.w .a{position:absolute;left:0;right:0;top:66px;font:300 15px/1 var(--serif);letter-spacing:.4em;padding-left:.4em;color:#bfb2a0}
+.w .b{position:absolute;left:0;right:0;top:92px;font:300 62px/1 var(--lat);letter-spacing:.02em}
+.w .c{position:absolute;left:0;right:0;top:170px;font:300 15px/1 var(--serif);color:#b9905f;letter-spacing:.2em}
+
+/* ---------- animation: the light arrives ---------- */
+.ease{--e:cubic-bezier(.22,.61,.36,1)}
+.run .dusk{animation:dusk 2.4s var(--e) both}
+.dusk{opacity:0;pointer-events:none}
+@keyframes dusk{from{opacity:1}}
+.run .sun{animation:sun 2.6s var(--e) .2s both}
+@keyframes sun{from{opacity:0;transform:translate(-60px,-24px)}}
+.run .branch{animation:branch 3.4s var(--e) both}
+@keyframes branch{0%{opacity:0;transform:rotate(-3deg) translate(-30px,-10px);filter:blur(10px)}60%{opacity:1}}
+.run .rise{animation:rise 1.8s var(--e) var(--rd) both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.run .spec{animation:spec 1.8s var(--e) 2.3s both}
+@keyframes spec{from{opacity:0;clip-path:inset(0 100% 0 0)}}
+.run .fade{animation:fade 1.4s var(--e) var(--fd) both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){
+  .run *,.run *:before,.run *:after,.run.dusk{animation:none!important}
+  .replay{display:none}
+}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .24  0 0 0 .16 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <filter id="rough" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".05 .4" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 .32  0 0 0 0 .28  0 0 0 0 .22  0 0 0 .45 -.05"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <filter id="speck" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="1" seed="2"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .1  0 0 0 0 .1  0 0 0 -2 1.15"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter>
+    <filter id="soft6"><feGaussianBlur stdDeviation="6"/></filter>
+    <!-- amber bottle (product) -->
+    <g id="bottle">
+      <path d="M-5 -78H5V-66H-5Z" fill="#1d1b18"/>
+      <path d="M-10 -66H10V-52H-10Z" fill="#26231f"/>
+      <path d="M-20 -50C-20 -54 -14 -56 -10 -56H10C14 -56 20 -54 20 -50V0H-20Z" fill="#8a4a1c"/>
+      <path d="M-20 -50C-20 -54 -14 -56 -10 -56H10C14 -56 20 -54 20 -50V0H-20Z" fill="url(#amberG)"/>
+      <rect x="-15" y="-38" width="30" height="26" fill="#efe7da"/>
+      <path d="M-9 -30H9M-6 -24H6" stroke="#1d1b18" stroke-width="1"/>
+      <rect x="-15" y="-54" width="4" height="52" fill="#fff" opacity=".28"/>
+    </g>
+    <linearGradient id="amberG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5d2c0c" stop-opacity=".8"/><stop offset=".35" stop-color="#c06a26" stop-opacity=".2"/><stop offset=".7" stop-color="#a65a20" stop-opacity="0"/><stop offset="1" stop-color="#3d1c08" stop-opacity=".7"/></linearGradient>
+    <!-- olive branch silhouette (leaves generated) -->
+    <g id="olive"><path id="oliveStem" d="M0 0C80 30 150 50 240 70C320 88 390 120 470 170" fill="none" stroke-width="3"/><path id="oliveStem2" d="M150 50C190 20 240 10 300 -10" fill="none" stroke-width="2"/><path id="oliveStem3" d="M300 92C330 130 350 170 360 220" fill="none" stroke-width="2"/><g id="oliveL"></g></g>
+  </defs>
+</svg>
+
+<div class="scene run ease" id="scene">
+  <!-- wall & floor -->
+  <svg class="layer" viewBox="0 0 1200 750" aria-hidden="true">
+    <defs>
+      <linearGradient id="wallG" x1="0" y1="0" x2="1" y2=".4"><stop offset="0" stop-color="#d9cfbf"/><stop offset=".55" stop-color="#cfc4b2"/><stop offset="1" stop-color="#bfb3a0"/></linearGradient>
+      <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9beac"/><stop offset="1" stop-color="#ddd3c3"/></linearGradient>
+    </defs>
+    <rect width="1200" height="600" fill="url(#wallG)"/>
+    <rect width="1200" height="600" fill="#fff" filter="url(#grain)"/>
+    <rect y="596" width="1200" height="154" fill="url(#floorG)"/>
+    <rect y="596" width="1200" height="154" fill="#fff" filter="url(#grain)"/>
+    <path d="M0 596H1200" stroke="#b3a796" stroke-width="1"/>
+  </svg>
+
+  <!-- window light on the wall with the branch shadow inside it -->
+  <svg class="layer" viewBox="0 0 1200 750" aria-hidden="true" style="mix-blend-mode:soft-light">
+    <defs>
+      <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0" stop-opacity=".95"/><stop offset="1" stop-color="#fff2dc" stop-opacity=".55"/></linearGradient>
+      <filter id="edge"><feGaussianBlur stdDeviation="5"/></filter>
+    </defs>
+    <g class="sun">
+      <path d="M150 0H420L700 600H430Z" fill="url(#beam)" filter="url(#edge)"/>
+      <path d="M455 0H560L840 600H735Z" fill="url(#beam)" filter="url(#edge)" opacity=".85"/>
+    </g>
+  </svg>
+  <svg class="layer" viewBox="0 0 1200 750" aria-hidden="true">
+    <g class="sun" opacity=".55">
+      <path d="M150 0H420L700 600H430Z" fill="#fff6e6" opacity=".25" filter="url(#soft6)"/>
+    </g>
+  </svg>
+
+  <!-- prism streak -->
+  <div class="spec" style="position:absolute;left:300px;top:150px;width:300px;height:16px;transform:rotate(-14deg);transform-origin:0 50%;
+    background:linear-gradient(180deg,#ff6b6b,#ffb347 18%,#fff07a 36%,#7ee08a 54%,#6ab8ff 72%,#a07bff 90%);opacity:.42;filter:blur(1.6px);
+    -webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 70%,transparent);mix-blend-mode:multiply"></div>
+
+  <!-- stone plinths -->
+  <svg class="layer" viewBox="0 0 1200 750" aria-hidden="true">
+    <defs>
+      <linearGradient id="trav" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e7dfd1"/><stop offset=".6" stop-color="#d6cbb8"/><stop offset="1" stop-color="#bdb09b"/></linearGradient>
+      <linearGradient id="gran" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a5650"/><stop offset=".55" stop-color="#46423d"/><stop offset="1" stop-color="#2f2c29"/></linearGradient>
+      <linearGradient id="col" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfc6b8"/><stop offset=".5" stop-color="#bdb3a4"/><stop offset="1" stop-color="#9d9383"/></linearGradient>
+      <radialGradient id="peb" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#7d776f"/><stop offset="1" stop-color="#2c2925"/></radialGradient>
+      <linearGradient id="castR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d3226" stop-opacity=".45"/><stop offset="1" stop-color="#3d3226" stop-opacity="0"/></linearGradient>
+    </defs>
+    <!-- cast shadows (sun from upper left) -->
+    <g filter="url(#soft)">
+      <path d="M350 520L420 520L470 600L350 600Z" fill="url(#castR)"/>
+      <path d="M1095 450L1160 450L1200 600L1095 600Z" fill="url(#castR)"/>
+      <path d="M920 556L990 556L1010 600L920 600Z" fill="url(#castR)"/>
+      <path d="M840 290L900 300L910 540L845 540Z" fill="#3d3226" opacity=".16"/>
+      <path d="M336 225L392 236L400 520L336 520Z" fill="#3d3226" opacity=".16"/>
+      <path d="M1093 184L1140 196L1150 450L1093 450Z" fill="#3d3226" opacity=".16"/>
+      <ellipse cx="740" cy="744" rx="100" ry="10" fill="#3d3226" opacity=".35"/>
+    </g>
+    <!-- travertine block (tablet) -->
+    <g>
+      <path d="M110 520H350V600H110Z" fill="url(#trav)"/>
+      <path d="M110 520H350V600H110Z" fill="#fff" filter="url(#rough)"/>
+      <path d="M110 520H350" stroke="#f3ece0" stroke-width="2"/>
+      <g stroke="#a99c86" stroke-width="1" opacity=".55"><path d="M118 540H180M210 552H300M130 572H160M250 584H340M190 566H230"/></g>
+    </g>
+    <!-- low granite slab (laptop) -->
+    <g>
+      <path d="M390 556H920V600H390Z" fill="url(#gran)"/>
+      <path d="M390 556H920V600H390Z" fill="#fff" filter="url(#speck)" opacity=".55"/>
+      <path d="M390 556H920" stroke="#8d877e" stroke-width="2"/>
+    </g>
+    <!-- rough stone column (phone) -->
+    <g>
+      <path d="M958 452C956 450 962 448 975 449L1080 447C1090 448 1096 452 1094 458L1097 520L1093 600H955L957 530Z" fill="url(#col)"/>
+      <path d="M958 452C956 450 962 448 975 449L1080 447C1090 448 1096 452 1094 458L1097 520L1093 600H955L957 530Z" fill="#fff" filter="url(#rough)"/>
+      <path d="M960 452L1092 450" stroke="#ece5d9" stroke-width="2"/>
+    </g>
+    <!-- pebble for the watch -->
+    <path d="M630 724C632 704 668 696 712 696C758 696 794 704 796 724C796 740 758 748 712 748C666 748 630 740 630 724Z" fill="url(#peb)"/>
+    <path d="M650 708C680 701 750 701 780 708" stroke="#9c958b" stroke-width="1.5" fill="none" opacity=".7"/>
+    <!-- glass prism -->
+    <g transform="translate(398 556)">
+      <path d="M0 0L22 -40L44 0Z" fill="#f4f1ea" opacity=".55"/>
+      <path d="M0 0L22 -40L30 -4Z" fill="#fff" opacity=".6"/>
+      <path d="M0 0L22 -40L44 0Z" fill="none" stroke="#fff" stroke-width="1.2" opacity=".9"/>
+      <path d="M44 0L66 -2L52 -2Z" fill="#f2c96b" opacity=".4"/>
+    </g>
+    <!-- amber bottle on the slab, with its warm caustic -->
+    <ellipse cx="900" cy="557" rx="34" ry="4" fill="#c27a34" opacity=".35" filter="url(#soft)"/>
+    <use href="#bottle" transform="translate(888 556) scale(1.05)"/>
+  </svg>
+
+  <!-- laptop base -->
+  <svg class="layer rise" style="--rd:.9s" viewBox="0 0 1200 750" aria-hidden="true">
+    <path d="M444 540H858L868 552C868 555 864 556 860 556H442C438 556 434 555 434 552Z" fill="#b9a586"/>
+    <path d="M444 540H858L862 545H440Z" fill="#d9c8ae"/>
+    <path d="M620 552H682" stroke="#8e7a5d" stroke-width="2"/>
+  </svg>
+
+  <!-- ===== devices ===== -->
+  <div class="dev lid rise" style="--rd:.9s">
+    <div class="vp">
+      <div class="scr d">
+        <div class="d-nav"><div class="logo">Ishima</div><nav><span>treatment</span><span class="on">Room</span><span>Shop</span><span>Membership</span></nav><div class="me">Lin · Membership</div></div>
+        <div class="d-img">
+          <svg width="560" height="648" viewBox="0 0 560 648">
+            <defs>
+              <linearGradient id="rmWall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2d2a26"/><stop offset=".6" stop-color="#3b3732"/><stop offset="1" stop-color="#26231f"/></linearGradient>
+              <linearGradient id="shaft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0d6" stop-opacity=".55"/><stop offset="1" stop-color="#fff0d6" stop-opacity="0"/></linearGradient>
+              <linearGradient id="bench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6c665e"/><stop offset="1" stop-color="#3a3632"/></linearGradient>
+            </defs>
+            <rect width="560" height="648" fill="url(#rmWall)"/>
+            <rect width="560" height="648" fill="#fff" filter="url(#speck)" opacity=".25"/>
+            <!-- slit window -->
+            <rect x="96" y="40" width="26" height="330" fill="#f6ead2"/>
+            <path d="M96 40H122L560 470V648H330Z" fill="url(#shaft)"/>
+            <!-- floor -->
+            <path d="M0 470H560V648H0Z" fill="#24211e"/>
+            <!-- stone bench -->
+            <path d="M120 430H500V500H120Z" fill="url(#bench)"/>
+            <path d="M120 430H500" stroke="#8e877d" stroke-width="2"/>
+            <path d="M260 430H500V500H330Z" fill="#fff0d6" opacity=".18"/>
+            <!-- rolled towel & bowl -->
+            <path d="M380 416C380 408 390 404 404 404H452C466 404 472 410 472 418C472 426 466 430 452 430H404C390 430 380 426 380 416Z" fill="#e6dccb"/>
+            <ellipse cx="452" cy="417" rx="11" ry="12" fill="#cfc3af"/>
+            <ellipse cx="452" cy="417" rx="5" ry="6" fill="#bfb29b"/>
+            <path d="M180 424C180 414 200 410 216 410C232 410 252 414 252 424Z" fill="#9a9187"/>
+            <!-- steam -->
+            <g filter="url(#soft6)" opacity=".35" fill="#efe6d6"><ellipse cx="300" cy="380" rx="90" ry="22"/><ellipse cx="360" cy="330" rx="70" ry="18"/><ellipse cx="260" cy="300" rx="60" ry="14"/></g>
+          </svg>
+          <div class="d-cap"><b>Hot Stone Room</b><span>Hot stone room · No. 03</span></div>
+        </div>
+        <div class="d-bk">
+          <h2>Book a hot stone room</h2>
+          <div class="s">90 minutes · Single person · Snow Pine Body Oil</div>
+          <div class="lbl">November</div>
+          <div class="days">
+            <div>Four<b>19</b></div><div class="on">Five<b>20</b></div><div>Six<b>21</b></div><div>day<b>22</b></div><div>One<b>23</b></div><div>Two<b>24</b></div><div>Three<b>25</b></div>
+          </div>
+          <div class="lbl">Time</div>
+          <div class="slots"><div class="x">17:00</div><div>18:30</div><div class="on">20:30</div><div>22:00</div></div>
+          <div class="lbl">Add</div>
+          <div class="adds">
+            <div class="add on"><div class="th"><svg width="46" height="46" viewBox="0 0 46 46"><rect width="46" height="46" fill="#e3d8c7"/><use href="#bottle" transform="translate(23 44) scale(.5)"/></svg></div><div><b>Sycamore body oil</b><span>¥ 380</span></div></div>
+            <div class="add"><div class="th"><svg width="46" height="46" viewBox="0 0 46 46"><rect width="46" height="46" fill="#e3d8c7"/><path d="M10 14H36V38H10Z" fill="#efe8dc"/><path d="M10 22H36M10 30H36" stroke="#d6ccbd"/></svg></div><div><b>Linen robe</b><span>¥ 680</span></div></div>
+          </div>
+          <div class="d-sum"><span>Hot Stone Room ¥ 680<br>Sycamore body oil ¥ 380</span><b>¥ 1,060</b></div>
+          <div class="d-go">Confirm appointment</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dev tab rise" style="--rd:.6s">
+    <div class="vp">
+      <div class="scr t">
+        <div class="t-top"><span>Ishima</span><span>Winter, 2026</span></div>
+        <div class="t-h fade" style="--fd:1.5s"><h1>treatment</h1><p>November · Winter</p></div>
+        <div class="t-img">
+          <svg width="704" height="380" viewBox="0 0 704 380">
+            <defs>
+              <radialGradient id="water" cx=".45" cy=".42" r=".6"><stop offset="0" stop-color="#7d8580"/><stop offset="1" stop-color="#3f4744"/></radialGradient>
+              <radialGradient id="basin" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ece5d9"/><stop offset="1" stop-color="#c4b8a5"/></radialGradient>
+            </defs>
+            <rect width="704" height="380" fill="#d9cfbf"/>
+            <rect width="704" height="380" fill="#fff" filter="url(#grain)"/>
+            <!-- top-down still life: basin, towel, salt, sprig; hard shadows to lower right -->
+            <circle cx="332" cy="206" r="150" fill="#3d3226" opacity=".22" filter="url(#soft)"/>
+            <circle cx="310" cy="186" r="150" fill="url(#basin)"/>
+            <circle cx="310" cy="186" r="150" fill="#fff" filter="url(#rough)" opacity=".7"/>
+            <circle cx="310" cy="186" r="112" fill="url(#water)"/>
+            <g fill="none" stroke="#c9d0cb" stroke-width="1.2" opacity=".45"><circle cx="292" cy="170" r="30"/><circle cx="292" cy="170" r="56"/><circle cx="292" cy="170" r="84"/></g>
+            <path d="M210 120C250 100 300 96 340 104" stroke="#fff" stroke-width="3" opacity=".25" fill="none"/>
+            <rect x="514" y="76" width="140" height="210" fill="#3d3226" opacity=".2" filter="url(#soft)" transform="translate(16 14)"/>
+            <rect x="514" y="76" width="140" height="210" fill="#efe8dc"/>
+            <path d="M514 146H654M514 216H654" stroke="#d8cfc0" stroke-width="2"/>
+            <circle cx="96" cy="300" r="40" fill="#3d3226" opacity=".2" filter="url(#soft)" transform="translate(10 8)"/>
+            <circle cx="96" cy="300" r="40" fill="#2f2c29"/>
+            <circle cx="96" cy="300" r="30" fill="#f2eee6"/>
+            <circle cx="96" cy="300" r="30" fill="#000" filter="url(#speck)" opacity=".15"/>
+            <use href="#olive" transform="translate(60 60) scale(.4) rotate(10)" style="fill:#7f8a6c;stroke:#6b7458"/>
+          </svg>
+        </div>
+        <div class="t-list fade" style="--fd:1.8s">
+          <div class="t-row on"><i>01</i><b>Hot Stone Room</b><span>90 minutes</span><em>680</em></div>
+          <div class="t-row"><i>02</i><b>Cold Spring and Fog</b><span>60 minutes</span><em>480</em></div>
+          <div class="t-row"><i>03</i><b>Cedar massage</b><span>75 minutes</span><em>760</em></div>
+          <div class="t-row"><i>04</i><b>At night, in the soup pool</b><span>Two hours</span><em>520</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dev pho rise" style="--rd:1.2s">
+    <div class="vp">
+      <div class="scr p">
+        <div class="p-st"><span>20:04</span><span>5G</span></div>
+        <div class="p-brand">Ishima</div>
+        <div class="p-hi fade" style="--fd:2s"><h2>Good evening, Lin</h2><p>Tonight <em>20:30</em> · Hot Stone Room · 90 minutes</p></div>
+        <div class="p-img">
+          <svg width="308" height="300" viewBox="0 0 308 300">
+            <defs>
+              <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ece3d4"/><stop offset="1" stop-color="#cbbfac"/></linearGradient>
+              <linearGradient id="rock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfc6b8"/><stop offset="1" stop-color="#857c70"/></linearGradient>
+            </defs>
+            <rect width="308" height="300" fill="url(#pbg)"/>
+            <rect width="308" height="300" fill="#fff" filter="url(#grain)"/>
+            <path d="M0 0H140L308 210V300H250L0 40Z" fill="#fff8ea" opacity=".35"/>
+            <!-- rough stone -->
+            <path d="M40 300L52 236C56 222 70 214 92 212L210 206C232 205 248 214 254 230L268 300Z" fill="url(#rock)"/>
+            <path d="M40 300L52 236C56 222 70 214 92 212L210 206C232 205 248 214 254 230L268 300Z" fill="#fff" filter="url(#rough)"/>
+            <!-- bottle shadow & amber caustic -->
+            <path d="M172 214L260 196L264 206L176 222Z" fill="#3d3226" opacity=".25" filter="url(#soft)"/>
+            <ellipse cx="186" cy="214" rx="36" ry="6" fill="#d58a3c" opacity=".45" filter="url(#soft)"/>
+            <use href="#bottle" transform="translate(150 214) scale(1.9)"/>
+            <!-- branch shadow -->
+            <use href="#olive" transform="translate(-40 -20) scale(.75) rotate(18)" style="fill:#2b241c;stroke:#2b241c" opacity=".2" filter="url(#soft)"/>
+          </svg>
+        </div>
+        <div class="p-prod"><div><b>pine and rock orchid · Body Oil</b><small>100 milliliter · Hot Stone Room</small></div><span>¥ 380</span></div>
+        <div class="p-btn">Join tonights session</div>
+        <div class="p-nav"><span class="on">Today</span><span>treatment</span><span>Shop</span><span>Im</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rise" style="--rd:1.5s;position:absolute;inset:0">
+    <div class="wstrap top"></div><div class="wstrap bot"></div>
+    <div class="dev watch">
+      <div class="vp">
+        <div class="scr w">
+          <svg width="198" height="242" viewBox="0 0 198 242" style="position:absolute;left:0;top:0">
+            <circle cx="99" cy="121" r="88" fill="none" stroke="#2a2621" stroke-width="3"/>
+            <circle cx="99" cy="121" r="88" fill="none" stroke="#b9905f" stroke-width="3" pathLength="100" stroke-dasharray="53 100" transform="rotate(-90 99 121)" stroke-linecap="round"/>
+          </svg>
+          <div class="a">Hot Stone Room</div>
+          <div class="b">42:18</div>
+          <div class="c">Heart rate 68</div>
+        </div>
+      </div>
+    </div>
+    <div class="wcrown"></div>
+  </div>
+
+  <!-- branch shadow over everything, sharp inside the light -->
+  <svg class="layer branch" viewBox="0 0 1200 750" aria-hidden="true" style="mix-blend-mode:multiply;transform-origin:0 0">
+    <use href="#olive" transform="translate(40 -60) rotate(22) scale(1.25)" style="fill:#3a2f24;stroke:#3a2f24" opacity=".16" filter="url(#soft)"/>
+  </svg>
+  <div class="layer dusk" style="background:#2a2520;opacity:0;mix-blend-mode:multiply"></div>
+
+  <button class="replay" id="replay" aria-label="Replay">Replay</button>
+</div>
+
+<script>
+(function(){
+  var sc=document.getElementById('scene');
+  function fit(){var s=Math.min(innerWidth/1200,innerHeight/750);sc.style.transform='translate(-50%,-50%) scale('+s+')'}
+  addEventListener('resize',fit);fit();
+  // the sequence ends by ~4.1s; drop the animation class afterwards (end frames equal the static styles)
+  var tm;function done(){clearTimeout(tm);tm=setTimeout(function(){sc.classList.remove('run')},5000)}
+  done();
+  document.getElementById('replay').onclick=function(){sc.classList.remove('run');void sc.offsetWidth;sc.classList.add('run');done()};
+  // olive leaves along the stems
+  var NS='http://www.w3.org/2000/svg',L=document.getElementById('oliveL');
+  ['oliveStem','oliveStem2','oliveStem3'].forEach(function(id,k){
+    var p=document.getElementById(id),len=p.getTotalLength();
+    for(var s=14,i=0;s<len-6;s+=17,i++){
+      var a=p.getPointAtLength(s),b=p.getPointAtLength(Math.min(len,s+1));
+      var ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI+(i%2?1:-1)*(34+(i*11)%16);
+      var ln=38+(i*13)%16,w=6+(i*5)%3;
+      var e=document.createElementNS(NS,'path');
+      e.setAttribute('d','M0 0C'+(ln*.3)+' '+(-w)+' '+(ln*.75)+' '+(-w)+' '+ln+' 0C'+(ln*.75)+' '+w+' '+(ln*.3)+' '+w+' 0 0Z');
+      e.setAttribute('transform','translate('+a.x.toFixed(1)+' '+a.y.toFixed(1)+') rotate('+ang.toFixed(1)+')');
+      e.setAttribute('stroke','none');
+      L.appendChild(e);
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sugar coffin</title>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('play')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900&family=Noto+Serif+SC:wght@900&family=UnifrakturMaguntia" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1320; --lav:#c9b3f2; --lav2:#e9defc; --pink:#f6b3d0; --pink2:#fde3ef; --mint:#aef0d8; --mint2:#dcfbef; --blue:#b7d6f7; --cream:#fff7fb; --butter:#fff1c9;
+  --sans:'Noto Sans SC',sans-serif; --serif:'Noto Serif SC',serif; --goth:'UnifrakturMaguntia',serif;
+}
+html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(#a995e0 50%,#f4a9c9 50%)}
+#stage{position:absolute;left:50%;top:50%;width:1200px;height:750px;transform:translate(-50%,-50%) scale(var(--s,1));overflow:hidden;font-family:var(--sans);color:var(--ink);
+  background:linear-gradient(#a995e0 0%,#c6aef0 26%,#efb5d6 58%,#ffd8e8 74%)}
+#stage *{box-sizing:border-box}
+svg{display:block;overflow:visible}
+
+/* ---------- scene ---------- */
+.moon{position:absolute;left:944px;top:44px;width:118px;height:118px;border-radius:50%;
+  box-shadow:inset -26px 8px 0 0 #fff4da, 0 0 50px 14px rgba(255,244,218,.45);transform:rotate(-18deg)}
+.cloud{position:absolute;background:#fff3fa;border-radius:999px;opacity:.85}
+.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud:before{width:46%;height:150%;left:16%;bottom:30%}
+.cloud:after{width:34%;height:120%;left:50%;bottom:36%}
+.lace{position:absolute;left:0;right:0;top:0;height:40px;
+  background:
+   radial-gradient(circle at 50% 0,var(--ink) 15px,transparent 16px) 0 18px/36px 22px repeat-x,
+   radial-gradient(circle at 50% 50%,transparent 3px,var(--ink) 3.5px) 0 0/18px 18px;
+  -webkit-mask:linear-gradient(#000 18px,transparent 18px),radial-gradient(circle at 50% 0,#000 16px,transparent 17px) 0 18px/36px 22px repeat-x;
+          mask:linear-gradient(#000 18px,transparent 18px),radial-gradient(circle at 50% 0,#000 16px,transparent 17px) 0 18px/36px 22px repeat-x}
+.lace2{position:absolute;left:0;right:0;top:16px;height:12px;background:radial-gradient(circle,var(--pink) 2.5px,transparent 3px) 9px 0/36px 12px repeat-x}
+.web{position:absolute;left:-6px;top:22px;width:190px;height:190px;opacity:.9}
+.floor{position:absolute;left:-400px;right:-400px;top:540px;height:420px;transform-origin:50% 0;transform:perspective(380px) rotateX(58deg);
+  background:repeating-conic-gradient(var(--ink) 0 25%,#f4a9c9 0 50%) 0 0/84px 84px}
+.floorfade{position:absolute;left:0;right:0;top:536px;height:80px;background:linear-gradient(#ffd8e8,rgba(255,216,232,0))}
+.sh{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(60,20,70,.55),rgba(60,20,70,0))}
+.spark{position:absolute;width:22px;height:22px}
+.spark svg{width:100%;height:100%}
+.bat{position:absolute;width:64px;height:32px}
+.bat svg{width:100%;height:100%}
+.bat .w{transform-box:view-box;transform-origin:50px 24px}
+
+/* ---------- devices ---------- */
+.dev{position:absolute;transform:rotate(var(--r,0deg))}
+.body{position:absolute;inset:0}
+.scr{position:absolute;overflow:hidden;transform-origin:0 0}
+.laptop .body{background:var(--ink);border-radius:16px 16px 6px 6px;box-shadow:inset 0 0 0 3px #3b2a45}
+.laptop .scr{left:12px;top:12px;width:1280px;height:800px;transform:scale(.42)}
+.deck{position:absolute;background:linear-gradient(#e9defc,#c9b3f2);border-radius:2px 2px 16px 16px;box-shadow:0 3px 0 #8f78c4}
+.deck:before{content:"";position:absolute;left:42%;right:42%;top:0;height:6px;border-radius:0 0 8px 8px;background:#b39ae6}
+.tablet .body{background:var(--mint);border-radius:28px;box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 9px var(--mint),inset 0 0 0 11px var(--ink)}
+.tablet .scr{left:14px;top:14px;width:820px;height:1180px;transform:scale(.295);border-radius:40px}
+.phone .body{background:var(--pink);border-radius:30px;box-shadow:inset 0 0 0 3px var(--ink)}
+.phone .scr{left:9px;top:9px;width:360px;height:740px;transform:scale(.445);border-radius:52px}
+.phone .ear{position:absolute;top:-16px;width:34px;height:26px;background:var(--pink);border:3px solid var(--ink);border-bottom:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.watch .body{background:var(--ink);border-radius:40px;box-shadow:inset 0 0 0 3px #4b3657}
+.watch .scr{left:10px;top:10px;width:198px;height:242px;transform:scale(.62);border-radius:56px}
+.strap{position:absolute;left:30px;width:83px;background:var(--lav);border:3px solid var(--ink);
+  background-image:radial-gradient(circle,#fff 3px,var(--ink) 3.5px,var(--ink) 5px,transparent 5.5px);background-size:83px 26px;background-position:center 6px}
+
+/* ---------- shared ui ---------- */
+.serif{font-family:var(--serif);font-weight:900}
+.goth{font-family:var(--goth);font-weight:400}
+.pill{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-weight:700;white-space:nowrap}
+.ico svg{width:100%;height:100%}
+.checker{background:repeating-conic-gradient(var(--ink) 0 25%,var(--pink) 0 50%) 0 0/16px 16px}
+.scallop{-webkit-mask:radial-gradient(circle at 50% 100%,#000 9px,transparent 9.5px) 0 100%/20px 12px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 11px) no-repeat;
+  mask:radial-gradient(circle at 50% 100%,#000 9px,transparent 9.5px) 0 100%/20px 12px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 11px) no-repeat}
+.prod{background:var(--cream);border:2.5px solid var(--ink);border-radius:20px;overflow:hidden;position:relative}
+.prod .pic{position:relative}
+.prod .pic svg{position:absolute;inset:0;margin:auto}
+.heart{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--cream);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.heart svg{width:15px;height:15px}
+
+/* phone */
+.ph{width:360px;height:740px;background:var(--pink2);position:relative}
+.ph .sb{height:32px;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0;font-size:13px;font-weight:700}
+.ph .hd{height:56px;display:flex;align-items:center;padding:0 18px;gap:10px}
+.logo{display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo .serif{font-size:27px;letter-spacing:.04em}
+.logo .goth{font-size:15px;color:#7d5aa8;margin-top:6px}
+.ph .hd .ico{width:26px;height:26px;position:relative}
+.cnt{position:absolute;right:-8px;top:-6px;min-width:17px;height:17px;border-radius:9px;background:var(--ink);color:var(--pink);font:900 11px/17px var(--sans);text-align:center}
+.ph .hero{margin:0 16px;height:176px;border-radius:24px;background:var(--lav);border:2.5px solid var(--ink);position:relative;overflow:hidden}
+.ph .hero .checker{position:absolute;left:0;right:0;bottom:0;height:16px;border-top:2.5px solid var(--ink)}
+.ph .hero .goth{position:absolute;left:18px;top:16px;font-size:20px;color:#6a4796}
+.ph .hero h2{position:absolute;left:18px;top:44px;margin:0;font-size:27px;line-height:1.15}
+.ph .hero .pill{position:absolute;left:18px;top:118px;height:28px;padding:0 13px;background:var(--ink);color:var(--pink);font-size:13px}
+.ph .hero .sk{position:absolute;right:6px;top:18px;width:132px;height:132px}
+.ph .cats{display:flex;gap:7px;padding:14px 16px 0}
+.ph .cats .pill{height:34px;padding:0 13px;font-size:14px;border:2px solid var(--ink);background:var(--cream)}
+.ph .cats .on{background:var(--ink);color:var(--mint)}
+.ph .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 16px 0}
+.ph .prod{height:200px}
+.ph .prod .pic{height:122px}
+.ph .prod .nm{padding:8px 12px 0;font-size:14px;font-weight:700}
+.ph .prod .pr{padding:2px 12px 0;font-size:17px;font-weight:900;color:#c2457f}
+.ph .prod .heart{right:8px;top:8px}
+.ph .tabbar{position:absolute;left:18px;right:18px;bottom:16px;height:62px;border-radius:31px;background:var(--ink);display:flex;align-items:center;justify-content:space-around;box-shadow:0 6px 0 rgba(26,19,32,.18)}
+.ph .tabbar .ico{width:26px;height:26px}
+.ph .tabbar .on{width:46px;height:46px;border-radius:50%;background:var(--pink);display:flex;align-items:center;justify-content:center}
+.ph .tabbar .on svg{width:28px;height:28px}
+
+/* tablet */
+.tb{width:820px;height:1180px;background:var(--cream);position:relative}
+.tb .top{height:76px;display:flex;align-items:center;padding:0 34px;gap:22px}
+.tb .top .back{font-size:38px;font-weight:500;margin-right:auto;line-height:1}
+.tb .top .logo{margin:0 auto 0 0}
+.tb .top .ico{width:32px;height:32px;position:relative}
+.tb .stagebox{margin:0 26px;height:560px;border-radius:36px;border:3px solid var(--ink);background:var(--lav2);position:relative;overflow:hidden}
+.tb .stagebox .checker{position:absolute;left:0;right:0;bottom:0;height:96px;border-top:3px solid var(--ink);background-size:48px 48px}
+.tb .stagebox .bp{position:absolute;left:170px;top:40px;width:420px;height:420px}
+.tb .stagebox .tag{position:absolute;right:40px;top:40px;width:104px;height:104px;border-radius:50%;background:var(--mint);border:3px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(12deg)}
+.tb .stagebox .tag b{font:900 26px/1 var(--serif)}
+.tb .stagebox .tag span{font-size:15px;font-weight:700;margin-top:4px}
+.tb .info{padding:30px 40px 0}
+.tb h1{margin:0;font-size:46px;line-height:1.1}
+.tb .rate{margin-top:10px;font-size:18px;font-weight:700;color:#7d5aa8}
+.tb .rate b{color:#c2457f;letter-spacing:2px}
+.tb .price{position:absolute;right:40px;top:676px;font:900 52px/1 var(--sans)}
+.tb .price small{font-size:26px}
+.tb .sw{display:flex;gap:26px;margin-top:28px}
+.tb .sw div{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;font-weight:700}
+.tb .sw i{width:54px;height:54px;border-radius:50%;border:3px solid var(--ink)}
+.tb .sw .on i{box-shadow:0 0 0 4px var(--cream),0 0 0 7px var(--ink)}
+.tb .act{display:flex;gap:16px;margin-top:30px}
+.tb .act .pill{height:76px;font-size:24px}
+.tb .act .buy{flex:1;background:var(--ink);color:var(--pink)}
+.tb .act .like{width:76px;border:3px solid var(--ink);background:var(--pink)}
+.tb .act .like svg{width:34px;height:34px}
+.tb .match{display:flex;gap:16px;margin-top:30px}
+.tb .match .prod{flex:1;height:118px;display:flex;align-items:center;gap:6px;padding-right:10px}
+.tb .match .pic{width:100px;height:100%}
+.tb .match .nm{font-size:16px;font-weight:700;line-height:1.3}
+.tb .match .nm b{display:block;color:#c2457f;font-size:18px}
+
+/* desktop */
+.dk{width:1280px;height:800px;background:var(--cream);display:grid;grid-template-columns:1fr 300px;grid-template-rows:72px 1fr}
+.dk .top{grid-column:1/3;display:flex;align-items:center;gap:30px;padding:0 30px;border-bottom:2.5px solid var(--ink);background:var(--pink2)}
+.dk .top nav{display:flex;gap:26px;font-size:17px;font-weight:700;margin-right:auto}
+.dk .top nav .on{color:#c2457f;box-shadow:inset 0 -3px 0 #c2457f}
+.dk .search{width:250px;height:40px;border-radius:20px;border:2px solid var(--ink);background:var(--cream);display:flex;align-items:center;gap:8px;padding:0 14px;font-size:14px;color:#8a7a95}
+.dk .search svg{width:17px;height:17px}
+.dk .top .ico{width:28px;height:28px;position:relative}
+.dk main{padding:22px 26px 0;overflow:hidden}
+.dk .banner{height:178px;border-radius:26px;border:2.5px solid var(--ink);background:linear-gradient(100deg,var(--lav) 0%,var(--pink) 70%,var(--mint) 100%);position:relative;overflow:hidden}
+.dk .banner .checker{position:absolute;left:0;top:0;bottom:0;width:22px;border-right:2.5px solid var(--ink);background-size:22px 22px}
+.dk .banner .goth{position:absolute;left:54px;top:22px;font-size:26px;color:#5d3d8a}
+.dk .banner h2{position:absolute;left:54px;top:54px;margin:0;font-size:46px;line-height:1.1}
+.dk .banner .pill{position:absolute;left:54px;top:118px;height:36px;padding:0 18px;background:var(--ink);color:var(--mint);font-size:16px}
+.dk .banner .sk{position:absolute;right:120px;top:10px;width:158px;height:158px}
+.dk .banner .bb{position:absolute;width:70px;height:35px}
+.dk .row{display:flex;align-items:center;gap:10px;margin:18px 0 12px}
+.dk .row h3{margin:0 auto 0 0;font-size:24px}
+.dk .row .pill{height:30px;padding:0 13px;font-size:13px;border:2px solid var(--ink)}
+.dk .row .on{background:var(--ink);color:var(--pink)}
+.dk .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.dk .prod{height:216px}
+.dk .prod .pic{height:140px}
+.dk .prod .nm{padding:8px 12px 0;font-size:14px;font-weight:700}
+.dk .prod .pr{padding:1px 12px 0;font-size:17px;font-weight:900;color:#c2457f}
+.dk .prod .heart{right:9px;top:9px}
+.dk .new{position:absolute;left:10px;top:10px;height:22px;padding:0 9px;background:var(--mint);border:2px solid var(--ink);font-size:11px}
+.dk aside{border-left:2.5px solid var(--ink);background:var(--lav2);padding:22px 22px 0;position:relative}
+.dk aside h3{margin:0 0 16px;font-size:22px;display:flex;align-items:baseline;gap:8px}
+.dk aside h3 small{font:700 15px var(--sans);color:#7d5aa8}
+.dk .ci{display:flex;gap:12px;align-items:center;background:var(--cream);border:2px solid var(--ink);border-radius:18px;padding:8px;margin-bottom:12px}
+.dk .ci .pic{width:66px;height:66px;border-radius:12px;position:relative;flex:none}
+.dk .ci .pic svg{position:absolute;inset:0;margin:auto}
+.dk .ci .t{font-size:14px;font-weight:700;line-height:1.35;flex:1}
+.dk .ci .t small{display:block;font-weight:500;color:#8a7a95;font-size:12px}
+.dk .ci .p{font-weight:900;font-size:15px;color:#c2457f;align-self:flex-start;margin-top:8px}
+.dk .sum{margin-top:18px;border-top:2px dashed var(--ink);padding-top:14px;font-size:14px;font-weight:700}
+.dk .sum div{display:flex;justify-content:space-between;margin-bottom:8px}
+.dk .sum .ok{color:#2c9c76}
+.dk .sum .tot{font-size:18px;font-weight:900}
+.dk .coupon{margin-top:18px;height:84px;border-radius:16px;border:2px dashed var(--ink);background:var(--pink2);display:flex;align-items:center;gap:12px;padding:0 14px;position:relative}
+.dk .coupon b{font:900 30px/1 var(--serif);color:#c2457f}
+.dk .coupon span{font-size:13px;font-weight:700;line-height:1.4}
+.dk .coupon span small{display:block;color:#8a7a95;font-weight:500}
+.dk .coupon .bb{position:absolute;right:10px;top:10px;width:40px;height:20px}
+.dk .go{position:absolute;left:22px;right:22px;bottom:22px;height:56px;font-size:18px;background:var(--ink);color:var(--pink)}
+
+/* watch */
+.wt{width:198px;height:242px;background:var(--ink);color:var(--cream);position:relative;text-align:center;overflow:hidden}
+.wt .st{position:absolute;left:0;right:0;top:20px;font-size:14px;font-weight:700;color:var(--pink)}
+.wt .wb{position:absolute;left:66px;top:46px;width:66px;height:33px}
+.wt .nm{position:absolute;left:0;right:0;top:86px;font-size:26px;color:var(--mint);line-height:1}
+.wt .sub{position:absolute;left:0;right:0;top:118px;font-size:16px;font-weight:700}
+.wt .trk{position:absolute;left:26px;right:26px;top:156px;height:8px;border-radius:4px;background:#3e2d4a}
+.wt .trk i{position:absolute;left:0;top:0;bottom:0;width:72%;border-radius:4px;background:repeating-linear-gradient(90deg,var(--pink) 0 8px,var(--lav) 8px 16px)}
+.wt .trk b{position:absolute;left:72%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--pink);border:3px solid var(--ink)}
+.wt .eta{position:absolute;left:0;right:0;top:182px;font-size:14px;font-weight:700;color:var(--lav)}
+
+/* replay */
+#replay{position:absolute;right:12px;bottom:12px;width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(26,19,32,.35);color:#fff;font:700 15px/1 var(--sans);cursor:pointer;padding:0;z-index:20;opacity:.6}
+#replay:hover{opacity:1}
+.reduce #replay{display:none}
+
+/* ---------- animation: dusk falls, bats leave the moon, everything floats up ---------- */
+.dusk{position:absolute;inset:0;background:#1d1330;opacity:0;pointer-events:none;z-index:15}
+@keyframes dusk{0%{opacity:.82}100%{opacity:0}}
+@keyframes moon{0%{box-shadow:inset -26px 8px 0 0 #fff4da,0 0 0 0 rgba(255,244,218,0)}100%{box-shadow:inset -26px 8px 0 0 #fff4da,0 0 50px 14px rgba(255,244,218,.45)}}
+@keyframes rise{0%{opacity:0;transform:translateY(90px) rotate(calc(var(--r,0deg) * -2))}55%{opacity:1;transform:translateY(-12px) rotate(calc(var(--r,0deg) * 1.6))}80%{transform:translateY(4px) rotate(calc(var(--r,0deg) * .8))}100%{opacity:1;transform:rotate(var(--r,0deg))}}
+@keyframes shadow{0%{opacity:0;transform:scale(.3)}55%{opacity:.6;transform:scale(.85)}100%{opacity:1;transform:none}}
+@keyframes fly{0%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.15)}12%{opacity:1}50%{transform:translate(calc(var(--dx) * .5 + var(--wx)),calc(var(--dy) * .5 + var(--wy))) scale(.7) rotate(-8deg)}100%{opacity:1;transform:none}}
+@keyframes flap{0%{transform:none}100%{transform:scaleY(.25) translateY(6px)}}
+@keyframes twinkle{0%{opacity:0;transform:scale(0) rotate(-90deg)}60%{opacity:1;transform:scale(1.5) rotate(10deg)}100%{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.2) rotate(var(--pr,0deg))}60%{opacity:1;transform:scale(1.18) rotate(var(--pr,0deg))}100%{opacity:1;transform:rotate(var(--pr,0deg))}}
+@keyframes beat{0%,100%{transform:none}30%{transform:scale(1.25)}60%{transform:scale(.95)}}
+.play .dusk{animation:dusk 1.5s ease-out both}
+.play .moon{animation:moon 1.8s ease-out .3s both}
+.play .dev{animation:rise 1.5s cubic-bezier(.25,.8,.3,1) var(--d,0s) both}
+.play .sh{animation:shadow 1.5s cubic-bezier(.25,.8,.3,1) var(--d,0s) both}
+.play .bat{animation:fly var(--t,2.2s) cubic-bezier(.4,.1,.3,1) var(--d,.4s) both}
+.play .bat .w{animation:flap .14s ease-in-out var(--d,.4s) 16 alternate}
+.play .spark{animation:twinkle .7s cubic-bezier(.3,1.5,.5,1) var(--d,2.4s) both}
+.play .pop{animation:pop .6s cubic-bezier(.3,1.6,.5,1) var(--d,2.6s) both}
+.play .beat{animation:beat .6s ease-in-out 3.1s both}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<div id="stage">
+  <div class="cloud" style="left:60px;top:150px;width:200px;height:46px"></div>
+  <div class="cloud" style="left:770px;top:118px;width:160px;height:38px;opacity:.7"></div>
+  <div class="cloud" style="left:1010px;top:250px;width:230px;height:52px"></div>
+  <div class="cloud" style="left:380px;top:72px;width:120px;height:30px;opacity:.6"></div>
+  <div class="moon"></div>
+  <svg class="web" viewBox="0 0 190 190" fill="none" stroke="#fff7fb" stroke-width="1.6" stroke-linecap="round">
+    <path d="M0 0 L190 18 M0 0 L176 92 M0 0 L120 160 M0 0 L44 190"/>
+    <path d="M38 4 Q34 22 36 18 Q30 30 30 38 Q22 38 8 40" />
+    <path d="M78 7 Q66 28 70 37 Q60 58 58 77 Q38 74 16 82"/>
+    <path d="M118 11 Q100 38 106 56 Q90 86 88 115 Q60 112 26 124"/>
+    <path d="M158 15 Q136 50 142 74 Q120 112 116 152 Q84 150 36 168"/>
+    <path d="M108 112 L108 186" stroke-width="1.2"/>
+  </svg>
+  <svg style="position:absolute;left:94px;top:180px" width="28" height="30" viewBox="0 0 28 30" class="spider">
+    <g stroke="#1a1320" stroke-width="2" stroke-linecap="round" fill="none"><path d="M6 10 L1 6 M6 15 L0 15 M6 20 L1 25 M22 10 L27 6 M22 15 L28 15 M22 20 L27 25"/></g>
+    <ellipse cx="14" cy="16" rx="9" ry="10" fill="#1a1320"/><circle cx="11" cy="14" r="2" fill="#fff"/><circle cx="17" cy="14" r="2" fill="#fff"/>
+    <path d="M9 4 L14 7 L19 4 L19 10 L14 7 L9 10Z" fill="#f6b3d0" stroke="#1a1320" stroke-width="1.4" stroke-linejoin="round"/>
+  </svg>
+  <div class="lace"></div>
+  <div class="lace2"></div>
+
+  <div class="floor"></div>
+  <div class="floorfade"></div>
+
+  <!-- floor shadows -->
+  <div class="sh" style="left:70px;top:600px;width:250px;height:40px;--d:.25s"></div>
+  <div class="sh" style="left:316px;top:520px;width:640px;height:46px;--d:0s"></div>
+  <div class="sh" style="left:920px;top:640px;width:190px;height:34px;--d:.5s"></div>
+  <div class="sh" style="left:500px;top:712px;width:150px;height:26px;--d:.7s"></div>
+
+  <!-- bats: final perches around the moon and sky -->
+  <div class="bat" style="left:830px;top:58px;--dx:150px;--dy:40px;--wx:-40px;--wy:-60px;--d:.5s;--t:2s"></div>
+  <div class="bat" style="left:1110px;top:150px;width:50px;height:25px;--dx:-100px;--dy:-50px;--wx:60px;--wy:-40px;--d:.65s;--t:1.9s"></div>
+  <div class="bat" style="left:640px;top:88px;width:44px;height:22px;--dx:350px;--dy:10px;--wx:-30px;--wy:-80px;--d:.8s;--t:2.3s"></div>
+  <div class="bat" style="left:250px;top:62px;width:56px;height:28px;--dx:740px;--dy:40px;--wx:-80px;--wy:-90px;--d:.55s;--t:2.6s"></div>
+  <div class="bat" style="left:1080px;top:52px;width:36px;height:18px;--dx:-60px;--dy:50px;--wx:40px;--wy:-50px;--d:1s;--t:1.6s"></div>
+  <div class="bat" style="left:470px;top:128px;width:38px;height:19px;--dx:520px;--dy:-20px;--wx:-50px;--wy:-70px;--d:1.1s;--t:2.2s"></div>
+
+  <!-- tablet -->
+  <div class="dev tablet" style="left:66px;top:128px;width:270px;height:376px;--r:-4deg;--d:.25s">
+    <div class="body"></div>
+    <div class="scr"><div class="tb">
+      <div class="top"><span class="back">‹</span>
+        <span class="logo"><span class="serif" style="font-size:30px">Sugar coffin</span><span class="goth" style="font-size:17px;color:#7d5aa8;margin-top:6px">Candy Coffin</span></span>
+        <span class="ico" data-i="heart"></span><span class="ico" data-i="bag"><span class="cnt">3</span></span></div>
+      <div class="stagebox">
+        <div class="checker"></div>
+        <div class="bp" data-p="backpack"></div>
+        <div class="tag pop" style="--pr:12deg;--d:2.7s"><b>New arrivals</b><span>Limited Edition</span></div>
+        <div style="position:absolute;left:46px;top:70px;width:80px;height:40px" data-p="batpink"></div>
+        <div style="position:absolute;left:640px;top:330px;width:60px;height:30px" data-p="batpink"></div>
+      </div>
+      <div class="info">
+        <h1 class="serif">Batwing Dual Shoulder Bag</h1>
+        <div class="rate"><b>★★★★★</b> 4.9 · 1203 Review</div>
+        <div class="sw">
+          <div class="on"><i style="background:var(--lav)"></i>lavender</div>
+          <div><i style="background:var(--pink)"></i>Strawberry Milk</div>
+          <div><i style="background:var(--mint)"></i>mint</div>
+          <div><i style="background:var(--ink)"></i>Black</div>
+        </div>
+        <div class="act"><span class="pill buy">Add to Cart</span><span class="pill like beat" data-i="heartfill"></span></div>
+        <div class="match">
+          <div class="prod"><div class="pic" data-p="choker" data-w="84"></div><div class="nm">Moontooth collar<b>¥69</b></div></div>
+          <div class="prod"><div class="pic" data-p="skull" data-w="76"></div><div class="nm">Skull hair clips<b>¥39</b></div></div>
+          <div class="prod"><div class="pic" data-p="coffin" data-w="62"></div><div class="nm">The casket is slanted<b>¥189</b></div></div>
+        </div>
+      </div>
+      <div class="price">¥259<small>.00</small></div>
+    </div></div>
+  </div>
+
+  <!-- laptop -->
+  <div class="dev laptop" style="left:330px;top:156px;width:562px;height:360px;--d:0s">
+    <div class="body"></div>
+    <div class="scr"><div class="dk">
+      <div class="top">
+        <span class="logo"><span class="serif" style="font-size:30px">Sugar coffin</span><span class="goth" style="font-size:18px;color:#7d5aa8;margin-top:6px">Candy Coffin</span></span>
+        <nav><span class="on">New arrivals</span><span>Bag</span><span>Accessories</span><span>shoes</span><span>Accessories</span><span>Cuddly plushie</span></nav>
+        <span class="search"><span data-i="search" class="ico" style="width:17px;height:17px"></span>Bat / casket / stars</span>
+        <span class="ico" data-i="heart"></span><span class="ico" data-i="bag"><span class="cnt">3</span></span>
+      </div>
+      <main>
+        <div class="banner">
+          <div class="checker"></div>
+          <span class="goth">Midnight Sugar</span>
+          <h2 class="serif">Midnight Dessert Season</h2>
+          <span class="pill">Get 50% off on your second item</span>
+          <div class="sk" data-p="skull"></div>
+          <div class="bb" style="left:560px;top:30px" data-p="bat"></div>
+          <div class="bb" style="left:820px;top:96px;width:50px;height:25px" data-p="bat"></div>
+        </div>
+        <div class="row"><h3 class="serif">Its a new one this week</h3><span class="pill on">All</span><span class="pill">lavender</span><span class="pill">Strawberry Milk</span><span class="pill">mint</span></div>
+        <div class="grid">
+          <div class="prod"><div class="pic" style="background:var(--lav2)" data-p="backpack" data-w="124"></div><span class="pill new">New arrivals</span><span class="heart" data-i="heart"></span><div class="nm">Batwing Dual Shoulder Bag</div><div class="pr">¥259</div></div>
+          <div class="prod"><div class="pic" style="background:var(--pink2)" data-p="coffin" data-w="78"></div><span class="heart" data-i="heart"></span><div class="nm">The casket is slanted</div><div class="pr">¥189</div></div>
+          <div class="prod"><div class="pic" style="background:var(--mint2)" data-p="shoe" data-w="150"></div><span class="heart" data-i="heart"></span><div class="nm">Heeled slippers</div><div class="pr">¥499</div></div>
+          <div class="prod"><div class="pic" style="background:var(--lav2)" data-p="choker" data-w="120"></div><span class="pill new">New arrivals</span><span class="heart" data-i="heart"></span><div class="nm">Moontooth collar</div><div class="pr">¥69</div></div>
+          <div class="prod"><div class="pic" style="background:var(--mint2)" data-p="skull" data-w="96"></div><span class="heart" data-i="heart"></span><div class="nm">Skull hair clips</div><div class="pr">¥39</div></div>
+          <div class="prod"><div class="pic" style="background:var(--pink2)" data-p="ghost" data-w="90"></div><span class="heart" data-i="heart"></span><div class="nm">The ghosts furry hanger</div><div class="pr">¥45</div></div>
+          <div class="prod"><div class="pic" style="background:var(--lav2)" data-p="batpink" data-w="120"></div><span class="heart" data-i="heart"></span><div class="nm">Bat wing hair clip</div><div class="pr">¥29</div></div>
+          <div class="prod"><div class="pic" style="background:var(--pink2)" data-p="headband" data-w="130"></div><span class="heart" data-i="heart"></span><div class="nm">Bats ear headband</div><div class="pr">¥59</div></div>
+        </div>
+      </main>
+      <aside>
+        <h3 class="serif">Shopping bag <small>3 Annex</small></h3>
+        <div class="ci"><div class="pic" style="background:var(--lav2)" data-p="backpack" data-w="56"></div><div class="t">Batwing Dual Shoulder Bag<small>lavender</small></div><div class="p">¥259</div></div>
+        <div class="ci"><div class="pic" style="background:var(--mint2)" data-p="skull" data-w="46"></div><div class="t">Skull hair clips<small>mint · A pair of</small></div><div class="p">¥39</div></div>
+        <div class="ci"><div class="pic" style="background:var(--lav2)" data-p="choker" data-w="56"></div><div class="t">Moontooth collar<small>Black</small></div><div class="p">¥69</div></div>
+        <div class="sum">
+          <div><span>Total</span><span>¥367</span></div>
+          <div class="ok"><span>Fill 299 Free shipping</span><span>Satisfied</span></div>
+          <div class="ok"><span>Discount code</span><span>−¥20</span></div>
+          <div class="tot"><span>Total</span><span>¥347</span></div>
+        </div>
+        <div class="coupon"><b>¥20</b><span>Fill 199 Available<small>Midnight Dessert Season Special</small></span><div class="bb" data-p="bat"></div></div>
+        <span class="pill go">Lets settle this</span>
+      </aside>
+    </div></div>
+  </div>
+  <div class="deck dev" style="left:302px;top:512px;width:618px;height:18px;--d:0s"></div>
+
+  <!-- phone -->
+  <div class="dev phone" style="left:922px;top:178px;width:178px;height:348px;--r:5deg;--d:.5s">
+    <div class="ear" style="left:22px"></div><div class="ear" style="right:22px"></div>
+    <div class="body"></div>
+    <div class="scr"><div class="ph">
+      <div class="sb"><span>23:59</span><span>●●● ▮</span></div>
+      <div class="hd"><span class="logo"><span class="serif">Sugar coffin</span><span class="goth">Candy Coffin</span></span>
+        <span class="ico" data-i="search"></span><span class="ico" data-i="bag"><span class="cnt">3</span></span></div>
+      <div class="hero">
+        <span class="goth">Mint Bones</span>
+        <h2 class="serif">Menthol Skull<br>Its new in the series</h2>
+        <span class="pill">New arrivals 8 discount</span>
+        <div class="sk" data-p="skull"></div>
+        <div class="checker"></div>
+      </div>
+      <div class="cats"><span class="pill on">All</span><span class="pill">Bag</span><span class="pill">Accessories</span><span class="pill">shoes</span></div>
+      <div class="grid">
+        <div class="prod"><div class="pic" style="background:var(--lav2)" data-p="backpack" data-w="112"></div><span class="heart" data-i="heartfill"></span><div class="nm">Batwing Dual Shoulder Bag</div><div class="pr">¥259</div></div>
+        <div class="prod"><div class="pic" style="background:var(--mint2)" data-p="shoe" data-w="132"></div><span class="heart" data-i="heart"></span><div class="nm">Heeled slippers</div><div class="pr">¥499</div></div>
+        <div class="prod"><div class="pic" style="background:var(--pink2)" data-p="coffin" data-w="70"></div><span class="heart" data-i="heart"></span><div class="nm">The casket is slanted</div><div class="pr">¥189</div></div>
+        <div class="prod"><div class="pic" style="background:var(--lav2)" data-p="choker" data-w="110"></div><span class="heart" data-i="heart"></span><div class="nm">Moontooth collar</div><div class="pr">¥69</div></div>
+      </div>
+      <div class="tabbar"><span class="on" data-i="bathome"></span><span class="ico" data-i="grid"></span><span class="ico" data-i="heartw"></span><span class="ico" data-i="bagw"></span><span class="ico" data-i="me"></span></div>
+    </div></div>
+  </div>
+
+  <!-- watch -->
+  <div class="dev watch" style="left:503px;top:548px;width:143px;height:166px;--r:-3deg;--d:.7s">
+    <div class="strap" style="top:-26px;height:32px"></div>
+    <div class="strap" style="bottom:-26px;height:32px"></div>
+    <div class="body"></div>
+    <div class="scr"><div class="wt">
+      <div class="st">Distribution</div>
+      <div class="wb" data-p="batpink"></div>
+      <div class="nm serif">Bat Pack</div>
+      <div class="sub">Onward to you</div>
+      <div class="trk"><i></i><b></b></div>
+      <div class="eta">Tomorrow 18:00 Front</div>
+    </div></div>
+  </div>
+
+  <!-- sparkles -->
+  <div class="spark" style="left:902px;top:120px;--d:2.3s"></div>
+  <div class="spark" style="left:360px;top:110px;width:16px;height:16px;--d:2.45s"></div>
+  <div class="spark" style="left:1140px;top:300px;width:26px;height:26px;--d:2.6s"></div>
+  <div class="spark" style="left:36px;top:520px;width:20px;height:20px;--d:2.7s"></div>
+  <div class="spark" style="left:700px;top:620px;width:16px;height:16px;--d:2.85s"></div>
+  <div class="spark" style="left:860px;top:560px;width:22px;height:22px;--d:2.95s"></div>
+  <div class="spark" style="left:30px;top:96px;width:14px;height:14px;--d:3.05s"></div>
+
+  <div class="dusk"></div>
+  <button id="replay" title="Replay" aria-label="Replay">↻</button>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const I='#1a1320',L='#c9b3f2',P='#f6b3d0',M='#aef0d8',C='#fff7fb',B='#fff1c9';
+const BAT=(c,eye)=>`<svg viewBox="0 0 100 50"><g class="w"><path fill="${c}" stroke="${I}" stroke-width="${c===I?0:2.5}" stroke-linejoin="round" d="M50 22 C40 9 22 5 3 12 C10 16 12 22 9 29 C16 24 22 26 24 33 C28 27 34 27 38 33 C41 28 45 26 50 28Z M50 22 C60 9 78 5 97 12 C90 16 88 22 91 29 C84 24 78 26 76 33 C72 27 66 27 62 33 C59 28 55 26 50 28Z"/></g>
+ <path fill="${c}" stroke="${I}" stroke-width="${c===I?0:2.5}" stroke-linejoin="round" d="M44 15 L43 5 L48 11 L52 11 L57 5 L56 15 C59 20 58 33 50 36 C42 33 41 20 44 15Z"/>
+ <circle cx="47" cy="18" r="1.8" fill="${eye}"/><circle cx="53" cy="18" r="1.8" fill="${eye}"/></svg>`;
+const P_={
+ bat:BAT(I,P),
+ batpink:BAT(P,I),
+ skull:`<svg viewBox="0 0 120 120">
+  <path fill="${M}" stroke="${I}" stroke-width="4" stroke-linejoin="round" d="M20 58 C20 28 40 13 60 13 C80 13 100 28 100 58 C100 72 93 80 86 82 L86 95 C86 101 82 104 77 104 L43 104 C38 104 34 101 34 95 L34 82 C27 80 20 72 20 58Z"/>
+  <ellipse cx="38" cy="73" rx="7" ry="4" fill="${P}"/><ellipse cx="82" cy="73" rx="7" ry="4" fill="${P}"/>
+  <circle cx="44" cy="58" r="11" fill="${I}"/><circle cx="76" cy="58" r="11" fill="${I}"/>
+  <circle cx="40" cy="54" r="3.6" fill="#fff"/><circle cx="72" cy="54" r="3.6" fill="#fff"/>
+  <path fill="${I}" d="M60 70 C57 70 54 76 56 78 L64 78 C66 76 63 70 60 70Z"/>
+  <path stroke="${I}" stroke-width="3.5" stroke-linecap="round" d="M50 88 V98 M60 88 V98 M70 88 V98"/>
+  <path fill="${P}" stroke="${I}" stroke-width="3.5" stroke-linejoin="round" d="M84 22 L66 8 L68 32Z M84 22 L104 8 L100 32Z"/>
+  <circle cx="84" cy="21" r="6" fill="${P}" stroke="${I}" stroke-width="3.5"/></svg>`,
+ backpack:`<svg viewBox="0 0 200 200">
+  <path fill="${I}" d="M64 74 C44 60 22 62 6 76 C14 80 16 88 12 96 C20 92 28 96 28 104 C34 98 42 100 44 108 C48 100 56 100 62 106Z"/>
+  <path fill="${I}" d="M136 74 C156 60 178 62 194 76 C186 80 184 88 188 96 C180 92 172 96 172 104 C166 98 158 100 156 108 C152 100 144 100 138 106Z"/>
+  <path fill="none" stroke="${I}" stroke-width="7" stroke-linecap="round" d="M82 44 C82 24 118 24 118 44"/>
+  <rect x="58" y="40" width="84" height="132" rx="38" fill="${L}" stroke="${I}" stroke-width="4"/>
+  <path fill="none" stroke="${I}" stroke-width="3" stroke-dasharray="5 5" d="M70 84 C80 70 120 70 130 84"/>
+  <rect x="70" y="106" width="60" height="48" rx="18" fill="${P}" stroke="${I}" stroke-width="4"/>
+  <path fill="${I}" d="M100 124 C96 118 88 120 90 127 C92 132 100 137 100 137 C100 137 108 132 110 127 C112 120 104 118 100 124Z"/>
+  <circle cx="84" cy="62" r="3.5" fill="${I}"/><circle cx="116" cy="62" r="3.5" fill="${I}"/>
+  <path fill="none" stroke="${I}" stroke-width="3" stroke-linecap="round" d="M95 68 Q100 73 105 68"/></svg>`,
+ coffin:`<svg viewBox="0 0 140 200">
+  <path fill="none" stroke="${I}" stroke-width="5" d="M44 30 C30 -8 110 -8 96 30"/>
+  <path fill="${I}" d="M42 26 L98 26 L128 72 L106 192 L34 192 L12 72Z"/>
+  <path fill="none" stroke="${P}" stroke-width="3" stroke-dasharray="6 5" d="M46 36 L94 36 L117 72 L98 182 L42 182 L23 72Z"/>
+  <path fill="${P}" stroke="${I}" stroke-width="3" stroke-linejoin="round" d="M70 78 L48 64 L50 92Z M70 78 L92 64 L90 92Z"/>
+  <circle cx="70" cy="78" r="7" fill="${P}" stroke="${I}" stroke-width="3"/>
+  <path fill="${M}" d="M70 140 C64 130 52 134 55 144 C58 152 70 160 70 160 C70 160 82 152 85 144 C88 134 76 130 70 140Z"/></svg>`,
+ shoe:`<svg viewBox="0 0 200 130">
+  <path fill="${P}" stroke="${I}" stroke-width="4" stroke-linejoin="round" d="M22 84 C20 58 34 42 62 40 L112 36 C146 34 174 48 182 70 L184 84Z"/>
+  <path fill="none" stroke="${I}" stroke-width="3.5" stroke-linecap="round" d="M70 44 L84 66 M84 42 L98 64 M98 40 L112 62 M66 66 L116 58"/>
+  <rect x="12" y="82" width="180" height="38" rx="10" fill="${M}" stroke="${I}" stroke-width="4"/>
+  <path fill="none" stroke="${I}" stroke-width="3" d="M20 101 L30 92 L40 101 L50 92 L60 101 L70 92 L80 101 L90 92 L100 101 L110 92 L120 101 L130 92 L140 101 L150 92 L160 101 L170 92 L184 101"/>
+  <circle cx="146" cy="56" r="8" fill="${I}"/><circle cx="143" cy="54" r="2.4" fill="#fff"/></svg>`,
+ choker:`<svg viewBox="0 0 200 150">
+  <path fill="none" stroke="${I}" stroke-width="14" stroke-linecap="round" d="M20 24 C30 90 170 90 180 24"/>
+  <path fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 13" stroke-linecap="round" d="M22 28 C32 88 168 88 178 28"/>
+  <path fill="none" stroke="${I}" stroke-width="3" d="M100 74 V92"/>
+  <path fill="${L}" stroke="${I}" stroke-width="3.5" d="M112 100 A22 22 0 1 0 112 136 A16 16 0 1 1 112 100Z"/>
+  <path fill="${B}" d="M128 104 L131 111 L138 112 L132 116 L134 123 L128 119 L122 123 L124 116 L118 112 L125 111Z" stroke="${I}" stroke-width="2"/></svg>`,
+ ghost:`<svg viewBox="0 0 120 140">
+  <path fill="none" stroke="${I}" stroke-width="4" d="M60 22 V4"/><circle cx="60" cy="6" r="6" fill="none" stroke="${I}" stroke-width="3.5"/>
+  <path fill="${C}" stroke="${I}" stroke-width="4" stroke-linejoin="round" d="M22 70 C22 40 40 22 60 22 C80 22 98 40 98 70 L98 122 L86 112 L74 124 L60 112 L46 124 L34 112 L22 122Z"/>
+  <circle cx="48" cy="66" r="6" fill="${I}"/><circle cx="72" cy="66" r="6" fill="${I}"/>
+  <ellipse cx="40" cy="80" rx="6" ry="3.5" fill="${P}"/><ellipse cx="80" cy="80" rx="6" ry="3.5" fill="${P}"/>
+  <path fill="none" stroke="${I}" stroke-width="3" stroke-linecap="round" d="M55 80 Q60 85 65 80"/></svg>`,
+ headband:`<svg viewBox="0 0 200 130">
+  <path fill="none" stroke="${I}" stroke-width="10" stroke-linecap="round" d="M30 120 C30 40 170 40 170 120"/>
+  <path fill="${L}" stroke="${I}" stroke-width="3.5" stroke-linejoin="round" d="M64 58 C46 30 24 22 6 26 C14 34 14 42 10 50 C20 46 28 50 30 58 C36 52 44 54 46 62Z"/>
+  <path fill="${L}" stroke="${I}" stroke-width="3.5" stroke-linejoin="round" d="M136 58 C154 30 176 22 194 26 C186 34 186 42 190 50 C180 46 172 50 170 58 C164 52 156 54 154 62Z"/></svg>`
+};
+const ICON={
+ heart:`<svg viewBox="0 0 24 24"><path fill="none" stroke="${I}" stroke-width="2.4" stroke-linejoin="round" d="M12 20 C5 15 2 11 3 7.5 C4 4 9 3 12 7 C15 3 20 4 21 7.5 C22 11 19 15 12 20Z"/></svg>`,
+ heartfill:`<svg viewBox="0 0 24 24"><path fill="#e8679f" stroke="${I}" stroke-width="2.2" stroke-linejoin="round" d="M12 20 C5 15 2 11 3 7.5 C4 4 9 3 12 7 C15 3 20 4 21 7.5 C22 11 19 15 12 20Z"/></svg>`,
+ heartw:`<svg viewBox="0 0 24 24"><path fill="none" stroke="${C}" stroke-width="2.2" stroke-linejoin="round" d="M12 20 C5 15 2 11 3 7.5 C4 4 9 3 12 7 C15 3 20 4 21 7.5 C22 11 19 15 12 20Z"/></svg>`,
+ bag:`<svg viewBox="0 0 24 24"><path fill="${P}" stroke="${I}" stroke-width="2.2" stroke-linejoin="round" d="M4 8 H20 L19 21 H5Z"/><path fill="none" stroke="${I}" stroke-width="2.2" d="M8.5 10 V6.5 C8.5 2.5 15.5 2.5 15.5 6.5 V10"/></svg>`,
+ bagw:`<svg viewBox="0 0 24 24"><path fill="none" stroke="${C}" stroke-width="2.2" stroke-linejoin="round" d="M4 8 H20 L19 21 H5Z M8.5 10 V6.5 C8.5 2.5 15.5 2.5 15.5 6.5 V10"/></svg>`,
+ search:`<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="${I}" stroke-width="2.4"/><path stroke="${I}" stroke-width="2.6" stroke-linecap="round" d="M15.5 15.5 L21 21"/></svg>`,
+ grid:`<svg viewBox="0 0 24 24" fill="none" stroke="${C}" stroke-width="2.2"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="3.75"/></svg>`,
+ me:`<svg viewBox="0 0 24 24" fill="none" stroke="${C}" stroke-width="2.2"><circle cx="12" cy="8.5" r="4.5"/><path d="M3.5 21 C5 15 19 15 20.5 21"/></svg>`,
+ bathome:BAT(I,P)
+};
+const SPARK=`<svg viewBox="0 0 20 20"><path fill="#fff" d="M10 0 C11 7 13 9 20 10 C13 11 11 13 10 20 C9 13 7 11 0 10 C7 9 9 7 10 0Z"/></svg>`;
+$$('[data-p]').forEach(el=>{el.innerHTML=P_[el.dataset.p];const w=el.dataset.w;if(w){const s=el.firstChild;s.style.width=w+'px';s.style.height=(el.clientHeight-16)+'px'}});
+$$('[data-i]').forEach(el=>el.insertAdjacentHTML('afterbegin',ICON[el.dataset.i]));
+$$('.bat').forEach(el=>el.innerHTML=BAT(I,P));
+$$('.spark').forEach(el=>el.innerHTML=SPARK);
+
+function fit(){document.documentElement.style.setProperty('--s',Math.min(innerWidth/1200,innerHeight/750))}
+fit();addEventListener('resize',fit);
+const root=document.documentElement,st=$('#stage');let t;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)root.classList.add('reduce');
+function play(){clearTimeout(t);root.classList.remove('play');void st.offsetWidth;root.classList.add('play');t=setTimeout(()=>root.classList.remove('play'),4600)}
+if(root.classList.contains('play'))t=setTimeout(()=>root.classList.remove('play'),4600);
+$('#replay').onclick=play;
+</script>
+</body>
+</html>

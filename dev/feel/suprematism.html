@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whitefield Theatre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Unbounded:wght@400;600;800&display=block" rel="stylesheet">
+<style>
+:root{
+  --ground:#f1ece0;--paper:#f8f5ee;--ink:#151413;--red:#c42b1c;--ochre:#e0a11b;--blue:#1e3f91;--grey:#8b8374;--pale:#e2dbcc;--green:#2e5e48;
+  --sans:'Noto Sans SC',sans-serif;--num:'Unbounded','Noto Sans SC',sans-serif;
+  --float:cubic-bezier(.22,.61,.36,1);
+}
+@property --r{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --fr{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --fx{syntax:'<length>';inherits:false;initial-value:0px}
+@property --fy{syntax:'<length>';inherits:false;initial-value:0px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--ground);overflow:hidden}
+.scene{position:absolute;left:50%;top:50%;width:1200px;height:750px;overflow:hidden;
+  transform:translate(-50%,-50%) scale(var(--k,1));font-family:var(--sans);color:var(--ink);
+  background:radial-gradient(900px 600px at 55% 45%,#f6f2e8,#ece6d8 80%)}
+svg{display:block}
+
+.f{position:absolute;transform:rotate(var(--r,0deg))}
+.f.sq{left:34px;top:30px;width:290px;height:290px;background:var(--ink);--r:-9deg}
+.f.ghost{left:420px;top:40px;width:560px;height:250px;background:#e3dccb;--r:-5deg}
+.f.red{left:120px;top:486px;width:900px;height:42px;background:var(--red);--r:-19deg}
+.f.yel{left:930px;top:110px;width:250px;height:26px;background:var(--ochre);--r:30deg}
+.f.circ{left:1046px;top:20px;width:104px;height:104px;border-radius:50%;background:var(--ink)}
+.f.blu{left:560px;top:668px;width:190px;height:18px;background:var(--blue);--r:-34deg}
+.f.rsq{left:300px;top:640px;width:48px;height:48px;background:var(--red);--r:16deg}
+.f.ln1{left:-40px;top:360px;width:1300px;height:2px;background:var(--ink);--r:-14deg}
+.f.ln2{left:820px;top:380px;width:620px;height:1.5px;background:var(--ink);--r:72deg}
+.f.ln3{left:20px;top:690px;width:420px;height:1.5px;background:var(--ink);--r:-4deg}
+.f.och{left:1030px;top:600px;width:220px;height:220px;background:var(--ochre);--r:24deg}
+.f.blk2{left:610px;top:20px;width:66px;height:18px;background:var(--ink);--r:-34deg}
+.f.grn{left:20px;top:420px;width:26px;height:120px;background:var(--green);--r:-30deg}
+
+.dev{position:absolute;z-index:10;transform:rotate(var(--r,0deg));background:var(--ink)}
+.vp{position:relative;overflow:hidden;background:var(--paper)}
+.scr{position:absolute;left:0;top:0;transform-origin:0 0}
+.dev-desk{left:318px;top:104px;width:583px;height:372px;padding:10px;--r:-5deg}
+.dev-desk .vp{width:563.2px;height:352px}
+.dev-desk .scr{transform:scale(.44)}
+.dev-tab{left:884px;top:236px;width:299px;height:421px;padding:10px;border-radius:8px;--r:8deg}
+.dev-tab .vp{width:278.8px;height:401.2px;border-radius:2px}
+.dev-tab .scr{transform:scale(.34)}
+.dev-phone{left:92px;top:290px;width:187px;height:370px;padding:7px;border-radius:22px;--r:-12deg}
+.dev-phone .vp{width:172.8px;height:355.2px;border-radius:16px}
+.dev-phone .scr{transform:scale(.48)}
+.dev-watch{left:722px;top:548px;width:131px;height:156px;padding:8px;border-radius:26px;--r:16deg;z-index:12}
+.dev-watch .vp{width:114.8px;height:140.4px;border-radius:19px}
+.dev-watch .scr{transform:scale(.58)}
+.dev-watch .bar{position:absolute;left:30px;width:71px;background:var(--ink);z-index:-1}
+.dev-watch .bar.u{bottom:100%;height:52px}.dev-watch .bar.d{top:100%;height:52px}
+.dev-watch .cr{position:absolute;right:-7px;top:52px;width:8px;height:22px;background:var(--red)}
+
+.mark{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.24em}
+.mark i{width:18px;height:18px;background:var(--ink);transform:rotate(-9deg)}
+.num{font-family:var(--num)}
+.tier{display:inline-block;width:14px;height:14px;vertical-align:-1px}
+
+.ui-desk{width:1280px;height:800px;position:relative;background:var(--paper);overflow:hidden}
+.dk-head{position:absolute;left:0;right:0;top:0;height:72px;display:flex;align-items:center;gap:60px;padding:0 40px;border-bottom:2px solid var(--ink)}
+.dk-head .mark{font-size:20px}
+.dk-head nav{display:flex;gap:36px;font-size:16px;letter-spacing:.2em;color:#5d574c}
+.dk-head nav .on{color:var(--ink);font-weight:700;box-shadow:0 3px 0 var(--red)}
+.dk-head .me{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:15px;letter-spacing:.1em}
+.dk-head .me i{width:30px;height:30px;border-radius:50%;background:var(--ink)}
+.map{position:absolute;left:0;top:74px;width:860px;height:726px}
+.dk-info{position:absolute;right:0;top:74px;bottom:0;width:420px;border-left:2px solid var(--ink);padding:34px 40px}
+.dk-info .k{font-size:13px;letter-spacing:.4em;color:#5d574c}
+.dk-info h1{font-size:72px;font-weight:900;line-height:1;margin-top:12px;letter-spacing:.02em}
+.dk-info .sub{font-size:16px;letter-spacing:.14em;margin-top:12px}
+.dk-info .when{display:flex;align-items:baseline;gap:14px;margin-top:26px;padding-top:20px;border-top:1.5px solid var(--ink)}
+.dk-info .when b{font-family:var(--num);font-weight:800;font-size:40px;letter-spacing:-.02em}
+.dk-info .when span{font-size:15px;line-height:1.5;letter-spacing:.1em}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:22px;font-size:15px}
+.tiers div{display:flex;align-items:center;gap:10px}
+.tiers b{font-family:var(--num);font-weight:600;font-size:16px;margin-left:auto}
+.picked{margin-top:24px;border-top:1.5px solid var(--ink)}
+.picked div{display:flex;align-items:center;gap:12px;height:54px;border-bottom:1px solid var(--pale);font-size:16px;letter-spacing:.06em}
+.picked div i{width:16px;height:16px;background:var(--red)}
+.picked div b{margin-left:auto;font-family:var(--num);font-weight:600}
+.total{display:flex;align-items:baseline;justify-content:space-between;margin-top:20px;font-size:15px;letter-spacing:.2em}
+.total b{font-family:var(--num);font-weight:800;font-size:38px;letter-spacing:-.02em}
+.go{position:absolute;left:40px;right:40px;bottom:34px;height:66px;background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:18px;padding:0 26px;font-size:19px;font-weight:700;letter-spacing:.3em}
+.go i{width:26px;height:26px;background:var(--red);transform:rotate(-9deg)}
+.go em{margin-left:auto;font-style:normal;font-family:var(--num);font-size:14px;letter-spacing:.1em;opacity:.7}
+
+.ui-phone{width:360px;height:740px;position:relative;background:var(--paper);overflow:hidden}
+.ph-bar{display:flex;justify-content:space-between;padding:14px 24px 0;font-family:var(--num);font-size:13px;font-weight:600}
+.ph-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 22px 0;font-size:14px}
+.ph-nav .mark{font-size:14px;letter-spacing:.2em}.ph-nav .mark i{width:12px;height:12px}
+.poster{position:relative;height:312px;margin-top:10px;overflow:hidden}
+.poster .p{position:absolute;transform:rotate(var(--r,0deg))}
+.poster .t{position:absolute;left:30px;top:233px;width:300px;transform:rotate(-21deg);color:#fff;font-weight:900;font-size:15px;letter-spacing:.5em;z-index:2;white-space:nowrap}
+.ph-title{padding:6px 24px 0}
+.ph-title h1{font-size:58px;font-weight:900;line-height:1;letter-spacing:.02em}
+.ph-title p{font-size:14px;letter-spacing:.16em;margin-top:10px;color:#4a453d}
+.ph-meta{margin:20px 24px 0;border-top:1.5px solid var(--ink)}
+.ph-meta div{display:flex;align-items:baseline;gap:16px;height:46px;border-bottom:1px solid var(--pale);font-size:15px}
+.ph-meta small{width:34px;font-size:12px;letter-spacing:.2em;color:#6b6457}
+.ph-meta b{font-family:var(--num);font-weight:600;font-size:16px}
+.ph-tiers{display:flex;gap:14px;padding:16px 24px 0;font-family:var(--num);font-size:12.5px;font-weight:600}
+.ph-tiers span{display:flex;align-items:center;gap:6px}
+.ph-go{position:absolute;left:0;right:0;bottom:0;height:78px;background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:16px;padding:0 26px;font-size:18px;font-weight:700;letter-spacing:.3em}
+.ph-go i{width:24px;height:24px;background:var(--red);transform:rotate(-9deg)}
+.ph-go b{margin-left:auto;font-family:var(--num);font-size:16px;letter-spacing:0}
+
+.ui-tab{width:820px;height:1180px;position:relative;background:var(--paper);overflow:hidden}
+.tb-head{display:flex;justify-content:space-between;align-items:center;padding:40px 52px 0;font-size:16px;letter-spacing:.3em}
+.tb-head .mark{font-size:20px}
+.tb-year{position:absolute;left:40px;top:150px;font-family:var(--num);font-weight:800;font-size:200px;line-height:1;color:var(--ochre);letter-spacing:-.04em;transform:rotate(var(--r));transform-origin:left top;opacity:.9}
+.tb-title{position:absolute;left:56px;top:300px;font-size:76px;font-weight:900;letter-spacing:.06em;line-height:1}
+.tb-title small{display:block;font-size:17px;font-weight:500;letter-spacing:.4em;margin-top:16px}
+.season{position:absolute;left:0;top:384px;width:820px;height:450px}
+.tb-list{position:absolute;left:52px;right:52px;bottom:44px;border-top:2px solid var(--ink)}
+.tb-list div{display:grid;grid-template-columns:24px 110px auto 1fr;align-items:center;gap:16px;height:60px;border-bottom:1px solid var(--pale);font-size:18px}
+.tb-list div i{width:18px;height:18px}
+.tb-list .d{font-family:var(--num);font-size:15px;font-weight:600}
+.tb-list b{font-weight:900;font-size:21px;letter-spacing:.06em}
+.tb-list small{font-size:14px;letter-spacing:.16em;color:#5d574c;margin-left:6px}
+
+.ui-watch{width:198px;height:242px;position:relative;overflow:hidden;background:var(--paper);padding:20px 18px}
+.ui-watch .rq{position:absolute;right:18px;top:14px;width:30px;height:30px;background:var(--red);transform:rotate(-14deg)}
+.ui-watch .bl{position:absolute;right:-14px;top:104px;width:80px;height:8px;background:var(--ink);transform:rotate(-14deg)}
+.ui-watch small{font-size:12px;letter-spacing:.3em}
+.ui-watch .t{font-family:var(--num);font-weight:800;font-size:35px;line-height:1;margin-top:6px;letter-spacing:-.03em}
+.ui-watch .n{font-size:22px;font-weight:900;margin-top:18px;letter-spacing:.06em}
+.ui-watch .s{font-size:13px;margin-top:6px;letter-spacing:.06em;line-height:1.5}
+.ui-watch .s b{font-family:var(--num);font-weight:600}
+.ui-watch .g{position:absolute;left:0;right:0;bottom:0;height:34px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;letter-spacing:.3em}
+.ui-watch .g b{font-family:var(--num);letter-spacing:0;color:var(--ochre)}
+
+.replay{position:absolute;right:14px;bottom:12px;z-index:50;width:28px;height:28px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;opacity:.45;display:grid;place-items:center}
+.replay:hover{opacity:1}
+.replay svg{width:14px;height:14px}
+
+.play .f,.play .dev,.play .dr{animation:drift var(--du,2.6s) var(--float) var(--dl,0s) both}
+@keyframes drift{from{transform:translate(var(--fx,0),var(--fy,0)) rotate(calc(var(--r,0deg) + var(--fr,0deg)));opacity:0}
+  35%{opacity:1}to{transform:rotate(var(--r,0deg));opacity:1}}
+.play .f.sq{animation:loom 2.2s cubic-bezier(.3,0,.2,1) 0s both}
+@keyframes loom{from{transform:rotate(-2deg) scale(1.35);opacity:0}to{transform:rotate(var(--r));opacity:1}}
+.play .grow{animation:grow 1.6s var(--float) var(--dl,2s) both;transform-origin:left center}
+.play svg .grow{transform-box:fill-box}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+.play .sec{animation:drift 2.2s var(--float) var(--dl,1.4s) both;transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){.play *{animation:none!important}}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<div class="scene" id="scene">
+  <div class="f ghost" style="--fx:120px;--fy:-60px;--fr:-6deg;--dl:.2s;--du:3s"></div>
+  <div class="f sq"></div>
+  <div class="f circ" style="--fx:160px;--fy:-120px;--dl:.9s;--du:2.6s"></div>
+  <div class="f yel" style="--fx:260px;--fy:120px;--fr:24deg;--dl:.7s;--du:2.8s"></div>
+  <div class="f red" style="--fx:-420px;--fy:150px;--fr:-6deg;--dl:.35s;--du:3s"></div>
+  <div class="f ln1" style="--fx:-200px;--fy:50px;--dl:.5s;--du:2.8s"></div>
+  <div class="f ln2" style="--fx:60px;--fy:-200px;--dl:.8s;--du:2.6s"></div>
+  <div class="f ln3" style="--fx:-160px;--fy:0px;--dl:1.2s;--du:2.4s"></div>
+  <div class="f och" style="--fx:220px;--fy:200px;--fr:30deg;--dl:.6s;--du:3s"></div>
+  <div class="f blu" style="--fx:-120px;--fy:180px;--fr:-30deg;--dl:1.1s;--du:2.6s"></div>
+  <div class="f rsq" style="--fx:-160px;--fy:120px;--fr:-60deg;--dl:1.3s;--du:2.6s"></div>
+  <div class="f blk2" style="--fx:120px;--fy:-80px;--fr:40deg;--dl:1s;--du:2.6s"></div>
+  <div class="f grn" style="--fx:-120px;--fy:-80px;--fr:-30deg;--dl:1.2s;--du:2.6s"></div>
+
+  <div class="dev dev-desk" style="--fx:260px;--fy:-180px;--fr:-10deg;--dl:.55s;--du:2.8s">
+    <div class="vp"><div class="scr">
+      <div class="ui-desk">
+        <header class="dk-head"><div class="mark"><i></i>Whitefield Theatre</div>
+          <nav><span>Show</span><span class="on">Seat selection</span><span>Programme Book</span><span>Membership</span></nav>
+          <div class="me">My ticket<i></i></div></header>
+        <svg class="map" viewBox="0 0 860 726" id="map"></svg>
+        <div class="dk-info">
+          <div class="k">Experimental Opera · Two Acts</div>
+          <h1>Black square</h1>
+          <div class="sub">Whitefield Theatre · Main Theater</div>
+          <div class="when"><b>19:30</b><span>November 2nd<br>Monday</span></div>
+          <div class="tiers">
+            <div><i class="tier" style="background:var(--ink)"></i>A<b>680</b></div>
+            <div><i class="tier" style="background:var(--blue)"></i>B<b>480</b></div>
+            <div><i class="tier" style="background:var(--ochre)"></i>c<b>280</b></div>
+            <div><i class="tier" style="background:var(--grey)"></i>Ding<b>180</b></div>
+          </div>
+          <div class="picked">
+            <div><i></i>Stage 7 Platoon 12 No. No<b>480</b></div>
+            <div><i></i>Stage 7 Platoon 13 No. No<b>480</b></div>
+          </div>
+          <div class="total">Total<b>¥960</b></div>
+          <div class="go"><i></i>Confirm Order<em>2 images</em></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="dev dev-tab" style="--fx:300px;--fy:60px;--fr:20deg;--dl:.85s;--du:2.8s">
+    <div class="vp"><div class="scr">
+      <div class="ui-tab">
+        <div class="tb-head"><div class="mark"><i></i>Whitefield Theatre</div><span>Programme Book</span></div>
+        <div class="tb-year dr" style="--r:-8deg;--fx:-200px;--fy:0px;--dl:1.5s;--du:2.4s">2026</div>
+        <div class="tb-title">Autumn season<small>October — December · Five works</small></div>
+        <svg class="season" viewBox="0 0 820 450" id="season"></svg>
+        <div class="tb-list" id="tblist"></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="dev dev-phone" style="--fx:-240px;--fy:160px;--fr:-14deg;--dl:.7s;--du:2.8s">
+    <div class="vp"><div class="scr">
+      <div class="ui-phone">
+        <div class="ph-bar"><span>18:42</span><span>●●●</span></div>
+        <div class="ph-nav"><span>←</span><div class="mark"><i></i>Whitefield Theatre</div></div>
+        <div class="poster">
+          <div class="p dr" style="left:62px;top:46px;width:190px;height:190px;background:var(--ink);--r:8deg;--fx:0;--fy:-60px;--fr:-8deg;--dl:1.5s;--du:2.2s"></div>
+          <div class="p dr" style="left:228px;top:58px;width:120px;height:14px;background:var(--ochre);--r:-21deg;--fx:120px;--fy:-40px;--dl:1.75s;--du:2s"></div>
+          <div class="p dr" style="left:250px;top:170px;width:44px;height:44px;border-radius:50%;background:var(--ink);--fx:60px;--fy:40px;--dl:1.9s;--du:2s"></div>
+          <div class="p dr" style="left:-20px;top:238px;width:410px;height:32px;background:var(--red);--r:-21deg;--fx:-200px;--fy:80px;--dl:1.6s;--du:2.2s"></div>
+          <div class="p dr" style="left:262px;top:214px;width:90px;height:7px;background:var(--blue);--r:64deg;--fx:40px;--fy:80px;--dl:2s;--du:2s"></div>
+          <div class="p dr" style="left:20px;top:20px;width:1.5px;height:290px;background:var(--ink);--r:-21deg;--fx:-40px;--fy:0;--dl:1.85s;--du:2s"></div>
+          <div class="t">Experimental Opera · Two Acts</div>
+        </div>
+        <div class="ph-title"><h1>Black square</h1><p>120 min · Pause during halftime</p></div>
+        <div class="ph-meta">
+          <div><small>Date</small><span>November 2nd Monday <b>19:30</b></span></div>
+          <div><small>Theater</small><span>Whitefield Theatre · Main Theater</span></div>
+        </div>
+        <div class="ph-tiers"><span><i class="tier" style="background:var(--ink)"></i>680</span><span><i class="tier" style="background:var(--blue)"></i>480</span><span><i class="tier" style="background:var(--ochre)"></i>280</span><span><i class="tier" style="background:var(--grey)"></i>180</span></div>
+        <div class="ph-go"><i></i>Seating tickets<b>¥180 Get up</b></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="dev dev-watch" style="--fx:120px;--fy:200px;--fr:30deg;--dl:1.05s;--du:2.6s">
+    <i class="bar u"></i><i class="bar d"></i><i class="cr"></i>
+    <div class="vp"><div class="scr">
+      <div class="ui-watch">
+        <i class="rq dr" style="--r:-14deg;--fx:40px;--fy:-40px;--fr:-40deg;--dl:2s;--du:1.8s"></i><i class="bl"></i>
+        <small>Tonight</small>
+        <div class="t">19:30</div>
+        <div class="n">Black square</div>
+        <div class="s">Stage <b>7</b> Platoon <b>12</b> No. No<br>Main Theater</div>
+        <div class="g">Check-in gate<b>B</b></div>
+      </div>
+    </div></div>
+  </div>
+
+  <button class="replay" id="replay" aria-label="Replay" title="Replay"><svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.6-3.7" fill="none" stroke="#151413" stroke-width="1.8"/><path d="M12.6 1.6v3.4H9.2" fill="none" stroke="#151413" stroke-width="1.8"/></svg></button>
+</div>
+<script>
+(function(){
+const C={k:'#151413',red:'#c42b1c',ochre:'#e0a11b',blue:'#1e3f91',grey:'#8b8374',pale:'#e2dbcc',paper:'#f8f5ee'};
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+(function(){
+  const sel=new Set(['7-12','7-13']);
+  function block(cols,rows,sz,gap,tierOf,soldP,ox,oy,rot,label,lx,ly,dl,fx,fy){
+    let g='';const w=cols*(sz+gap)-gap,h=rows*(sz+gap)-gap;
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+      const id=(r+1)+'-'+(c+1);const isSel=label==='Stage'&&sel.has(id);
+      const sold=!isSel&&rnd()<soldP(r,c);const t=tierOf(r,c);
+      g+=`<rect x="${c*(sz+gap)}" y="${r*(sz+gap)}" width="${sz}" height="${sz}" fill="${isSel?C.red:sold?C.pale:t}"/>`;
+    }
+    const lab=label?`<text x="${lx??0}" y="${ly??-12}" style="font:700 15px 'Noto Sans SC';letter-spacing:6px" fill="${C.k}">${label}</text>`:'';
+    return `<g transform="translate(${ox} ${oy}) rotate(${rot} ${w/2} ${h/2})"><g class="sec" style="--fx:${fx}px;--fy:${fy}px;--fr:${rot>0?8:-8}deg;--dl:${dl}s">${lab}${g}</g></g>`;
+  }
+  let s='';
+
+  s+=`<g class="sec" style="--fx:0px;--fy:-60px;--dl:1.25s"><rect x="210" y="52" width="440" height="40" fill="${C.k}"/><text x="430" y="78" text-anchor="middle" style="font:700 15px 'Noto Sans SC';letter-spacing:18px" fill="${C.paper}">stage</text></g>`;
+  s+=`<line x1="120" y1="122" x2="740" y2="122" stroke="${C.k}" stroke-width="1"/>`;
+
+  s+=block(20,11,17,6,(r,c)=>r<3?C.k:C.blue,(r,c)=>r<3?.45:.32,200,170,0,'Stage',0,-14,1.4,0,80);
+
+  s+=block(3,6,17,6,()=>C.k,()=>.4,70,190,-16,'Room',0,-14,1.55,-120,0);
+  s+=block(3,6,17,6,()=>C.k,()=>.4,724,190,16,'Room',0,-14,1.6,120,0);
+
+  s+=block(30,3,15,5,(r,c)=>r<1?C.ochre:C.grey,()=>.22,120,500,-5,'Floor level',0,-14,1.7,-160,100);
+
+  s+=`<g style="font:600 11px Unbounded" fill="${C.grey}">${[1,4,7,11].map(r=>`<text x="186" y="${170+(r-1)*23+13}" text-anchor="end">${r}</text>`).join('')}</g>`;
+  s+=`<g style="font:600 11px Unbounded" fill="${C.red}"><text x="200" y="${170+6*23+13}" text-anchor="end" dx="-14">7</text></g>`;
+
+  s+=`<g transform="rotate(20 787 587)"><rect class="sec" x="760" y="560" width="54" height="54" fill="${C.red}" style="--fx:60px;--fy:60px;--dl:1.9s"/></g>`;
+  s+=`<g transform="rotate(-12 160 646)"><rect class="sec" x="60" y="640" width="200" height="12" fill="${C.k}" style="--fx:-80px;--fy:40px;--dl:2s"/></g>`;
+  s+=`<line x1="40" y1="460" x2="820" y2="420" stroke="${C.k}" stroke-width="1"/>`;
+  s+=`<g style="font:500 13px 'Noto Sans SC'" fill="${C.k}"><rect x="200" y="690" width="12" height="12" fill="${C.red}"/><text x="220" y="701">Selected</text><rect x="276" y="690" width="12" height="12" fill="${C.pale}"/><text x="296" y="701">Sold</text></g>`;
+  document.getElementById('map').innerHTML=s;
+})();
+
+(function(){
+  const P=[['float','Modern dance',24,32,C.k,40],['Black square','Experimental Opera',33,46,C.red,66],['Empty realm','The play',45,61,C.blue,32],['0C','Music concert',59,60,C.ochre,22],['White on white','Dance drama',67,81,'none',38]];
+  const x=d=>60+d*9.1;
+  let s=`<g transform="rotate(-13 410 225)">`;
+  s+=`<line x1="50" y1="362" x2="812" y2="362" stroke="${C.k}" stroke-width="2"/>`;
+  [['October',1],['November',32],['December',62]].forEach(([m,d])=>{s+=`<line x1="${x(d)}" y1="350" x2="${x(d)}" y2="372" stroke="${C.k}" stroke-width="2"/><text x="${x(d)+6}" y="354" style="font:700 14px 'Noto Sans SC';letter-spacing:4px" fill="${C.k}">${m}</text>`});
+  let y=34;
+  P.forEach(([t,g,a,b,c,h],i)=>{
+    const w=Math.max(40,x(b)-x(a));
+    s+=`<g class="grow" style="--dl:${(1.9+i*.16).toFixed(2)}s"><rect x="${x(a)}" y="${y}" width="${w}" height="${h}" fill="${c==='none'?C.paper:c}" stroke="${c==='none'?C.k:'none'}" stroke-width="2"/></g>`;
+    s+=`<text x="${x(a)}" y="${y-8}" style="font:900 20px 'Noto Sans SC';letter-spacing:3px" fill="${C.k}">${t}</text>`;
+    s+=`<line x1="${x(a)}" y1="${y+h}" x2="${x(a)}" y2="362" stroke="${C.k}" stroke-width="1" stroke-dasharray="3 4"/>`;
+    y+=h+26;
+  });
+  s+=`</g>`;
+  s+=`<circle class="sec" cx="740" cy="70" r="34" fill="${C.k}" style="--fx:40px;--fy:-40px;--dl:2.4s"/>`;
+  document.getElementById('season').innerHTML=s;
+  document.getElementById('tblist').innerHTML=[['10.24','float','Modern dance',C.k],['11.02','Black square','Experimental Opera',C.red],['11.14','Empty realm','The play',C.blue],['11.28','0C','Music concert',C.ochre],['12.06','White on white','Dance drama','none']].map(([d,t,g,c])=>`<div><i style="background:${c==='none'?'transparent':c};${c==='none'?'box-shadow:inset 0 0 0 2px #151413':''}"></i><span class="d">${d}</span><b>${t}</b><small>${g}</small></div>`).join('');
+})();
+
+const sc=document.getElementById('scene');
+const fit=()=>sc.style.setProperty('--k',Math.min(innerWidth/1200,innerHeight/750));
+fit();addEventListener('resize',fit);
+const rm=matchMedia('(prefers-reduced-motion: reduce)');let tm;
+function play(){clearTimeout(tm);sc.classList.remove('play');if(rm.matches)return;void sc.offsetWidth;sc.classList.add('play');tm=setTimeout(()=>sc.classList.remove('play'),4700)}
+play();document.getElementById('replay').onclick=play;
+})();
+</script>
+</body>
+</html>

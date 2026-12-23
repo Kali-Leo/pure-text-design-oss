@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workshop Directory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link id="zhfont" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900" rel="stylesheet">
+<style>
+:root{
+  --paper:#ebe3d1;--paper2:#ddd3be;--ink:#1b1a18;--red:#c42a1c;--grey:#8e897e;--grey2:#bdb6a7;--white:#f6f2e8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#d9cfba;overflow:hidden;font-family:"Archivo","Noto Sans SC",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#scene{position:absolute;left:50%;top:50%;width:1200px;height:750px;transform:translate(-50%,-50%) scale(var(--k,1));overflow:hidden;background:var(--paper)}
+#scene.wait{visibility:hidden}
+.zh{font-family:"Noto Sans SC",sans-serif}
+.cond{font-stretch:68%}
+
+.bg{position:absolute;pointer-events:none}
+.grain{inset:0;opacity:.5;mix-blend-mode:multiply;z-index:40}
+.photo{left:880px;top:0;width:320px;height:300px;overflow:hidden;background:#9c988f}
+.photo .bld{position:absolute;left:-60px;top:-10px;width:520px;height:330px;transform:perspective(700px) rotateY(-28deg);transform-origin:left center}
+.photo .tone{position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.22) .8px,transparent 1.2px) 0 0/4px 4px;mix-blend-mode:multiply}
+.photo2{left:0;top:560px;width:250px;height:190px;overflow:hidden;background:#b5b0a5}
+.disc{left:-120px;top:-150px;width:420px;height:420px;border-radius:50%;background:var(--red)}
+.diag{left:-80px;top:612px;width:1500px;height:58px;background:var(--ink);transform:rotate(-17deg);transform-origin:left center}
+.diag2{left:180px;top:742px;width:1400px;height:10px;background:var(--red);transform:rotate(-17deg);transform-origin:left center}
+.rule-v{left:262px;top:0;width:4px;height:750px;background:var(--ink)}
+.rule-h{left:0;top:96px;width:1200px;height:2px;background:var(--ink);opacity:.5}
+.sq{width:26px;height:26px;background:var(--ink)}
+.dot{width:16px;height:16px;border-radius:50%;background:var(--ink)}
+
+.dev{position:absolute;z-index:5}
+.dev .body{position:absolute;left:0;top:0;transform-origin:0 0}
+.screen{position:relative;overflow:hidden;background:var(--paper)}
+.laptop{left:296px;top:132px;width:664px;height:424px}
+.laptop .body{width:1328px;height:848px;padding:24px;background:#222120;border-radius:26px;transform:scale(.5)}
+.laptop .screen{width:1280px;height:800px;border-radius:4px}
+.laptop-base{position:absolute;z-index:5;left:250px;top:556px;width:756px;height:20px;background:linear-gradient(#3a3835,#1d1c1a);border-radius:2px 2px 12px 12px}
+.laptop-base::before{content:"";position:absolute;left:328px;top:0;width:100px;height:6px;background:#111;border-radius:0 0 6px 6px}
+
+.tablet{left:938px;top:262px;width:254px;height:359px}
+.tablet .body{width:868px;height:1228px;padding:24px;background:#222120;border-radius:50px;transform:scale(.2925)}
+.tablet .screen{width:820px;height:1180px;border-radius:28px}
+
+.phone{left:66px;top:150px;width:182px;height:375px}
+.phone .body{width:384px;height:792px;padding:26px 12px;background:#222120;border-radius:58px;transform:scale(.474)}
+.phone .screen{width:360px;height:740px;border-radius:42px}
+
+.watch{left:120px;top:574px;width:131px;height:160px}
+.watch .strap{position:absolute;left:28px;width:75px;background:#2a2826}
+.watch .strap.top{top:-34px;height:44px}
+.watch .strap.bot{top:150px;height:60px}
+.watch .body{width:226px;height:274px;padding:16px 14px;background:#2c2a27;border-radius:54px;transform:scale(.58)}
+.watch .screen{width:198px;height:242px;border-radius:42px}
+.watch .crown{position:absolute;left:129px;top:34px;width:6px;height:16px;background:#2c2a27;border-radius:2px}
+
+.no{font-weight:900;font-stretch:68%;letter-spacing:-.02em;line-height:.8}
+.lab{font:700 12px "Noto Sans SC";letter-spacing:.32em;color:var(--ink)}
+.bar{background:var(--ink)}
+.redbar{background:var(--red)}
+.arrow{display:inline-block;width:34px;height:14px;position:relative}
+.arrow::before{content:"";position:absolute;left:0;top:5px;width:24px;height:4px;background:currentColor}
+.arrow::after{content:"";position:absolute;right:0;top:0;border-left:12px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.sbar{display:flex;justify-content:space-between;align-items:center;font:600 15px Archivo;padding:0 8px}
+.sbar i{display:inline-block;background:var(--ink);margin-left:5px;vertical-align:middle}
+
+.d{position:relative;height:100%}
+.d-nav{position:absolute;left:0;right:0;top:0;height:70px;display:flex;align-items:center;padding:0 36px 0 0;border-bottom:8px solid var(--ink)}
+.d-mark{width:96px;height:70px;background:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px}
+.d-mark i{display:block}
+.d-name{font:900 26px "Noto Sans SC";margin:0 40px 0 22px;letter-spacing:.08em}
+.d-links{display:flex;gap:0;font:500 16px "Noto Sans SC"}
+.d-links span{padding:0 20px;border-left:2px solid var(--ink)}
+.d-links span.on{font-weight:900;color:var(--red)}
+.d-cart{margin-left:auto;display:flex;align-items:center;gap:12px;font:700 16px "Noto Sans SC"}
+.d-cart b{width:30px;height:30px;border-radius:50%;background:var(--red);color:var(--white);display:grid;place-items:center;font:800 15px Archivo}
+.d-strip{position:absolute;left:0;top:78px;bottom:0;width:96px;background:var(--red);color:var(--white)}
+.d-strip span{position:absolute;left:50%;bottom:44px;transform:rotate(-90deg);transform-origin:0 0;white-space:nowrap;font:900 22px "Noto Sans SC";letter-spacing:.5em}
+.d-strip em{position:absolute;left:0;right:0;top:34px;text-align:center;font:900 44px/1 Archivo;font-stretch:68%;font-style:normal}
+.d-stage{position:absolute;left:96px;top:78px;width:620px;bottom:0;overflow:hidden}
+.d-stage .circ{position:absolute;left:176px;top:110px;width:440px;height:440px;border-radius:50%;background:var(--paper2)}
+.d-stage .num{position:absolute;left:34px;top:24px;font-size:210px;color:var(--ink)}
+.d-stage .chair{position:absolute;left:150px;top:66px;width:500px;height:568px}
+.d-stage .floor{position:absolute;left:34px;right:0;top:620px;height:4px;background:var(--ink)}
+.d-stage .cap{position:absolute;left:36px;top:640px;display:flex;gap:28px;font:500 14px "Noto Sans SC"}
+.d-stage .cap b{font:800 14px Archivo;margin-right:8px}
+.d-stage .vt{position:absolute;left:40px;top:262px;writing-mode:vertical-rl;font:700 14px "Noto Sans SC";letter-spacing:.5em}
+.d-info{position:absolute;left:716px;top:78px;right:0;bottom:0;border-left:4px solid var(--ink);padding:40px 48px 0 44px}
+.d-info .lab{display:flex;justify-content:space-between}
+.d-info h1{font:900 54px/1.08 "Noto Sans SC";margin:22px 0 0;letter-spacing:.02em}
+.d-info .rr{height:12px;width:160px;background:var(--red);margin:22px 0 20px}
+.d-info p{font:400 16px/1.75 "Noto Sans SC";color:#3b3934;max-width:420px}
+.spec{margin-top:24px;border-top:3px solid var(--ink)}
+.spec div{display:grid;grid-template-columns:96px 1fr;border-bottom:1px solid var(--ink);padding:10px 0;font:400 15px "Noto Sans SC"}
+.spec div b{font-weight:700}
+.buy{display:flex;align-items:center;gap:22px;margin-top:28px}
+.price{font:900 48px/1 Archivo;font-stretch:72%}
+.price small{font:700 20px Archivo;vertical-align:top;margin-right:4px}
+.btn{display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--white);font:700 17px "Noto Sans SC";padding:16px 22px;letter-spacing:.12em}
+.btn .arrow{color:var(--red)}
+.d-more{position:absolute;left:44px;right:48px;bottom:0;height:96px;border-top:3px solid var(--ink);display:grid;grid-template-columns:repeat(3,1fr)}
+.d-more div{display:flex;align-items:center;gap:12px;border-right:1px solid var(--ink);padding-left:4px;font:500 14px "Noto Sans SC"}
+.d-more div:last-child{border-right:0}
+.d-more svg{width:58px;height:58px;flex:none}
+.d-more b{display:block;font:800 13px Archivo;color:var(--red)}
+
+.tb{height:100%;padding:0 40px;position:relative}
+.tb .sbar{height:44px}
+.tb-head{position:relative;height:176px;border-bottom:10px solid var(--ink)}
+.tb-head h1{position:absolute;left:0;bottom:22px;font:900 76px/1 "Noto Sans SC";letter-spacing:.04em}
+.tb-head .no{position:absolute;right:0;bottom:16px;font-size:150px;color:var(--red)}
+.tb-head .lab{position:absolute;left:4px;top:26px}
+.tabs{display:flex;height:64px;align-items:center;gap:34px;font:500 20px "Noto Sans SC";border-bottom:2px solid var(--ink)}
+.tabs .on{font-weight:900;position:relative}
+.tabs .on::after{content:"";position:absolute;left:0;right:0;bottom:-21px;height:8px;background:var(--red)}
+.feat{position:relative;height:300px;margin-top:28px;background:var(--ink);color:var(--white);overflow:hidden}
+.feat .band{position:absolute;left:-40px;top:186px;width:980px;height:60px;background:var(--red);transform:rotate(-14deg);transform-origin:left}
+.feat h2{position:absolute;left:34px;top:30px;font:900 44px/1.15 "Noto Sans SC"}
+.feat .lab{position:absolute;left:36px;top:150px;color:var(--white)}
+.feat svg{position:absolute;right:30px;bottom:24px;width:360px;height:260px}
+.grid{display:grid;grid-template-columns:1fr 1fr;margin-top:28px;border-top:4px solid var(--ink)}
+.cell{position:relative;height:262px;border-bottom:2px solid var(--ink);padding:18px 20px}
+.cell:nth-child(odd){border-right:2px solid var(--ink)}
+.cell .ci{position:absolute;left:20px;top:18px;width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font:800 18px Archivo}
+.cell .ci.r{background:var(--red);border-color:var(--red);color:var(--white)}
+.cell svg{position:absolute;left:96px;top:16px;width:230px;height:170px}
+.cell .t{position:absolute;left:20px;bottom:18px;right:20px;display:flex;justify-content:space-between;align-items:baseline;font:700 20px "Noto Sans SC"}
+.cell .t span{font:800 22px Archivo;font-stretch:72%}
+
+.m{height:100%;position:relative;padding:0 22px}
+.m .sbar{height:46px}
+.m-top{display:flex;align-items:center;justify-content:space-between;height:52px;font:700 14px "Noto Sans SC";border-bottom:4px solid var(--ink)}
+.m-top .back{width:30px;height:14px;position:relative;transform:scaleX(-1);color:var(--ink)}
+.m-stage{position:relative;height:352px}
+.m-stage .circ{position:absolute;left:56px;top:40px;width:260px;height:260px;border-radius:50%;background:var(--red)}
+.m-stage .no{position:absolute;left:0;top:18px;font-size:96px}
+.m-stage svg{position:absolute;left:90px;top:44px;width:190px;height:290px}
+.m-stage .fl{position:absolute;left:0;right:0;bottom:12px;height:3px;background:var(--ink)}
+.m h1{font:900 30px/1.15 "Noto Sans SC";letter-spacing:.02em}
+.m .meta{display:flex;gap:16px;margin-top:10px;font:400 13px "Noto Sans SC";color:#3b3934}
+.m .row{display:flex;align-items:center;justify-content:space-between;margin-top:22px;padding-top:16px;border-top:3px solid var(--ink)}
+.m .row .price{font-size:38px}
+.m .row .opts{display:flex;gap:8px}
+.m .row .opts i{width:24px;height:24px;border-radius:50%;border:2px solid var(--ink);display:block}
+.m .btn{position:absolute;left:22px;right:22px;bottom:30px;justify-content:space-between;padding:18px 20px}
+
+.w{height:100%;padding:16px 18px;position:relative}
+.w .lab{font-size:11px;letter-spacing:.2em}
+.w-big{font:900 50px/1 "Noto Sans SC";margin-top:12px}
+.w-sub{font:700 15px "Noto Sans SC";margin-top:6px}
+.w-prog{display:flex;gap:4px;margin-top:18px}
+.w-prog i{flex:1;height:14px;background:var(--ink)}
+.w-prog i.r{background:var(--red)}
+.w-prog i.o{background:transparent;border:2px solid var(--ink)}
+.w-foot{position:absolute;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;font:800 16px Archivo;font-stretch:72%}
+.w-dot{position:absolute;right:16px;top:14px;width:24px;height:24px;border-radius:50%;background:var(--red)}
+
+#replay{position:absolute;right:14px;bottom:12px;z-index:60;width:30px;height:30px;border-radius:50%;border:2px solid rgba(235,227,209,.6);background:transparent;cursor:pointer;display:grid;place-items:center;opacity:.6}
+#replay:hover{opacity:1}
+#replay svg{width:14px;height:14px}
+
+.run .disc{animation:roll 1s 0s both cubic-bezier(.6,0,.2,1)}
+.run .diag{animation:grow 0.9s .15s both cubic-bezier(.6,0,.2,1)}
+.run .diag2{animation:grow 0.9s .35s both cubic-bezier(.6,0,.2,1)}
+.run .rule-v{animation:growv .7s .1s both cubic-bezier(.6,0,.2,1);transform-origin:top}
+.run .rule-h{animation:grow .7s .25s both cubic-bezier(.6,0,.2,1);transform-origin:left}
+.run .photo{animation:paste .8s .4s both cubic-bezier(.6,0,.2,1)}
+.run .photo2{animation:paste .8s .55s both cubic-bezier(.6,0,.2,1)}
+.run .sq,.run .dot{animation:stamp .01s calc(.6s + var(--i)*.12s) both}
+
+.run .phone{animation:alongDiag .9s .7s both cubic-bezier(.6,0,.2,1)}
+.run .laptop,.run .laptop-base{animation:alongDiag .9s .85s both cubic-bezier(.6,0,.2,1)}
+.run .tablet{animation:alongDiag .9s 1s both cubic-bezier(.6,0,.2,1)}
+.run .watch{animation:alongDiag .9s 1.15s both cubic-bezier(.6,0,.2,1)}
+
+.run .wipe{animation:wipe .5s calc(1.6s + var(--i,0)*.1s) both cubic-bezier(.6,0,.2,1)}
+.run .stamp{animation:stamp .01s calc(1.6s + var(--i,0)*.12s) both}
+.run .grow{animation:grow .6s calc(1.6s + var(--i,0)*.1s) both cubic-bezier(.6,0,.2,1);transform-origin:left}
+.run .circ{animation:circ .8s 1.5s both cubic-bezier(.6,0,.2,1)}
+.run .tube{animation:draw 1.4s 1.7s both cubic-bezier(.5,0,.3,1)}
+.run .panel{animation:stamp .01s 2.9s both}
+.run .band{animation:grow .7s 1.8s both cubic-bezier(.6,0,.2,1)}
+.run .w-prog i{animation:stamp .01s calc(2.1s + var(--i)*.18s) both}
+
+@keyframes roll{from{transform:translateX(-460px) rotate(-180deg)}}
+@keyframes grow{from{transform:rotate(var(--r,0deg)) scaleX(0)}}
+.diag,.diag2{--r:-17deg}
+.band{--r:-14deg}
+@keyframes growv{from{transform:scaleY(0)}}
+@keyframes paste{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes alongDiag{from{transform:translate(-140px,43px);opacity:0}30%{opacity:1}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes stamp{from{visibility:hidden}to{visibility:visible}}
+@keyframes circ{from{transform:scale(0)}}
+@keyframes draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  #replay{display:none}
+}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+
+    <symbol id="chair" viewBox="0 0 220 250">
+      <path class="tube-path" d="M48 16 L58 132 Q59 144 71 144 L166 144 Q180 144 180 158 L180 222 Q180 236 166 236 L44 236" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
+      <g class="panel-g">
+        <path d="M51 30 L57 104" stroke="var(--panel,#1b1a18)" stroke-width="15" stroke-linecap="butt"/>
+        <path d="M74 137 L164 137" stroke="var(--panel,#1b1a18)" stroke-width="12"/>
+      </g>
+    </symbol>
+
+    <symbol id="lamp" viewBox="0 0 160 250">
+      <path d="M33 108 A54 54 0 1 1 127 108 Z" fill="#f7f4ec" stroke="#1b1a18" stroke-width="3"/>
+      <path d="M48 70 A36 36 0 0 1 80 46" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+      <rect x="73" y="108" width="14" height="108" fill="rgba(246,242,232,.55)" stroke="#1b1a18" stroke-width="2"/>
+      <line x1="80" y1="108" x2="80" y2="216" stroke="#1b1a18" stroke-width="3"/>
+      <line x1="104" y1="108" x2="104" y2="146" stroke="#1b1a18" stroke-width="1.5"/>
+      <circle cx="104" cy="149" r="3.5" fill="#1b1a18"/>
+      <ellipse cx="80" cy="220" rx="50" ry="9" fill="#e9e4d8" stroke="#1b1a18" stroke-width="3"/>
+      <rect x="30" y="220" width="100" height="8" fill="#e9e4d8"/>
+      <path d="M30 220 L30 228 A50 9 0 0 0 130 228 L130 220" fill="#d7d1c3" stroke="#1b1a18" stroke-width="3"/>
+    </symbol>
+
+    <symbol id="pot" viewBox="0 0 220 170">
+      <path d="M44 66 A66 66 0 0 0 176 66 Z" fill="#c9c4b8" stroke="#1b1a18" stroke-width="3"/>
+      <path d="M60 86 A50 50 0 0 0 96 118" fill="none" stroke="#f3efe6" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+      <ellipse cx="104" cy="64" rx="30" ry="6" fill="#d8d3c8" stroke="#1b1a18" stroke-width="2.5"/>
+      <rect x="99" y="40" width="10" height="22" fill="#1b1a18"/>
+      <path d="M170 36 A26 26 0 0 1 170 88" fill="none" stroke="#1b1a18" stroke-width="9"/>
+      <line x1="166" y1="36" x2="176" y2="36" stroke="#1b1a18" stroke-width="5"/>
+      <line x1="50" y1="80" x2="20" y2="62" stroke="#1b1a18" stroke-width="8" stroke-linecap="butt"/>
+      <line x1="76" y1="140" x2="144" y2="140" stroke="#1b1a18" stroke-width="4"/>
+      <line x1="110" y1="132" x2="110" y2="148" stroke="#1b1a18" stroke-width="4"/>
+    </symbol>
+
+    <symbol id="nest" viewBox="0 0 240 180">
+      <g stroke="currentColor" stroke-width="4" fill="none">
+        <path d="M14 176 L14 22 M226 176 L226 22"/>
+        <path d="M40 176 L40 50 M200 176 L200 50"/>
+        <path d="M66 176 L66 78 M174 176 L174 78"/>
+        <path d="M92 176 L92 106 M148 176 L148 106"/>
+      </g>
+      <rect x="8" y="14" width="224" height="10" fill="currentColor"/>
+      <rect x="34" y="42" width="172" height="10" fill="#c42a1c"/>
+      <rect x="60" y="70" width="120" height="10" fill="#8e897e"/>
+      <rect x="86" y="98" width="68" height="10" fill="#f6f2e8" stroke="#1b1a18" stroke-width="2"/>
+    </symbol>
+
+    <symbol id="rug" viewBox="0 0 200 150">
+      <rect x="30" y="10" width="140" height="130" fill="#ddd3be" stroke="#1b1a18" stroke-width="3"/>
+      <rect x="30" y="10" width="46" height="44" fill="#1b1a18"/>
+      <rect x="76" y="10" width="94" height="22" fill="#c42a1c"/>
+      <rect x="30" y="54" width="94" height="14" fill="#8e897e"/>
+      <rect x="124" y="54" width="46" height="60" fill="#1b1a18"/>
+      <rect x="30" y="96" width="60" height="44" fill="#c42a1c"/>
+      <rect x="90" y="114" width="80" height="12" fill="#f6f2e8"/>
+      <g stroke="#1b1a18" stroke-width="2"><path d="M40 140v8M56 140v8M72 140v8M88 140v8M104 140v8M120 140v8M136 140v8M152 140v8"/></g>
+    </symbol>
+    <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .09  0 0 0 0 .07  0 0 0 .55 0"/></filter>
+  </defs>
+</svg>
+
+<div id="scene" class="wait">
+
+  <div class="bg disc"></div>
+  <div class="bg rule-h"></div>
+  <div class="bg photo">
+    <svg class="bld" viewBox="0 0 520 330">
+      <rect width="520" height="330" fill="#a9a59b"/>
+      <rect y="0" width="520" height="56" fill="#cfcbc1"/>
+      <rect y="56" width="520" height="34" fill="#efece4"/>
+      <rect y="90" width="520" height="190" fill="#5f5c56"/>
+      <g fill="#7d7a73"><rect y="90" width="520" height="60"/><rect y="156" width="520" height="56" opacity=".7"/></g>
+      <g fill="#3c3a36"><rect y="150" width="520" height="6"/><rect y="212" width="520" height="6"/></g>
+      <g stroke="#1e1d1b" stroke-width="2" id="mull"></g>
+      <rect y="280" width="520" height="50" fill="#2d2b28"/>
+      <rect y="276" width="520" height="6" fill="#d9d5cb"/>
+    </svg>
+    <div class="tone"></div>
+  </div>
+  <div class="bg photo2">
+    <svg viewBox="0 0 250 190" width="250" height="190">
+      <rect width="250" height="190" fill="#b2ada2"/>
+      <g fill="#e7e3da" stroke="#2b2a27" stroke-width="2">
+        <rect x="30" y="24" width="190" height="160"/>
+      </g>
+      <g id="balc"></g>
+    </svg>
+    <div class="tone" style="position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.22) .8px,transparent 1.2px) 0 0/4px 4px;mix-blend-mode:multiply"></div>
+  </div>
+  <div class="bg rule-v"></div>
+  <div class="bg diag"></div>
+  <div class="bg diag2"></div>
+  <div class="bg sq" style="left:862px;top:36px;--i:0"></div>
+  <div class="bg sq" style="left:862px;top:70px;--i:1;background:var(--red)"></div>
+  <div class="bg dot" style="left:1012px;top:704px;--i:2"></div>
+  <div class="bg dot" style="left:1040px;top:704px;--i:3"></div>
+  <div class="bg dot" style="left:1068px;top:704px;--i:4;background:var(--red)"></div>
+
+  <div class="laptop-base"></div>
+  <div class="dev laptop">
+    <div class="body"><div class="screen">
+      <div class="d">
+        <div class="d-nav">
+          <div class="d-mark"><i style="width:22px;height:22px;background:var(--white)"></i><i style="width:22px;height:22px;border-radius:50%;background:var(--red)"></i></div>
+          <div class="d-name">Crafts Workshop</div>
+          <div class="d-links"><span class="on">The chair</span><span>Lights</span><span>vessel</span><span>Fabric</span><span>Printed items</span></div>
+          <div class="d-cart">Cart<b>2</b></div>
+        </div>
+        <div class="d-strip"><em>07</em><span>Table of Contents · 4th</span></div>
+        <div class="d-stage">
+          <div class="circ"></div>
+          <div class="num no stamp" style="--i:0">07</div>
+          <svg class="chair" style="color:var(--ink)"><use href="#chair" class="tube" style="stroke-dasharray:100"/></svg>
+          <div class="floor grow" style="--i:1"></div>
+          <div class="cap wipe" style="--i:3"><div><b>A</b>Steel pipe · Nickel plating</div><div><b>B</b>Iron veil</div><div><b>C</b>No hind leg suspension</div></div>
+          <div class="vt stamp" style="--i:4">A pipe is bent into a shape</div>
+        </div>
+        <div class="d-info">
+          <div class="lab stamp" style="--i:1"><span>The chair · Rule 07 No. No</span><span>Now available</span></div>
+          <h1 class="wipe" style="--i:2">Steel cantilever chair</h1>
+          <div class="rr grow" style="--i:3"></div>
+          <p class="wipe" style="--i:4">Its a convection, Seat and backrest are tightened using black iron mesh. No legs, Sit down and sink. </p>
+          <div class="spec wipe" style="--i:5">
+            <div><b>Material</b>Secretic steel tubes, Nickel plating. Iron mesh</div>
+            <div><b>Size</b>Width 46 · Deep 64 · Height 80 centimeters</div>
+            <div><b>Weight</b>5.2 kilogram</div>
+          </div>
+          <div class="buy stamp" style="--i:6">
+            <div class="price"><small>¥</small>3,960</div>
+            <div class="btn">Add to Cart<span class="arrow"></span></div>
+          </div>
+          <div class="d-more wipe" style="--i:7">
+            <div><svg><use href="#lamp"/></svg><span><b>12</b>Lamp</span></div>
+            <div><svg><use href="#pot"/></svg><span><b>03</b>Tea kettle</span></div>
+            <div><svg><use href="#nest"/></svg><span><b>15</b>Nested Table</span></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="dev tablet">
+    <div class="body"><div class="screen">
+      <div class="tb">
+        <div class="sbar"><span>9:41</span><span><i style="width:18px;height:10px"></i><i style="width:26px;height:12px"></i></span></div>
+        <div class="tb-head">
+          <div class="lab stamp" style="--i:0">4th · Total 24 Annex</div>
+          <h1 class="wipe" style="--i:1">Inventory List</h1>
+          <div class="no stamp" style="--i:2">24</div>
+        </div>
+        <div class="tabs wipe" style="--i:3"><span class="on">All</span><span>The chair</span><span>Lights</span><span>vessel</span><span>Fabric</span></div>
+        <div class="feat">
+          <div class="band"></div>
+          <h2 class="wipe" style="--i:4">New Arrival<br>Nested Table</h2>
+          <div class="lab stamp" style="--i:5">four cards · one set</div>
+          <svg style="color:var(--white)"><use href="#nest"/></svg>
+        </div>
+        <div class="grid">
+          <div class="cell"><div class="ci r">07</div><svg><use href="#chair" style="color:var(--ink)"/></svg><div class="t">Steel cantilever chair<span>¥3,960</span></div></div>
+          <div class="cell"><div class="ci">12</div><svg><use href="#lamp"/></svg><div class="t">White glass bedside lamp<span>¥2,380</span></div></div>
+          <div class="cell"><div class="ci">03</div><svg><use href="#pot"/></svg><div class="t">Hemispheric teapot<span>¥1,640</span></div></div>
+          <div class="cell"><div class="ci">21</div><svg><use href="#rug"/></svg><div class="t">Weave a carpet<span>¥5,200</span></div></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="dev phone">
+    <div class="body"><div class="screen">
+      <div class="m">
+        <div class="sbar"><span>9:41</span><span><i style="width:16px;height:9px"></i><i style="width:22px;height:11px"></i></span></div>
+        <div class="m-top"><span class="arrow back"></span><span>Lights · 12 / 24</span><span>Cart 2</span></div>
+        <div class="m-stage">
+          <div class="circ"></div>
+          <div class="no stamp" style="--i:0">12</div>
+          <svg class="wipe" style="--i:1"><use href="#lamp"/></svg>
+          <div class="fl grow" style="--i:2"></div>
+        </div>
+        <h1 class="wipe" style="--i:3">White glass bedside lamp</h1>
+        <div class="meta wipe" style="--i:4"><span>Glass</span><span>Nickel</span><span>Height 36 centimeters</span></div>
+        <div class="row stamp" style="--i:5">
+          <div class="price"><small>¥</small>2,380</div>
+          <div class="opts"><i style="background:var(--white)"></i><i style="background:var(--ink)"></i></div>
+        </div>
+        <div class="btn stamp" style="--i:6">Add to Cart<span class="arrow"></span></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="dev watch">
+    <div class="strap top"></div><div class="strap bot"></div>
+    <div class="body"><div class="screen">
+      <div class="w">
+        <div class="lab">Orders 0412</div>
+        <div class="w-dot"></div>
+        <div class="w-big">Tomorrow</div>
+        <div class="w-sub">Delivery · 14 Now</div>
+        <div class="w-prog"><i style="--i:0"></i><i style="--i:1"></i><i class="r" style="--i:2"></i><i class="o" style="--i:3"></i></div>
+        <div class="w-foot"><span>07</span><span class="zh" style="font:700 13px 'Noto Sans SC'">Armchair</span></div>
+      </div>
+    </div></div>
+    <div class="crown"></div>
+  </div>
+
+  <svg class="bg grain" width="1200" height="750"><rect width="1200" height="750" filter="url(#noise)"/></svg>
+
+  <button id="replay" aria-label="Replay" title="Replay"><svg viewBox="0 0 16 16" fill="none" stroke="#ebe3d1" stroke-width="2"><path d="M13 8a5 5 0 1 1-1.6-3.7"/><path d="M13 2v3.2H9.8"/></svg></button>
+</div>
+
+<script>
+(function(){
+  const scene=document.getElementById('scene');
+  function fit(){scene.style.setProperty('--k',Math.min(innerWidth/1200,innerHeight/750))}
+  addEventListener('resize',fit);fit();
+
+  const m=document.getElementById('mull');let h='';
+  for(let x=0;x<=520;x+=16)h+=`<line x1="${x}" y1="90" x2="${x}" y2="280"/>`;
+  for(let y=90;y<=280;y+=19)h+=`<line x1="0" y1="${y}" x2="520" y2="${y}" stroke-width="1.2"/>`;
+  m.innerHTML=h;
+
+  const b=document.getElementById('balc');h='';
+  for(let r=0;r<4;r++)for(let c=0;c<3;c++){const x=50+c*58,y=40+r*38;h+=`<rect x="${x}" y="${y}" width="34" height="22" fill="#4a4843"/><rect x="${x-6}" y="${y+20}" width="46" height="7" fill="#f4f1ea" stroke="#2b2a27" stroke-width="1.5"/>`}
+  b.innerHTML=h;
+
+  let endT;const frozen=new URLSearchParams(location.search).has('t');
+  function play(){clearTimeout(endT);scene.classList.remove('run');void scene.offsetWidth;scene.classList.add('run');if(!frozen)endT=setTimeout(()=>scene.classList.remove('run'),4200)}
+  document.getElementById('replay').addEventListener('click',play);
+  let started=false;
+  function start(){if(started)return;started=true;scene.classList.remove('wait');play();
+    const t=new URLSearchParams(location.search).get('t');
+    if(t!==null)document.getAnimations().forEach(a=>{a.pause();a.currentTime=parseFloat(t)*1000});}
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start);
+  setTimeout(start,2500);
+})();
+</script>
+</body>
+</html>

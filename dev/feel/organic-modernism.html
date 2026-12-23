@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wooden Curve</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=block">
+<style>
+:root{
+  --wall:#efe3cd;
+  --cream:#f8f1e4;
+  --paper:#fbf6ec;
+  --char:#2a2520;
+  --mut:#7d7062;
+  --walnut:#6c4128;
+  --walnutL:#8d5a37;
+  --walnutD:#4f2e1c;
+  --teak:#b4733f;
+  --mustard:#dca33b;
+  --mustardD:#b98228;
+  --olive:#7f7e3b;
+  --orange:#cf6a32;
+  --teal:#2f6a68;
+  --l-olive:#dcd8b2; --l-teal:#c2d6d1; --l-orange:#f0c9aa; --l-mustard:#f2da9f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--wall);overflow:hidden}
+body{font-family:'Jost','Noto Sans SC',sans-serif;color:var(--char);-webkit-font-smoothing:antialiased}
+.zh{font-family:'Noto Sans SC',sans-serif}
+.stage{position:absolute;left:50%;top:50%;width:1200px;height:750px;overflow:hidden;
+  background:radial-gradient(70% 60% at 42% 18%,#f6ecd9 0%,rgba(246,236,217,0) 70%),var(--wall)}
+.a{position:absolute}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- the room ---------- */
+.slats{left:0;top:0;width:300px;height:612px;
+  background:
+    linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0) 14%,rgba(0,0,0,0) 80%,rgba(0,0,0,.12)),
+    repeating-linear-gradient(90deg,#82502f 0 10px,#6a3f26 10px 11.5px,#93603b 11.5px 13px,#7a4a2c 13px 15px)}
+.slats::after{content:"";position:absolute;right:0;top:0;bottom:0;width:10px;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,0))}
+.floor{left:0;top:612px;width:1200px;height:138px;background:linear-gradient(#9b623b,#8a5532)}
+.floor::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,0) 0 148px,rgba(60,30,15,.25) 148px 150px)}
+.room-svg{position:absolute;left:0;top:0;width:1200px;height:750px;overflow:visible}
+
+/* ---------- devices ---------- */
+.dev{position:absolute;background:var(--char);box-shadow:0 2px 0 rgba(255,255,255,.08) inset,8px 14px 26px -12px rgba(50,25,10,.45)}
+.scr{position:absolute;overflow:hidden;background:var(--paper)}
+.ui{position:absolute;left:0;top:0;transform-origin:0 0}
+.ph{left:60px;top:171px;width:163px;height:323px;border-radius:26px}
+.ph .scr{left:6px;top:6px;width:151px;height:311px;border-radius:21px}
+.ph .ui{width:360px;height:740px;transform:scale(.42)}
+.lap{left:249px;top:198px;width:498px;height:316px;border-radius:12px 12px 4px 4px}
+.lap .scr{left:6px;top:6px;width:486px;height:304px;border-radius:6px 6px 2px 2px}
+.lap .ui{width:1280px;height:800px;transform:scale(.3797)}
+.tab{left:771px;top:166px;width:237px;height:335px;border-radius:18px}
+.tab .scr{left:8px;top:8px;width:221px;height:319px;border-radius:11px}
+.tab .ui{width:820px;height:1180px;transform:scale(.2695)}
+.wt{left:1036px;top:376px;width:112px;height:134px;border-radius:30px}
+.wt .scr{left:6px;top:6px;width:100px;height:122px;border-radius:25px}
+.wt .ui{width:198px;height:242px;transform:scale(.505)}
+
+/* ---------- shared bits ---------- */
+.ui{font-family:'Noto Sans SC';color:var(--char)}
+.n{font-family:'Jost'}
+.pill{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-weight:500}
+.peb1{border-radius:58% 42% 50% 50% / 55% 52% 48% 45%}
+.peb2{border-radius:44% 56% 42% 58% / 50% 44% 56% 50%}
+.peb3{border-radius:52% 48% 60% 40% / 46% 58% 42% 54%}
+.peb4{border-radius:40% 60% 48% 52% / 58% 46% 54% 42%}
+svg.art{display:block;overflow:visible}
+
+/* ================= desktop ================= */
+.desk{width:1280px;height:800px;background:var(--paper)}
+.dnav{height:78px;display:flex;align-items:center;padding:0 60px;gap:56px}
+.logo{display:flex;align-items:baseline;gap:8px}
+.logo b{font-size:28px;font-weight:700;letter-spacing:.06em}
+.logo span{font:300 15px/1 'Jost';letter-spacing:.2em;color:var(--mut)}
+.dnav nav{display:flex;gap:34px;font-size:15px;color:#4a4038}
+.dnav nav a.on{color:var(--char);font-weight:700;position:relative}
+.dnav nav a.on::after{content:"";position:absolute;left:50%;bottom:-12px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--orange)}
+.dnav .r{margin-left:auto;display:flex;gap:22px;align-items:center}
+.dnav .bag{position:relative}
+.dnav .bag i{position:absolute;right:-8px;top:-6px;width:17px;height:17px;border-radius:50%;background:var(--orange);color:#fff;font:500 11px/17px 'Jost';text-align:center;font-style:normal}
+.hero{height:392px;position:relative;display:flex}
+.hero .tx{width:560px;padding:44px 0 0 64px}
+.hero .lb{height:30px;padding:0 14px;background:var(--orange);color:#fff;font-size:13px;letter-spacing:.08em}
+.hero h1{font-size:50px;font-weight:700;line-height:1.24;margin-top:22px;letter-spacing:.02em}
+.hero p{font-size:16px;color:var(--mut);margin-top:18px;line-height:1.7}
+.hero .bt{display:flex;gap:14px;margin-top:30px}
+.hero .bt span{height:50px;padding:0 28px;font-size:16px}
+.hero .b1{background:var(--char);color:var(--paper)}
+.hero .b2{border:1.5px solid var(--char)}
+.hero .pic{position:absolute;left:600px;top:10px;width:620px;height:380px}
+.hero .pic .peb{position:absolute;left:40px;top:20px;width:560px;height:340px;background:var(--mustard)}
+.hero .pic .peb.s{left:420px;top:4px;width:150px;height:110px;background:var(--teal)}
+.sec{padding:8px 64px 0}
+.sec .hd{display:flex;justify-content:space-between;align-items:baseline}
+.sec .hd b{font-size:24px;font-weight:700}
+.sec .hd span{font-size:15px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:18px}
+.card .cv{height:196px;display:grid;place-items:center;position:relative}
+.card .cv svg{width:72%;height:84%}
+.card .nm{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-size:17px;font-weight:500}
+.card .nm .n{font-size:18px;font-weight:500}
+.card small{font-size:13px;color:var(--mut)}
+
+/* ================= phone ================= */
+.phui{width:360px;height:740px;display:flex;flex-direction:column;background:var(--paper)}
+.sb{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font:500 15px/1 'Jost'}
+.sb i{display:inline-block;width:24px;height:12px;border-radius:4px;border:1.6px solid var(--char);position:relative;vertical-align:-1px}
+.sb i::after{content:"";position:absolute;inset:1.5px 6px 1.5px 1.5px;border-radius:2px;background:var(--char)}
+.phh{display:flex;justify-content:space-between;align-items:center;padding:6px 20px}
+.phh .cb{width:42px;height:42px;border-radius:50%;background:#efe5d3;display:grid;place-items:center}
+.phh .logo b{font-size:22px}
+.phh .bag{position:relative}
+.phh .bag i{position:absolute;right:4px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--orange)}
+.ph-hero{position:relative;height:300px;margin-top:4px}
+.ph-hero .peb{position:absolute;left:34px;top:22px;width:292px;height:250px;background:var(--l-mustard)}
+.ph-hero .peb.o{left:232px;top:16px;width:84px;height:64px;background:var(--orange)}
+.ph-hero svg{position:absolute;left:44px;top:28px;width:272px;height:240px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:2px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#d8cbb6}
+.dots i.on{width:18px;border-radius:3px;background:var(--char)}
+.ph-info{padding:16px 24px 0}
+.ph-info .t{display:flex;justify-content:space-between;align-items:baseline}
+.ph-info h2{font-size:28px;font-weight:700;letter-spacing:.04em}
+.ph-info .pr{font:500 24px/1 'Jost'}
+.ph-info p{font-size:13px;color:var(--mut);margin-top:6px}
+.opt{margin-top:18px}
+.opt .ol{font-size:13px;color:var(--mut);display:flex;justify-content:space-between}
+.opt .ol b{color:var(--char);font-weight:500}
+.opt .os{display:flex;gap:12px;margin-top:10px}
+.opt .os span{width:48px;height:38px;position:relative}
+.opt .os span.on::after{content:"";position:absolute;inset:-5px;border:1.6px solid var(--char);border-radius:inherit}
+.cta{margin:auto 20px 24px;height:58px;border-radius:29px;background:var(--char);color:var(--paper);display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 26px;font-size:17px;font-weight:500}
+.cta i{width:42px;height:42px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-style:normal;color:#fff}
+.ph-del{text-align:center;font-size:12px;color:var(--mut);margin:-14px 0 14px}
+
+/* ================= tablet ================= */
+.tabui{width:820px;height:1180px;background:var(--paper);position:relative}
+.tb-h{position:absolute;left:44px;right:44px;top:44px;display:flex;align-items:center;gap:20px}
+.tb-h .cb{width:54px;height:54px;border-radius:50%;background:#efe5d3;display:grid;place-items:center}
+.tb-h .cb .ic{width:26px;height:26px}
+.tb-h h2{font-size:34px;font-weight:700;letter-spacing:.04em}
+.tb-h small{display:block;font-size:17px;color:var(--mut);font-weight:400;letter-spacing:0;margin-top:4px}
+.tb-h .seg{margin-left:auto;display:flex;background:#efe5d3;border-radius:999px;padding:5px}
+.tb-h .seg span{height:44px;padding:0 22px;display:flex;align-items:center;font-size:17px;border-radius:999px;color:var(--mut)}
+.tb-h .seg span.on{background:var(--char);color:var(--paper)}
+.plan{position:absolute;left:44px;top:150px;width:732px;height:720px;border-radius:40px;background:#f2e8d6;overflow:hidden;
+  background-image:radial-gradient(circle,#d9cab0 1.4px,transparent 1.6px);background-size:28px 28px;background-position:14px 14px}
+.plan svg{position:absolute;inset:0;width:100%;height:100%}
+.tray{position:absolute;left:44px;right:44px;top:896px;bottom:44px;display:flex;flex-direction:column}
+.tray .tt{display:flex;justify-content:space-between;align-items:baseline;font-size:20px;font-weight:700}
+.tray .tt span{font-size:16px;color:var(--mut);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.chips span{height:44px;padding:0 18px 0 8px;border-radius:22px;background:#efe5d3;display:flex;align-items:center;gap:10px;font-size:17px}
+.chips span i{width:28px;height:28px;display:block}
+.chips span.sel{background:var(--char);color:var(--paper)}
+.tray .bt{margin-top:auto;display:flex;align-items:center;justify-content:space-between;height:78px;border-radius:39px;background:var(--orange);color:#fff;padding:0 34px;font-size:21px;font-weight:500}
+.tray .bt .n{font-size:26px}
+
+/* ================= watch ================= */
+.wui{width:198px;height:242px;background:var(--paper);position:relative;padding:22px 20px 0}
+.wui .w1{display:flex;justify-content:space-between;font-size:13px;color:var(--orange);font-weight:700}
+.wui .w1 .n{color:var(--char);font-weight:500}
+.wui .tm{font:500 27px/1 'Jost';margin-top:8px;letter-spacing:-.02em;white-space:nowrap}
+.wui svg{position:absolute;left:0;top:96px;width:198px;height:96px;overflow:visible}
+.wui .truck{position:absolute;left:0;top:96px;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--orange);border:3px solid var(--paper);offset-path:path("M24 66 C60 66 56 22 98 26 C140 30 132 72 176 60");offset-distance:64%;offset-rotate:0deg}
+.wui .w3{position:absolute;left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between;font-size:13px}
+.wui .w3 b{font-weight:700}
+.wui .w3 span{color:var(--mut)}
+
+/* ---------- replay ---------- */
+.replay{position:absolute;right:20px;bottom:16px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(251,246,236,.16);color:rgba(251,246,236,.75);display:grid;place-items:center;cursor:pointer}
+.replay:hover{background:rgba(251,246,236,.3);color:var(--paper)}
+.replay .ic{width:16px;height:16px;stroke-width:2}
+
+/* ================= motion: the room settles like a mobile coming to rest ================= */
+.arm{transform:rotate(var(--r,0deg))}
+.play .arm{animation:swing var(--t,3.8s) ease-in-out var(--dl,0s) both}
+.play .arm.b{animation-name:swingb}
+@keyframes swing{
+  0%{transform:rotate(calc(var(--r,0deg) + 13deg))}
+  19%{transform:rotate(calc(var(--r,0deg) - 8deg))}
+  38%{transform:rotate(calc(var(--r,0deg) + 4.6deg))}
+  56%{transform:rotate(calc(var(--r,0deg) - 2.4deg))}
+  74%{transform:rotate(calc(var(--r,0deg) + 1.1deg))}
+  89%{transform:rotate(calc(var(--r,0deg) - .4deg))}
+  100%{transform:rotate(var(--r,0deg))}}
+@keyframes swingb{
+  0%{transform:rotate(calc(var(--r,0deg) - 16deg))}
+  21%{transform:rotate(calc(var(--r,0deg) + 10deg))}
+  40%{transform:rotate(calc(var(--r,0deg) - 5.5deg))}
+  58%{transform:rotate(calc(var(--r,0deg) + 2.8deg))}
+  76%{transform:rotate(calc(var(--r,0deg) - 1.2deg))}
+  90%{transform:rotate(calc(var(--r,0deg) + .4deg))}
+  100%{transform:rotate(var(--r,0deg))}}
+.play .glow{animation:glow 1.4s ease-out .1s both}
+@keyframes glow{from{opacity:0}}
+.play .shade{animation:shade 1.4s ease-out .1s both}
+@keyframes shade{from{fill:#ddd0b9}}
+.play .blob{animation:blob 1.8s cubic-bezier(.3,1.25,.45,1) .15s both}
+@keyframes blob{from{d:path("M780 250 C784 222 806 206 834 210 C862 214 882 222 884 252 C886 282 886 302 862 318 C838 334 806 330 788 312 C770 294 776 278 780 250Z")}}
+.play .rise{animation:rise .9s cubic-bezier(.3,1.35,.5,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.play .rock{animation:rock 2.8s ease-in-out 1.2s both}
+@keyframes rock{0%{transform:rotate(-9deg)}20%{transform:rotate(6deg)}40%{transform:rotate(-3.6deg)}60%{transform:rotate(2deg)}80%{transform:rotate(-.8deg)}100%{transform:none}}
+.play .pop{animation:pop .9s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d,0s)}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+.play .truck{animation:drive 1.8s cubic-bezier(.45,0,.25,1) 1.6s both}
+@keyframes drive{from{offset-distance:0%}}
+.play .route{animation:route 1.8s cubic-bezier(.45,0,.25,1) 1.6s both}
+@keyframes route{from{stroke-dasharray:0 1}}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('play')</script>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m19.5 19.5-4.2-4.2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.5s-7-4.3-7-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.1c0 5.1-7 9.4-7 9.4z"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7 5 11l4 4"/><path d="M5 11h9a5 5 0 0 1 0 10h-2"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4.2h4.2"/></symbol>
+
+  <!-- shell rocker, side view -->
+  <symbol id="rocker" viewBox="0 0 260 230">
+    <ellipse cx="132" cy="218" rx="104" ry="7" fill="rgba(60,30,15,.14)"/>
+    <g class="rk" style="transform-origin:130px 212px">
+      <path d="M20 196 Q130 238 242 190" fill="none" stroke="#8d5a37" stroke-width="9" stroke-linecap="round"/>
+      <path d="M26 196 Q130 233 236 192" fill="none" stroke="#b07a4e" stroke-width="2" stroke-linecap="round"/>
+      <g stroke="#2a2520" stroke-width="3.2" stroke-linecap="round" fill="none">
+        <path d="M94 140 64 206M94 140l26 70M178 138l-26 72M178 138l28 62M78 176l114-3"/>
+      </g>
+      <circle cx="94" cy="140" r="4.5" fill="#2a2520"/><circle cx="178" cy="138" r="4.5" fill="#2a2520"/>
+      <path d="M56 32 C42 40 38 72 46 106 C52 130 74 144 108 148 C148 152 192 144 216 124 C226 116 224 102 210 102 C186 106 150 110 120 104 C100 100 92 90 90 68 C88 48 84 28 70 26 C64 25 60 28 56 32Z" fill="#dca33b"/>
+      <path d="M90 68 C92 90 100 100 120 104 C150 110 186 106 210 102" fill="none" stroke="#b98228" stroke-width="4" stroke-linecap="round"/>
+      <path d="M50 60 C48 84 56 112 76 126" fill="none" stroke="#f0c46b" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    </g>
+  </symbol>
+  <!-- kidney table -->
+  <symbol id="kidney" viewBox="0 0 220 130">
+    <ellipse cx="112" cy="124" rx="86" ry="5" fill="rgba(60,30,15,.14)"/>
+    <path d="M50 60 L56 60 L44 124 L39 124Z M158 56 L164 56 L176 120 L171 120Z M108 66 L114 66 L114 126 L109 126Z" fill="#4f2e1c"/>
+    <path d="M24 54 C20 32 56 20 92 30 C112 36 126 32 146 24 C178 14 204 32 196 54 C188 74 156 72 124 76 C90 80 30 80 24 54Z" fill="#4f2e1c"/>
+    <path d="M24 46 C20 24 56 12 92 22 C112 28 126 24 146 16 C178 6 204 24 196 46 C188 66 156 64 124 68 C90 72 30 72 24 46Z" fill="#8d5a37"/>
+    <path d="M40 34 C60 22 86 22 100 30" fill="none" stroke="#b07a4e" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <!-- paper lantern floor lamp -->
+  <symbol id="lamp" viewBox="0 0 120 220">
+    <circle cx="60" cy="80" r="64" fill="rgba(255,236,190,.55)"/>
+    <path d="M60 146 30 214M60 146l30 68M60 146v68" stroke="#2a2520" stroke-width="2.6" stroke-linecap="round"/>
+    <ellipse cx="60" cy="80" rx="40" ry="64" fill="#fbf3e2"/>
+    <g fill="none" stroke="#e1d1b2" stroke-width="2">
+      <path d="M27 44q33 8 66 0M22 62q38 9 76 0M20 80q40 9 80 0M22 98q38 9 76 0M27 116q33 8 66 0"/>
+    </g>
+    <rect x="52" y="12" width="16" height="6" rx="2" fill="#2a2520"/><rect x="52" y="142" width="16" height="6" rx="2" fill="#2a2520"/>
+  </symbol>
+  <!-- boomerang side table -->
+  <symbol id="boom" viewBox="0 0 200 130">
+    <ellipse cx="100" cy="124" rx="74" ry="5" fill="rgba(60,30,15,.14)"/>
+    <path d="M44 58 L50 58 L38 122 L33 122Z M150 58 L156 58 L168 120 L163 120Z M98 72 L104 72 L104 124 L99 124Z" fill="#4f2e1c"/>
+    <path d="M20 46 C40 26 80 36 100 50 C120 36 160 26 180 46 C186 56 176 64 164 60 C140 52 120 58 100 70 C80 58 60 52 36 60 C24 64 14 56 20 46Z" fill="#7a4a2c" transform="translate(0 6)"/>
+    <path d="M20 46 C40 26 80 36 100 50 C120 36 160 26 180 46 C186 56 176 64 164 60 C140 52 120 58 100 70 C80 58 60 52 36 60 C24 64 14 56 20 46Z" fill="#b4733f"/>
+  </symbol>
+</svg>
+
+<div class="stage" id="stage">
+  <!-- room: wall, slatted panel, floor -->
+  <div class="a slats"></div>
+  <div class="a floor"></div>
+  <svg class="room-svg" viewBox="0 0 1200 750">
+    <defs>
+      <radialGradient id="gl" cx="480" cy="110" r="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff5dc" stop-opacity=".95"/><stop offset=".5" stop-color="#fbe9c2" stop-opacity=".45"/><stop offset="1" stop-color="#fbe9c2" stop-opacity="0"/></radialGradient>
+    </defs>
+    <!-- wall shape -->
+    <path class="blob" d="M640 150 C662 82 780 56 862 86 C944 116 1012 104 1002 196 C992 288 1024 380 942 440 C860 500 718 470 658 400 C598 330 618 218 640 150Z" fill="#dca33b"/>
+    <circle class="glow" cx="480" cy="110" r="300" fill="url(#gl)"/>
+    <!-- rug -->
+    <path d="M250 690 C260 650 420 646 560 660 C700 674 820 640 910 668 C990 692 960 742 860 746 C700 752 560 736 420 744 C300 750 240 726 250 690Z" fill="#2f6a68"/>
+    <path d="M276 692 C284 664 420 662 560 674 C700 686 812 656 892 678 C952 696 930 730 852 732 C700 738 560 724 420 730 C312 734 268 716 276 692Z" fill="none" stroke="#5c918d" stroke-width="2.5"/>
+    <!-- credenza -->
+    <path d="M86 596 L72 646 L80 646 L100 596Z M1114 596 L1128 646 L1120 646 L1100 596Z M330 596 L322 640 L329 640 L344 596Z M870 596 L878 640 L871 640 L856 596Z" fill="#3e2416"/>
+    <rect x="34" y="520" width="1132" height="12" rx="3" fill="#8d5a37"/>
+    <rect x="34" y="530" width="1132" height="3" fill="#5a341f"/>
+    <rect x="44" y="533" width="1112" height="64" fill="#6c4128"/>
+    <g>
+      <rect x="50" y="538" width="214" height="54" rx="2" fill="#77482c"/>
+      <rect x="268" y="538" width="214" height="54" rx="2" fill="url(#grv)"/>
+      <rect x="486" y="538" width="232" height="54" rx="2" fill="#77482c"/>
+      <rect x="722" y="538" width="214" height="54" rx="2" fill="#2f6a68"/>
+      <rect x="940" y="538" width="210" height="54" rx="2" fill="#77482c"/>
+      <circle cx="248" cy="565" r="4.5" fill="#d6b06a"/><circle cx="502" cy="565" r="4.5" fill="#d6b06a"/><circle cx="702" cy="565" r="4.5" fill="#d6b06a"/><circle cx="956" cy="565" r="4.5" fill="#d6b06a"/>
+    </g>
+    <defs><pattern id="grv" width="9" height="54" patternUnits="userSpaceOnUse"><rect width="9" height="54" fill="#7f4d2f"/><rect x="7" width="2" height="54" fill="#5a341f"/></pattern></defs>
+    <g class="rise" style="--d:.8s"><path d="M1066 384 V318 q0-10 10-10 h40 q10 0 10 10 V384z" fill="#b97a4a"/>
+    <path d="M1074 384 V320 q0-4 4-4 h36 q4 0 4 4 V384" fill="none" stroke="#e2b07e" stroke-width="1.2" stroke-dasharray="3 3"/></g>
+    <!-- pendant lantern -->
+    <g class="arm" style="--r:0deg;--t:3.2s;transform-origin:480px 0px">
+      <path d="M480 0 V40" stroke="#2a2520" stroke-width="2"/>
+      <ellipse class="shade" cx="480" cy="102" rx="46" ry="62" fill="#fff6e4"/>
+      <g fill="none" stroke="#e6d5b6" stroke-width="2"><path d="M442 70q38 9 76 0M436 88q44 10 88 0M434 106q46 10 92 0M436 124q44 10 88 0M444 142q36 8 72 0"/></g>
+      <rect x="470" y="38" width="20" height="6" rx="2" fill="#2a2520"/><rect x="472" y="162" width="16" height="5" rx="2" fill="#2a2520"/>
+    </g>
+    <!-- hanging mobile -->
+    <g transform="translate(-36 0)">
+      <path d="M1010 0 V34" stroke="#2a2520" stroke-width="1.6"/>
+      <g class="arm" style="--r:-3deg;--t:4s;transform-origin:1010px 34px">
+        <path d="M866 50 Q1000 22 1124 40" fill="none" stroke="#2a2520" stroke-width="2"/>
+        <path d="M866 50 V58" stroke="#2a2520" stroke-width="1.6"/>
+        <path d="M842 74 C840 58 860 52 874 58 C890 64 892 84 878 92 C862 100 844 92 842 74Z" fill="#2a2520"/>
+        <path d="M1124 40 V80" stroke="#2a2520" stroke-width="1.6"/>
+        <g class="arm b" style="--r:4deg;--t:3.6s;--dl:.1s;transform-origin:1124px 80px">
+          <path d="M1056 94 Q1120 70 1172 86" fill="none" stroke="#2a2520" stroke-width="2"/>
+          <path d="M1036 112 C1034 98 1048 92 1060 96 C1074 100 1076 118 1064 124 C1050 130 1038 124 1036 112Z" fill="#cf6a32"/>
+          <path d="M1172 86 V114" stroke="#2a2520" stroke-width="1.6"/>
+          <g class="arm" style="--r:-6deg;--t:3.2s;--dl:.2s;transform-origin:1172px 114px">
+            <path d="M1136 124 Q1170 108 1200 118" fill="none" stroke="#2a2520" stroke-width="2"/>
+            <path d="M1124 140 C1122 130 1132 124 1140 128 C1150 132 1150 146 1140 150 C1130 152 1124 148 1124 140Z" fill="#2f6a68"/>
+            <path d="M1188 136 C1186 122 1200 116 1212 120 C1224 126 1224 144 1212 150 C1198 156 1190 148 1188 136Z" fill="#dca33b"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </svg>
+
+  <!-- phone on its dock: a product page -->
+  <div class="dev ph rise" style="--d:.35s">
+    <div class="scr"><div class="ui phui">
+      <div class="sb"><span>16:20</span><span>5G <i></i></span></div>
+      <div class="phh"><span class="cb"><svg class="ic"><use href="#i-back"/></svg></span><span class="logo"><b>Wooden Curve</b></span><span class="cb bag"><svg class="ic"><use href="#i-bag"/></svg><i></i></span></div>
+      <div class="ph-hero">
+        <i class="peb peb1"></i><i class="peb o peb3"></i>
+        <svg class="art" viewBox="0 0 260 230"><g class="rock" style="transform-origin:130px 212px"><use href="#rocker"/></g></svg>
+      </div>
+      <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="ph-info">
+        <div class="t"><h2>Swing chair</h2><span class="pr">¥5,980</span></div>
+        <p>Hollow walnut shell body · Maples swinging feet · Seven-storey bend</p>
+        <div class="opt">
+          <div class="ol"><span>Swinging wood</span><b>Walnut</b></div>
+          <div class="os">
+            <span class="peb2 on" style="background:#6c4128"></span>
+            <span class="peb3" style="background:#b4733f"></span>
+            <span class="peb4" style="background:#d9b98a"></span>
+          </div>
+        </div>
+        <div class="opt">
+          <div class="ol"><span>Shell color</span><b>Yellow mustard</b></div>
+          <div class="os">
+            <span class="peb1 on" style="background:#dca33b;width:38px;height:38px"></span>
+            <span class="peb2" style="background:#7f7e3b;width:38px;height:38px"></span>
+            <span class="peb3" style="background:#cf6a32;width:38px;height:38px"></span>
+            <span class="peb4" style="background:#2f6a68;width:38px;height:38px"></span>
+          </div>
+        </div>
+      </div>
+      <div class="cta">Add to Cart<i>+</i></div>
+      <div class="ph-del">Expected 10 month 26 day Delivery · Free on-site installation</div>
+    </div></div>
+  </div>
+
+  <!-- laptop: the collection -->
+  <div class="dev lap rise" style="--d:.5s">
+    <div class="scr"><div class="ui desk">
+      <div class="dnav">
+        <span class="logo"><b>Wooden Curve</b><span>QUMU</span></span>
+        <nav><a class="on">Furniture</a><a>Light fixtures</a><a>Jewelry piece</a><a>Layout Tools</a><a>Design Story</a></nav>
+        <div class="r"><svg class="ic"><use href="#i-search"/></svg><svg class="ic"><use href="#i-heart"/></svg><span class="bag"><svg class="ic"><use href="#i-bag"/></svg><i>2</i></span><svg class="ic"><use href="#i-user"/></svg></div>
+      </div>
+      <div class="hero">
+        <div class="tx">
+          <span class="pill lb">1950 Series</span>
+          <h1>Seven walnuts, <br>Bend forming one time</h1>
+          <p>Twelve molded wooden furniture and paper lamps, <br>Each piece hand-polished, Delivery is free of charge. </p>
+          <div class="bt"><span class="pill b1">View All Series</span><span class="pill b2">Book store experience</span></div>
+        </div>
+        <div class="pic">
+          <i class="peb peb1 pop" style="--d:1.1s"></i><i class="peb s peb3 pop" style="--d:1.3s"></i>
+          <svg class="art" viewBox="0 0 620 380" style="position:absolute;inset:0;width:100%;height:100%">
+            <use href="#lamp" x="452" y="60" width="130" height="238"/>
+            <use href="#rocker" x="70" y="48" width="300" height="265"/>
+            <use href="#kidney" x="300" y="196" width="230" height="136"/>
+          </svg>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="hd"><b>New season items</b><span>All 12 Annex →</span></div>
+        <div class="grid">
+          <div class="card"><div class="cv"><i class="a peb2 pop" style="inset:0;background:var(--l-olive);--d:1.5s"></i><svg class="art" viewBox="0 0 260 230" style="position:relative"><use href="#rocker"/></svg></div><div class="nm"><span>Swing chair</span><span class="n">¥5,980</span></div><small>Walnut · 4 Colour</small></div>
+          <div class="card"><div class="cv"><i class="a peb4 pop" style="inset:0;background:var(--l-teal);--d:1.62s"></i><svg class="art" viewBox="0 0 220 130" style="position:relative"><use href="#kidney"/></svg></div><div class="nm"><span>Cashew tea</span><span class="n">¥4,200</span></div><small>Walnut · 120 × 70 cm</small></div>
+          <div class="card"><div class="cv"><i class="a peb1 pop" style="inset:0;background:var(--l-orange);--d:1.74s"></i><svg class="art" viewBox="0 0 120 220" style="position:relative;width:40%"><use href="#lamp"/></svg></div><div class="nm"><span>Moonpaper light</span><span class="n">¥1,280</span></div><small>Handy paper · Height 140 cm</small></div>
+          <div class="card"><div class="cv"><i class="a peb3 pop" style="inset:0;background:var(--l-mustard);--d:1.86s"></i><svg class="art" viewBox="0 0 200 130" style="position:relative"><use href="#boom"/></svg></div><div class="nm"><span>What is a dart</span><span class="n">¥1,860</span></div><small>Jujube tree · three-legged</small></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- tablet on a bent-ply stand: plan the living room -->
+  <div class="dev tab rise" style="--d:.65s">
+    <div class="scr"><div class="ui tabui">
+      <div class="tb-h">
+        <span class="cb"><svg class="ic"><use href="#i-back"/></svg></span>
+        <h2>My living room<small>4.2 × 5.6 Mee · South-facing</small></h2>
+        <div class="seg"><span class="on">Flat</span><span>3D</span></div>
+      </div>
+      <div class="plan">
+        <svg viewBox="0 0 732 720">
+          <!-- walls with one Aalto-like wave -->
+          <path d="M70 70 H520 C600 70 640 120 610 200 C580 280 660 330 662 420 C664 520 600 560 600 650 H70 Z" fill="none" stroke="#2a2520" stroke-width="12" stroke-linejoin="round"/>
+          <path d="M170 70 H360" stroke="#f2e8d6" stroke-width="14"/><path d="M170 64 H360 M170 76 H360" stroke="#2a2520" stroke-width="2"/>
+          <path d="M70 520 V610" stroke="#f2e8d6" stroke-width="14"/><path d="M70 520 A90 90 0 0 1 160 610" fill="none" stroke="#9c8f7c" stroke-width="2" stroke-dasharray="6 6"/>
+          <!-- credenza along the top wall -->
+          <rect x="120" y="86" width="300" height="50" rx="8" fill="#6c4128"/>
+          <!-- rug -->
+          <ellipse cx="320" cy="380" rx="220" ry="140" fill="#c2d6d1"/>
+          <ellipse cx="320" cy="380" rx="204" ry="126" fill="none" stroke="#2f6a68" stroke-width="3"/>
+          <!-- sofa -->
+          <rect x="140" y="540" width="350" height="86" rx="30" fill="#7f7e3b"/>
+          <rect x="150" y="548" width="330" height="30" rx="14" fill="#6d6c31"/>
+          <path d="M256 582 V620 M372 582 V620" stroke="#6d6c31" stroke-width="3"/>
+          <!-- shell rocker from above -->
+          <g transform="rotate(-24 520 330)"><rect x="470" y="276" width="10" height="120" rx="5" fill="#8d5a37"/><rect x="560" y="276" width="10" height="120" rx="5" fill="#8d5a37"/><path d="M478 300 C480 280 560 280 562 300 L556 370 C540 384 500 384 484 370Z" fill="#dca33b"/><path d="M484 300 C500 292 540 292 556 300" stroke="#b98228" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+          <!-- lantern -->
+          <circle cx="560" cy="560" r="30" fill="#fbf3e2" stroke="#e1d1b2" stroke-width="2"/><circle cx="560" cy="560" r="16" fill="none" stroke="#e1d1b2" stroke-width="2"/>
+          <!-- boomerang side table -->
+          <path d="M98 330 C110 312 140 318 154 330 C168 318 198 312 210 330 C214 340 206 346 196 342 C178 336 166 340 154 350 C142 340 130 336 112 342 C102 346 94 340 98 330Z" fill="#b4733f"/>
+          <!-- kidney table, selected -->
+          <path d="M226 378 C222 352 262 340 300 350 C320 356 334 352 356 344 C390 334 418 352 410 378 C402 400 368 398 336 402 C300 406 232 408 226 378Z" fill="#8d5a37"/>
+          <path d="M214 336 H424 V418 H214Z" fill="none" stroke="#cf6a32" stroke-width="2.5" stroke-dasharray="8 6"/>
+          <g fill="#fbf6ec" stroke="#cf6a32" stroke-width="2.5"><circle cx="214" cy="336" r="7"/><circle cx="424" cy="336" r="7"/><circle cx="214" cy="418" r="7"/><circle cx="424" cy="418" r="7"/></g>
+          <rect x="240" y="430" width="160" height="38" rx="19" fill="#2a2520"/>
+          <text x="320" y="455" text-anchor="middle" font-family="Noto Sans SC" font-size="17" fill="#fbf6ec">Cashew tea 120 × 70</text>
+          <!-- dimensions -->
+          <path d="M70 40 H520" stroke="#9c8f7c" stroke-width="1.5"/><path d="M70 32 V48 M520 32 V48" stroke="#9c8f7c" stroke-width="1.5"/>
+          <rect x="262" y="28" width="66" height="24" rx="12" fill="#f2e8d6"/><text x="295" y="46" text-anchor="middle" font-family="Jost" font-size="17" fill="#7d7062">4.2 m</text>
+          <path d="M36 70 V650" stroke="#9c8f7c" stroke-width="1.5"/><path d="M28 70 H44 M28 650 H44" stroke="#9c8f7c" stroke-width="1.5"/>
+          <rect x="20" y="346" width="32" height="70" rx="16" fill="#f2e8d6"/><text x="36" y="381" text-anchor="middle" font-family="Jost" font-size="17" fill="#7d7062" transform="rotate(-90 36 381)">5.6 m</text>
+        </svg>
+      </div>
+      <div class="tray">
+        <div class="tt">Released 6 Annex<span>Drag to adjust position</span></div>
+        <div class="chips">
+          <span class="sel"><i class="peb1" style="background:#8d5a37"></i>Cashew tea</span>
+          <span><i class="peb2" style="background:#dca33b"></i>Swing chair</span>
+          <span><i class="peb3" style="background:#7f7e3b"></i>Three-person sofa</span>
+          <span><i class="peb4" style="background:#b4733f"></i>What is a dart</span>
+          <span><i class="peb1" style="background:#fbf3e2;box-shadow:inset 0 0 0 2px #e1d1b2"></i>Moonpaper light</span>
+          <span><i class="peb2" style="background:#6c4128"></i>Long short cabinet</span>
+        </div>
+        <div class="bt"><span>Add to Cart</span><span class="n">¥24,620</span></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- watch on its stand: delivery today -->
+  <div class="dev wt rise" style="--d:.8s">
+    <div class="scr"><div class="ui wui">
+      <div class="w1"><span>Today delivered</span><span class="n">16:20</span></div>
+      <div class="tm">17:00–18:00</div>
+      <svg viewBox="0 0 198 96">
+        <path d="M24 66 C60 66 56 22 98 26 C140 30 132 72 176 60" fill="none" stroke="#e6dac4" stroke-width="7" stroke-linecap="round"/>
+        <path class="route" d="M24 66 C60 66 56 22 98 26 C140 30 132 72 176 60" fill="none" stroke="#dca33b" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray=".64 1"/>
+        <circle cx="24" cy="66" r="6" fill="#2a2520"/>
+        <path d="M176 60 m-11 0 l11 -10 l11 10 v10 h-22z" fill="#2f6a68"/>
+      </svg>
+      <i class="truck"></i>
+      <div class="w3"><b>Swing chair</b><span>andor 3.2 kilometer</span></div>
+    </div></div>
+  </div>
+
+  <svg class="room-svg" viewBox="0 0 1200 750" style="pointer-events:none">
+    <!-- docks and stands on the credenza -->
+    <path d="M52 520 C52 500 64 492 84 492 H200 C220 492 232 500 232 520Z" fill="#8d5a37"/>
+    <path d="M52 520 C52 500 64 492 84 492 H200 C220 492 232 500 232 520" fill="none" stroke="#b07a4e" stroke-width="1.5"/>
+    <path d="M58 512 H226 M56 506 H228" stroke="#6f4429" stroke-width="1.2"/>
+    <g class="rise" style="--d:.5s"><rect x="229" y="512" width="538" height="8" rx="3" fill="#cfc4b2"/>
+    <path d="M454 512 h88 q0 5 -6 5 h-76 q-6 0 -6 -5z" fill="#a99d89"/></g>
+    <path d="M756 520 C756 498 770 490 792 490 C840 492 940 492 988 490 C1010 490 1024 498 1024 520Z" fill="#b4733f"/>
+    <path d="M760 512 H1020 M758 505 H1022 M762 498 H1018" stroke="#8d5a37" stroke-width="1.2"/>
+    <path d="M1048 520 C1048 504 1066 498 1092 498 C1118 498 1136 504 1136 520Z" fill="#6c4128"/>
+  </svg>
+
+  <button class="replay" id="replay" aria-label="Replay"><svg class="ic"><use href="#i-replay"/></svg></button>
+</div>
+
+<script>
+const stage=document.getElementById('stage');
+function fit(){const s=Math.min(innerWidth/1200,innerHeight/750);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+fit();addEventListener('resize',fit);
+let timer;const root=document.documentElement;
+function done(){clearTimeout(timer);timer=setTimeout(()=>root.classList.remove('play'),4800)}
+if(root.classList.contains('play'))done();
+document.getElementById('replay').addEventListener('click',()=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  root.classList.remove('play');void stage.offsetWidth;root.classList.add('play');done();
+});
+</script>
+</body>
+</html>

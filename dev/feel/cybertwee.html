@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peach Rabbit Electronic pet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link id="fc" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#5e2a63; --plum2:#8a4f8f; --pink:#ff9fcf; --hot:#ff5fa8; --baby:#ffe0f0; --lav:#cdb8ff; --lav2:#e9e0ff;
+  --sky:#b8e6ff; --mint:#bdf3dc; --butter:#fff1a6; --peach:#ffd3c2;
+  --holo:linear-gradient(115deg,#ffd6f0 0%,#e2d2ff 25%,#c9f0ff 50%,#dcffe9 70%,#fff0c9 100%);
+  --kuai:'ZCOOL KuaiLe','Noto Sans SC',sans-serif; --px:'Pixelify Sans','ZCOOL KuaiLe',monospace; --sans:'Noto Sans SC',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#f7e6ff;overflow:hidden}
+#fit{position:fixed;inset:0;display:grid;place-items:center}
+#stage{width:1200px;height:750px;position:absolute;left:50%;top:50%;overflow:hidden;flex:none;transform-origin:center;font-family:var(--sans);color:var(--plum)}
+svg.px{shape-rendering:crispEdges;display:block}
+
+.sky{position:absolute;inset:0;background:
+  radial-gradient(500px 300px at 85% 18%,rgba(255,255,255,.75),transparent 70%),
+  radial-gradient(600px 380px at 10% 30%,rgba(205,184,255,.55),transparent 70%),
+  linear-gradient(#c9b8ff 0%,#e6c8ff 26%,#ffc6e6 55%,#ffd9d0 72%,#fff0f6 100%)}
+.floor{position:absolute;left:-300px;right:-300px;bottom:-40px;height:260px;transform:perspective(420px) rotateX(62deg);transform-origin:50% 100%;
+  background:linear-gradient(transparent,rgba(255,255,255,.4)),
+  repeating-linear-gradient(90deg,rgba(255,95,168,.55) 0 2px,transparent 2px 70px),
+  repeating-linear-gradient(0deg,rgba(255,95,168,.55) 0 2px,transparent 2px 70px),#ffe3f2;
+  -webkit-mask:linear-gradient(transparent,#000 35%);mask:linear-gradient(transparent,#000 35%)}
+.cloud{position:absolute;height:var(--h);width:var(--w);border-radius:999px;background:#fff;opacity:.92;box-shadow:inset -10px -12px 0 rgba(255,182,220,.35)}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%;box-shadow:inset -8px -6px 0 rgba(255,182,220,.3)}
+.cloud::before{width:55%;height:150%;left:14%;bottom:30%}
+.cloud::after{width:40%;height:120%;right:12%;bottom:35%}
+.rainbow{position:absolute;left:640px;top:250px;width:760px;height:380px;border-radius:380px 380px 0 0;opacity:.55;
+  background:radial-gradient(circle at 50% 100%,transparent 0 250px,#c9b8ff 250px 272px,#b8e6ff 272px 294px,#bdf3dc 294px 316px,#fff1a6 316px 338px,#ffd3c2 338px 360px,#ff9fcf 360px 380px,transparent 380px)}
+.spark{position:absolute;width:var(--s);height:var(--s);background:var(--c,#fff);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 4px rgba(255,255,255,.9))}
+.fheart{position:absolute}
+.bigheart{position:absolute;left:520px;top:6px;width:150px;height:140px;filter:drop-shadow(0 10px 18px rgba(200,80,160,.25))}
+.string{position:absolute;left:594px;top:140px;width:2px;height:70px;background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,0))}
+
+.dev{position:absolute}
+.glass{position:relative;overflow:hidden}
+.glass>.scr{position:absolute;left:0;top:0;transform-origin:0 0}
+
+#desk{left:274px;top:58px;z-index:1}
+#desk .body{position:relative;width:700px;height:470px;border-radius:34px;padding:22px 30px 48px;
+  background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,198,230,.9) 35%,rgba(255,160,210,.88) 80%,rgba(240,140,200,.9));
+  box-shadow:0 0 0 3px var(--plum),0 18px 0 -6px rgba(94,42,99,.12),inset 0 3px 0 rgba(255,255,255,.9),inset 0 -10px 20px rgba(200,60,140,.2)}
+#desk .body::after{content:"";position:absolute;left:40px;top:8px;width:220px;height:8px;border-radius:8px;background:rgba(255,255,255,.75)}
+#desk .glass{width:640px;height:400px;border-radius:14px;box-shadow:0 0 0 3px var(--plum)}
+#desk .scr{transform:scale(.5)}
+#desk .chin{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:10px;align-items:center}
+#desk .chin i{width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--plum)}
+#desk .chin i:nth-child(2){background:var(--hot)}
+#desk .neck{position:absolute;left:300px;top:466px;width:100px;height:40px;background:linear-gradient(90deg,#ffb6dc,#ffd6ec,#ffb6dc);box-shadow:0 0 0 3px var(--plum);z-index:-1}
+#desk .base{position:absolute;left:225px;top:500px;width:250px;height:22px;border-radius:50%;background:linear-gradient(#ffd6ec,#ff9fcf);box-shadow:0 0 0 3px var(--plum)}
+
+#tab{left:34px;top:278px;z-index:3}
+#tab .body{position:relative;padding:14px;border-radius:30px;background:linear-gradient(150deg,#f3ecff,#d6c6ff 60%,#c2adff);box-shadow:0 0 0 3px var(--plum),6px 8px 0 rgba(94,42,99,.15),inset 0 2px 0 #fff}
+#tab .glass{width:250px;height:360px;border-radius:16px;box-shadow:0 0 0 2.5px var(--plum)}
+#tab .scr{transform:scale(.30488)}
+.stk{position:absolute;z-index:4;filter:drop-shadow(1px 2px 0 rgba(94,42,99,.25))}
+
+#pho{left:900px;top:236px;z-index:3}
+#pho .ears{position:absolute;left:0;right:0;top:-54px;height:70px}
+#pho .ear{position:absolute;top:0;width:44px;height:80px;border-radius:24px 24px 18px 18px;background:#fff;box-shadow:0 0 0 3px var(--plum)}
+#pho .ear::after{content:"";position:absolute;left:12px;top:10px;right:12px;bottom:18px;border-radius:14px;background:var(--pink)}
+#pho .ear.l{left:34px;transform:rotate(-10deg)}#pho .ear.r{right:34px;transform:rotate(12deg)}
+#pho .body{position:relative;padding:10px;border-radius:34px;background:linear-gradient(160deg,#fff,#ffe0f0 60%,#ffc9e4);box-shadow:0 0 0 3px var(--plum),6px 8px 0 rgba(94,42,99,.15)}
+#pho .glass{width:166px;height:341px;border-radius:24px;box-shadow:0 0 0 2.5px var(--plum)}
+#pho .scr{transform:scale(.4611)}
+#pho .charm{position:absolute;right:-26px;top:120px}
+
+#wat{left:1066px;top:588px;z-index:4}
+#wat .strap{position:absolute;left:21px;width:72px;height:80px;background:repeating-linear-gradient(#bdf3dc 0 14px,#a9ead0 14px 16px);box-shadow:0 0 0 3px var(--plum);z-index:-1}
+#wat .strap.t{top:-60px;border-radius:14px 14px 0 0}#wat .strap.b{bottom:-60px;border-radius:0 0 14px 14px}
+#wat .strap.b::after{content:"";position:absolute;left:30px;top:22px;width:12px;height:11px;background:var(--hot);clip-path:path('M6 11 L0 4 A3 3 0 0 1 6 2 A3 3 0 0 1 12 4 Z')}
+#wat .body{position:relative;padding:8px;border-radius:28px;background:linear-gradient(160deg,#fff,#ffd6ec);box-shadow:0 0 0 3px var(--plum),4px 6px 0 rgba(94,42,99,.15)}
+#wat .glass{width:99px;height:121px;border-radius:20px;box-shadow:0 0 0 2px var(--plum)}
+#wat .scr{transform:scale(.5)}
+#wat .crown{position:absolute;right:-8px;top:40px;width:10px;height:24px;border-radius:4px;background:var(--hot);box-shadow:0 0 0 2.5px var(--plum)}
+
+.dk{width:1280px;height:800px;font-family:var(--sans);
+  background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.7),transparent 40%),
+  repeating-linear-gradient(0deg,rgba(255,159,207,.28) 0 20px,transparent 20px 40px),
+  repeating-linear-gradient(90deg,rgba(255,159,207,.28) 0 20px,transparent 20px 40px),#fff4fa}
+.win{position:absolute;background:#fff;border-radius:14px;box-shadow:0 0 0 3px var(--plum),7px 8px 0 rgba(94,42,99,.18);overflow:hidden}
+.tb{height:38px;display:flex;align-items:center;gap:8px;padding:0 10px 0 12px;background:var(--holo);border-bottom:3px solid var(--plum);font:20px var(--kuai);letter-spacing:1px}
+.tb .sp{flex:1}
+.tb .b{width:24px;height:24px;border-radius:8px;background:#fff;box-shadow:0 0 0 2.5px var(--plum);display:grid;place-items:center;font:700 14px/1 var(--px);color:var(--plum)}
+.tb .b.x{background:var(--hot);color:#fff}
+.icons{position:absolute;left:24px;top:28px;display:grid;gap:22px}
+.ico{width:92px;text-align:center;font:16px var(--kuai)}
+.ico .im{width:62px;height:62px;margin:0 auto 6px;display:grid;place-items:center;border-radius:18px;background:#fff;box-shadow:0 0 0 3px var(--plum),4px 4px 0 rgba(94,42,99,.15)}
+.ico span{background:rgba(255,255,255,.85);padding:1px 6px;border-radius:6px}
+.task{position:absolute;left:0;right:0;bottom:0;height:52px;background:linear-gradient(#fff,#ffe0f0);border-top:3px solid var(--plum);display:flex;align-items:center;gap:10px;padding:0 12px}
+.start{height:36px;padding:0 16px 0 10px;display:flex;align-items:center;gap:8px;border-radius:12px;background:var(--hot);color:#fff;font:21px var(--kuai);box-shadow:0 0 0 2.5px var(--plum),inset 0 3px 0 rgba(255,255,255,.4)}
+.tk{height:34px;padding:0 14px;display:flex;align-items:center;gap:8px;border-radius:10px;background:#fff;box-shadow:0 0 0 2px var(--plum);font:17px var(--kuai)}
+.tk.on{background:var(--baby)}
+.tray{margin-left:auto;display:flex;align-items:center;gap:12px;font:600 18px var(--px)}
+
+.room{position:relative;height:486px;background:
+  radial-gradient(circle,#ffd0e8 3px,transparent 3.5px) 0 0/28px 28px,
+  linear-gradient(#fff3fa,#ffe6f3);overflow:hidden;border-bottom:3px solid var(--plum)}
+.room .flr{position:absolute;left:0;right:0;bottom:0;height:110px;background:repeating-linear-gradient(90deg,#ffd6a8 0 60px,#ffc78f 60px 62px);border-top:3px solid var(--plum)}
+.room .wnd{position:absolute;left:40px;top:60px;width:140px;height:130px;border-radius:60px 60px 10px 10px;background:linear-gradient(#bfe6ff,#e8f6ff);box-shadow:0 0 0 3px var(--plum)}
+.room .wnd::before{content:"";position:absolute;left:58px;top:0;bottom:0;width:3px;background:var(--plum)}
+.room .wnd::after{content:"";position:absolute;left:16px;top:56px;width:46px;height:16px;border-radius:10px;background:#fff}
+.room .bed{position:absolute;right:40px;bottom:46px;width:150px;height:62px;border-radius:30px 30px 10px 10px;background:var(--lav);box-shadow:0 0 0 3px var(--plum)}
+.room .bed::before{content:"";position:absolute;left:12px;top:-14px;width:54px;height:30px;border-radius:14px;background:#fff;box-shadow:0 0 0 3px var(--plum)}
+.room .bowl{position:absolute;left:150px;bottom:30px;width:64px;height:28px;border-radius:0 0 32px 32px;background:var(--hot);box-shadow:0 0 0 3px var(--plum)}
+.pet{position:absolute;left:200px;bottom:50px}
+.bubble{position:absolute;left:330px;top:40px;background:#fff;border-radius:18px;padding:10px 16px;box-shadow:0 0 0 3px var(--plum);font:19px var(--kuai);white-space:nowrap}
+.bubble::after{content:"";position:absolute;left:-10px;bottom:10px;width:16px;height:16px;background:#fff;box-shadow:-3px 3px 0 0 var(--plum);transform:rotate(45deg) skew(10deg,10deg)}
+.meters{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-bottom:3px solid var(--plum)}
+.meters div{padding:10px 14px;border-right:3px solid var(--plum);font:17px var(--kuai)}
+.meters div:last-child{border:0}
+.hrow{display:flex;gap:4px;margin-top:6px}
+.acts{display:flex;gap:12px;padding:14px}
+.jb{flex:1;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:6px;font:21px var(--kuai);box-shadow:0 0 0 3px var(--plum),0 5px 0 var(--plum),inset 0 4px 0 rgba(255,255,255,.6)}
+.cursor{position:absolute;z-index:9;pointer-events:none}
+.burst{position:absolute;pointer-events:none}
+.chat .it{display:flex;gap:12px;padding:12px 16px;border-bottom:2px dashed #ffc6e2;align-items:center}
+.av{width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 3px var(--plum);flex:none;position:relative}
+.av::before,.av::after{content:"";position:absolute;top:20px;width:6px;height:7px;border-radius:50%;background:var(--plum)}
+.av::before{left:14px}.av::after{right:14px}
+.av i{position:absolute;left:8px;right:8px;top:28px;height:6px;background:radial-gradient(circle at 6px 3px,#ff8fbf 3px,transparent 3.5px),radial-gradient(circle at calc(100% - 6px) 3px,#ff8fbf 3px,transparent 3.5px)}
+.chat .nm{font:18px var(--kuai)}
+.chat .tx{font:14px var(--sans);color:var(--plum2);margin-top:3px}
+.chat .tm{margin-left:auto;font:13px var(--px);color:var(--plum2)}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--plum)}
+.diary{padding:14px 20px;font:19px/36px var(--kuai);background:repeating-linear-gradient(transparent 0 35px,#ffc6e2 35px 36px);background-position:0 12px;height:262px}
+
+.ph{width:360px;height:740px;background:var(--holo);font-family:var(--sans)}
+.ph .sb{display:flex;justify-content:space-between;padding:12px 24px 0;font:600 15px var(--px)}
+.ph .hd{display:flex;align-items:center;gap:10px;padding:14px 20px 8px}
+.ph .hd b{font:28px var(--kuai)}
+.lv{font:600 14px var(--px);background:var(--plum);color:#fff;padding:3px 8px;border-radius:8px}
+.coin{margin-left:auto;display:flex;align-items:center;gap:5px;font:600 17px var(--px);background:#fff;padding:5px 10px;border-radius:12px;box-shadow:0 0 0 2.5px var(--plum)}
+.card{margin:4px 16px 0;height:290px;border-radius:28px;position:relative;overflow:hidden;box-shadow:0 0 0 3px var(--plum),5px 6px 0 rgba(94,42,99,.15);
+  background:radial-gradient(circle,#ffd0e8 3px,transparent 3.5px) 0 0/24px 24px,linear-gradient(#fff6fb,#ffe3f1)}
+.card .flr{position:absolute;left:0;right:0;bottom:0;height:70px;background:repeating-linear-gradient(90deg,#ffd6a8 0 46px,#ffc78f 46px 48px);border-top:3px solid var(--plum)}
+.ms{margin:16px 20px 0;display:grid;gap:9px}
+.ms .r{display:flex;align-items:center;gap:10px;font:17px var(--kuai)}
+.ms .r>span{width:56px}
+.ab{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 16px 0}
+.ab div{height:66px;border-radius:18px;display:grid;place-items:center;align-content:center;gap:2px;font:15px var(--kuai);box-shadow:0 0 0 2.5px var(--plum),0 4px 0 var(--plum),inset 0 3px 0 rgba(255,255,255,.6)}
+.quest{margin:14px 16px 0;height:40px;border-radius:14px;background:rgba(255,255,255,.75);box-shadow:0 0 0 2.5px var(--plum);display:flex;align-items:center;gap:8px;padding:0 14px;font:16px var(--kuai)}
+.quest b{margin-left:auto;font:600 15px var(--px);background:var(--mint);padding:2px 8px;border-radius:8px;box-shadow:0 0 0 2px var(--plum)}
+.nav{position:absolute;left:14px;right:14px;bottom:14px;height:60px;border-radius:22px;background:#fff;box-shadow:0 0 0 3px var(--plum);display:grid;grid-template-columns:repeat(4,1fr);align-items:center;padding:0 6px}
+.nav a{display:grid;place-items:center;height:44px;border-radius:16px;font:16px var(--kuai)}
+.nav a.on{background:var(--hot);color:#fff}
+
+.tbs{width:820px;height:1180px;background:linear-gradient(#f4eeff,#ffe9f5);font-family:var(--sans)}
+.tbs .sb{display:flex;justify-content:space-between;padding:16px 30px 0;font:600 18px var(--px)}
+.tbs .hd{display:flex;align-items:center;padding:18px 34px}
+.tbs .hd h1{margin:0;font:48px var(--kuai);font-weight:400}
+.tbs .hd .coin{font-size:24px;padding:8px 16px}
+.mirror{margin:0 34px;height:430px;border-radius:200px 200px 40px 40px;position:relative;overflow:hidden;box-shadow:0 0 0 4px var(--plum),0 0 0 14px #fff,0 0 0 17px var(--plum);
+  background:radial-gradient(circle at 50% 30%,#fff,transparent 60%),var(--holo)}
+.mirror .flr{position:absolute;left:0;right:0;bottom:0;height:90px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.6) 0 2px,transparent 2px 60px),linear-gradient(#ffd0e8,#ffb6dc);border-top:4px solid var(--plum)}
+.cats{display:flex;gap:12px;margin:40px 34px 0}
+.cats span{padding:10px 22px;border-radius:999px;font:24px var(--kuai);background:#fff;box-shadow:0 0 0 3px var(--plum)}
+.cats span.on{background:var(--hot);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 34px 0}
+.item{height:180px;border-radius:26px;background:#fff;box-shadow:0 0 0 3px var(--plum),5px 6px 0 rgba(94,42,99,.12);display:grid;place-items:center;align-content:center;gap:10px;position:relative;font:22px var(--kuai)}
+.item small{font:600 18px var(--px);color:var(--plum2)}
+.item.sel{background:var(--baby);box-shadow:0 0 0 4px var(--hot),5px 6px 0 rgba(94,42,99,.12)}
+.item .own{position:absolute;right:12px;top:12px;font:15px var(--kuai);background:var(--mint);padding:2px 10px;border-radius:10px;box-shadow:0 0 0 2px var(--plum)}
+.wear{position:absolute;left:34px;right:34px;bottom:40px;height:84px;border-radius:28px;background:var(--hot);color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;font:34px var(--kuai);box-shadow:0 0 0 4px var(--plum),0 7px 0 var(--plum),inset 0 5px 0 rgba(255,255,255,.45)}
+
+.wt{width:198px;height:242px;background:radial-gradient(circle at 50% 40%,#fff,#ffe0f0 70%);text-align:center}
+.wt .tm{padding-top:12px;font:600 18px var(--px)}
+.wt .face{margin:6px auto 0;width:max-content}
+.wt .say{font:20px var(--kuai);margin-top:8px}
+.wt .hrow{justify-content:center}
+
+#replay{position:absolute;left:14px;bottom:12px;z-index:50;border:0;background:rgba(255,255,255,.55);color:var(--plum2);font:15px var(--kuai);padding:5px 12px;border-radius:999px;cursor:pointer;box-shadow:0 0 0 2px rgba(94,42,99,.25)}
+#replay:hover{background:#fff;color:var(--plum)}
+
+@keyframes pop{0%{opacity:0;transform:scale(.4) translateY(30px)}55%{opacity:1;transform:scale(1.08) translateY(-6px)}75%{transform:scale(.96)}90%{transform:scale(1.02)}100%{opacity:1;transform:none}}
+@keyframes winpop{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.06)}80%{transform:scale(.98)}100%{opacity:1;transform:none}}
+@keyframes twinkle{0%{opacity:0;transform:scale(0) rotate(0)}40%{opacity:1;transform:scale(1.5) rotate(45deg)}70%{transform:scale(.8) rotate(80deg)}100%{opacity:1;transform:scale(1) rotate(90deg)}}
+@keyframes floaty{0%{transform:translateY(40px);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes hop{0%,100%{transform:none}15%{transform:translateY(0) scale(1.08,.9)}35%{transform:translateY(-38px) scale(.95,1.06)}55%{transform:translateY(0) scale(1.08,.92)}65%{transform:none}75%{transform:translateY(-16px)}88%{transform:none}}
+@keyframes cur{0%{opacity:0;transform:translate(260px,200px)}20%{opacity:1}70%{transform:translate(0,0)}78%{transform:translate(0,0) scale(.85)}86%{transform:translate(0,0) scale(1)}100%{opacity:1;transform:translate(0,0)}}
+@keyframes heartup{0%{opacity:0;transform:translate(0,0) scale(.3)}20%{opacity:1;transform:translate(calc(var(--x)*.3),-20px) scale(1.1)}100%{opacity:0;transform:translate(var(--x),-150px) scale(.9)}}
+@keyframes fill{0%{opacity:.15;transform:scale(.5)}60%{transform:scale(1.35)}100%{opacity:1;transform:none}}
+@keyframes type{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+@keyframes bob{0%{transform:translateY(16px) rotate(-4deg);opacity:0}50%{opacity:1;transform:translateY(-6px) rotate(3deg)}100%{transform:none;opacity:1}}
+@keyframes wink{0%,100%{transform:none}50%{transform:scaleY(.15)}}
+
+.play .dev{animation:pop .8s cubic-bezier(.3,.7,.4,1) both;animation-delay:var(--d)}
+.play .spark{animation:twinkle .9s ease-out both;animation-delay:var(--sd)}
+.play .fheart,.play .cloud{animation:floaty 1.4s cubic-bezier(.2,.8,.3,1) both;animation-delay:var(--fd,0s)}
+.play .bigheart{animation:bob 1.6s cubic-bezier(.3,1.4,.5,1) both;animation-delay:.2s}
+.play .win{animation:winpop .55s cubic-bezier(.3,.7,.4,1) both;animation-delay:var(--wd);transform-origin:var(--o,50% 50%)}
+.play .ico{animation:winpop .4s cubic-bezier(.3,.7,.4,1) both;animation-delay:calc(.7s + var(--i)*80ms)}
+.play .pet{animation:hop 1s ease-in-out both;animation-delay:2.55s}
+.play .pet2{animation:hop 1s ease-in-out both;animation-delay:2.7s}
+.play .cursor{animation:cur 1.2s cubic-bezier(.4,0,.2,1) both;animation-delay:1.5s}
+.play .burst i{animation:heartup 1.3s ease-out both;animation-delay:calc(2.55s + var(--i)*70ms)}
+.burst i{position:absolute;left:0;top:0;opacity:0}
+.play .hrow.anim>*{animation:fill .35s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--hd,2.9s) + var(--i)*90ms)}
+.play .bubble,.play .say{animation:type .7s steps(9,end) both;animation-delay:var(--td,3.2s)}
+.play .stk{animation:pop .6s cubic-bezier(.3,.7,.4,1) both;animation-delay:var(--d,1.4s)}
+
+@media (prefers-reduced-motion:reduce){.play,.play *{animation:none!important}.burst{display:none}}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<div id="fit"><div id="stage" class="play">
+
+  <div class="sky"></div>
+  <div class="rainbow"></div>
+  <div class="cloud" style="--w:220px;--h:60px;left:-40px;top:120px;--fd:.1s"></div>
+  <div class="cloud" style="--w:260px;--h:70px;left:960px;top:70px;--fd:.25s"></div>
+  <div class="cloud" style="--w:160px;--h:46px;left:150px;top:30px;--fd:.35s;opacity:.7"></div>
+  <div class="cloud" style="--w:300px;--h:76px;left:760px;top:600px;--fd:.3s"></div>
+  <div class="cloud" style="--w:240px;--h:64px;left:-60px;top:640px;--fd:.2s"></div>
+  <div class="floor"></div>
+  <svg class="bigheart" viewBox="0 0 150 140">
+    <defs><radialGradient id="hg" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#ffd0ea"/><stop offset=".6" stop-color="#ff8cc6"/><stop offset="1" stop-color="#d9479a"/></radialGradient></defs>
+    <path d="M75 132 C 20 92 4 62 4 40 C 4 18 22 4 42 4 C 58 4 70 14 75 26 C 80 14 92 4 108 4 C 128 4 146 18 146 40 C 146 62 130 92 75 132 Z" fill="url(#hg)" stroke="#5e2a63" stroke-width="4"/>
+    <ellipse cx="40" cy="30" rx="16" ry="9" fill="#fff" opacity=".85" transform="rotate(-30 40 30)"/>
+    <circle cx="62" cy="22" r="4" fill="#fff" opacity=".8"/>
+  </svg>
+  <div class="string"></div>
+  <div id="bgdeco"></div>
+
+  <div class="dev" id="desk" style="--d:.15s">
+    <div class="neck"></div><div class="base"></div>
+    <div class="body">
+      <div class="glass"><div class="scr dk">
+        <div class="icons">
+          <div class="ico" style="--i:0"><div class="im" data-sp="house" data-s="4"></div><span>My cozy nest</span></div>
+          <div class="ico" style="--i:1"><div class="im" data-sp="letter" data-s="4"></div><span>Friends Letter</span></div>
+          <div class="ico" style="--i:2"><div class="im" data-sp="star" data-s="4"></div><span>Stickers Pack</span></div>
+          <div class="ico" style="--i:3"><div class="im" data-sp="trash" data-s="4"></div><span>Trash Can</span></div>
+        </div>
+
+        <div class="win" style="left:150px;top:30px;width:600px;height:672px;--wd:.75s;--o:30% 20%">
+          <div class="tb"><span data-sp="heart" data-s="3"></span>Peach Rabbit.exe<span class="sp"></span><span class="b">–</span><span class="b">□</span><span class="b x">×</span></div>
+          <div class="room">
+            <div class="wnd"></div>
+            <div class="bed"></div>
+            <div class="bowl"></div>
+            <div class="pet"><div data-sp="bunny" data-s="12" data-bow="1"></div></div>
+            <div class="burst" style="left:290px;top:250px">
+              <i style="--i:0;--x:-60px" data-sp="heart" data-s="4"></i><i style="--i:1;--x:10px" data-sp="heart" data-s="5"></i><i style="--i:2;--x:70px" data-sp="heart" data-s="3"></i><i style="--i:3;--x:-20px" data-sp="star" data-s="3"></i><i style="--i:4;--x:44px" data-sp="heart" data-s="3"></i>
+            </div>
+            <div class="bubble" style="left:400px;top:150px;--td:3.1s">Want strawberries! </div>
+          </div>
+          <div class="meters">
+            <div>Hungry<div class="hrow anim" data-hearts="4/5" style="--hd:2.8s"></div></div>
+            <div>Happy<div class="hrow anim" data-hearts="5/5" style="--hd:3.0s"></div></div>
+            <div>Shining brightly<div class="hrow anim" data-stars="3/5" style="--hd:3.2s"></div></div>
+          </div>
+          <div class="acts">
+            <div class="jb" style="background:#ffd0e8"><span data-sp="berry" data-s="3"></span>Hello, strawberry</div>
+            <div class="jb" style="background:var(--lav2)"><span data-sp="heart" data-s="3"></span>Hug</div>
+            <div class="jb" style="background:#d6f1ff">Washpple</div>
+            <div class="jb" style="background:#fff6c4">Change clothes</div>
+          </div>
+        </div>
+
+        <div class="win chat" style="left:782px;top:30px;width:470px;height:330px;--wd:1.0s;--o:80% 10%">
+          <div class="tb"><span data-sp="letter" data-s="3"></span>Friends Letter<span class="sp"></span><span class="b">–</span><span class="b x">×</span></div>
+          <div class="it"><div class="av" style="background:#ffe1b8"><i></i></div><div><div class="nm">Sugary Bear</div><div class="tx">Come to my nightgown party tonight (≧▽≦)</div></div><span class="tm">16:18</span></div>
+          <div class="it"><div class="av" style="background:#d9ccff"><i></i></div><div><div class="nm">Meow-meow, kitten</div><div class="tx">You have earned a sparkling star ☆ Remember to take it</div></div><span class="tm">15:52</span></div>
+          <div class="it"><div class="av" style="background:#c9f3e1"><i></i></div><div><div class="nm">Little frogs</div><div class="tx">Your bunny is so cute today! </div></div><span class="dot"></span></div>
+          <div class="it" style="border:0"><div class="av" style="background:#cdeaff"><i></i></div><div><div class="nm">Clouds</div><div class="tx">Exchange stickers? I have a rainbow~</div></div><span class="tm">Yesterday</span></div>
+        </div>
+
+        <div class="win" style="left:782px;top:384px;width:470px;height:318px;--wd:1.2s;--o:80% 90%">
+          <div class="tb"><span data-sp="star" data-s="3"></span>Mood Diary.txt<span class="sp"></span><span class="b">–</span><span class="b x">×</span></div>
+          <div class="diary">
+            <div style="font-family:var(--px);font-size:17px;color:var(--plum2)">10 month 20 day · Sunny to pink</div>
+            Popping learned to spin today ✿<br>
+            I changed a rainbow sticker with a sugar bear<br>
+            Please make a small scarf for it tonight ♡
+          </div>
+        </div>
+
+        <div class="cursor" style="left:452px;top:366px"><div data-sp="cursor" data-s="4"></div></div>
+
+        <div class="task">
+          <div class="start"><span data-sp="heart" data-s="3" data-pal="w"></span>Start</div>
+          <div class="tk on"><span data-sp="bunnyhead" data-s="2"></span>Peach Rabbit</div>
+          <div class="tk"><span data-sp="letter" data-s="2"></span>Friends Letter</div>
+          <div class="tk"><span data-sp="star" data-s="2"></span>Mood Diary</div>
+          <div class="tray"><span data-sp="heart" data-s="2"></span>Afternoon 4:20</div>
+        </div>
+      </div></div>
+      <div class="chin"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+
+  <div class="dev" id="tab" style="--d:.4s">
+    <div class="body"><div class="glass"><div class="scr tbs">
+      <div class="sb"><span>16:20</span><span>♡ 92%</span></div>
+      <div class="hd"><h1>Todays outfit</h1><div class="coin"><span data-sp="star" data-s="4"></span>1,280</div></div>
+      <div class="mirror">
+        <div class="flr"></div>
+        <div class="pet2" style="position:absolute;left:290px;top:120px"><div data-sp="bunny" data-s="13" data-bow="1" data-glasses="1"></div></div>
+        <div style="position:absolute;left:120px;top:90px" data-sp="sparkle" data-s="6"></div>
+        <div style="position:absolute;right:120px;top:150px" data-sp="sparkle" data-s="5"></div>
+      </div>
+      <div class="cats"><span>hat</span><span class="on">Buckle</span><span>glasses</span><span>Fly Wings</span></div>
+      <div class="grid">
+        <div class="item sel"><span class="own">wear</span><span data-sp="bow" data-s="8"></span>Strawberry bow<small>✦ 120</small></div>
+        <div class="item"><span data-sp="bow" data-s="8" data-pal="lav"></span>Starry Butterfly Knot<small>✦ 160</small></div>
+        <div class="item"><span class="own">Existing</span><span data-sp="bow" data-s="8" data-pal="mint"></span>mint bow<small>✦ 90</small></div>
+        <div class="item"><span data-sp="bow" data-s="8" data-pal="sky"></span>Cloud butterfly knot<small>✦ 140</small></div>
+        <div class="item"><span data-sp="bow" data-s="8" data-pal="butter"></span>lemon bowtie<small>✦ 100</small></div>
+        <div class="item"><span data-sp="berry" data-s="8"></span>Strawberry hair clip<small>✦ 80</small></div>
+      </div>
+      <div class="wear"><span data-sp="heart" data-s="6" data-pal="w"></span>Put it on</div>
+    </div></div></div>
+  </div>
+
+  <div class="dev" id="pho" style="--d:.6s">
+    <div class="ears"><div class="ear l"></div><div class="ear r"></div></div>
+    <div class="body"><div class="glass"><div class="scr ph">
+      <div class="sb"><span>16:20</span><span>♡ ▮▮▮</span></div>
+      <div class="hd"><b>Bop-bop</b><span class="lv">LV.12</span><div class="coin"><span data-sp="star" data-s="2"></span>1,280</div></div>
+      <div class="card">
+        <div class="flr"></div>
+        <div class="pet2" style="position:absolute;left:96px;bottom:44px"><div data-sp="bunny" data-s="9" data-bow="1"></div></div>
+        <div class="bubble" style="left:150px;top:24px;font-size:18px;--td:3.3s">Today, too! </div>
+        <div style="position:absolute;left:30px;top:40px" data-sp="sparkle" data-s="4"></div>
+        <div style="position:absolute;left:280px;top:150px" data-sp="sparkle" data-s="3"></div>
+      </div>
+      <div class="ms">
+        <div class="r"><span>Hungry</span><div class="hrow anim" data-hearts="4/5" style="--hd:3.0s"></div></div>
+        <div class="r"><span>Happy</span><div class="hrow anim" data-hearts="5/5" style="--hd:3.2s"></div></div>
+        <div class="r"><span>Shining brightly</span><div class="hrow anim" data-stars="3/5" style="--hd:3.4s"></div></div>
+      </div>
+      <div class="ab">
+        <div style="background:#ffd0e8"><span data-sp="berry" data-s="3"></span>Feed</div>
+        <div style="background:var(--lav2)"><span data-sp="heart" data-s="3"></span>Hug</div>
+        <div style="background:#d6f1ff"><span data-sp="sparkle" data-s="3"></span>Wash yourself</div>
+        <div style="background:#fff6c4"><span data-sp="star" data-s="3"></span>Go out</div>
+      </div>
+      <div class="quest"><span data-sp="sparkle" data-s="2"></span>Todays task: Walking with her<b>2/3</b></div>
+      <div class="nav"><a class="on">Home</a><a>Friends</a><a>Closet</a><a>Im</a></div>
+    </div></div></div>
+    <div class="charm" data-sp="berry" data-s="4"></div>
+  </div>
+
+  <div class="dev" id="wat" style="--d:.8s">
+    <div class="strap t"></div><div class="strap b"></div>
+    <div class="body"><div class="glass"><div class="scr wt">
+      <div class="tm">16:20</div>
+      <div class="face pet2"><div data-sp="bunnyhead" data-s="7" data-bow="1"></div></div>
+      <div class="say" style="--td:3.4s">I miss you</div>
+      <div class="hrow anim" data-hearts="5/5" data-hs="3" style="--hd:3.5s"></div>
+    </div></div></div>
+    <div class="crown"></div>
+  </div>
+
+  <div class="stk" style="left:270px;top:258px;--d:1.3s;transform:rotate(-12deg)" data-sp="heart" data-s="5"></div>
+  <div class="stk" style="left:18px;top:600px;--d:1.4s" data-sp="star" data-s="4"></div>
+  <div class="stk" style="left:282px;top:636px;--d:1.5s;transform:rotate(14deg)" data-sp="berry" data-s="4"></div>
+
+  <button id="replay" type="button">↻ Replay</button>
+</div></div>
+
+<script>
+(function(){
+  const stage=document.getElementById('stage');
+  function fit(){const s=Math.min(innerWidth/1200,innerHeight/750);stage.style.transform='translate(-50%,-50%) scale('+s+')'}
+  fit();addEventListener('resize',fit);
+
+  const P={o:'#5e2a63',w:'#fffafd',p:'#ffb3d6',e:'#3b1840',h:'#ffffff',c:'#ffa3cc',n:'#ff6fae',m:'#c25b8f',
+           r:'#ff5f8f',g:'#7ed9a0',y:'#ffe066',Y:'#ffb627',k:'#ff5fa8',K:'#ff9fcf',b:'#b8e6ff',l:'#cdb8ff',s:'#fff'};
+  const S={
+    bunny:["....oo......oo....","...owwo....owwo...","...owpo....opwo...","...owpo....opwo...","...owpo....opwo...","...owwo....owwo...","..oowwoooooowwoo..",".owwwwwwwwwwwwwwo.","owwwwwwwwwwwwwwwwo","owwweewwwwwweewwwo","owwweewwwwwweewwwo","owcceewwwwwweeccwo","owwwwwwwnnwwwwwwwo",".owwwwwwwwwwwwwwo.","..oowwwwwwwwwwoo..","..owwwoooooowwwo..","..oooo......oooo.."],
+    bunnyhead:["...oo......oo...","..owwo....owwo..","..owpo....opwo..","..owpo....opwo..",".oowwoooooowwoo.","owwwwwwwwwwwwwwo","owweewwwwwweewwo","owweewwwwwweewwo","occeewwwwwweecco","owwwwwwnnwwwwwwo",".owwwwwwwwwwwwo.","..oooooooooooo.."],
+    heart:[".oo.oo.","okkokko","oksKkko","okKkkko",".okkko.","..oko..","...o..."],
+    star:["....o....","...oyo...","...oyo...","ooooyoooo","oyyyyyyYo",".oyyyyYo.","..oyoYo..",".oYo.oYo.","oo.....oo"],
+    sparkle:["...s...","...s...","..sss..","sssssss","..sss..","...s...","...s..."],
+    berry:["...gg...","..gggg..",".ogggggo","orrggrro","orsrrrro","orrrrsro",".orsrrro",".orrrro.","..orro..","...oo..."],
+    bow:[".oo.......oo.","okko.....okko","okKko.o.okKko","okKKkoooKKKko","okKKkokokKKko","okKKkoooKKKko","okKko.o.okKko","okko.....okko",".oo.......oo."],
+    glasses:["oooooo..oooooo","obbbbooooobbbbo"],
+    cursor:["o.......","oo......","oko.....","okko....","okkko...","okkkko..","okkkkko.","okkkkkko","okkkoooo","okooko..","oo..oko.",".....oo."],
+    letter:["oooooooooo","owwwwwwwwo","oowwwwwwoo","owowwwwowo","owwokkowwo","owwwkkwwwo","oooooooooo"],
+    house:["....oo....","...okko...","..okkkko..",".okkkkkko.","oooooooooo",".owwwwwwo.",".owwoowwo.",".owwoywwo.",".owwooowo.",".oooooooo."],
+    trash:[".oooooo.","oooooooo",".owwwwo.",".owlwlo.",".owlwlo.",".owlwlo.",".owwwwo.","..oooo.."]
+  };
+  const PAL={lav:{k:'#9b7bff',K:'#cdb8ff'},mint:{k:'#3fcf95',K:'#bdf3dc'},sky:{k:'#4cb4ff',K:'#b8e6ff'},butter:{k:'#ffb627',K:'#fff1a6'},w:{k:'#fff',K:'#ffd0e8',o:'#5e2a63'}};
+  function svg(name,s,pal,extra){
+    const rows=S[name];const H=rows.length,W=Math.max(...rows.map(r=>r.length));const pp=Object.assign({},P,pal?PAL[pal]:{});
+    let out='';rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const ch=r[x];if(ch!=='.'&&pp[ch])out+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${pp[ch]}"/>`}});
+    return {W,H,out};
+  }
+  function render(el){
+    const name=el.dataset.sp,s=+el.dataset.s||4,pal=el.dataset.pal;
+    let {W,H,out}=svg(name,s,pal);let top=0;
+    if(el.dataset.bow&&(name==='bunny'||name==='bunnyhead')){const b=svg('bow',1);const ox=name==='bunny'?11:10;out+=`<g transform="translate(${ox},-2) scale(.62)">${b.out}</g>`;top=2}
+    if(el.dataset.glasses){out+=`<g transform="translate(2.6,8.6) scale(.92)"><rect x="0" y="0" width="5" height="3.2" rx=".2" fill="rgba(184,230,255,.7)" stroke="#5e2a63" stroke-width=".6"/><rect x="7.6" y="0" width="5" height="3.2" fill="rgba(184,230,255,.7)" stroke="#5e2a63" stroke-width=".6"/><rect x="5" y="1" width="2.6" height=".6" fill="#5e2a63"/></g>`}
+    el.innerHTML=`<svg class="px" width="${W*s}" height="${(H+top)*s}" viewBox="0 ${-top} ${W} ${H+top}">${out}</svg>`;
+  }
+  document.querySelectorAll('[data-sp]').forEach(render);
+  document.querySelectorAll('[data-hearts],[data-stars]').forEach(el=>{
+    const st=!!el.dataset.stars;const [a,b]=(el.dataset.hearts||el.dataset.stars).split('/').map(Number);const s=+el.dataset.hs||3;
+    for(let i=0;i<b;i++){const d=document.createElement('span');d.style.setProperty('--i',i);d.dataset.sp=st?'star':'heart';d.dataset.s=s;if(i>=a){d.style.opacity='.25';d.style.filter='grayscale(1)'}render(d);el.appendChild(d)}
+  });
+
+  const bg=document.getElementById('bgdeco');
+  const sp=[[90,70,22,'#fff',.3],[470,40,16,'#fff',.5],[720,20,26,'#fff',.4],[1150,240,20,'#fff',.6],[30,250,14,'#fff9c4',.7],[990,520,18,'#fff',.8],[680,560,26,'#fff',.9],[200,560,14,'#fff9c4',1.0],[1120,420,12,'#fff',1.1],[870,170,14,'#fff9c4',.55],[400,690,18,'#fff',1.2],[560,620,12,'#fff',.95]];
+  sp.forEach(a=>{const d=document.createElement('div');d.className='spark';d.style.cssText=`left:${a[0]}px;top:${a[1]}px;--s:${a[2]}px;--c:${a[3]};--sd:${a[4]}s`;bg.appendChild(d)});
+  [[120,190,5,.2],[1110,180,4,.35],[860,40,3,.45],[1000,690,4,.5],[30,520,3,.6]].forEach(a=>{const d=document.createElement('div');d.className='fheart';d.style.cssText=`left:${a[0]}px;top:${a[1]}px;--fd:${a[3]}s`;d.dataset.sp='heart';d.dataset.s=a[2];render(d);bg.appendChild(d)});
+
+  let endT;
+  function play(){stage.classList.remove('play');void stage.offsetWidth;stage.classList.add('play');clearTimeout(endT);endT=setTimeout(()=>stage.classList.remove('play'),4600)}
+  play();
+  document.getElementById('replay').onclick=play;
+})();
+</script>
+</body>
+</html>

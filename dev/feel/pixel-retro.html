@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Step-by-Step Hero</title>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('play')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P" rel="stylesheet">
+<style>
+/*EMBED:FusionPixel*/@font-face{font-family:"FusionPixel";src:url(data:font/woff2;base64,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) format("woff2");font-display:block}/*END*/
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+:root{--K:#000;--W:#fcfcfc;--S:#fcd8a8;--R:#d82800;--r:#a81000;--B:#0058f8;--b:#3cbcfc;--Y:#f8b800;--y:#fce0a8;--G:#00a800;--g:#58d854;--D:#005800;--E:#7c7c7c;--e:#bcbcbc;--O:#fc9838;--sky:#5c94fc;
+  --cn:'FusionPixel',monospace;--ps:'Press Start 2P','FusionPixel',monospace}
+html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(#5c94fc 50%,#883000 50%)}
+#stage{position:absolute;left:50%;top:50%;width:1200px;height:750px;transform:translate(-50%,-50%) scale(var(--s,1));overflow:hidden;background:var(--sky);font-family:var(--cn);font-size:12px;line-height:1;color:var(--K);-webkit-font-smoothing:none}
+#stage *{box-sizing:border-box}
+canvas{display:block;image-rendering:pixelated}
+#bg{position:absolute;left:0;top:0;width:1200px;height:752px}
+.sp{display:inline-block;vertical-align:top}
+.ps{font-family:var(--ps);line-height:1}
+.dev{position:absolute}
+.dev>canvas{position:absolute;left:0;top:0}
+.scr{position:absolute;transform-origin:0 0;overflow:hidden;background:#000}
+.in{position:relative;overflow:hidden}
+.in canvas{position:absolute}
+.in .sp canvas{position:static;display:block}
+.actor{position:absolute;background-repeat:no-repeat;image-rendering:pixelated}
+
+/* NES-style boxes: pixel corners, hard borders */
+.box{position:absolute;background:var(--W);border:2px solid var(--K);
+  clip-path:polygon(2px 0,calc(100% - 2px) 0,calc(100% - 2px) 2px,100% 2px,100% calc(100% - 2px),calc(100% - 2px) calc(100% - 2px),calc(100% - 2px) 100%,2px 100%,2px calc(100% - 2px),0 calc(100% - 2px),0 2px,2px 2px)}
+.dq{position:absolute;background:var(--K);color:var(--W);border:2px solid var(--W);box-shadow:0 0 0 2px var(--K);
+  clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0 calc(100% - 4px),0 4px)}
+.btn{display:flex;align-items:center;justify-content:center;color:var(--W);border:2px solid var(--K);box-shadow:inset -2px -3px 0 rgba(0,0,0,.35),inset 2px 2px 0 rgba(255,255,255,.45)}
+.seg{position:absolute;display:flex;gap:2px;height:8px}
+.seg i{flex:1;background:var(--e);box-shadow:inset 0 -2px 0 var(--E)}
+.seg i.f{background:var(--g);box-shadow:inset 0 -2px 0 var(--G)}
+.seg i.h{background:linear-gradient(90deg,var(--g) 50%,var(--e) 50%);box-shadow:inset 0 -2px 0 var(--E)}
+.cnt{counter-reset:n var(--n)}
+.cnt:after{content:counter(n)}
+
+/* desktop 480x300 */
+.dk{background:var(--sky)}
+.dk .tbar{position:absolute;left:0;top:0;right:0;height:20px;background:var(--K);color:var(--W);display:flex;align-items:center;padding:0 6px;gap:8px}
+.dk .tbar .ps{font-size:8px;color:var(--Y)}
+.dk .tbar .r{margin-left:auto;display:flex;align-items:center;gap:6px}
+.dk .card{left:4px;top:24px;width:136px;height:182px;padding:6px}
+.dk .card .stand{position:absolute;left:6px;top:6px;width:52px;height:64px;background:var(--b);border:2px solid var(--K)}
+.dk .card .stand canvas{left:6px;top:4px}
+.dk .card .nm{position:absolute;left:64px;top:8px}
+.dk .card .lv{position:absolute;left:64px;top:26px;font-size:8px;color:var(--R)}
+.dk .card .job{position:absolute;left:64px;top:40px;color:var(--E)}
+.dk .card .hp{position:absolute;left:6px;top:78px;display:flex;gap:2px}
+.dk .card .lab{position:absolute;left:6px;color:var(--E)}
+.dk .card .seg{left:6px;right:6px}
+.dk .card .eq{position:absolute;left:6px;right:6px;top:142px;display:flex;gap:4px}
+.dk .card .eq span{flex:1;height:30px;background:var(--y);border:2px solid var(--K);display:flex;align-items:center;justify-content:center}
+.dk .chart{left:144px;top:24px;width:196px;height:182px;padding:6px}
+.dk .chart .hd{display:flex;justify-content:space-between;align-items:center}
+.dk .chart .hd .ps{font-size:8px;color:var(--B)}
+.dk .bars{position:absolute;left:8px;right:8px;top:30px;height:120px;display:flex;align-items:flex-end;gap:6px}
+.dk .bars div{flex:1;position:relative;background:var(--b);border:2px solid var(--K);border-bottom:0;transform-origin:50% 100%;box-shadow:inset -3px 0 0 var(--B)}
+.dk .bars div.on{background:var(--O);box-shadow:inset -3px 0 0 var(--R)}
+.dk .goal{position:absolute;left:6px;right:6px;top:52px;border-top:2px dashed var(--R)}
+.dk .goal span{position:absolute;left:0;top:-12px;font-size:8px;color:var(--R)}
+.dk .days{position:absolute;left:8px;right:8px;top:154px;display:flex;gap:6px}
+.dk .days span{flex:1;text-align:center}
+.dk .days .on{color:var(--R)}
+.dk .ach{left:344px;top:24px;width:132px;height:182px;padding:6px}
+.dk .ach .grid{position:absolute;left:6px;top:24px;display:grid;grid-template-columns:repeat(3,34px);gap:4px}
+.dk .ach .grid span{height:34px;border:2px solid var(--K);display:flex;align-items:center;justify-content:center}
+.dk .ach .ft{position:absolute;left:6px;right:6px;bottom:6px;display:flex;justify-content:space-between}
+.dk .log{left:6px;top:212px;width:468px;height:82px;padding:10px 12px}
+.dk .log .ln{height:18px;white-space:nowrap}
+.dk .log .go{position:absolute;right:10px;bottom:8px;color:var(--Y)}
+
+/* phone 162x333 */
+.ph{background:var(--y)}
+.ph .sb{position:absolute;left:0;right:0;top:0;height:14px;background:var(--K);color:var(--W);display:flex;justify-content:space-between;align-items:center;padding:0 6px;font-size:8px}
+.ph .hud{position:absolute;left:0;right:0;top:14px;height:22px;background:var(--K);color:var(--W);display:flex;align-items:center;padding:0 6px;gap:3px}
+.ph .hud .ps{font-size:8px}
+.ph .hud .lv{color:var(--Y);margin-left:4px}
+.ph .hud .co{margin-left:auto;display:flex;align-items:center;gap:4px}
+.ph .map{position:absolute;left:4px;top:40px;width:154px;height:100px;border:2px solid var(--K)}
+.ph .map canvas{left:0;top:0;width:150px;height:96px}
+.ph .q{left:4px;top:144px;width:154px;height:66px;padding:6px}
+.ph .tag{display:inline-block;background:var(--R);color:var(--W);padding:2px 3px 1px;margin-right:4px}
+.ph .q .num{position:absolute;left:6px;top:26px;display:flex;align-items:flex-end;gap:4px}
+.ph .q .num .ps{font-size:16px}
+.ph .q .num small{font-size:12px;color:var(--E)}
+.ph .q .seg{left:6px;right:6px;top:48px}
+.ph .acts{position:absolute;left:4px;top:216px;width:154px;height:28px;display:flex;gap:4px}
+.ph .acts .btn{flex:1}
+.ph .msg{left:6px;top:252px;width:150px;height:74px;padding:9px 9px}
+.ph .msg .ln{height:17px;white-space:nowrap}
+.ph .msg .more{position:absolute;right:8px;bottom:6px}
+
+/* tablet 246x354 */
+.tb{background:var(--K)}
+.tb .sb{position:absolute;left:0;right:0;top:0;height:14px;color:var(--W);display:flex;justify-content:space-between;align-items:center;padding:0 6px;font-size:8px}
+.tb .title{position:absolute;left:4px;right:4px;top:16px;height:28px;display:flex;align-items:center;color:var(--W)}
+.tb .title b{font-weight:400;font-size:24px}
+.tb .title span{margin-left:auto;color:var(--Y)}
+.tb .map{position:absolute;left:3px;top:46px;width:240px;height:228px;border:2px solid var(--W)}
+.tb .map canvas{left:0;top:0;width:236px;height:224px}
+.tb .pin{position:absolute;padding:2px 3px 1px;background:var(--W);border:1px solid var(--K);white-space:nowrap}
+.tb .ch{left:4px;top:278px;width:238px;height:72px;padding:6px 8px}
+.tb .ch b{font-weight:400;font-size:24px}
+.tb .ch .r{position:absolute;right:8px;top:8px;display:flex;align-items:center;gap:4px}
+.tb .ch .t{position:absolute;left:8px;top:36px}
+.tb .ch .seg{left:8px;right:8px;top:54px}
+
+/* watch 119x145 */
+.wt{background:var(--K);color:var(--W);text-align:center}
+.wt .t0{position:absolute;left:0;right:0;top:8px}
+.wt .big{position:absolute;left:0;right:0;top:26px;font-size:24px;color:var(--Y)}
+.wt .lane{position:absolute;left:0;right:0;top:56px;height:42px}
+.wt .lane canvas{left:0;top:0;width:119px;height:42px}
+.wt .seg{left:10px;right:10px;top:102px}
+.wt .t2{position:absolute;left:0;right:0;top:116px}
+
+#replay{position:absolute;right:10px;bottom:10px;width:28px;height:28px;padding:0;border:2px solid var(--K);background:var(--Y);cursor:pointer;opacity:.6;z-index:30;box-shadow:inset -2px -2px 0 var(--O)}
+#replay:hover{opacity:1}
+#replay svg{display:block;margin:auto;shape-rendering:crispEdges}
+.reduce #replay{display:none}
+
+/* ---------- animation: NES fade, stepped drop + respawn flicker, walk cycle, counters ---------- */
+@keyframes fade{0%{filter:brightness(0)}100%{filter:none}}
+@keyframes drop{0%{transform:translateY(-760px)}70%{transform:translateY(0)}80%{transform:translateY(-24px)}90%{transform:none}95%{transform:translateY(-8px)}100%{transform:none}}
+@keyframes flick{0%{opacity:1}50%{opacity:0}100%{opacity:1}}
+@keyframes walk{0%{transform:translateX(var(--from))}100%{transform:none}}
+@keyframes frames{0%{background-position-x:0}100%{background-position-x:var(--fw)}}
+@keyframes count{0%{--n:0}100%{--n:var(--to)}}
+@keyframes grow{0%{transform:scaleY(0)}100%{transform:none}}
+@keyframes fall{0%{transform:translateY(-220px)}100%{transform:none}}
+@keyframes fill{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0)}}
+@keyframes type{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0)}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes pop{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
+.play #bg{animation:fade .6s steps(4,jump-start) both}
+.play .dev{animation:drop .75s steps(12) var(--d) both,flick .1s steps(1) calc(var(--d) + .75s) 4}
+.play .walker{animation:walk 1.4s steps(35) 1.5s both}
+.play .faller{animation:fall .3s steps(6) 1.2s both}
+.play .walker .actor{animation:frames .24s steps(2) 1.5s 6}
+.play .jelly{animation:pop .3s steps(3) 1.25s both,flick .1s steps(1) 1.55s 4}
+.play .coin{animation:pop .3s steps(3) var(--d) both,frames .48s steps(4) var(--d) 4}
+.play .cnt{animation:count 1.5s steps(30) 1.6s both}
+.play .grow{animation:grow .6s steps(6) var(--d,1.6s) both}
+.play .seg{animation:fill .8s steps(10) var(--d,1.7s) both}
+.play .ln{animation:type var(--t) steps(var(--k),jump-end) var(--d) both}
+.play .more,.play .go{animation:blink .4s steps(1) 3.3s 3}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg" width="300" height="188"></canvas>
+
+  <!-- jelly monster sits on the tablet, hero walks along the top of the monitor -->
+  <div class="actor jelly" data-act="jelly" style="left:176px;top:172px;width:48px;height:40px;z-index:4"></div>
+  <div class="walker" style="position:absolute;left:452px;top:120px;width:48px;height:64px;--from:-140px;z-index:4"><div class="faller" style="position:absolute;inset:0"><div class="actor" data-act="hero" style="left:0;top:0;width:48px;height:64px;--fw:-96px"></div></div></div>
+  <div class="actor coin" data-act="coin" style="left:640px;top:116px;width:24px;height:32px;--d:2.3s;--fw:-96px"></div>
+  <div class="actor coin" data-act="coin" style="left:692px;top:100px;width:24px;height:32px;--d:2.4s;--fw:-96px"></div>
+  <div class="actor coin" data-act="coin" style="left:744px;top:116px;width:24px;height:32px;--d:2.5s;--fw:-96px"></div>
+
+  <!-- tablet -->
+  <div class="dev" style="left:24px;top:212px;width:272px;height:376px;--d:.25s">
+    <canvas data-body="tablet" width="68" height="94" style="width:272px;height:376px"></canvas>
+    <div class="scr" style="left:13px;top:11px;width:820px;height:1180px;transform:scale(.3)">
+     <div class="in tb" style="zoom:3.33333;width:246px;height:354px">
+      <div class="sb"><span>08:16</span><span>▮▮▮</span></div>
+      <div class="title"><b>World map</b><span>Rule 3 Chapter</span></div>
+      <div class="map"><canvas data-map="world" width="120" height="112"></canvas>
+        <span class="pin" style="left:4px;top:180px">Newbie Village</span>
+        <span class="pin" style="left:100px;top:130px">Green Leaf Village</span>
+        <span class="pin" style="left:150px;top:62px">Misty Forest</span>
+        <span class="pin" style="left:168px;top:20px">Mausoleum City</span>
+      </div>
+      <div class="box ch"><b>Misty Forest</b><span class="r"><i class="sp" data-sp="chest" data-z="2"></i>×1</span>
+        <div class="t">Next station andor <span class="ps" style="font-size:8px;color:#d82800">3158</span> Step</div>
+        <div class="seg" style="--d:1.9s"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="h"></i><i></i><i></i><i></i></div></div>
+     </div>
+    </div>
+  </div>
+
+  <!-- desktop monitor -->
+  <div class="dev" style="left:320px;top:184px;width:504px;height:404px;--d:.45s">
+    <canvas data-body="monitor" width="126" height="101" style="width:504px;height:404px"></canvas>
+    <div class="scr" style="left:12px;top:12px;width:1280px;height:800px;transform:scale(.375)">
+     <div class="in dk" style="zoom:2.66667;width:480px;height:300px">
+      <div class="tbar"><span>Step-by-Step Hero</span><span style="color:#bcbcbc">Adventure Journal</span>
+        <span class="r"><span class="ps">LV12</span><i class="sp" data-sp="coin" data-z="1"></i><span class="ps" style="color:#fcfcfc">1280</span></span></div>
+      <div class="box card">
+        <div class="stand"><canvas data-act-c="hero3" width="12" height="16" style="width:36px;height:48px"></canvas></div>
+        <div class="nm">Amin</div><div class="lv ps">LV12</div><div class="job">Hero</div>
+        <div class="hp"><i class="sp" data-sp="heart" data-z="2"></i><i class="sp" data-sp="heart" data-z="2"></i><i class="sp" data-sp="heart" data-z="2"></i><i class="sp" data-sp="heart" data-z="2"></i><i class="sp" data-sp="heart" data-z="2"></i><i class="sp" data-sp="hearte" data-z="2"></i></div>
+        <div class="lab" style="top:100px">Experience</div>
+        <div class="seg" style="top:116px;--d:1.8s"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div>
+        <div class="lab" style="top:128px">Equipment</div>
+        <div class="eq"><span><i class="sp" data-sp="shoe" data-z="2"></i></span><span><i class="sp" data-sp="bottle" data-z="2"></i></span><span><i class="sp" data-sp="cap" data-z="2"></i></span></div>
+      </div>
+      <div class="box chart">
+        <div class="hd"><span>This weeks steps</span><span class="ps">48210</span></div>
+        <div class="bars">
+          <div class="grow" style="height:58%;--d:1.6s"></div><div class="grow" style="height:84%;--d:1.65s"></div><div class="grow" style="height:46%;--d:1.7s"></div>
+          <div class="grow" style="height:92%;--d:1.75s"></div><div class="grow" style="height:70%;--d:1.8s"></div><div class="grow" style="height:100%;--d:1.85s"></div>
+          <div class="grow on" style="height:57%;--d:1.9s"></div>
+        </div>
+        <div class="goal"><span class="ps">10000</span></div>
+        <div class="days"><span>One</span><span>Two</span><span>Three</span><span>Four</span><span>Five</span><span>Six</span><span class="on">day</span></div>
+      </div>
+      <div class="box ach"><span>Achievements 7/9</span>
+        <div class="grid">
+          <span style="background:#fce0a8"><i class="sp" data-sp="shoe" data-z="3"></i></span><span style="background:#3cbcfc"><i class="sp" data-sp="mount" data-z="3"></i></span><span style="background:#0058f8"><i class="sp" data-sp="moon" data-z="3"></i></span>
+          <span style="background:#fce0a8"><i class="sp" data-sp="fire" data-z="3"></i></span><span style="background:#58d854"><i class="sp" data-sp="drop" data-z="3"></i></span><span style="background:#fc9838"><i class="sp" data-sp="star" data-z="3"></i></span>
+          <span style="background:#f8b800"><i class="sp" data-sp="crown" data-z="3"></i></span><span style="background:#bcbcbc"><i class="sp" data-sp="lock" data-z="3"></i></span><span style="background:#bcbcbc"><i class="sp" data-sp="lock" data-z="3"></i></span>
+        </div>
+      </div>
+      <div class="dq log">
+        <div class="ln" style="--d:2.7s;--t:.6s;--k:12">Amin Won against Jelly Wonder! </div>
+        <div class="ln" style="--d:3.3s;--t:.6s;--k:13">Access 50 Experience · 12 Coins. </div>
+        <span class="go">▶ Keep taking risks</span>
+      </div>
+     </div>
+    </div>
+  </div>
+
+  <!-- watch -->
+  <div class="dev" style="left:836px;top:400px;width:136px;height:188px;--d:.85s">
+    <canvas data-body="watch" width="34" height="47" style="width:136px;height:188px"></canvas>
+    <div class="scr" style="left:9px;top:35px;width:198px;height:242px;transform:scale(.6)">
+     <div class="in wt" style="zoom:1.66667;width:119px;height:146px">
+      <div class="t0">Todays steps</div>
+      <div class="big ps cnt" style="--n:6842;--to:6842"></div>
+      <div class="lane"><canvas data-lane="1" width="60" height="21"></canvas></div>
+      <div class="seg" style="--d:1.8s"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="h"></i><i></i><i></i><i></i></div>
+      <div class="t2">Go on <span class="ps" style="font-size:8px;color:#f8b800">3158</span> Step</div>
+     </div>
+    </div>
+  </div>
+
+  <!-- phone -->
+  <div class="dev" style="left:988px;top:224px;width:192px;height:364px;--d:.65s">
+    <canvas data-body="phone" width="48" height="91" style="width:192px;height:364px"></canvas>
+    <div class="scr" style="left:15px;top:16px;width:360px;height:740px;transform:scale(.45)">
+     <div class="in ph" style="zoom:2.22222;width:162px;height:333px">
+      <div class="sb"><span class="ps">08:16</span><span>▮▮▮</span></div>
+      <div class="hud"><i class="sp" data-sp="heart" data-z="2"></i><i class="sp" data-sp="heart" data-z="2"></i><i class="sp" data-sp="hearte" data-z="2"></i><span class="ps lv">LV12</span>
+        <span class="co"><i class="sp" data-sp="coin" data-z="2"></i><span class="ps">1280</span></span></div>
+      <div class="map"><canvas data-map="local" width="75" height="48"></canvas></div>
+      <div class="box q"><span class="tag">Task</span>Go to Misty Forest
+        <div class="num"><span class="ps cnt" style="--n:6842;--to:6842"></span><small>/10000 Step</small></div>
+        <div class="seg" style="--d:1.7s"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="h"></i><i></i><i></i><i></i></div></div>
+      <div class="acts"><span class="btn" style="background:#d82800">Backpack</span><span class="btn" style="background:#00a800">Map</span><span class="btn" style="background:#0058f8">Shop</span></div>
+      <div class="dq msg">
+        <div class="ln" style="--d:2.6s;--t:.5s;--k:10">Jelly Wonder Blocked the way! </div>
+        <div class="ln" style="--d:3.1s;--t:.5s;--k:11">Go on 500 Step Beat it. </div>
+        <span class="more">▼</span>
+      </div>
+     </div>
+    </div>
+  </div>
+
+  <button id="replay" title="Replay" aria-label="Replay"><svg width="14" height="14" viewBox="0 0 7 7"><path fill="#000" d="M1 1h4v1H1zM1 2h1v3H1zM1 5h4v1H1zM5 3h1v3H5zM4 3h3v1H4zM5 2h1v1H5z"/></svg></button>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const PAL={K:'#000000',W:'#fcfcfc',S:'#fcd8a8',R:'#d82800',r:'#a81000',B:'#0058f8',b:'#3cbcfc',c:'#a4e4fc',N:'#883000',n:'#ac7c00',Y:'#f8b800',y:'#fce0a8',G:'#00a800',g:'#58d854',L:'#b8f818',D:'#005800',E:'#7c7c7c',e:'#bcbcbc',O:'#fc9838',C:'#c84c0c',T:'#e4a672',s:'#5c94fc'};
+const SPR={
+ heroA:["...KKKKK....","..KGGGGGK...",".KGGGGGGGK..",".KGGSSSSSK..",".KGSSSSKSK..",".KGSSSSSSK..","..KKSSSSK...",".KYKOOOOOK..","KYnKOOOOSK..","KYnKOOOOSK..",".KKKNNNNK...","...KOOOOK...","...KNNNNK...","..KNK..KNK..",".KKK....KKK.","............"],
+ heroB:["...KKKKK....","..KGGGGGK...",".KGGGGGGGK..",".KGGSSSSSK..",".KGSSSSKSK..",".KGSSSSSSK..","..KKSSSSK...",".KYKOOOOOK..","KYnKOOOOSK..","KYnKOOOOSK..",".KKKNNNNK...","...KOOOOK...","...KNNNNK...","....KNNK....","....KKKK....","............"],
+ jelly:["....KKKK....","..KKGGGGKK..",".KGGLLGGGGK.",".KGLLGGGGGK.","KGGGKWGKWGGK","KGGGKKGKKGGK","KGGGGGGGGGGK","KGGGGKKGGGGK",".KGGGGGGGGK.","..KKKKKKKK.."],
+ coin0:[".KKKK.","KYYYYK","KYWYYK","KYWYYK","KYWYYK","KYWYYK","KYYYYK",".KKKK."],
+ coin1:["..KK..",".KYYK.",".KWYK.",".KWYK.",".KWYK.",".KWYK.",".KYYK.","..KK.."],
+ coin2:["..KK..","..KK..","..KK..","..KK..","..KK..","..KK..","..KK..","..KK.."],
+ heart:[".KK.KK.","KRWKRRK","KRRRRRK",".KRRRK.","..KRK..","...K..."],
+ hearte:[".KK.KK.","KEEKEEK","KEEEEEK",".KEEEK.","..KEK..","...K..."],
+ chest:[".KKKKKK.","KNYNNYNK","KKKKKKKK","KNNYYNNK","KNNKKNNK","KNNNNNNK","KKKKKKKK"],
+ shoe:["........","..KKK...","..KRRK..","..KRRK..",".KRRRRKK","KRRRRRRK","KWWWWWWK",".KKKKKK."],
+ bottle:["..KKKK..","..KeeK..",".KKKKKK.",".KbbbbK.",".KbWbbK.",".KbWbbK.",".KbbbbK.",".KKKKKK."],
+ cap:["........","..KKKK..",".KRRRRK.","KRRWRRRK","KRRRRRRK","KKKKKKKK","....KRRK","....KKK."],
+ mount:["........","...KK...","..KWWK..","..KWEK..",".KEEEEK.",".KEEeEK.","KEEEEEEK","KKKKKKKK"],
+ moon:["..KKKK..",".KYYK...","KYYK....","KYYK....","KYYK....","KYYK....",".KYYK...","..KKKK.."],
+ fire:["...K....","..KRK...","..KRRK..",".KROORK.",".KROYOK.",".KRYYRK.","..KRRK..","...KK..."],
+ drop:["...K....","..KbK...","..KbK...",".KbbbK..",".KbWbK..","KbbbbbK.","KbbbbbK.",".KKKKK.."],
+ star:["...KK...","..KYYK..","KKKYYKKK","KYYYYYYK",".KYYYYK.","..KYYK..",".KYKKYK.","KKK..KKK"],
+ crown:["........","K..K..K.","KK.KK.KK","KYKYYKYK","KYYYYYYK","KYRYYRYK","KYYYYYYK","KKKKKKKK"],
+ lock:["..KKKK..",".KWWWWK.",".KK..KK.","....KK..","...KK...","...KK...","........","...KK..."]
+};
+SPR.coin=SPR.coin0;
+function cv(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function blit(ctx,rows,x,y){rows.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch!=='.'){ctx.fillStyle=PAL[ch];ctx.fillRect(x+i,y+j,1,1)}}))}
+function sheet(names){const w=SPR[names[0]][0].length,h=SPR[names[0]].length,c=cv(w*names.length,h),x=c.getContext('2d');names.forEach((n,i)=>blit(x,SPR[n],i*w,0));return c}
+// sprites as icons
+$$('[data-sp]').forEach(el=>{const s=SPR[el.dataset.sp],z=+el.dataset.z,c=cv(s[0].length,s.length);blit(c.getContext('2d'),s,0,0);c.style.width=s[0].length*z+'px';c.style.height=s.length*z+'px';el.appendChild(c)});
+// animated actors: sprite sheets as pixelated backgrounds
+const SHEET={hero:[['heroA','heroB'],4],jelly:[['jelly'],4],coin:[['coin0','coin1','coin2','coin1'],4]};
+$$('[data-act]').forEach(el=>{const [n,z]=SHEET[el.dataset.act],c=sheet(n);el.style.backgroundImage=`url(${c.toDataURL()})`;el.style.backgroundSize=`${c.width*z}px ${c.height*z}px`});
+$$('canvas[data-act-c]').forEach(c=>blit(c.getContext('2d'),SPR.heroA,0,0));
+
+// ---------- tiles ----------
+let seed=3;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const TILE={
+ g:["GGGGGGGG","GGgGGGGG","GGGGGGgG","GGGGGGGG","GgGGGGGG","GGGGGgGG","GGGGGGGG","GGGgGGGG"],
+ p:["TTTTTTTT","TTTnTTTT","TTTTTTTT","TnTTTTnT","TTTTTTTT","TTTTnTTT","TTTTTTTT","TTnTTTTT"],
+ t:["GGKKKKGG","GKgGGgKG","KgGGGGGK","KGGgGGDK","KGGGGGDK","GKDGGDKG","GGKNNKGG","GGKNNKGG"],
+ w:["BBBBBBBB","BbbBBBBB","BBBBBBBB","BBBBBbbB","BBBBBBBB","BbbBBBBB","BBBBBBBB","BBBBbbBB"],
+ m:["GGGKKGGG","GGKWWKGG","GKWWEEKG","GKEEEEKG","KEEeEEEK","KEEEEeEK","KEEEEEEK","KKKKKKKK"],
+ h:["GGKKKKGG","GKRRRRKG","KRRRRRRK","KKKKKKKK","GKyyyyKG","GKyKKyKG","GKyKKyKG","GKKKKKKG"],
+ c:["KeKKKKeK","KeeeeeeK","KeKeeKeK","KeeeeeeK","KeeKKeeK","KeeKKeeK","KeeKKeeK","KKKKKKKK"],
+ f:["TTKTTTTT","TTKRRTTT","TTKRRRTT","TTKRRTTT","TTKTTTTT","TTKTTTTT","TKKKTTTT","TTTTTTTT"]};
+function tilemap(c,rows){const x=c.getContext('2d');rows.forEach((row,j)=>[...row].forEach((ch,i)=>blit(x,TILE[ch]||TILE.g,i*8,j*8)))}
+const WORLD=["mmmmgggggcccgmm","mmtggggttgpgtmm","mttgwwgtttpttmm","ttgwwwwgttptttg","tggwwwwggtptggg","ggggwwpppppgtgg","ggggggpgggggggg","ggggggphhgggggg","gfpppppfggggggg","gpggttggmmggggg","hpgtttgmmmmgggg","hpggtgggmmgggww","gpgggggggggggww","gggggggggggggww"];
+const LOCAL=["tttggtttgt","gtggggtggg","pppppppppp","gggggggggg","ggtgggggtg","tgggtgggtt"];
+$$('canvas[data-map]').forEach(c=>{const m=c.dataset.map;tilemap(c,m==='world'?WORLD:LOCAL);const x=c.getContext('2d');
+ if(m==='world'){blit(x,SPR.heroA.map(r=>r),66,30)}else{blit(x,SPR.heroA,14,6);blit(x,SPR.jelly,48,12)}});
+$$('canvas[data-lane]').forEach(c=>{const x=c.getContext('2d');x.fillStyle=PAL.K;x.fillRect(0,0,60,21);blit(x,TILE.g,0,13);for(let i=0;i<8;i++)blit(x,TILE.g,i*8,13);blit(x,SPR.heroB,24,0);blit(x,SPR.coin0,48,4)});
+
+// ---------- device bodies (4x pixel art) ----------
+function body(c,kind){const x=c.getContext('2d'),W=c.width,H=c.height,f=(col,a,b,w,h)=>{x.fillStyle=PAL[col];x.fillRect(a,b,w,h)};
+ if(kind==='monitor'){f('K',0,0,126,82);f('e',1,1,124,80);f('W',1,1,124,1);f('W',1,1,1,79);f('E',1,80,124,1);f('E',124,1,1,80);f('E',2,2,122,1);
+  f('K',2,2,122,77);f('E',4,79,6,1);f('R',114,79,2,1);f('g',117,79,2,1);
+  f('K',57,82,12,14);f('e',58,82,10,14);f('E',66,82,2,14);f('K',47,96,32,5);f('e',48,96,30,4);f('W',48,96,30,1);}
+ if(kind==='tablet'){f('K',0,0,68,94);f('r',1,1,66,92);f('R',1,1,66,1);f('R',1,1,1,91);f('K',3,2,62,90);f('Y',33,1,2,1)}
+ if(kind==='phone'){f('K',0,0,48,91);f('y',1,1,46,89);f('W',1,1,46,1);f('W',1,1,1,88);f('O',46,1,1,89);f('O',1,89,46,1);f('K',3,3,42,85);f('r',20,1,8,1);f('r',47,20,1,8)}
+ if(kind==='watch'){f('r',7,0,20,9);f('R',8,0,2,9);for(let y=1;y<9;y+=3)f('K',7,y,20,1);f('K',0,7,34,40);f('E',1,8,32,38);f('e',1,8,32,1);f('K',2,8,30,37);f('Y',33,18,1,6)}}
+$$('canvas[data-body]').forEach(c=>body(c,c.dataset.body));
+
+// ---------- the overworld behind (300x188, shown at 4x) ----------
+(function(){const c=$('#bg'),x=c.getContext('2d'),f=(col,a,b,w,h)=>{x.fillStyle=PAL[col];x.fillRect(a,b,w,h)};
+ f('s',0,0,300,188);
+ const cloud=(cx,cy,s)=>{const blobs=[[0,4,6],[6,0,7],[13,3,6],[18,5,5]];blobs.forEach(([dx,dy,r])=>{for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(i*i+j*j<=r*r)f('W',cx+dx*s+i,cy+dy+j,1,1)});f('c',cx-5,cy+9,30*s,2)};
+ cloud(30,18,1);cloud(118,10,1);cloud(196,26,1);cloud(258,8,1);
+ // hills
+ const hill=(cx,top,r,col,dk)=>{for(let y=top;y<146;y++){const dy=y-top-r;const half=dy<0?Math.sqrt(Math.max(0,r*r-dy*dy)):r+(y-top-r)*.6;f(col,Math.round(cx-half),y,Math.round(half*2),1)}x.fillStyle=PAL[dk];for(let k=0;k<6;k++){const a=cx-r*.5+((k*37)%r),b=top+r*.6+((k*23)%14);x.fillRect(a,b,2,1)}};
+ hill(40,96,26,'G','D');hill(150,104,30,'G','D');hill(250,92,34,'G','D');hill(100,118,18,'g','G');hill(210,116,22,'g','G');hill(290,120,16,'g','G');
+ // castle on the far hill
+ const CX=214,CY=66;f('K',CX,CY,26,26);f('e',CX+1,CY+1,24,25);for(let i=0;i<5;i++)f('K',CX+1+i*5,CY-3,3,4),f('e',CX+2+i*5,CY-2,1,2);
+ f('E',CX+20,CY+1,5,25);f('K',CX+10,CY+14,6,12);f('K',CX+5,CY+6,3,4);f('K',CX+18,CY+6,3,4);f('K',CX+12,CY-12,1,9);f('R',CX+13,CY-12,5,3);
+ // trees at the edges
+ const tree=(tx,ty)=>{f('N',tx+5,ty+10,4,14);f('K',tx+4,ty+10,1,14);for(let j=0;j<12;j++){const w=j<2?6:j<10?14:10;f(j<2?'K':'G',tx+7-w/2,ty+j,w,1)}f('D',tx+8,ty+4,4,6);f('g',tx+2,ty+3,3,2)};
+ tree(-6,122);tree(286,120);
+ // ground: grass lip + brick earth
+ f('g',0,146,300,1);f('G',0,147,300,2);f('D',0,149,300,1);
+ f('N',0,150,300,38);let sd=11;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ for(let i=0;i<260;i++){f('n',rn()*300|0,151+(rn()*36|0),2,1)}
+ for(let i=0;i<34;i++){const sx=rn()*296|0,sy=154+(rn()*30|0),w=3+(rn()*4|0);f('K',sx,sy,w+2,4);f('e',sx+1,sy,w,3);f('W',sx+1,sy,2,1);f('E',sx+1,sy+2,w,1)}
+ for(let i=0;i<14;i++){const rx=rn()*296|0;f('D',rx,150,1,3+(rn()*4|0))}
+ // a buried chest and an old bone
+ const bc=(rows,ox,oy)=>rows.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch!=='.')f(ch,ox+i,oy+j,1,1)}));
+ f('n',142,162,12,11);bc(SPR.chest,144,164);
+ bc(["KK.......KK","KWK.....KWK",".KWKKKKKWK.","KWKWWWWWKWK","KK.KKKKK.KK"],40,170);
+ // bushes + flowers on the lip
+ const bush=(bx)=>{for(let j=0;j<6;j++){const w=[6,10,12,12,12,12][j];f(j===0?'K':'g',bx+6-w/2,140+j,w,1)}f('G',bx+1,144,10,2);f('K',bx,145,12,1)};
+ bush(72);bush(239);
+ for(const fx of [10,62,140,232,280]){f('W',fx,143,1,1);f('W',fx-1,144,3,1);f('Y',fx,144,1,1);f('W',fx,145,1,1);f('G',fx,146,1,1)}
+})();
+
+function fit(){document.documentElement.style.setProperty('--s',Math.min(innerWidth/1200,innerHeight/750))}
+fit();addEventListener('resize',fit);
+const root=document.documentElement,st=$('#stage');let t;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)root.classList.add('reduce');
+function play(){clearTimeout(t);root.classList.remove('play');void st.offsetWidth;root.classList.add('play');t=setTimeout(()=>root.classList.remove('play'),4400)}
+if(root.classList.contains('play'))t=setTimeout(()=>root.classList.remove('play'),4400);
+$('#replay').onclick=play;
+</script>
+</body>
+</html>

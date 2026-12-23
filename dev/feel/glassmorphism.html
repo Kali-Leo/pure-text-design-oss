@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#fff;--ink2:rgba(255,255,255,.72);--ink3:rgba(255,255,255,.5)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1a1240;overflow:hidden}
+body{font-family:"Inter","Noto Sans SC",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:50%;top:50%;width:1200px;height:750px;margin:-375px 0 0 -600px;transform:scale(var(--s,1));overflow:hidden;background:#1d1550}
+
+.bg{position:absolute;inset:0;background:linear-gradient(140deg,#17114a 0%,#2c1a6e 38%,#5a2486 64%,#a23c86 86%,#e0687a 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(46px);opacity:.9}
+.b1{left:-140px;top:-180px;width:560px;height:560px;background:radial-gradient(circle,#ff5aa8 0%,rgba(255,90,168,.0) 68%)}
+.b2{left:700px;top:-260px;width:680px;height:620px;background:radial-gradient(circle,#4c7dff 0%,rgba(76,125,255,0) 66%)}
+.b3{left:860px;top:400px;width:560px;height:520px;background:radial-gradient(circle,#ffa05a 0%,rgba(255,160,90,0) 66%)}
+.b4{left:80px;top:400px;width:520px;height:480px;background:radial-gradient(circle,#8d5bff 0%,rgba(141,91,255,0) 66%)}
+.b5{left:430px;top:180px;width:420px;height:380px;background:radial-gradient(circle,#ff7cc6 0%,rgba(255,124,198,0) 64%);opacity:.7}
+.sphere{position:absolute;border-radius:50%}
+.s1{left:1010px;top:70px;width:150px;height:150px;background:radial-gradient(circle at 34% 30%,#fff1c9 0%,#ffbf6a 34%,#ff6f7d 78%,#c24690 100%);box-shadow:0 30px 60px rgba(90,20,90,.45)}
+.s2{left:58px;top:96px;width:96px;height:96px;background:radial-gradient(circle at 34% 30%,#d9f1ff 0%,#7eb6ff 40%,#6a55e8 90%);box-shadow:0 20px 40px rgba(30,20,110,.5)}
+.s3{left:1080px;top:600px;width:70px;height:70px;background:radial-gradient(circle at 34% 30%,#ffe2f4 0%,#ff8fd0 45%,#b24ad6 95%)}
+.slab{position:absolute;border-radius:34px;background:linear-gradient(140deg,rgba(255,255,255,.2),rgba(255,255,255,.05));backdrop-filter:blur(26px) saturate(150%);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 30px 60px rgba(20,8,60,.25)}
+.sl1{left:36px;top:30px;width:420px;height:300px;transform:rotate(-9deg)}
+.sl2{left:900px;top:20px;width:300px;height:420px;transform:rotate(11deg)}
+.grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.floor{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(12,6,40,.55),rgba(12,6,40,0));filter:blur(6px)}
+
+.dev{position:absolute}
+.vp{position:relative;overflow:hidden;isolation:isolate}
+.scr{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--k));overflow:hidden}
+.laptop{left:278px;top:46px}
+.laptop .lid{padding:12px 12px 15px;background:#0f0d16;border-radius:18px 18px 8px 8px;box-shadow:0 0 0 1.5px #474255,0 40px 70px rgba(10,4,40,.55)}
+.laptop .vp{width:640px;height:400px;border-radius:6px}
+.laptop .cam{position:absolute;left:50%;top:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#2c2a36}
+.laptop .base{position:absolute;left:-58px;right:-58px;top:100%;height:14px;background:linear-gradient(#e3e0ec,#a7a3b5 70%,#7d7990);border-radius:2px 2px 16px 16px;box-shadow:0 14px 26px rgba(10,4,40,.5)}
+.laptop .base::before{content:"";position:absolute;left:50%;top:0;width:110px;height:6px;margin-left:-55px;background:linear-gradient(#a19db0,#c9c6d4);border-radius:0 0 8px 8px}
+.tablet{left:812px;top:150px;padding:12px;background:#0f0d16;border-radius:30px;box-shadow:0 0 0 1.5px #474255,0 40px 70px rgba(10,4,40,.55)}
+.tablet .vp{width:328px;height:472px;border-radius:18px}
+.phone{left:124px;top:232px;padding:8px;background:#0f0d16;border-radius:40px;box-shadow:0 0 0 1.5px #4d485c,0 40px 70px rgba(10,4,40,.6)}
+.phone .vp{width:216px;height:444px;border-radius:32px}
+.watch{left:606px;top:532px}
+.watch .strap{position:absolute;left:24px;width:118px;background:linear-gradient(90deg,#3c3550,#5a5170 50%,#3c3550);}
+.watch .st1{top:-50px;height:60px;border-radius:14px 14px 0 0}
+.watch .st2{top:180px;height:70px}
+.watch .case{position:relative;padding:11px;background:linear-gradient(145deg,#4a4558,#17151f 60%);border-radius:46px;box-shadow:0 0 0 1px #5b566a,0 26px 46px rgba(10,4,40,.6)}
+.watch .crown{position:absolute;right:-6px;top:44px;width:8px;height:30px;border-radius:3px;background:linear-gradient(90deg,#3a3646,#8a8598)}
+.watch .vp{width:144px;height:176px;border-radius:36px;background:#000}
+
+.sky{position:absolute;inset:0}
+.orb{position:absolute;border-radius:50%;display:block}
+.sun{background:radial-gradient(circle at 36% 32%,#fff6cf 0%,#ffd06a 30%,#ff9a5a 66%,#f0607e 100%)}
+.g{position:absolute;overflow:hidden;border-radius:22px;background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.08));backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 12px 34px rgba(30,10,70,.22)}
+.g::after{content:"";position:absolute;inset:-2px;background:linear-gradient(105deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.5) 48%,rgba(255,255,255,0) 66%);transform:translateX(130%);opacity:0;pointer-events:none}
+.cap{font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:6px;letter-spacing:.02em}
+.ico{width:28px;height:28px;display:block}
+.sb{position:absolute;left:0;right:0;top:0;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:15px;font-weight:600}
+.sb .r{display:flex;gap:6px;align-items:center}
+.bat{width:24px;height:11px;border:1.4px solid rgba(255,255,255,.7);border-radius:3.5px;padding:1px;position:relative}
+.bat::after{content:"";position:absolute;right:-4px;top:3px;width:2px;height:4px;background:rgba(255,255,255,.6);border-radius:0 1px 1px 0}
+.bat i{display:block;height:100%;width:72%;background:#fff;border-radius:1.5px}
+.bars{display:flex;gap:1.6px;align-items:flex-end;height:11px}.bars i{width:3px;background:#fff;border-radius:1px}
+.rng{position:relative;height:5px;border-radius:3px;background:rgba(20,10,60,.28)}
+.rng i{position:absolute;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#8fd8ff,#ffe06b 55%,#ff8a5c)}
+.rng b{position:absolute;top:-2px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#fff;border:2px solid rgba(60,30,110,.6)}
+
+.ph-sky{background:linear-gradient(172deg,#26196a 0%,#5530a0 34%,#b94c9c 66%,#ff8c6a 100%)}
+.ph .hd{position:absolute;left:0;right:0;top:66px;text-align:center}
+.loc{font-size:13px;color:var(--ink2);letter-spacing:.08em}
+.city{font-size:30px;font-weight:400;margin-top:2px}
+.big{font-weight:200;letter-spacing:-.04em;line-height:1}
+.ph .big{font-size:96px;margin:2px 0 0 18px}
+.ph .cond{font-size:18px;color:var(--ink2);margin-top:4px}
+.ph .hl{font-size:16px;margin-top:3px}
+.hours{display:flex;justify-content:space-between;text-align:center}
+.hours div{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:14px}
+.hours span{font-size:13px;color:var(--ink2)}
+.hours b{font-weight:500;font-size:16px}
+.days .row{display:grid;grid-template-columns:44px 30px 34px 1fr 34px;align-items:center;gap:8px;height:34px;border-top:1px solid rgba(255,255,255,.14);font-size:15px}
+.days .row .lo{color:var(--ink3);text-align:right}
+.days .row .ico{width:24px;height:24px}
+.tabbar{display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.dots{display:flex;gap:7px;align-items:center}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4)}.dots i:first-child{background:#fff}
+.dots .nav{width:10px;height:10px;background:none !important;border:none}
+
+.w-sky{background:linear-gradient(170deg,#2a1b70 0%,#6b34a6 52%,#e0628c 100%)}
+.wt{position:absolute;left:16px;right:16px;top:12px;display:flex;justify-content:space-between;font-size:15px;font-weight:600}
+.wt .c{color:#ffd27a}
+.wbig{position:absolute;left:14px;top:38px;font-size:64px;font-weight:200;letter-spacing:-.04em;line-height:1}
+.wcond{position:absolute;left:16px;top:102px;font-size:14px;color:var(--ink2)}
+.whl{position:absolute;left:16px;top:121px;font-size:13px}
+.wcard{left:8px;right:8px;top:146px;height:88px;border-radius:26px;display:flex;justify-content:space-around;align-items:center;text-align:center;font-size:13px}
+.wcard div{display:flex;flex-direction:column;align-items:center;gap:3px}
+.wcard span{color:var(--ink2);font-size:12px}
+.wcard .ico{width:24px;height:24px}
+
+.t-sky{background:linear-gradient(170deg,#1f1660 0%,#4a2b98 30%,#9c4aa6 58%,#f07a7c 86%,#ffa76a 100%)}
+.t .hd{position:absolute;left:44px;top:72px}
+.t .city{font-size:40px}
+.t .big{font-size:150px;margin-left:-6px}
+.t .cond{font-size:22px;color:var(--ink2);margin-top:4px}
+.t .hl{font-size:20px;margin-top:4px}
+.tile{padding:18px 20px}
+.tile h4{font-size:13px;font-weight:500;color:var(--ink2);letter-spacing:.06em;display:flex;gap:6px;align-items:center;margin-bottom:10px}
+.tile .v{font-size:40px;font-weight:300;letter-spacing:-.02em;line-height:1.05}
+.tile .s{font-size:16px;margin-top:2px}
+.tile .n{font-size:13px;color:var(--ink2);margin-top:8px;line-height:1.5}
+.aqbar{height:6px;border-radius:3px;background:linear-gradient(90deg,#5fe0a0,#e9e45c 25%,#ffa24a 45%,#ff5b6b 65%,#b25cff 85%,#7a3a9a);position:relative;margin-top:14px}
+.aqbar b{position:absolute;top:-3px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(60,30,110,.55)}
+.chart text{fill:#fff;font-size:15px;font-family:Inter,"Noto Sans SC",sans-serif}
+.chart .tm{fill:rgba(255,255,255,.7);font-size:13px}
+.t .days .row{height:46px;grid-template-columns:52px 34px 38px 1fr 38px;font-size:17px}
+.t .days .row .ico{width:28px;height:28px}
+
+.d-map{position:absolute;inset:0}
+.side{left:12px;top:12px;width:300px;bottom:12px;border-radius:24px;padding:16px 14px}
+.lights{display:flex;gap:8px;margin:2px 0 0 4px}.lights i{width:12px;height:12px;border-radius:50%}
+.search{margin:18px 0 12px;height:34px;border-radius:12px;background:rgba(20,10,60,.25);border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;gap:8px;padding:0 12px;font-size:13px;color:var(--ink3)}
+.cc{position:relative;height:88px;border-radius:16px;margin-bottom:9px;padding:11px 14px;overflow:hidden;border:1px solid rgba(255,255,255,.16)}
+.cc .nm{font-size:17px;font-weight:500}
+.cc .sm{font-size:12px;color:var(--ink2);margin-top:1px}
+.cc .tp{position:absolute;right:14px;top:6px;font-size:36px;font-weight:300;letter-spacing:-.03em}
+.cc .bt{position:absolute;left:14px;right:14px;bottom:9px;display:flex;justify-content:space-between;font-size:12px;color:var(--ink2)}
+.cc.on{border-color:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.pin .lb{padding:5px 10px;border-radius:12px;font-size:13px;white-space:nowrap;display:flex;gap:6px;align-items:baseline;position:relative;background:linear-gradient(150deg,rgba(255,255,255,.26),rgba(255,255,255,.1));backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.32)}
+.pin .lb b{font-weight:500}
+.pin .dt{width:8px;height:8px;border-radius:50%;background:#fff;margin-top:5px;box-shadow:0 0 0 4px rgba(255,255,255,.22)}
+.pin.me .lb{font-size:15px;padding:7px 13px;background:linear-gradient(150deg,rgba(255,255,255,.4),rgba(255,255,255,.16))}
+.pin.me .dt{width:12px;height:12px;background:#ffd36b;box-shadow:0 0 0 6px rgba(255,211,107,.3),0 0 0 14px rgba(255,211,107,.12)}
+.seg{display:flex;flex-direction:column;gap:2px;padding:8px}
+.seg div{display:flex;align-items:center;gap:10px;height:34px;padding:0 12px;border-radius:12px;font-size:14px;color:var(--ink2)}
+.seg div.on{background:rgba(255,255,255,.24);color:#fff;font-weight:500}
+.seg svg{width:16px;height:16px}
+
+.replay{position:absolute;right:16px;bottom:14px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);backdrop-filter:blur(10px);color:rgba(255,255,255,.75);display:grid;place-items:center;cursor:pointer;opacity:.55;transition:opacity .2s;z-index:20}
+.replay:hover{opacity:1}
+.replay svg{width:14px;height:14px}
+
+.play .blob{animation:drift 1.8s cubic-bezier(.22,.7,.2,1) both}
+.play .b1{--x:-120px;--y:60px}.play .b2{--x:140px;--y:-40px;animation-delay:.1s}.play .b3{--x:120px;--y:90px;animation-delay:.15s}.play .b4{--x:-90px;--y:110px;animation-delay:.05s}.play .b5{--x:0px;--y:60px;animation-delay:.25s}
+@keyframes drift{from{opacity:0;transform:translate(var(--x),var(--y)) scale(.6)}}
+.play .sphere{animation:float 1.9s cubic-bezier(.2,.8,.25,1) both}
+.play .s1{--y:70px;animation-delay:.35s}.play .s2{--y:60px;animation-delay:.5s}.play .s3{--y:40px;animation-delay:.65s}
+@keyframes float{from{opacity:0;transform:translateY(var(--y)) scale(.85)}}
+.play .slab{animation:frostSlab 1.6s cubic-bezier(.2,.7,.2,1) .5s both}
+@keyframes frostSlab{from{backdrop-filter:blur(0) saturate(100%);background:linear-gradient(140deg,rgba(255,255,255,0),rgba(255,255,255,0));border-color:rgba(255,255,255,0);box-shadow:none}}
+.play .dev{animation:rise 1.3s cubic-bezier(.2,.75,.2,1) both}
+.play .laptop{animation-delay:.25s}.play .tablet{animation-delay:.4s}.play .phone{animation-delay:.5s}.play .watch{animation-delay:.62s}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}}
+.play .floor{animation:fadeIn 1.3s ease-out .4s both}
+@keyframes fadeIn{from{opacity:0}}
+.play .scr .orb{animation:orbIn 1.6s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(var(--d,0s) + .55s)}
+@keyframes orbIn{from{transform:translateY(26px) scale(.82);opacity:.2}}
+.play .g{animation:frost 1.5s cubic-bezier(.25,.7,.25,1) both;animation-delay:calc(var(--d,0s) + 1.05s)}
+@keyframes frost{from{backdrop-filter:blur(0) saturate(100%);background:linear-gradient(150deg,rgba(255,255,255,0),rgba(255,255,255,0));border-color:rgba(255,255,255,0);box-shadow:inset 0 1px 0 rgba(255,255,255,0),0 12px 34px rgba(30,10,70,0)}}
+.play .g::after{animation:sheen 1.25s cubic-bezier(.45,0,.3,1) both;animation-delay:calc(var(--d,0s) + 2.05s)}
+@keyframes sheen{0%{transform:translateX(-130%);opacity:1}100%{transform:translateX(130%);opacity:1}}
+.play .focus{animation:focus 1.3s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0s) + .9s)}
+@keyframes focus{from{filter:blur(10px);opacity:0;transform:translateY(8px)}}
+.play .chart .ln{animation:draw 1.6s cubic-bezier(.45,0,.2,1) 1.7s both}
+@keyframes draw{from{stroke-dashoffset:var(--len,1000)}}
+@media (prefers-reduced-motion:reduce){.play *,.play *::before,.play *::after{animation:none !important}}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="gSun" cx=".38" cy=".34" r=".72"><stop offset="0" stop-color="#fff6c4"/><stop offset=".55" stop-color="#ffcf4a"/><stop offset="1" stop-color="#ffa03a"/></radialGradient>
+    <linearGradient id="gCloud" gradientUnits="userSpaceOnUse" x1="0" y1="9" x2="0" y2="26"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dcf3"/></linearGradient>
+    <linearGradient id="gMoon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8dc"/><stop offset="1" stop-color="#e9d79a"/></linearGradient>
+    <mask id="mMoon"><rect width="32" height="32" fill="#fff"/><circle cx="21" cy="10" r="8.5" fill="#000"/></mask>
+    <mask id="mMoonS"><rect width="32" height="32" fill="#fff"/><circle cx="25" cy="6" r="6.5" fill="#000"/></mask>
+  </defs>
+  <symbol id="i-sun" viewBox="0 0 32 32"><g stroke="#ffcf4a" stroke-width="2.2" stroke-linecap="round"><path d="M16 2.5v3.2M16 26.3v3.2M2.5 16h3.2M26.3 16h3.2M6.5 6.5l2.3 2.3M23.2 23.2l2.3 2.3M6.5 25.5l2.3-2.3M23.2 8.8l2.3-2.3"/></g><circle cx="16" cy="16" r="7.4" fill="url(#gSun)"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 32 32"><g fill="url(#gCloud)"><circle cx="11" cy="19.5" r="5.5"/><circle cx="17.5" cy="15.5" r="7.5"/><circle cx="24" cy="20" r="5"/><rect x="11" y="19" width="13" height="6"/></g></symbol>
+  <symbol id="i-pc" viewBox="0 0 32 32"><g stroke="#ffcf4a" stroke-width="2" stroke-linecap="round"><path d="M21 2.5v2.6M29.5 11h-2.6M14.5 4.5l1.8 1.8M27.5 4.5l-1.8 1.8"/></g><circle cx="21" cy="11" r="6" fill="url(#gSun)"/><g fill="url(#gCloud)"><circle cx="9.5" cy="21.5" r="5"/><circle cx="15.5" cy="18" r="6.6"/><circle cx="21.5" cy="22" r="4.6"/><rect x="9.5" y="21" width="12" height="5.6"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 32 32"><circle cx="15" cy="17" r="10" fill="url(#gMoon)" mask="url(#mMoon)"/></symbol>
+  <symbol id="i-mc" viewBox="0 0 32 32"><circle cx="20" cy="11" r="7.5" fill="url(#gMoon)" mask="url(#mMoonS)"/><g fill="url(#gCloud)"><circle cx="9.5" cy="21.5" r="5"/><circle cx="15.5" cy="18" r="6.6"/><circle cx="21.5" cy="22" r="4.6"/><rect x="9.5" y="21" width="12" height="5.6"/></g></symbol>
+  <symbol id="i-rain" viewBox="0 0 32 32"><g fill="url(#gCloud)"><circle cx="10.5" cy="15.5" r="5"/><circle cx="16.5" cy="11.5" r="6.8"/><circle cx="22.5" cy="16" r="4.6"/><rect x="10.5" y="15" width="12" height="5.6"/></g><g stroke="#6fc3ff" stroke-width="2.2" stroke-linecap="round"><path d="M11 24l-1.4 3.6M17 24l-1.4 3.6M23 24l-1.4 3.6"/></g></symbol>
+  <symbol id="i-fog" viewBox="0 0 32 32"><g fill="url(#gCloud)"><circle cx="10.5" cy="14.5" r="5"/><circle cx="16.5" cy="10.5" r="6.8"/><circle cx="22.5" cy="15" r="4.6"/><rect x="10.5" y="14" width="12" height="5.6"/></g><g stroke="#e6e8fa" stroke-width="2" stroke-linecap="round"><path d="M7 23.5h18M10 27.5h14"/></g></symbol>
+  <symbol id="i-rise" viewBox="0 0 32 32"><path d="M9 21a7 7 0 0 1 14 0z" fill="url(#gSun)"/><g stroke="#ffcf4a" stroke-width="2" stroke-linecap="round"><path d="M16 6v4M8.5 13l1.8 1.8M23.5 13l-1.8 1.8M4 25h24"/></g></symbol>
+  <symbol id="i-cal" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.5V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6.5l5.5-2.5 7 2.5L21 4v13.5L15.5 20l-7-2.5L3 20z M8.5 4v13.5M15.5 6.5V20" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><g fill="#fff"><circle cx="3.6" cy="6" r="1.4"/><circle cx="3.6" cy="12" r="1.4"/><circle cx="3.6" cy="18" r="1.4"/></g></symbol>
+  <symbol id="i-nav" viewBox="0 0 16 16"><path d="M14 2L2 7.2l5.4 1.4L8.8 14z" fill="#fff"/></symbol>
+  <symbol id="i-thermo" viewBox="0 0 16 16"><path d="M6.5 2.5a1.5 1.5 0 0 1 3 0v6.8a3.2 3.2 0 1 1-3 0z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="12" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 16 16"><path d="M8 1.8C8 1.8 3.2 7.2 3.2 10a4.8 4.8 0 0 0 9.6 0C12.8 7.2 8 1.8 8 1.8z" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 16 16"><path d="M1.5 6h8.5a2.2 2.2 0 1 0-2.2-2.2M1.5 10h11a2 2 0 1 1-2 2M1.5 8h5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 16 16"><path d="M3 13C3 6 7 3 14 2.5 13.5 9.5 10 13 3 13zM3 13l6-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-uv" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+  <symbol id="i-sunset" viewBox="0 0 16 16"><path d="M3.5 11a4.5 4.5 0 0 1 9 0M1 13.5h14M8 2v4M6 4.5L8 6.5l2-2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-rainS" viewBox="0 0 16 16"><path d="M4 9.5a3 3 0 0 1 .4-6 4 4 0 0 1 7.4 1.2A2.5 2.5 0 0 1 11.5 9.5z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 12l-.8 2M8.5 12l-.8 2M11.5 12l-.8 2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+</svg>
+
+<div id="stage" class="play">
+  <div class="bg"></div>
+  <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i><i class="blob b5"></i>
+  <i class="sphere s1"></i><i class="sphere s2"></i>
+  <div class="slab sl1"></div><div class="slab sl2"></div>
+  <i class="sphere s3"></i>
+  <div class="grain"></div>
+
+  <i class="floor" style="left:180px;top:486px;width:860px;height:60px"></i>
+  <i class="floor" style="left:96px;top:660px;width:300px;height:60px"></i>
+  <i class="floor" style="left:790px;top:630px;width:390px;height:60px"></i>
+
+  <div class="dev laptop">
+    <div class="lid"><i class="cam"></i>
+      <div class="vp">
+        <div class="scr d" style="--k:.5;width:1280px;height:800px">
+          <svg class="d-map" viewBox="0 0 1280 800" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d1658"/><stop offset="1" stop-color="#2a1a6a"/></linearGradient>
+              <linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3c2a86"/><stop offset="1" stop-color="#4a2c86"/></linearGradient>
+              <filter id="heat" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="60"/></filter>
+              <clipPath id="landClip"><path id="landPath" d="M0 0H1010C1000 120 1040 220 1036 296C1052 340 1026 386 990 398C930 418 862 430 820 452C870 470 930 468 982 478C1034 488 1066 522 1044 562C1022 622 986 660 966 720C956 760 946 788 940 800H0Z"/></clipPath>
+            </defs>
+            <rect width="1280" height="800" fill="url(#sea)"/>
+            <use href="#landPath" fill="url(#land)"/>
+            <g clip-path="url(#landClip)" opacity=".85">
+              <g filter="url(#heat)">
+                <ellipse cx="760" cy="520" rx="260" ry="200" fill="#ff8a5c"/>
+                <ellipse cx="560" cy="260" rx="260" ry="170" fill="#e2589a"/>
+                <ellipse cx="880" cy="700" rx="200" ry="140" fill="#ffb054"/>
+                <ellipse cx="960" cy="330" rx="150" ry="120" fill="#c050a6"/>
+                <ellipse cx="380" cy="600" rx="220" ry="180" fill="#ff9a62"/>
+                <ellipse cx="300" cy="120" rx="240" ry="150" fill="#8a4cc6"/>
+              </g>
+            </g>
+            <g fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"><path d="M0 160H1280M0 320H1280M0 480H1280M0 640H1280M320 0V800M640 0V800M960 0V800"/></g>
+            <use href="#landPath" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.6"/>
+            <ellipse cx="1092" cy="520" rx="16" ry="10" fill="#4a2c86" stroke="rgba(255,255,255,.4)"/>
+            <ellipse cx="1116" cy="497" rx="9" ry="6" fill="#4a2c86" stroke="rgba(255,255,255,.4)"/>
+            <ellipse cx="1080" cy="548" rx="7" ry="5" fill="#4a2c86" stroke="rgba(255,255,255,.4)"/>
+            <path d="M300 196C480 262 680 226 840 246C930 258 990 272 1030 270" fill="none" stroke="rgba(150,190,255,.55)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M560 640C640 566 720 500 820 452" fill="none" stroke="rgba(150,190,255,.5)" stroke-width="2.4" stroke-linecap="round"/>
+            <ellipse cx="796" cy="352" rx="34" ry="27" fill="rgba(120,150,255,.28)" stroke="rgba(170,200,255,.55)"/>
+          </svg>
+
+          <div class="pin" style="left:608px;top:262px"><div class="lb"><span>Nanjing</span><b>23°</b></div><i class="dt"></i></div>
+          <div class="pin" style="left:880px;top:318px"><div class="lb"><span>Suzhou</span><b>25°</b></div><i class="dt"></i></div>
+          <div class="pin" style="left:1010px;top:312px"><div class="lb"><span>Shanghai</span><b>24°</b></div><i class="dt"></i></div>
+          <div class="pin" style="left:560px;top:520px"><div class="lb"><span>Mount Huang</span><b>21°</b></div><i class="dt"></i></div>
+          <div class="pin" style="left:968px;top:520px"><div class="lb"><span>Zhejiang, China</span><b>25°</b></div><i class="dt"></i></div>
+          <div class="pin" style="left:916px;top:610px"><div class="lb"><span>Wenzhou</span><b>27°</b></div><i class="dt"></i></div>
+          <div class="pin me" style="left:780px;top:474px"><div class="lb"><span>Hangzhou</span><b>26°</b></div><i class="dt"></i></div>
+
+          <div class="g side" style="--d:.0s">
+            <div class="lights"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+            <div class="search"><svg width="14" height="14"><use href="#i-search"/></svg>Search city or airport</div>
+            <div class="cc on" style="background:linear-gradient(120deg,rgba(255,140,110,.55),rgba(190,80,170,.45))"><div class="nm">My location</div><div class="sm">Hangzhou</div><div class="tp">26°</div><div class="bt"><span>The clouds are clear</span><span>Highest 29° lowest 19°</span></div></div>
+            <div class="cc" style="background:linear-gradient(120deg,rgba(120,120,220,.4),rgba(90,70,170,.3))"><div class="nm">Shanghai</div><div class="sm">18:40</div><div class="tp">24°</div><div class="bt"><span>Cloudy</span><span>Highest 27° lowest 20°</span></div></div>
+            <div class="cc" style="background:linear-gradient(120deg,rgba(255,180,90,.42),rgba(230,110,120,.32))"><div class="nm">Beijing</div><div class="sm">18:40</div><div class="tp">19°</div><div class="bt"><span>Clear</span><span>Highest 23° lowest 11°</span></div></div>
+            <div class="cc" style="background:linear-gradient(120deg,rgba(90,140,230,.42),rgba(70,90,180,.32))"><div class="nm">Chengdu</div><div class="sm">18:40</div><div class="tp">22°</div><div class="bt"><span>Rain shower</span><span>Highest 24° lowest 18°</span></div></div>
+            <div class="cc" style="background:linear-gradient(120deg,rgba(255,150,120,.45),rgba(255,110,150,.32))"><div class="nm">Sanya</div><div class="sm">18:40</div><div class="tp">30°</div><div class="bt"><span>Clear</span><span>Highest 32° lowest 26°</span></div></div>
+            <div class="cc" style="background:linear-gradient(120deg,rgba(110,110,190,.42),rgba(60,60,140,.32))"><div class="nm">Tokyo</div><div class="sm">19:40</div><div class="tp">21°</div><div class="bt"><span>Clear</span><span>Highest 24° lowest 16°</span></div></div>
+            <div class="cc" style="background:linear-gradient(120deg,rgba(130,170,220,.4),rgba(80,100,170,.3))"><div class="nm">Harbin</div><div class="sm">18:40</div><div class="tp">11°</div><div class="bt"><span>Rainy</span><span>Highest 15° lowest 6°</span></div></div>
+          </div>
+
+          <div class="g" style="--d:.12s;left:332px;top:20px;width:400px;height:176px;padding:18px 22px">
+            <div class="loc" style="display:flex;gap:6px;align-items:center"><svg width="11" height="11"><use href="#i-nav"/></svg>My location</div>
+            <div class="city" style="font-size:26px">Hangzhou</div>
+            <div class="big focus" style="--d:.2s;font-size:76px;margin-top:2px">26°</div>
+            <div style="position:absolute;left:200px;top:56px;font-size:15px;line-height:1.75">
+              <div style="display:flex;align-items:center;gap:8px;font-size:18px"><svg class="ico" style="width:30px;height:30px"><use href="#i-pc"/></svg>The clouds are clear</div>
+              <div>Highest 29°  lowest 19°</div>
+              <div style="color:var(--ink2)">Feel it 27° · Humidity 62%</div>
+              <div style="color:var(--ink2)">Sunset 18:52</div>
+            </div>
+          </div>
+
+          <div class="g seg" style="--d:.2s;left:1094px;top:20px;width:170px;height:auto">
+            <div class="on"><svg><use href="#i-thermo"/></svg>Temp</div>
+            <div><svg><use href="#i-rainS"/></svg>Rain</div>
+            <div><svg><use href="#i-wind"/></svg>Wind</div>
+            <div><svg><use href="#i-leaf"/></svg>Air Quality</div>
+            <div style="height:auto;flex-direction:column;align-items:stretch;gap:6px;padding:10px 12px 6px;font-size:11px">
+              <div style="height:6px;padding:0;border-radius:3px;background:linear-gradient(90deg,#6f8bff,#b45dd6,#ff6f8f,#ff9a5c,#ffd36b)"></div>
+              <div style="height:auto;padding:0;display:flex;justify-content:space-between;color:var(--ink3)"><span>10°</span><span>20°</span><span>35°</span></div>
+            </div>
+          </div>
+
+          <div class="g" style="--d:.28s;left:332px;right:16px;top:648px;height:136px;padding:14px 26px">
+            <p class="cap"><svg width="14" height="14"><use href="#i-clock"/></svg>Before sunset, weather is clear, Night to partly cloudy, Morning tomorrow 6 Theres a mist on the back and back. </p>
+            <div class="hours" style="margin-top:12px">
+              <div><span>Now</span><svg class="ico"><use href="#i-sun"/></svg><b>26°</b></div>
+              <div><span>18:52</span><svg class="ico"><use href="#i-rise"/></svg><b>Sunset</b></div>
+              <div><span>19 h</span><svg class="ico"><use href="#i-pc"/></svg><b>24°</b></div>
+              <div><span>20 h</span><svg class="ico"><use href="#i-moon"/></svg><b>23°</b></div>
+              <div><span>21 h</span><svg class="ico"><use href="#i-mc"/></svg><b>22°</b></div>
+              <div><span>22 h</span><svg class="ico"><use href="#i-mc"/></svg><b>21°</b></div>
+              <div><span>23 h</span><svg class="ico"><use href="#i-cloud"/></svg><b>21°</b></div>
+              <div><span>0 h</span><svg class="ico"><use href="#i-cloud"/></svg><b>20°</b></div>
+              <div><span>2 h</span><svg class="ico"><use href="#i-cloud"/></svg><b>19°</b></div>
+              <div><span>4 h</span><svg class="ico"><use href="#i-fog"/></svg><b>19°</b></div>
+              <div><span>6 h</span><svg class="ico"><use href="#i-fog"/></svg><b>19°</b></div>
+              <div><span>8 h</span><svg class="ico"><use href="#i-pc"/></svg><b>22°</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="base"></div>
+  </div>
+
+  <div class="dev tablet">
+    <div class="vp">
+      <div class="scr t" style="--k:.4;width:820px;height:1180px">
+        <div class="sky t-sky"></div>
+        <i class="orb sun" style="left:520px;top:110px;width:270px;height:270px"></i>
+        <i class="orb" style="--d:.1s;left:-120px;top:620px;width:420px;height:420px;background:radial-gradient(circle at 40% 35%,#ff9ad0,#d04ca0 60%,#8a3aa8)"></i>
+        <i class="orb" style="--d:.2s;left:470px;top:760px;width:380px;height:380px;background:radial-gradient(circle at 40% 35%,#9cc4ff,#6a6cf0 55%,#5a3ab8)"></i>
+        <div class="sb" style="padding:0 30px;font-size:16px"><span>18:40  10 month 20 day Tuesday</span><span class="r"><span class="bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="bat"><i></i></span></span></div>
+        <div class="hd">
+          <div class="loc" style="font-size:15px;display:flex;gap:6px;align-items:center"><svg width="12" height="12"><use href="#i-nav"/></svg>My location</div>
+          <div class="city">Hangzhou</div>
+          <div class="big focus" style="--d:.1s">26°</div>
+          <div class="cond">The clouds are clear</div>
+          <div class="hl">Highest 29°  lowest 19°</div>
+        </div>
+        <div class="g" style="--d:.05s;left:32px;right:32px;top:396px;height:212px;padding:18px 22px">
+          <p class="cap"><svg width="14" height="14"><use href="#i-clock"/></svg>Before sunset, weather is clear, Night to partly cloudy, Morning tomorrow 6 Theres a mist on the back and back. </p>
+          <svg class="chart" viewBox="0 0 712 150" width="712" height="150" style="margin-top:10px;overflow:visible">
+            <defs><linearGradient id="lnG" x1="0" x2="1"><stop offset="0" stop-color="#ffd36b"/><stop offset=".35" stop-color="#9fb8ff"/><stop offset=".6" stop-color="#9fb8ff"/><stop offset="1" stop-color="#ffb05a"/></linearGradient>
+            <linearGradient id="arG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.28)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/></linearGradient></defs>
+            <path id="area" fill="url(#arG)" d=""/>
+            <path id="ln" class="ln" fill="none" stroke="url(#lnG)" stroke-width="3.5" stroke-linecap="round" d=""/>
+            <g id="pts"></g>
+          </svg>
+        </div>
+        <div class="g days" style="--d:.15s;left:32px;top:628px;width:370px;height:500px;padding:16px 20px">
+          <p class="cap" style="margin-bottom:6px"><svg width="14" height="14"><use href="#i-cal"/></svg>10 Daily forecast</p>
+          <div id="tdays"></div>
+        </div>
+        <div class="g tile" style="--d:.22s;left:418px;top:628px;width:370px;height:150px">
+          <h4><svg width="14" height="14"><use href="#i-leaf"/></svg>Air Quality</h4>
+          <div class="v">42 <span style="font-size:20px">Yu</span></div>
+          <div class="aqbar"><b style="left:14%"></b></div>
+          <div class="n">Fresh air, Fit for outdoor activities. </div>
+        </div>
+        <div class="g tile" style="--d:.28s;left:418px;top:794px;width:177px;height:170px">
+          <h4><svg width="14" height="14"><use href="#i-uv"/></svg>UV radiation</h4>
+          <div class="v">3</div><div class="s">Medium</div>
+          <div class="aqbar" style="height:5px;margin-top:12px;background:linear-gradient(90deg,#5fe0a0,#e9e45c,#ffa24a,#ff5b6b,#b25cff)"><b style="left:28%;width:10px;height:10px;margin-left:-5px;top:-2.5px"></b></div>
+          <div class="n">17 And then its down</div>
+        </div>
+        <div class="g tile" style="--d:.32s;left:611px;top:794px;width:177px;height:170px">
+          <h4><svg width="14" height="14"><use href="#i-wind"/></svg>Wind</h4>
+          <svg viewBox="0 0 120 120" width="96" height="96" style="display:block;margin:-4px auto 0">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="10" stroke-dasharray="1.2 4.04"/>
+            <g font-size="11" fill="rgba(255,255,255,.75)" text-anchor="middle" font-family="Noto Sans SC"><text x="60" y="24">North</text><text x="60" y="104">South</text><text x="98" y="64">East</text><text x="22" y="64">West</text></g>
+            <g transform="rotate(-45 60 60)"><path d="M60 14l6 12h-12z" fill="#fff"/><path d="M60 26V96" stroke="#fff" stroke-width="2.5"/><circle cx="60" cy="100" r="4" fill="none" stroke="#fff" stroke-width="2"/></g>
+            <text x="60" y="66" text-anchor="middle" font-size="20" fill="#fff" font-family="Inter">3</text>
+          </svg>
+          <div class="n" style="margin-top:2px;text-align:center">East wind 3 Level</div>
+        </div>
+        <div class="g tile" style="--d:.36s;left:418px;top:980px;width:177px;height:148px">
+          <h4><svg width="14" height="14"><use href="#i-sunset"/></svg>Sunset</h4>
+          <div class="v" style="font-size:32px">18:52</div>
+          <svg viewBox="0 0 140 40" width="137" height="40" style="display:block;margin-top:6px"><path d="M2 34C30 34 40 6 70 6s40 28 68 28" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/><path d="M0 28H140" stroke="rgba(255,255,255,.3)" stroke-width="1"/><circle cx="122" cy="30" r="5" fill="#ffd36b" style="filter:drop-shadow(0 0 6px #ffb84a)"/></svg>
+          <div class="n" style="margin-top:2px">Sunrise 06:12</div>
+        </div>
+        <div class="g tile" style="--d:.4s;left:611px;top:980px;width:177px;height:148px">
+          <h4><svg width="14" height="14"><use href="#i-drop"/></svg>Humidity</h4>
+          <div class="v">62%</div>
+          <div class="n" style="margin-top:14px">Show yourself 18°, Feel it 27°</div>
+        </div>
+        <div class="g tabbar" style="--d:.45s;left:250px;width:320px;top:1142px;height:30px;border-radius:15px;padding:0 16px">
+          <svg width="16" height="16"><use href="#i-map"/></svg>
+          <span class="dots"><svg class="nav" width="10" height="10"><use href="#i-nav"/></svg><i></i><i></i><i></i></span>
+          <svg width="16" height="16"><use href="#i-list"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dev phone">
+    <div class="vp">
+      <div class="scr ph" style="--k:.6;width:360px;height:740px">
+        <div class="sky ph-sky"></div>
+        <i class="orb sun" style="left:252px;top:244px;width:150px;height:150px"></i>
+        <i class="orb" style="--d:.1s;left:-100px;top:400px;width:270px;height:270px;background:radial-gradient(circle at 40% 35%,#ff9ad0,#d04ca0 60%,#8a3aa8)"></i>
+        <i class="orb" style="--d:.2s;left:210px;top:560px;width:240px;height:240px;background:radial-gradient(circle at 40% 35%,#9cc4ff,#6a6cf0 55%,#5a3ab8)"></i>
+        <div class="sb"><span>18:40</span><i style="position:absolute;left:50%;top:11px;width:104px;height:30px;margin-left:-52px;border-radius:15px;background:#000"></i><span class="r"><span class="bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="bat"><i></i></span></span></div>
+        <div class="hd">
+          <div class="loc" style="display:flex;gap:5px;align-items:center;justify-content:center"><svg width="11" height="11"><use href="#i-nav"/></svg>My location</div>
+          <div class="city">Hangzhou</div>
+          <div class="big focus">26°</div>
+          <div class="cond">The clouds are clear</div>
+          <div class="hl">Highest 29°  lowest 19°</div>
+        </div>
+        <div class="g" style="--d:.05s;left:16px;width:328px;top:306px;height:132px;padding:12px 16px">
+          <p class="cap">Before sunset, weather is clear, Night to partly cloudy. </p>
+          <div style="height:1px;background:rgba(255,255,255,.16);margin:9px 0 10px"></div>
+          <div class="hours">
+            <div><span>Now</span><svg class="ico"><use href="#i-sun"/></svg><b>26°</b></div>
+            <div><span>18:52</span><svg class="ico"><use href="#i-rise"/></svg><b style="font-size:14px">Sunset</b></div>
+            <div><span>19 h</span><svg class="ico"><use href="#i-pc"/></svg><b>24°</b></div>
+            <div><span>20 h</span><svg class="ico"><use href="#i-moon"/></svg><b>23°</b></div>
+            <div><span>21 h</span><svg class="ico"><use href="#i-mc"/></svg><b>22°</b></div>
+            <div><span>22 h</span><svg class="ico"><use href="#i-mc"/></svg><b>21°</b></div>
+          </div>
+        </div>
+        <div class="g days" style="--d:.15s;left:16px;width:328px;top:452px;height:214px;padding:12px 16px 0">
+          <p class="cap" style="margin-bottom:7px"><svg width="13" height="13"><use href="#i-cal"/></svg>7 Daily forecast</p>
+          <div id="pdays"></div>
+        </div>
+        <div class="g tabbar" style="--d:.25s;left:16px;width:328px;top:680px;height:46px;border-radius:23px">
+          <svg width="22" height="22"><use href="#i-map"/></svg>
+          <span class="dots"><svg class="nav" width="10" height="10"><use href="#i-nav"/></svg><i></i><i></i><i></i></span>
+          <svg width="22" height="22"><use href="#i-list"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dev watch">
+    <i class="strap st1"></i><i class="strap st2"></i>
+    <div class="case"><i class="crown"></i>
+      <div class="vp">
+        <div class="scr" style="--k:.7273;width:198px;height:242px;border-radius:44px">
+          <div class="sky w-sky"></div>
+          <i class="orb sun" style="left:120px;top:56px;width:92px;height:92px"></i>
+          <div class="wt"><span class="c">Hangzhou</span><span>18:40</span></div>
+          <div class="wbig focus">26°</div>
+          <div class="wcond">The clouds are clear</div><div class="whl">↑29°  ↓19°</div>
+          <div class="g wcard" style="--d:.1s">
+            <div><span>19 h</span><svg class="ico"><use href="#i-pc"/></svg><b>24°</b></div>
+            <div><span>20 h</span><svg class="ico"><use href="#i-moon"/></svg><b>23°</b></div>
+            <div><span>21 h</span><svg class="ico"><use href="#i-mc"/></svg><b>22°</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="replay" aria-label="Replay" title="Replay"><svg viewBox="0 0 16 16"><path d="M13.5 8A5.5 5.5 0 1 1 11.6 3.8M13.5 2.5v3.2h-3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+
+<script>
+(function(){
+  const stage=document.getElementById('stage');
+  function fit(){stage.style.setProperty('--s',Math.min(innerWidth/1200,innerHeight/750))}
+  addEventListener('resize',fit);fit();
+
+  const D=[['Today','sun',19,29,26],['Wednesday','pc',20,28],['Thursday','sun',21,30],['Friday','rain',22,27],['Saturday','rain',18,24],['Sunday','cloud',17,23],['Monday','pc',19,26],['Tuesday','sun',20,28],['Wednesday','pc',21,29],['Thursday','cloud',19,25]];
+  const LO=16,SPAN=15;
+  function rows(n){return D.slice(0,n).map(d=>{
+    const l=(d[2]-LO)/SPAN*100,w=(d[3]-d[2])/SPAN*100;
+    const dot=d[4]?`<b style="left:${(d[4]-LO)/SPAN*100}%"></b>`:'';
+    return `<div class="row"><span>${d[0]}</span><svg class="ico"><use href="#i-${d[1]}"/></svg><span class="lo">${d[2]}°</span><div class="rng"><i style="left:${l}%;width:${w}%"></i>${dot}</div><span>${d[3]}°</span></div>`}).join('')}
+  document.getElementById('pdays').innerHTML=rows(5);
+  document.getElementById('tdays').innerHTML=rows(10);
+
+  const H=[['Now',26,'sun'],['20 h',23,'moon'],['22 h',21,'mc'],['0 h',20,'mc'],['2 h',19,'cloud'],['4 h',19,'fog'],['6 h',19,'rise'],['8 h',22,'pc'],['10 h',26,'sun'],['12 h',28,'sun'],['14 h',29,'sun'],['16 h',28,'pc']];
+  const P=H.map((h,i)=>[24+i*(664/11),118-(h[1]-18)/12*62]);
+  let d=`M${P[0][0]} ${P[0][1]}`;
+  for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2;
+    d+=` C${p1[0]+(p2[0]-p0[0])/6} ${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6} ${p2[1]-(p3[1]-p1[1])/6} ${p2[0]} ${p2[1]}`}
+  const ln=document.getElementById('ln');ln.setAttribute('d',d);
+  document.getElementById('area').setAttribute('d',d+` L${P[P.length-1][0]} 150 L${P[0][0]} 150Z`);
+  const len=ln.getTotalLength();ln.style.strokeDasharray=len;ln.style.setProperty('--len',len);
+  document.getElementById('pts').innerHTML=H.map((h,i)=>`<svg x="${P[i][0]-14}" y="0" width="28" height="28"><use href="#i-${h[2]}"/></svg><circle cx="${P[i][0]}" cy="${P[i][1]}" r="${i?3.5:6}" fill="#fff" ${i?'':'stroke="rgba(255,211,107,.5)" stroke-width="6"'}/><text x="${P[i][0]}" y="${P[i][1]-12}" text-anchor="middle">${h[1]}°</text><text class="tm" x="${P[i][0]}" y="148" text-anchor="middle">${h[0]}</text>`).join('');
+
+  const zh=[...new Set(stage.textContent.replace(/\s+/g,''))].join('');
+  const lk=document.createElement('link');lk.rel='stylesheet';
+  lk.href='https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&display=swap&text='+encodeURIComponent(zh);
+  document.head.appendChild(lk);
+
+  const END=4300;let tm=setTimeout(()=>stage.classList.remove('play'),END);
+  document.querySelector('.replay').addEventListener('click',()=>{clearTimeout(tm);stage.classList.remove('play');void stage.offsetWidth;stage.classList.add('play');tm=setTimeout(()=>stage.classList.remove('play'),END)});
+})();
+</script>
+</body>
+</html>

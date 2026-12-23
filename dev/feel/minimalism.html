@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One thing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="cjk" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500&family=Noto+Sans+SC:wght@300;400;500&display=block">
+<style>
+:root{
+  --wall:#ECEAE5; --ink:#1B1B1A; --mute:#8C8A85; --faint:#B9B6AF; --hair:#E2DFD9; --paper:#FAF9F6; --dot:#E4532D;
+  --ease:cubic-bezier(.22,.61,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--wall)}
+body{font-family:"Inter","Noto Sans SC",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#scene{position:absolute;left:50%;top:50%;width:1200px;height:750px;transform:translate(-50%,-50%);transform-origin:50% 50%;overflow:hidden;
+  background:linear-gradient(180deg,#EFEDE9 0%,#ECEAE5 62%,#E6E3DD 100%)}
+.num{font-family:"Inter",sans-serif;font-variant-numeric:tabular-nums;font-feature-settings:"tnum","ss01"}
+
+.light{position:absolute;top:-80px;height:760px;transform:skewX(-24deg);pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 92%);mask-image:linear-gradient(180deg,#000 55%,transparent 92%);
+  background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 18%,rgba(255,255,255,.55) 82%,rgba(255,255,255,0) 100%)}
+.l1{left:120px;width:150px}
+.l2{left:300px;width:90px;opacity:.8}
+.shelf{position:absolute;left:0;top:604px;width:1200px;height:7px;background:#F8F7F4;transform-origin:0 50%;
+  box-shadow:0 1px 0 #D9D6CF}
+.shelf::after{content:"";position:absolute;left:0;right:0;top:8px;height:46px;
+  background:linear-gradient(180deg,rgba(60,55,45,.10),rgba(60,55,45,0))}
+.foot{position:absolute;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,36,30,.20),rgba(40,36,30,0));top:597px}
+
+.dev{position:absolute;transform-origin:0 0}
+.bez{position:relative;background:#161616;box-shadow:0 0 0 1.5px #C9C7C2, 0 30px 60px -30px rgba(30,28,24,.35)}
+.scr{position:relative;overflow:hidden;background:var(--paper)}
+
+.mon{left:77px;top:233px;scale:.36}
+.mon .bez{padding:16px;border-radius:18px}
+.mon .scr{width:1280px;height:800px;border-radius:4px}
+.neck{position:absolute;left:291px;top:530px;width:44px;height:70px;
+  background:linear-gradient(90deg,#CFCDC8,#E9E8E4 45%,#C6C4BE);transform-origin:50% 0}
+.base{position:absolute;left:251px;top:598px;width:124px;height:7px;border-radius:2px 2px 0 0;background:linear-gradient(180deg,#E2E1DD,#C4C2BC)}
+
+.tab{left:613px;top:334px;scale:.22}
+.tab .bez{padding:24px;border-radius:52px}
+.tab .scr{width:820px;height:1180px;border-radius:30px}
+
+.pho{left:856px;top:352px;scale:.33}
+.pho .bez{padding:12px;border-radius:56px}
+.pho .scr{width:360px;height:740px;border-radius:44px}
+
+.wat{left:1035px;top:466px;scale:.4}
+.wat .bez{padding:11px;border-radius:58px;background:#0B0B0B;box-shadow:0 0 0 3px #D3D1CC,0 0 0 4px #B9B6B0,0 24px 40px -24px rgba(30,28,24,.4)}
+.wat .scr{width:198px;height:242px;border-radius:46px;background:#000}
+.band{position:absolute;left:1051px;width:56px;background:linear-gradient(90deg,#DCD9D3,#EAE8E3 50%,#D6D3CC)}
+.band.top{top:436px;height:34px;border-radius:10px 10px 4px 4px}
+.band.bot{top:567px;height:38px;border-radius:4px 4px 2px 2px}
+.crown{position:absolute;left:1122px;top:500px;width:5px;height:16px;border-radius:2px;background:#C9C6C0}
+
+.cap{color:var(--mute);font-weight:400}
+.track{position:relative;height:1px;background:var(--hair)}
+.track i{position:absolute;left:0;top:0;height:1px;background:var(--ink);width:var(--p);transform-origin:0 0}
+.track b{position:absolute;top:50%;left:var(--p);width:var(--d,7px);height:var(--d,7px);margin:calc(var(--d,7px)/-2) 0 0 calc(var(--d,7px)/-2);border-radius:50%;background:var(--dot)}
+.sb{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:500;color:var(--ink)}
+.bat{display:inline-block;width:22px;height:10px;border:1px solid var(--ink);border-radius:3px;position:relative;opacity:.8}
+.bat::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:12px;background:var(--ink);border-radius:1px}
+
+.p-in{position:absolute;inset:0;padding:18px 30px 0}
+.p-top{display:flex;justify-content:space-between;margin-top:42px;font-size:13px}
+.p-task{position:absolute;left:0;right:0;top:232px;text-align:center;font-size:17px;font-weight:400;letter-spacing:.06em}
+.p-time{position:absolute;left:0;right:0;top:262px;text-align:center;font-size:92px;font-weight:200;letter-spacing:-3px;line-height:1}
+.p-track{position:absolute;left:80px;right:80px;top:398px}
+.p-meta{position:absolute;left:0;right:0;top:420px;text-align:center;font-size:12px;letter-spacing:.04em}
+.p-btn{position:absolute;left:146px;top:566px;width:68px;height:68px;border:1px solid var(--ink);border-radius:50%}
+.pause{position:absolute;left:50%;top:50%;width:14px;height:18px;transform:translate(-50%,-50%);border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink)}
+.p-next{position:absolute;left:0;right:0;top:672px;text-align:center;font-size:12px}
+
+.t-in{position:absolute;inset:0;padding:40px 56px}
+.t-top{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
+.mark{font-weight:500;letter-spacing:.32em}
+.t-task{position:absolute;left:0;right:0;top:232px;text-align:center;font-size:22px;letter-spacing:.08em}
+.t-time{position:absolute;left:0;right:0;top:276px;text-align:center;font-size:196px;font-weight:100;letter-spacing:-6px;line-height:1}
+.t-track{position:absolute;left:200px;right:200px;top:520px}
+.t-meta{position:absolute;left:0;right:0;top:546px;text-align:center;font-size:14px;letter-spacing:.04em}
+.t-day{position:absolute;left:56px;right:56px;top:690px}
+.t-day .lbl{font-size:13px;margin-bottom:22px;display:flex;justify-content:space-between}
+.axis{position:relative;height:1px;background:var(--hair)}
+.axis .s{position:absolute;top:-3px;height:7px;background:var(--ink)}
+.axis .s.now{background:var(--ink)}
+.axis .s.now::after{content:"";position:absolute;right:-4px;top:-0.5px;width:8px;height:8px;border-radius:50%;background:var(--dot)}
+.ticks{position:relative;height:20px;margin-top:12px;font-size:12px;color:var(--faint)}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.list{list-style:none}
+.list li{display:flex;align-items:center;height:62px;border-top:1px solid var(--hair);font-size:17px}
+.list li:last-child{border-bottom:1px solid var(--hair)}
+.ck{width:16px;height:16px;border:1px solid var(--faint);border-radius:50%;margin-right:22px;flex:none;position:relative}
+.done .ck{background:var(--faint);border-color:var(--faint)}
+.done{color:var(--faint)}
+.cur .ck{border-color:var(--ink)}
+.cur .ck::after{content:"";position:absolute;left:4px;top:4px;width:6px;height:6px;border-radius:50%;background:var(--dot)}
+.list .d{margin-left:auto;font-size:14px;color:var(--mute)}
+.done .d{color:var(--faint)}
+.t-list{position:absolute;left:56px;right:56px;top:830px}
+.t-sum{position:absolute;left:56px;right:56px;bottom:44px;display:flex;justify-content:space-between;font-size:14px}
+
+.d-side{position:absolute;left:0;top:0;bottom:0;width:360px;padding:44px 44px;border-right:1px solid var(--hair)}
+.d-side h1{font-size:30px;font-weight:400;letter-spacing:.12em;margin:64px 0 6px}
+.d-side .date{font-size:13px;margin-bottom:40px}
+.d-side .list li{height:56px;font-size:15px}
+.d-side .ck{margin-right:18px;width:14px;height:14px}
+.d-side .cur .ck::after{left:3px;top:3px;width:6px;height:6px}
+.add{display:flex;align-items:center;height:56px;font-size:15px;color:var(--faint)}
+.add span{width:14px;margin-right:18px;text-align:center;font-weight:300;font-size:18px}
+.nav{position:absolute;left:44px;bottom:40px;display:flex;gap:28px;font-size:13px}
+.nav .on{color:var(--ink)}
+.d-main{position:absolute;left:360px;right:0;top:0;bottom:0}
+.d-task{position:absolute;left:0;right:0;top:170px;text-align:center;font-size:20px;letter-spacing:.08em}
+.d-time{position:absolute;left:0;right:0;top:208px;text-align:center;font-size:228px;font-weight:100;letter-spacing:-8px;line-height:1}
+.d-track{position:absolute;left:180px;right:180px;top:476px}
+.d-ctl{position:absolute;left:0;right:0;top:508px;display:flex;justify-content:center;gap:56px;font-size:14px;letter-spacing:.1em}
+.d-ctl .k{color:var(--ink)}
+.week{position:absolute;right:64px;bottom:52px;display:flex;gap:26px;align-items:flex-end;height:110px}
+.week div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--faint)}
+.week i{display:block;width:2px;background:var(--faint);margin:6px 0 10px;transform-origin:50% 100%}
+.week .today i{background:var(--ink)}
+.week .today{color:var(--ink)}
+.wk-l{position:absolute;left:64px;bottom:52px;font-size:13px}
+.wk-l b{display:block;font-size:40px;font-weight:200;color:var(--ink);letter-spacing:-1px;margin-top:8px}
+
+.w-in{position:absolute;inset:0;color:#fff;text-align:center}
+.w-clock{position:absolute;right:30px;top:18px;font-size:13px;color:#8D8B86;font-weight:400}
+.w-task{position:absolute;left:0;right:0;top:66px;font-size:14px;color:#A9A7A2;letter-spacing:.04em}
+.w-time{position:absolute;left:0;right:0;top:92px;font-size:56px;font-weight:200;letter-spacing:-2px;line-height:1}
+.w-track{position:absolute;left:44px;right:44px;top:178px;--d:6px}
+.w-track.track{background:#3A3936}
+.w-track i{background:#fff}
+
+.replay{position:absolute;right:22px;top:20px;width:28px;height:28px;border:0;background:none;color:#A9A6A0;cursor:pointer;opacity:.6;border-radius:50%;transition:opacity .2s,color .2s}
+.replay:hover{opacity:1;color:var(--ink)}
+.replay svg{width:16px;height:16px;display:block;margin:auto}
+
+.run .shelf{animation:grow 1.3s cubic-bezier(.65,0,.35,1) both}
+.run .light{animation:fade 2.2s .3s ease both}
+.run .foot{animation:fade .9s var(--t) ease both}
+.run .appear{animation:rise 1s var(--t) var(--ease) both}
+.run .track i{animation:grow 1.4s calc(var(--t) + .5s) cubic-bezier(.45,0,.2,1) both}
+.run .track b{animation:dot .5s calc(var(--t) + 1.85s) cubic-bezier(.3,1.6,.5,1) both}
+.run .axis .s{animation:grow .9s calc(var(--t) + .4s) var(--ease) both}
+.run .axis .s.now::after{animation:dot .5s calc(var(--t) + 1.85s) cubic-bezier(.3,1.6,.5,1) both}
+.run .cur .ck::after{animation:dot .5s calc(var(--t) + 1.85s) cubic-bezier(.3,1.6,.5,1) both}
+.run .week i{animation:growY .9s calc(var(--t) + .5s + var(--k,0) * .06s) var(--ease) both}
+@keyframes grow{from{scale:0 1}}
+@keyframes growY{from{scale:1 0}}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;translate:0 10px}}
+@keyframes dot{from{scale:0}}
+@media (prefers-reduced-motion:reduce){#scene *{animation:none!important}}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<div id="scene">
+  <div class="light l1"></div><div class="light l2"></div>
+  <div class="shelf"></div>
+
+  <div class="foot" style="left:211px;width:204px;--t:.55s"></div>
+  <div class="appear" style="--t:.55s">
+    <div class="neck"></div><div class="base"></div>
+    <div class="dev mon"><div class="bez"><div class="scr">
+      <aside class="d-side">
+        <div class="mark" style="font-size:14px">One thing</div>
+        <h1>Today</h1>
+        <div class="date cap">10 month 20 day · Tuesday</div>
+        <ul class="list">
+          <li class="done"><span class="ck"></span>Reply to the edited email<span class="d num">25</span></li>
+          <li class="cur" style="--t:.55s"><span class="ck"></span>Finish Chapter 3<span class="d num">50</span></li>
+          <li><span class="ck"></span>Organize reference book list<span class="d num">25</span></li>
+          <li><span class="ck"></span>Finalize cover<span class="d num">25</span></li>
+          <li><span class="ck"></span>Send a sample at the post office<span class="d num">20</span></li>
+        </ul>
+        <div class="add"><span>+</span>Add a task</div>
+        <nav class="nav cap"><span class="on">Today</span><span>Log</span><span>Settings</span></nav>
+      </aside>
+      <main class="d-main" style="--t:.55s">
+        <div class="d-task">Finish Chapter 3</div>
+        <div class="d-time num">18:42</div>
+        <div class="d-track track" style="--p:62.6%;--d:9px"><i></i><b></b></div>
+        <div class="d-ctl cap"><span class="k">Pause</span><span>End</span></div>
+        <div class="wk-l cap">Last 7 days<b class="num">20.4</b></div>
+        <div class="week num">
+          <div style="--k:0">3.1<i style="height:31px"></i>Three</div>
+          <div style="--k:1">4.5<i style="height:45px"></i>Four</div>
+          <div style="--k:2">2.0<i style="height:20px"></i>Five</div>
+          <div style="--k:3">0<i style="height:1px"></i>Six</div>
+          <div style="--k:4">0.8<i style="height:8px"></i>day</div>
+          <div style="--k:5">4.2<i style="height:42px"></i>One</div>
+          <div class="today" style="--k:6">1.4<i style="height:14px"></i>Two</div>
+        </div>
+      </main>
+    </div></div></div>
+  </div>
+
+  <div class="foot" style="left:610px;width:196px;--t:.85s"></div>
+  <div class="appear" style="--t:.85s">
+    <div class="dev tab"><div class="bez"><div class="scr">
+      <div class="t-in">
+        <div class="t-top"><span class="mark">One thing</span><span class="cap">10 month 20 day Tuesday</span></div>
+      </div>
+      <div class="t-task">Finish Chapter 3</div>
+      <div class="t-time num">18:42</div>
+      <div class="t-track track" style="--p:62.6%;--d:8px;--t:.85s"><i></i><b></b></div>
+      <div class="t-meta cap">50 min · Rule 2 Paragraph</div>
+      <div class="t-day" style="--t:.85s">
+        <div class="lbl"><span class="cap">Today</span><span class="cap num">1 hours 21 min</span></div>
+        <div class="axis">
+          <span class="s" style="left:9.7%;width:3.5%;transform-origin:0 0"></span>
+          <span class="s" style="left:17%;width:3.5%;transform-origin:0 0"></span>
+          <span class="s now" style="left:49.3%;width:4.4%;transform-origin:0 0"></span>
+        </div>
+        <div class="ticks num"><span style="left:0">8</span><span style="left:33.3%">12</span><span style="left:66.6%">16</span><span style="left:100%">20</span></div>
+      </div>
+      <ul class="list t-list">
+        <li class="done"><span class="ck"></span>Reply to the edited email<span class="d num">25 min</span></li>
+        <li class="cur" style="--t:.85s"><span class="ck"></span>Finish Chapter 3<span class="d num">50 min</span></li>
+        <li><span class="ck"></span>Organize reference book list<span class="d num">25 min</span></li>
+        <li><span class="ck"></span>Finalize cover<span class="d num">25 min</span></li>
+      </ul>
+    </div></div></div>
+  </div>
+
+  <div class="foot" style="left:846px;width:146px;--t:1.1s"></div>
+  <div class="appear" style="--t:1.1s">
+    <div class="dev pho"><div class="bez"><div class="scr">
+      <div class="p-in">
+        <div class="sb num"><span>14:26</span><span class="bat"></span></div>
+        <div class="p-top cap"><span>Today</span><span>10 month 20 day</span></div>
+      </div>
+      <div class="p-task">Finish Chapter 3</div>
+      <div class="p-time num">18:42</div>
+      <div class="p-track track" style="--p:62.6%;--t:1.1s"><i></i><b></b></div>
+      <div class="p-meta cap">50 min · Rule 2 Paragraph</div>
+      <div class="p-btn"><span class="pause"></span></div>
+      <div class="p-next cap">Next item Organize reference book list</div>
+    </div></div></div>
+  </div>
+
+  <div class="foot" style="left:1027px;width:104px;--t:1.35s"></div>
+  <div class="appear" style="--t:1.35s">
+    <div class="band top"></div><div class="band bot"></div><div class="crown"></div>
+    <div class="dev wat"><div class="bez"><div class="scr">
+      <div class="w-in">
+        <div class="w-clock num">14:26</div>
+        <div class="w-task">Finish Chapter 3</div>
+        <div class="w-time num">18:42</div>
+        <div class="w-track track" style="--p:62.6%;--t:1.35s"><i></i><b></b></div>
+      </div>
+    </div></div></div>
+  </div>
+
+  <button class="replay" type="button" title="Replay" aria-label="Replay"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M13 8a5 5 0 1 1-1.6-3.7"/><path d="M11.6 1.8v2.8H8.8"/></svg></button>
+</div>
+<script>
+(function(){
+  var sc=document.getElementById('scene'),timer;
+  function fit(){var s=Math.min(innerWidth/1200,innerHeight/750);sc.style.transform='translate(-50%,-50%) scale('+s+')';}
+  fit();addEventListener('resize',fit);
+  function play(){
+    sc.classList.remove('run');
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    void sc.offsetWidth;sc.classList.add('run');
+    clearTimeout(timer);timer=setTimeout(function(){sc.classList.remove('run');},4400);
+  }
+  document.querySelector('.replay').addEventListener('click',play);
+  play();
+})();
+</script>
+</body>
+</html>

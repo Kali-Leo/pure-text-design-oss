@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Longhua Grand Theater</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Rye&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@900&family=ZCOOL+QingKe+HuangYou&family=ZCOOL+XiaoWei&display=block" rel="stylesheet">
+<style>
+:root{
+  --paper:#efe4c9;--paper2:#e4d5b2;--ink:#1f1913;--red:#ad2a1c;--brass:#a3824a;
+  --s9:"Old Standard TT","Noto Serif SC",serif;
+  --fat:"Abril Fatface","Noto Serif SC",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#120d09;overflow:hidden}
+.vp{position:fixed;inset:0;background:#120d09}
+.stage{position:absolute;left:50%;top:50%;width:1200px;height:750px;transform:translate(-50%,-50%) scale(var(--s,1));overflow:hidden;background:#2a1f16;font-family:"Noto Serif SC",serif;color:var(--ink)}
+
+/* ---------- hoarding ---------- */
+.boards{position:absolute;inset:0;background:
+  repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 2px,transparent 2px 118px),
+  linear-gradient(180deg,#3a2a1c,#2b1f15)}
+.bill{position:absolute;background:var(--paper2);color:#3b3024;filter:saturate(.7) brightness(.8);padding:14px 16px;box-shadow:0 1px 0 rgba(0,0,0,.25),2px 3px 10px rgba(0,0,0,.35);overflow:hidden}
+.bill::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,transparent 40%,rgba(90,60,30,.28)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:multiply;pointer-events:none}
+.bill .ln{display:block;white-space:nowrap;line-height:1.02;text-align:justify;text-align-last:justify}
+.bill .rd{color:#8e3a2a}
+.b-y{background:#d9bf78}.b-p{background:#cf9f8a}.b-g{background:#b9b9a2}.b-w{background:#e2d4b0}
+.lamp{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 55% 50% at 52% 28%,rgba(255,190,110,.2),transparent 70%),radial-gradient(ellipse 95% 85% at 52% 42%,rgba(20,12,6,.22) 35%,rgba(12,7,3,.86) 100%)}
+.dim{position:absolute;inset:0;background:#0c0703;opacity:0;pointer-events:none}
+
+/* ---------- devices ---------- */
+.dev{position:absolute;background:#17120e;box-shadow:0 0 0 1px #4a3b28,0 0 0 2px #0b0806,0 24px 40px -10px rgba(0,0,0,.75),0 6px 14px rgba(0,0,0,.5)}
+.dev::before{content:"";position:absolute;inset:3px;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(163,130,74,.35);pointer-events:none}
+.scr{position:absolute;overflow:hidden;background:var(--paper)}
+.ui{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--paper);color:var(--ink)}
+.ui::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.d-desk{left:300px;top:46px;width:656px;height:416px;border-radius:12px}
+.d-desk .scr{left:8px;top:8px;width:640px;height:400px;border-radius:5px}
+.d-desk .ui{width:1280px;height:800px;transform:scale(.5)}
+.d-tab{left:24px;top:288px;width:314px;height:443px;border-radius:22px}
+.d-tab .scr{left:9px;top:9px;width:296px;height:425px;border-radius:12px}
+.d-tab .ui{width:820px;height:1180px;transform:scale(.3604)}
+.d-ph{left:980px;top:300px;width:196px;height:388px;border-radius:30px}
+.d-ph .scr{left:8px;top:8px;width:180px;height:372px;border-radius:23px}
+.d-ph .ui{width:360px;height:740px;transform:scale(.5)}
+.d-w{left:561px;top:528px;width:134px;height:160px;border-radius:36px}
+.d-w .scr{left:9px;top:9px;width:116px;height:142px;border-radius:28px}
+.d-w .ui{width:198px;height:242px;transform:scale(.5858)}
+.strap{position:absolute;left:577px;width:102px;background:linear-gradient(90deg,#3a2414,#5a3820 50%,#3a2414);box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
+.strap.t{top:494px;height:40px;border-radius:8px 8px 0 0}
+.strap.b{top:682px;height:68px;border-radius:0 0 8px 8px}
+.strap.t::after,.strap.b::after{content:"";position:absolute;left:8px;right:8px;top:6px;bottom:6px;border-left:1px dashed rgba(230,200,150,.35);border-right:1px dashed rgba(230,200,150,.35)}
+.crown{position:absolute;left:693px;top:592px;width:7px;height:24px;border-radius:0 3px 3px 0;background:linear-gradient(90deg,#6b5530,#b5935a);}
+
+/* ---------- type ---------- */
+.L{display:block;white-space:nowrap;line-height:1.06}
+.J{text-align:justify;text-align-last:justify}
+.C{text-align:center}
+.s4{font-family:"Noto Serif SC",serif;font-weight:400}
+.s7{font-family:"Noto Serif SC",serif;font-weight:700}
+.s9{font-family:"Noto Serif SC",serif;font-weight:900}
+.g9{font-family:"Noto Sans SC",sans-serif;font-weight:900}
+.qk{font-family:"ZCOOL QingKe HuangYou",sans-serif}
+.xw{font-family:"ZCOOL XiaoWei",serif}
+.fat{font-family:var(--fat)}
+.os{font-family:"Old Standard TT",serif}
+.rye{font-family:"Rye",serif}
+.red{color:var(--red)}
+.cx{display:block;width:calc(100% / var(--sx));transform:scaleX(var(--sx));transform-origin:0 50%}
+.shade{color:var(--paper);-webkit-text-stroke:1.4px var(--ink);text-shadow:3px 3px 0 var(--ink)}
+.shade-r{color:var(--paper);-webkit-text-stroke:1.2px var(--red);text-shadow:2.5px 2.5px 0 var(--red)}
+.inv{background:var(--ink);color:var(--paper);padding:2px 8px}
+.inv-r{background:var(--red);color:var(--paper);padding:2px 8px}
+.rule{height:0;border-top:3px solid var(--ink);position:relative;margin:6px 0}
+.rule::after{content:"";position:absolute;left:0;right:0;top:2px;border-top:1px solid var(--ink)}
+.rule.tt::before{content:"";position:absolute;left:0;right:0;top:-7px;border-top:1px solid var(--ink)}
+.hair{border-top:1px solid var(--ink);margin:5px 0}
+.dash{border-top:1px dashed rgba(31,25,19,.6);margin:6px 0}
+.orn{display:block;margin:4px auto;fill:var(--ink)}
+.orn.r{fill:var(--red)}
+.ld{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.ld i{flex:1;border-bottom:2px dotted var(--ink);transform:translateY(-4px)}
+.frame{position:absolute;border:3px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px}
+.cn{position:absolute;width:16px;height:16px;fill:var(--ink)}
+
+/* ---------- phone ---------- */
+.ph .sb{height:30px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font:700 13px "Old Standard TT",serif}
+.ph .sb i{display:inline-block;width:18px;height:9px;border:1.3px solid var(--ink);border-radius:2px;margin-left:5px;position:relative;vertical-align:-1px}
+.ph .sb i::after{content:"";position:absolute;inset:1.5px 4px 1.5px 1.5px;background:var(--ink)}
+.ph .ab{display:flex;justify-content:space-between;align-items:center;height:30px;padding:0 18px;font-size:12px;letter-spacing:.1em;border-bottom:1px solid var(--ink)}
+.ph .pb{position:absolute;left:14px;right:14px;top:72px;bottom:76px;padding:16px 16px 0}
+.ph .frame{inset:0}
+.ph .buy{position:absolute;left:0;right:0;bottom:0;height:68px;display:flex;align-items:center;gap:12px;padding:0 16px;border-top:3px double var(--ink);background:var(--paper)}
+.ph .buy .p{flex:1;line-height:1.1}
+.ph .buy .p small{display:block;font-size:11px;letter-spacing:.08em}
+.ph .buy .p b{font:400 26px var(--fat)}
+.ph .buy .go{height:44px;width:150px;display:flex;align-items:center;justify-content:center;background:var(--red);color:var(--paper);font:900 21px "Noto Serif SC";letter-spacing:.5em;padding-left:.5em;box-shadow:inset 0 0 0 2px var(--red),inset 0 0 0 3.5px var(--paper)}
+
+/* ---------- desktop ---------- */
+.dk .nav{height:44px;display:flex;align-items:center;padding:0 40px;font-size:14px;letter-spacing:.12em}
+.dk .nav .lg{font:900 17px "Noto Serif SC";letter-spacing:.2em}
+.dk .nav .mid{flex:1;display:flex;justify-content:center;gap:12px;align-items:center}
+.dk .nav .mid b{font-weight:700;border-bottom:2px solid var(--ink)}
+.dk .nav .dt{font-size:9px}
+.dk .mast{padding:6px 40px 0}
+.dk .cols{display:grid;grid-template-columns:330px 1fr 1fr 300px;margin:0 40px;border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);height:500px;position:relative}
+.dk .cols::before{content:"";position:absolute;left:0;right:0;top:3px;border-top:1px solid var(--ink)}
+.dk .col{padding:18px 20px 0;border-right:1px solid var(--ink);position:relative}
+.dk .col:last-child{border-right:0}
+.dk .col+.col::before{content:"";position:absolute;left:3px;top:10px;bottom:10px;border-left:1px solid var(--ink)}
+.box .ld{font-size:14px;margin:6px 0}
+.box .ld b{font:400 16px var(--fat)}
+.box .btn{margin-top:14px;height:46px;display:flex;align-items:center;justify-content:center;background:var(--red);color:var(--paper);font:900 19px "Noto Serif SC";letter-spacing:.4em;padding-left:.4em;box-shadow:inset 0 0 0 2px var(--red),inset 0 0 0 3.5px var(--paper)}
+
+.dk .foot{display:flex;justify-content:space-between;align-items:center;margin:10px 40px 0;font-size:14px;letter-spacing:.25em}
+.dk .imp{text-align:center;font-size:10px;letter-spacing:.5em;margin-top:6px;color:#4a3f33}
+/* ---------- tablet ---------- */
+.tb .in{position:absolute;inset:26px}
+.tb .frame{inset:0}
+.tb .hd{padding:26px 34px 0}
+.plan{display:block;margin:4px auto 0}
+.plan .free{fill:var(--paper);stroke:var(--ink);stroke-width:1.6}
+.plan .sold{fill:var(--ink)}
+.plan .sel{fill:var(--red);stroke:var(--red);stroke-width:1.6}
+.plan .rl{font:700 13px "Old Standard TT";fill:var(--ink);text-anchor:middle}
+.plan .lab{font:900 15px "Noto Serif SC";fill:var(--ink);letter-spacing:.4em;text-anchor:middle}
+.leg{display:flex;justify-content:center;gap:28px;font-size:14px;margin:6px 0 0}
+.leg span{display:flex;align-items:center;gap:8px}
+.leg i{width:14px;height:14px;border-radius:50%;border:1.6px solid var(--ink)}
+.sum{margin:14px 34px 0;border:3px solid var(--ink);outline:1px solid var(--ink);outline-offset:-7px;padding:18px 22px;display:flex;align-items:center;gap:20px}
+.sum .t{flex:1}
+.sum .btn{height:56px;width:210px;display:flex;align-items:center;justify-content:center;background:var(--red);color:var(--paper);font:900 23px "Noto Serif SC";letter-spacing:.4em;padding-left:.4em;box-shadow:inset 0 0 0 2px var(--red),inset 0 0 0 4px var(--paper)}
+
+/* ---------- watch ---------- */
+.wt{text-align:center}
+.wt .frame{inset:12px 12px;border-width:2px;outline-offset:2px;border-radius:22px;outline:0;box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--ink)}
+
+/* ---------- replay ---------- */
+.rp{position:absolute;right:16px;bottom:14px;z-index:30;height:24px;padding:0 10px;border:1px solid rgba(227,206,160,.35);background:rgba(30,22,15,.6);color:rgba(227,206,160,.7);font:400 12px "Noto Serif SC",serif;letter-spacing:.3em;padding-left:calc(10px + .3em);cursor:pointer}
+.rp:hover{color:#efe4c9;border-color:rgba(227,206,160,.8)}
+
+/* ---------- motion ---------- */
+@keyframes flicker{0%{opacity:.92}12%{opacity:.55}16%{opacity:.8}26%{opacity:.35}31%{opacity:.6}46%{opacity:.18}58%{opacity:.3}100%{opacity:0}}
+@keyframes devIn{from{opacity:0}to{opacity:1}}
+@keyframes stamp{0%{opacity:0;transform:scale(1.07);filter:blur(1.2px)}55%{opacity:1;transform:scale(.985);filter:blur(0)}78%{transform:scale(1.004)}100%{opacity:1;transform:none;filter:none}}
+@keyframes stampR{0%{opacity:0;transform:translate(5px,-3px) scale(1.05)}60%{opacity:1;transform:translate(2px,-1px)}100%{opacity:1;transform:none}}
+@keyframes seat{0%{opacity:0;transform:scale(1.6)}100%{opacity:1;transform:none}}
+.play .dim{animation:flicker 1.3s steps(1,end) both}
+.play .dev,.play .strap,.play .crown{animation:devIn .5s ease-out .25s both}
+.play .k{animation:stamp .34s cubic-bezier(.3,.6,.3,1) both;animation-delay:calc(.75s + var(--i,0) * 115ms)}
+.play .r{animation:stampR .42s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(2.75s + var(--i,0) * 90ms)}
+.play .plan circle{animation:seat .3s ease-out both;animation-delay:calc(1.1s + var(--i,0) * 1ms)}
+.play .plan .sel{animation:seat .4s ease-out 2.95s both}
+.play .kf{animation:devIn .3s ease-out both;animation-delay:calc(1.2s + var(--i,0) * 60ms)}
+@media (prefers-reduced-motion:reduce){.play *{animation:none!important}}
+.k,.r{transform-origin:50% 60%}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="orn" viewBox="0 0 220 22"><path d="M8 11c18-4 40-5 62-3.2 8 .7 13 .4 16-1.6 3-2 2-5.6-1-5.4-3 .2-3.4 3.6-.6 4.1M212 11c-18-4-40-5-62-3.2-8 .7-13 .4-16-1.6-3-2-2-5.6 1-5.4 3 .2 3.4 3.6.6 4.1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 11c18 4 40 5 62 3.2 8-.7 13-.4 16 1.6 3 2 2 5.6-1 5.4-3-.2-3.4-3.6-.6-4.1M212 11c-18 4-40 5-62 3.2-8-.7-13-.4-16 1.6-3 2-2 5.6 1 5.4 3-.2 3.4-3.6.6-4.1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M110 2l9 9-9 9-9-9z"/><circle cx="94" cy="11" r="2.6"/><circle cx="126" cy="11" r="2.6"/><path d="M60 11h40M120 11h40" stroke="currentColor" stroke-width="2.4"/></symbol>
+    <symbol id="orn2" viewBox="0 0 120 14"><path d="M2 7h46M72 7h46" stroke="currentColor" stroke-width="1.4"/><path d="M60 1l6 6-6 6-6-6z"/><circle cx="50" cy="7" r="2"/><circle cx="70" cy="7" r="2"/></symbol>
+    <symbol id="cn" viewBox="0 0 16 16"><path d="M0 0h16v3H3v13H0z"/><circle cx="8" cy="8" r="2.2"/></symbol>
+    <symbol id="star" viewBox="0 0 20 20"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z"/></symbol>
+  </defs>
+</svg>
+<div class="vp"><div class="stage" id="stage">
+
+  <!-- ===== hoarding of old bills ===== -->
+  <div class="boards"></div>
+  <div class="bill b-y" style="left:-30px;top:-40px;width:300px;height:330px;transform:rotate(-2.5deg)">
+    <span class="ln s9" style="font-size:22px;margin-top:30px">This Saturday</span>
+    <span class="ln g9" style="font-size:104px;line-height:1">Auction</span>
+    <span class="ln qk rd" style="font-size:40px">Redwood furniture Porcelain</span>
+    <span class="ln s4" style="font-size:20px">Clock Art and Calligraphy Silverware Flooring</span>
+    <span class="ln s9" style="font-size:44px">2 p.m</span>
+  </div>
+  <div class="bill b-w" style="left:945px;top:-36px;width:290px;height:300px;transform:rotate(2deg)">
+    <span class="ln xw" style="font-size:20px;margin-top:36px">Every Wednesday Lets go on time</span>
+    <span class="ln s9" style="font-size:96px;line-height:1">Ship</span>
+    <span class="ln g9 rd" style="font-size:34px">Direct to Tianjin Yantai</span>
+    <span class="ln s4" style="font-size:18px">Cargo hold Cabin Dashboard Youre always cheap</span>
+  </div>
+  <div class="bill b-p" style="left:-50px;top:276px;width:150px;height:500px;transform:rotate(1.2deg)">
+    <span class="ln s9" style="font-size:60px;margin-top:40px">Horses</span>
+    <span class="ln s9" style="font-size:60px">The play</span>
+    <span class="ln qk" style="font-size:24px">Elephant Dancer</span>
+  </div>
+  <div class="bill b-g" style="left:1030px;top:250px;width:220px;height:520px;transform:rotate(-1.6deg)">
+    <span class="ln g9" style="font-size:30px;margin-top:150px">Hiking Cab</span>
+    <span class="ln s9 rd" style="font-size:66px">Express</span>
+    <span class="ln s4" style="font-size:16px">6 a.m From North Station</span>
+    <span class="ln qk" style="font-size:40px">Round-trip fare</span>
+  </div>
+  <div class="bill b-w" style="left:240px;top:-60px;width:720px;height:150px;transform:rotate(.6deg)">
+    <span class="ln qk" style="font-size:56px;margin-top:52px;padding:0 30px">New Arrival Silk Silk fabric Silk Luxury items</span>
+  </div>
+  <div class="bill b-y" style="left:380px;top:470px;width:470px;height:320px;transform:rotate(-1deg)">
+    <span class="ln s9" style="font-size:28px;margin-top:118px">Affordable pricing Only three days</span>
+    <span class="ln g9 rd" style="font-size:90px">Discount Sale</span>
+  </div>
+  <div class="bill b-p" style="left:880px;top:610px;width:260px;height:200px;transform:rotate(2.4deg)">
+    <span class="ln s9" style="font-size:52px;margin-top:80px">Tonight</span>
+  </div>
+  <div class="bill b-g" style="left:110px;top:640px;width:300px;height:160px;transform:rotate(-2deg)">
+    <span class="ln xw" style="font-size:42px;margin-top:40px">Magic Trick Acrobatics</span>
+  </div>
+  <div class="lamp"></div>
+  <div class="dim"></div>
+
+  <!-- ===== desktop: season broadsheet ===== -->
+  <div class="dev d-desk"><div class="scr"><div class="ui dk">
+    <div class="nav">
+      <span class="lg k" style="--i:0">Longhua Grand Theater</span>
+      <div class="mid k" style="--i:0"><b>This seasons show</b><span class="dt">◆</span><span>Seating tickets</span><span class="dt">◆</span><span>Membership</span><span class="dt">◆</span><span>Theater history</span><span class="dt">◆</span><span>Transportation</span></div>
+      <span class="k" style="--i:0;font-size:13px">Sign in · Shopping bag (2) </span>
+    </div>
+    <div class="rule tt" style="margin:0 40px"></div>
+    <div class="mast">
+      <div class="k" style="--i:1;display:flex;align-items:center;gap:24px;margin-top:4px">
+        <svg width="150" height="20" style="fill:var(--ink);color:var(--ink);flex:none"><use href="#orn2"/></svg>
+        <div class="L" style="flex:1;font-size:94px;line-height:1.08"><span class="cx J s9" style="--sx:1.42">Longhua Grand Theater</span></div>
+        <svg width="150" height="20" style="fill:var(--ink);color:var(--ink);flex:none"><use href="#orn2"/></svg>
+      </div>
+      <div class="k" style="--i:2;display:flex;align-items:center;gap:16px;margin:2px 0 10px">
+        <div class="hair" style="flex:1"></div>
+        <span class="xw" style="font-size:17px;letter-spacing:.3em">37th Season of Performances October to December Show at 7:00 PM every evening</span>
+        <div class="hair" style="flex:1"></div>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="col">
+        <div class="r C" style="--i:0;margin-bottom:6px"><span class="inv-r xw" style="font-size:17px;letter-spacing:.4em">Starting tonight</span></div>
+        <div class="L J s9 k" style="--i:3;font-size:62px">Misty Case</div>
+        <div class="L k" style="--i:4;font-size:34px"><span class="cx J g9" style="--sx:.62">New drama series in four acts</span></div>
+        <div class="hair k" style="--i:4"></div>
+        <div class="L J s4 k" style="--i:5;font-size:16px">Wen Manqing Cong Changsheng Actors co-starred</div>
+        <svg class="orn k" style="--i:5;color:var(--ink)" width="200" height="20"><use href="#orn"/></svg>
+        <div class="L J qk k" style="--i:6;font-size:31px">New scenery Special lighting</div>
+        <div class="L J s7 k" style="--i:6;font-size:18px">Master Lu ascends to perform magic tricks</div>
+        <div class="dash k" style="--i:7"></div>
+        <div class="L J xw k" style="--i:7;font-size:19px">October 21st to November 2nd</div>
+        <div class="L J g9 shade-r r" style="--i:1;font-size:46px;margin-top:10px">Only for 12 nights</div>
+        <div class="hair k" style="--i:8;margin-top:10px"></div>
+        <div class="L J s7 k" style="--i:8;font-size:16px">Open at 7 AM 7:30 showtime Times End</div>
+        <div class="L J xw k" style="--i:9;font-size:17px;margin-top:4px">London night fog Serial murder case Show me the truth</div>
+      </div>
+      <div class="col">
+        <div class="L C os k" style="--i:3;font-size:14px;letter-spacing:.2em;font-style:italic">Saturday Morning</div>
+        <div class="L J qk k" style="--i:4;font-size:62px;margin-top:6px">Magic Convention</div>
+        <div class="L k" style="--i:5;font-size:40px"><span class="cx J s9" style="--sx:1.25">Mr. Lu</span></div>
+        <div class="rule k" style="--i:5"></div>
+        <div class="L J s7 k" style="--i:6;font-size:17px">Its empty Fly card in the bottle</div>
+        <div class="L J s4 k" style="--i:6;font-size:15px">Escape from water Lets have a spot check</div>
+        <svg class="k" style="--i:7;display:block;margin:12px auto" width="22" height="22" fill="var(--ink)"><use href="#star"/></svg>
+        <div class="L J g9 k" style="--i:7;font-size:26px">November 8th</div>
+        <div class="L J fat red r" style="--i:2;font-size:52px;line-height:1.15">2:30</div>
+        <div class="L J s4 k" style="--i:8;font-size:14px">Performances start at 2:30 PM The childrens room</div>
+        <div class="rule k" style="--i:9;margin-top:12px"></div>
+        <div class="ld k" style="--i:9;font-size:15px"><span>Ticket All of it</span><i></i><b class="fat" style="font-weight:400;font-size:24px">30</b></div>
+        <div class="L C r" style="--i:4;margin-top:8px"><span class="inv-r xw" style="font-size:16px;letter-spacing:.3em">Children half price</span></div>
+      </div>
+      <div class="col">
+        <div class="L C s4 k" style="--i:3;font-size:14px;letter-spacing:.3em">Special performance One night</div>
+        <div class="L J shade s9 k" style="--i:4;font-size:48px;margin-top:6px;-webkit-text-stroke-width:1px;text-shadow:2px 2px 0 var(--ink)">Symphony Night</div>
+        <div class="L J xw k" style="--i:5;font-size:22px;margin-top:6px">Longevity Band 40 people</div>
+        <div class="hair k" style="--i:5"></div>
+        <div class="ld k" style="--i:6;font-size:15px"><span>Introduction</span><i></i><span class="os">I</span></div>
+        <div class="ld k" style="--i:6;font-size:15px"><span>Waltz Spring Symphony</span><i></i><span class="os">II</span></div>
+        <div class="ld k" style="--i:7;font-size:15px"><span>March</span><i></i><span class="os">III</span></div>
+        <div class="ld k" style="--i:7;font-size:15px"><span>Lullaby</span><i></i><span class="os">IV</span></div>
+        <div class="hair k" style="--i:8"></div>
+        <div class="L J g9 k" style="--i:8;font-size:28px">November 15th</div>
+        <div class="L C r" style="--i:3;font-size:17px;margin-top:8px"><span class="inv-r xw" style="letter-spacing:.3em">Theres still room in the building</span></div>
+        <div class="hair k" style="--i:9;margin-top:12px"></div>
+        <div class="L J s4 k" style="--i:9;font-size:15px">Command White Li Ren  Solo Su Wan</div>
+        <div class="L k" style="--i:10;font-size:30px;margin-top:6px"><span class="cx J g9" style="--sx:.66">The tuxedos are in Please be on time</span></div>
+      </div>
+      <div class="col box">
+        <div class="L C k" style="--i:3"><span class="inv s9" style="font-size:24px;letter-spacing:.6em;padding-left:calc(8px + .6em)">Box office</span></div>
+        <div class="L J s7 k" style="--i:4;font-size:15px;margin:10px 0 2px">Misty Case Select a time slot</div>
+        <div class="ld k" style="--i:4"><span>21 Tuesday</span><i></i><span>Yu <b>46</b></span></div>
+        <div class="ld k" style="--i:5"><span>22 Wednesday</span><i></i><span>Yu <b>71</b></span></div>
+        <div class="ld k" style="--i:5"><span>23 Thursday</span><i></i><span>Yu <b>12</b></span></div>
+        <div class="ld k" style="--i:6"><span>25 Saturday</span><i></i><span class="red">Full seating</span></div>
+        <div class="rule k" style="--i:6"></div>
+        <div class="L s7 k" style="--i:7;font-size:15px;margin-bottom:2px;letter-spacing:.3em">Price</div>
+        <div class="ld k" style="--i:7"><span>Room Each one</span><i></i><b>120</b></div>
+        <div class="ld k" style="--i:7"><span>Main Hall</span><i></i><b>80</b></div>
+        <div class="ld k" style="--i:8"><span>Floor level</span><i></i><b>40</b></div>
+        <div class="btn r" style="--i:4">Seating tickets</div>
+        <div class="L C s4 k" style="--i:9;font-size:13px;margin-top:10px;letter-spacing:.1em">The cinema opens at 10:00 AM daily</div>
+        <div class="L C s7 k" style="--i:10;font-size:15px;margin-top:4px;letter-spacing:.2em">Phone Two, eighty-six</div>
+      </div>
+    </div>
+    <div class="foot k" style="--i:11"><span>Route 3 Bus Get out of the car at Long Lok Pass</span><svg width="120" height="14" style="fill:var(--ink);color:var(--ink)"><use href="#orn2"/></svg><span>Tickets for members Get 90% off</span></div>
+    <div class="imp k" style="--i:11">Dangan Printing Bureau prints</div>
+  </div></div></div>
+
+  <!-- ===== tablet: seating plan ===== -->
+  <div class="dev d-tab"><div class="scr"><div class="ui tb">
+    <div class="in">
+      <div class="frame"></div>
+      <svg class="cn" style="left:8px;top:8px"><use href="#cn"/></svg>
+      <svg class="cn" style="right:8px;top:8px;transform:scaleX(-1)"><use href="#cn"/></svg>
+      <svg class="cn" style="left:8px;bottom:8px;transform:scaleY(-1)"><use href="#cn"/></svg>
+      <svg class="cn" style="right:8px;bottom:8px;transform:scale(-1)"><use href="#cn"/></svg>
+      <div class="hd">
+        <div class="L J s4 k" style="--i:0;font-size:17px">Misty Case October 21st Tuesday 7:00 PM</div>
+        <div class="rule k" style="--i:1"></div>
+        <div class="L J s9 k" style="--i:2;font-size:84px;line-height:1.15">Seat map</div>
+        <div class="L J xw k" style="--i:3;font-size:22px">Please select your seat Up to six places each</div>
+        <svg class="orn k" style="--i:3;color:var(--ink);margin-top:10px" width="300" height="30"><use href="#orn"/></svg>
+      </div>
+      <svg class="plan" width="768" height="630" viewBox="20 0 720 590">
+        <path class="k" style="--i:4" d="M200 18H560V70Q380 112 200 70Z" fill="var(--ink)"/>
+        <text x="380" y="58" class="lab kf" style="fill:var(--paper);font-size:20px;--i:4">stage</text>
+        <path class="kf" d="M190 100Q380 168 570 100" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="3 4"/>
+        <text x="380" y="124" class="lab kf" style="font-size:12px;font-weight:400">Pavilion</text>
+        <g><circle class="free" cx="277.3" cy="119.8" r="6.6"/>
+<circle class="free" cx="296.2" cy="130.5" r="6.6"/>
+<circle class="sold" cx="316.2" cy="139.0" r="6.6"/>
+<circle class="sold" cx="337.0" cy="145.1" r="6.6"/>
+<circle class="free" cx="358.3" cy="148.8" r="6.6"/>
+<circle class="free" cx="401.7" cy="148.8" r="6.6"/>
+<circle class="sold" cx="423.0" cy="145.1" r="6.6"/>
+<circle class="sold" cx="443.8" cy="139.0" r="6.6"/>
+<circle class="free" cx="463.8" cy="130.5" r="6.6"/>
+<circle class="free" cx="482.7" cy="119.8" r="6.6"/>
+<text class="rl kf" x="259.4" y="110.8">A</text>
+<text class="rl kf" x="500.6" y="110.8">A</text>
+<circle class="sold" cx="263.4" cy="139.5" r="6.6"/>
+<circle class="free" cx="282.8" cy="150.7" r="6.6"/>
+<circle class="free" cx="303.3" cy="159.8" r="6.6"/>
+<circle class="free" cx="324.6" cy="166.7" r="6.6"/>
+<circle class="sold" cx="346.5" cy="171.4" r="6.6"/>
+<circle class="free" cx="368.8" cy="173.7" r="6.6"/>
+<circle class="free" cx="391.2" cy="173.7" r="6.6"/>
+<circle class="free" cx="413.5" cy="171.4" r="6.6"/>
+<circle class="sold" cx="435.4" cy="166.7" r="6.6"/>
+<circle class="sold" cx="456.7" cy="159.8" r="6.6"/>
+<circle class="free" cx="477.2" cy="150.7" r="6.6"/>
+<circle class="free" cx="496.6" cy="139.5" r="6.6"/>
+<text class="rl kf" x="244.2" y="129.4">B</text>
+<text class="rl kf" x="515.8" y="129.4">B</text>
+<circle class="free" cx="248.9" cy="158.6" r="6.6"/>
+<circle class="sold" cx="267.2" cy="169.6" r="6.6"/>
+<circle class="sold" cx="286.5" cy="178.8" r="6.6"/>
+<circle class="free" cx="306.5" cy="186.4" r="6.6"/>
+<circle class="free" cx="327.0" cy="192.0" r="6.6"/>
+<circle class="sold" cx="348.1" cy="195.8" r="6.6"/>
+<circle class="sold" cx="369.3" cy="197.8" r="6.6"/>
+<circle class="free" cx="390.7" cy="197.8" r="6.6"/>
+<circle class="free" cx="411.9" cy="195.8" r="6.6"/>
+<circle class="sold" cx="433.0" cy="192.0" r="6.6"/>
+<circle class="sold" cx="453.5" cy="186.4" r="6.6"/>
+<circle class="free" cx="473.5" cy="178.8" r="6.6"/>
+<circle class="free" cx="492.8" cy="169.6" r="6.6"/>
+<circle class="free" cx="511.1" cy="158.6" r="6.6"/>
+<text class="rl kf" x="228.9" y="147.9">C</text>
+<text class="rl kf" x="531.1" y="147.9">C</text>
+<circle class="free" cx="235.0" cy="178.2" r="6.6"/>
+<circle class="free" cx="253.8" cy="189.6" r="6.6"/>
+<circle class="sold" cx="273.4" cy="199.3" r="6.6"/>
+<circle class="sold" cx="293.8" cy="207.4" r="6.6"/>
+<circle class="free" cx="314.8" cy="213.8" r="6.6"/>
+<circle class="free" cx="336.3" cy="218.3" r="6.6"/>
+<circle class="free" cx="358.1" cy="221.1" r="6.6"/>
+<circle class="sold" cx="401.9" cy="221.1" r="6.6"/>
+<circle class="free" cx="423.7" cy="218.3" r="6.6"/>
+<circle class="free" cx="445.2" cy="213.8" r="6.6"/>
+<circle class="free" cx="466.2" cy="207.4" r="6.6"/>
+<circle class="sold" cx="486.6" cy="199.3" r="6.6"/>
+<circle class="sold" cx="506.2" cy="189.6" r="6.6"/>
+<circle class="free" cx="525.0" cy="178.2" r="6.6"/>
+<text class="rl kf" x="213.7" y="166.5">D</text>
+<text class="rl kf" x="546.3" y="166.5">D</text>
+<circle class="sold" cx="220.6" cy="197.4" r="6.6"/>
+<circle class="free" cx="238.5" cy="208.6" r="6.6"/>
+<circle class="free" cx="257.3" cy="218.3" r="6.6"/>
+<circle class="free" cx="276.7" cy="226.7" r="6.6"/>
+<circle class="sold" cx="296.7" cy="233.6" r="6.6"/>
+<circle class="sold" cx="317.1" cy="239.0" r="6.6"/>
+<circle class="free" cx="337.9" cy="242.9" r="6.6"/>
+<circle class="free" cx="358.9" cy="245.2" r="6.6"/>
+<circle class="sold" cx="401.1" cy="245.2" r="6.6"/>
+<circle class="sold" cx="422.1" cy="242.9" r="6.6"/>
+<circle class="free" cx="442.9" cy="239.0" r="6.6"/>
+<circle class="free" cx="463.3" cy="233.6" r="6.6"/>
+<circle class="free" cx="483.3" cy="226.7" r="6.6"/>
+<circle class="sold" cx="502.7" cy="218.3" r="6.6"/>
+<circle class="free" cx="521.5" cy="208.6" r="6.6"/>
+<circle class="free" cx="539.4" cy="197.4" r="6.6"/>
+<text class="rl kf" x="198.5" y="185.0">E</text>
+<text class="rl kf" x="561.5" y="185.0">E</text>
+<circle class="free" cx="206.7" cy="217.0" r="6.6"/>
+<circle class="sold" cx="225.0" cy="228.5" r="6.6"/>
+<circle class="sold" cx="244.1" cy="238.6" r="6.6"/>
+<circle class="free" cx="263.9" cy="247.4" r="6.6"/>
+<circle class="free" cx="284.2" cy="254.8" r="6.6"/>
+<circle class="sold" cx="305.0" cy="260.8" r="6.6"/>
+<circle class="sold" cx="326.2" cy="265.3" r="6.6"/>
+<circle class="free" cx="347.6" cy="268.3" r="6.6"/>
+<circle class="free" cx="369.2" cy="269.8" r="6.6"/>
+<circle class="free" cx="390.8" cy="269.8" r="6.6"/>
+<circle class="sold" cx="412.4" cy="268.3" r="6.6"/>
+<circle class="sold" cx="433.8" cy="265.3" r="6.6"/>
+<circle class="free" cx="455.0" cy="260.8" r="6.6"/>
+<circle class="free" cx="475.8" cy="254.8" r="6.6"/>
+<circle class="sold" cx="496.1" cy="247.4" r="6.6"/>
+<circle class="sold" cx="515.9" cy="238.6" r="6.6"/>
+<circle class="free" cx="535.0" cy="228.5" r="6.6"/>
+<circle class="free" cx="553.3" cy="217.0" r="6.6"/>
+<text class="rl kf" x="183.2" y="203.5">F</text>
+<text class="rl kf" x="576.8" y="203.5">F</text>
+<circle class="free" cx="192.7" cy="236.6" r="6.6"/>
+<circle class="free" cx="211.4" cy="248.3" r="6.6"/>
+<circle class="free" cx="230.8" cy="258.8" r="6.6"/>
+<circle class="sold" cx="250.9" cy="268.0" r="6.6"/>
+<circle class="free" cx="271.6" cy="275.9" r="6.6"/>
+<circle class="free" cx="292.7" cy="282.4" r="6.6"/>
+<circle class="free" cx="314.2" cy="287.4" r="6.6"/>
+<circle class="sold" cx="335.9" cy="291.1" r="6.6"/>
+<circle class="sold" cx="357.9" cy="293.3" r="6.6"/>
+<circle class="free" cx="402.1" cy="293.3" r="6.6"/>
+<circle class="free" cx="424.1" cy="291.1" r="6.6"/>
+<circle class="sold" cx="445.8" cy="287.4" r="6.6"/>
+<circle class="sold" cx="467.3" cy="282.4" r="6.6"/>
+<circle class="free" cx="488.4" cy="275.9" r="6.6"/>
+<circle class="free" cx="509.1" cy="268.0" r="6.6"/>
+<circle class="free" cx="529.2" cy="258.8" r="6.6"/>
+<circle class="sold" cx="548.6" cy="248.3" r="6.6"/>
+<circle class="free" cx="567.3" cy="236.6" r="6.6"/>
+<text class="rl kf" x="168.0" y="222.1">G</text>
+<text class="rl kf" x="592.0" y="222.1">G</text>
+<circle class="sold" cx="178.3" cy="255.8" r="6.6"/>
+<circle class="sold" cx="196.4" cy="267.3" r="6.6"/>
+<circle class="free" cx="215.1" cy="277.8" r="6.6"/>
+<circle class="free" cx="234.4" cy="287.0" r="6.6"/>
+<circle class="sold" cx="254.2" cy="295.2" r="6.6"/>
+<circle class="sold" cx="274.5" cy="302.1" r="6.6"/>
+<circle class="free" cx="295.1" cy="307.8" r="6.6"/>
+<circle class="free" cx="316.1" cy="312.2" r="6.6"/>
+<circle class="free" cx="337.3" cy="315.4" r="6.6"/>
+<circle class="sold" cx="358.6" cy="317.4" r="6.6"/>
+<circle class="free" cx="401.4" cy="317.4" r="6.6"/>
+<circle class="free" cx="422.7" cy="315.4" r="6.6"/>
+<circle class="free" cx="443.9" cy="312.2" r="6.6"/>
+<circle class="sold" cx="464.9" cy="307.8" r="6.6"/>
+<circle class="sold" cx="485.5" cy="302.1" r="6.6"/>
+<circle class="free" cx="505.8" cy="295.2" r="6.6"/>
+<circle class="free" cx="525.6" cy="287.0" r="6.6"/>
+<circle class="sold" cx="544.9" cy="277.8" r="6.6"/>
+<circle class="sold" cx="563.6" cy="267.3" r="6.6"/>
+<circle class="free" cx="581.7" cy="255.8" r="6.6"/>
+<text class="rl kf" x="152.8" y="240.6">H</text>
+<text class="rl kf" x="607.2" y="240.6">H</text>
+<circle class="free" cx="164.4" cy="275.3" r="6.6"/>
+<circle class="sold" cx="182.7" cy="287.1" r="6.6"/>
+<circle class="sold" cx="201.7" cy="297.9" r="6.6"/>
+<circle class="free" cx="221.3" cy="307.5" r="6.6"/>
+<circle class="free" cx="241.4" cy="316.0" r="6.6"/>
+<circle class="free" cx="262.0" cy="323.3" r="6.6"/>
+<circle class="sold" cx="282.9" cy="329.5" r="6.6"/>
+<circle class="sold" cx="304.1" cy="334.4" r="6.6"/>
+<circle class="free" cx="325.6" cy="338.1" r="6.6"/>
+<circle class="free" cx="347.3" cy="340.6" r="6.6"/>
+<circle class="sold" cx="369.1" cy="341.8" r="6.6"/>
+<circle class="sold" cx="390.9" cy="341.8" r="6.6"/>
+<circle class="free" cx="412.7" cy="340.6" r="6.6"/>
+<circle class="free" cx="434.4" cy="338.1" r="6.6"/>
+<circle class="sold" cx="455.9" cy="334.4" r="6.6"/>
+<circle class="sold" cx="477.1" cy="329.5" r="6.6"/>
+<circle class="free" cx="498.0" cy="323.3" r="6.6"/>
+<circle class="free" cx="518.6" cy="316.0" r="6.6"/>
+<circle class="free" cx="538.7" cy="307.5" r="6.6"/>
+<circle class="sold" cx="558.3" cy="297.9" r="6.6"/>
+<circle class="sold" cx="577.3" cy="287.1" r="6.6"/>
+<circle class="free" cx="595.6" cy="275.3" r="6.6"/>
+<text class="rl kf" x="137.5" y="259.2">I</text>
+<text class="rl kf" x="622.5" y="259.2">I</text>
+<circle class="free" cx="166.3" cy="351.4" r="6.6"/>
+<circle class="free" cx="185.1" cy="361.2" r="6.6"/>
+<circle class="free" cx="204.4" cy="370.0" r="6.6"/>
+<circle class="sold" cx="224.1" cy="377.9" r="6.6"/>
+<circle class="sold" cx="244.2" cy="384.8" r="6.6"/>
+<circle class="free" cx="264.6" cy="390.8" r="6.6"/>
+<circle class="free" cx="285.2" cy="395.8" r="6.6"/>
+<circle class="free" cx="306.0" cy="399.8" r="6.6"/>
+<circle class="sold" cx="327.1" cy="402.8" r="6.6"/>
+<circle class="free" cx="348.2" cy="404.9" r="6.6"/>
+<circle class="free" cx="411.8" cy="404.9" r="6.6"/>
+<circle class="free" cx="432.9" cy="402.8" r="6.6"/>
+<circle class="sold" cx="454.0" cy="399.8" r="6.6"/>
+<circle class="free" cx="474.8" cy="395.8" r="6.6"/>
+<circle class="free" cx="495.4" cy="390.8" r="6.6"/>
+<circle class="free" cx="515.8" cy="384.8" r="6.6"/>
+<circle class="sold" cx="535.9" cy="377.9" r="6.6"/>
+<circle class="sold" cx="555.6" cy="370.0" r="6.6"/>
+<circle class="free" cx="574.9" cy="361.2" r="6.6"/>
+<circle class="free" cx="593.7" cy="351.4" r="6.6"/>
+<text class="rl kf" x="134.5" y="336.3">A</text>
+<text class="rl kf" x="625.5" y="336.3">A</text>
+<circle class="free" cx="154.8" cy="371.4" r="6.6"/>
+<circle class="sold" cx="173.8" cy="381.2" r="6.6"/>
+<circle class="free" cx="193.1" cy="390.2" r="6.6"/>
+<circle class="free" cx="212.9" cy="398.2" r="6.6"/>
+<circle class="free" cx="233.0" cy="405.4" r="6.6"/>
+<circle class="sold" cx="253.5" cy="411.6" r="6.6"/>
+<circle class="free" cx="274.2" cy="416.9" r="6.6"/>
+<circle class="free" cx="295.1" cy="421.2" r="6.6"/>
+<circle class="free" cx="316.1" cy="424.6" r="6.6"/>
+<circle class="sold" cx="337.4" cy="427.1" r="6.6"/>
+<circle class="free" cx="358.7" cy="428.5" r="6.6"/>
+<circle class="free" cx="401.3" cy="428.5" r="6.6"/>
+<circle class="free" cx="422.6" cy="427.1" r="6.6"/>
+<circle class="free" cx="443.9" cy="424.6" r="6.6"/>
+<circle class="sold" cx="464.9" cy="421.2" r="6.6"/>
+<circle class="free" cx="485.8" cy="416.9" r="6.6"/>
+<circle class="free" cx="506.5" cy="411.6" r="6.6"/>
+<circle class="free" cx="527.0" cy="405.4" r="6.6"/>
+<circle class="sold" cx="547.1" cy="398.2" r="6.6"/>
+<circle class="free" cx="566.9" cy="390.2" r="6.6"/>
+<circle class="free" cx="586.2" cy="381.2" r="6.6"/>
+<circle class="free" cx="605.2" cy="371.4" r="6.6"/>
+<text class="rl kf" x="121.8" y="355.5">B</text>
+<text class="rl kf" x="638.2" y="355.5">B</text>
+<circle class="free" cx="143.4" cy="391.3" r="6.6"/>
+<circle class="free" cx="162.4" cy="401.3" r="6.6"/>
+<circle class="sold" cx="181.8" cy="410.3" r="6.6"/>
+<circle class="free" cx="201.7" cy="418.5" r="6.6"/>
+<circle class="free" cx="221.9" cy="425.9" r="6.6"/>
+<circle class="free" cx="242.3" cy="432.3" r="6.6"/>
+<circle class="free" cx="263.1" cy="437.9" r="6.6"/>
+<circle class="sold" cx="284.0" cy="442.5" r="6.6"/>
+<circle class="free" cx="305.2" cy="446.3" r="6.6"/>
+<circle class="free" cx="326.4" cy="449.1" r="6.6"/>
+<circle class="free" cx="347.8" cy="450.9" r="6.6"/>
+<circle class="sold" cx="412.2" cy="450.9" r="6.6"/>
+<circle class="free" cx="433.6" cy="449.1" r="6.6"/>
+<circle class="free" cx="454.8" cy="446.3" r="6.6"/>
+<circle class="free" cx="476.0" cy="442.5" r="6.6"/>
+<circle class="sold" cx="496.9" cy="437.9" r="6.6"/>
+<circle class="free" cx="517.7" cy="432.3" r="6.6"/>
+<circle class="free" cx="538.1" cy="425.9" r="6.6"/>
+<circle class="free" cx="558.3" cy="418.5" r="6.6"/>
+<circle class="sold" cx="578.2" cy="410.3" r="6.6"/>
+<circle class="sold" cx="597.6" cy="401.3" r="6.6"/>
+<circle class="free" cx="616.6" cy="391.3" r="6.6"/>
+<text class="rl kf" x="109.2" y="374.7">C</text>
+<text class="rl kf" x="650.8" y="374.7">C</text>
+<circle class="sold" cx="131.9" cy="411.3" r="6.6"/>
+<circle class="free" cx="151.0" cy="421.3" r="6.6"/>
+<circle class="free" cx="170.5" cy="430.5" r="6.6"/>
+<circle class="free" cx="190.4" cy="438.8" r="6.6"/>
+<circle class="sold" cx="210.6" cy="446.4" r="6.6"/>
+<circle class="free" cx="231.1" cy="453.0" r="6.6"/>
+<circle class="free" cx="251.9" cy="458.8" r="6.6"/>
+<circle class="free" cx="272.9" cy="463.7" r="6.6"/>
+<circle class="sold" cx="294.1" cy="467.8" r="6.6"/>
+<circle class="free" cx="315.5" cy="470.9" r="6.6"/>
+<circle class="free" cx="336.9" cy="473.2" r="6.6"/>
+<circle class="free" cx="358.4" cy="474.5" r="6.6"/>
+<circle class="sold" cx="401.6" cy="474.5" r="6.6"/>
+<circle class="sold" cx="423.1" cy="473.2" r="6.6"/>
+<circle class="free" cx="444.5" cy="470.9" r="6.6"/>
+<circle class="free" cx="465.9" cy="467.8" r="6.6"/>
+<circle class="free" cx="487.1" cy="463.7" r="6.6"/>
+<circle class="sold" cx="508.1" cy="458.8" r="6.6"/>
+<circle class="free" cx="528.9" cy="453.0" r="6.6"/>
+<circle class="free" cx="549.4" cy="446.4" r="6.6"/>
+<circle class="free" cx="569.6" cy="438.8" r="6.6"/>
+<circle class="sold" cx="589.5" cy="430.5" r="6.6"/>
+<circle class="free" cx="609.0" cy="421.3" r="6.6"/>
+<circle class="free" cx="628.1" cy="411.3" r="6.6"/>
+<text class="rl kf" x="96.5" y="393.9">D</text>
+<text class="rl kf" x="663.5" y="393.9">D</text>
+<circle class="free" cx="120.4" cy="431.2" r="6.6"/>
+<circle class="sold" cx="139.6" cy="441.3" r="6.6"/>
+<circle class="free" cx="159.2" cy="450.6" r="6.6"/>
+<circle class="free" cx="179.1" cy="459.1" r="6.6"/>
+<circle class="free" cx="199.4" cy="466.8" r="6.6"/>
+<circle class="sold" cx="219.9" cy="473.6" r="6.6"/>
+<circle class="free" cx="240.8" cy="479.7" r="6.6"/>
+<circle class="free" cx="261.8" cy="484.9" r="6.6"/>
+<circle class="free" cx="283.0" cy="489.2" r="6.6"/>
+<circle class="sel" cx="304.4" cy="492.7" r="6.6"/>
+<circle class="sel" cx="325.9" cy="495.3" r="6.6"/>
+<circle class="free" cx="347.5" cy="497.0" r="6.6"/>
+<circle class="free" cx="412.5" cy="497.0" r="6.6"/>
+<circle class="free" cx="434.1" cy="495.3" r="6.6"/>
+<circle class="sold" cx="455.6" cy="492.7" r="6.6"/>
+<circle class="free" cx="477.0" cy="489.2" r="6.6"/>
+<circle class="free" cx="498.2" cy="484.9" r="6.6"/>
+<circle class="free" cx="519.2" cy="479.7" r="6.6"/>
+<circle class="sold" cx="540.1" cy="473.6" r="6.6"/>
+<circle class="free" cx="560.6" cy="466.8" r="6.6"/>
+<circle class="free" cx="580.9" cy="459.1" r="6.6"/>
+<circle class="free" cx="600.8" cy="450.6" r="6.6"/>
+<circle class="free" cx="620.4" cy="441.3" r="6.6"/>
+<circle class="sold" cx="639.6" cy="431.2" r="6.6"/>
+<text class="rl kf" x="83.8" y="413.1">E</text>
+<text class="rl kf" x="676.2" y="413.1">E</text>
+<circle class="free" cx="109.0" cy="451.2" r="6.6"/>
+<circle class="free" cx="128.2" cy="461.3" r="6.6"/>
+<circle class="free" cx="147.9" cy="470.7" r="6.6"/>
+<circle class="sold" cx="167.8" cy="479.3" r="6.6"/>
+<circle class="free" cx="188.1" cy="487.2" r="6.6"/>
+<circle class="free" cx="208.7" cy="494.2" r="6.6"/>
+<circle class="free" cx="229.6" cy="500.5" r="6.6"/>
+<circle class="sold" cx="250.6" cy="505.9" r="6.6"/>
+<circle class="free" cx="271.9" cy="510.5" r="6.6"/>
+<circle class="free" cx="293.3" cy="514.3" r="6.6"/>
+<circle class="free" cx="314.9" cy="517.2" r="6.6"/>
+<circle class="sold" cx="336.5" cy="519.3" r="6.6"/>
+<circle class="free" cx="358.2" cy="520.6" r="6.6"/>
+<circle class="free" cx="401.8" cy="520.6" r="6.6"/>
+<circle class="free" cx="423.5" cy="519.3" r="6.6"/>
+<circle class="sold" cx="445.1" cy="517.2" r="6.6"/>
+<circle class="sold" cx="466.7" cy="514.3" r="6.6"/>
+<circle class="free" cx="488.1" cy="510.5" r="6.6"/>
+<circle class="free" cx="509.4" cy="505.9" r="6.6"/>
+<circle class="free" cx="530.4" cy="500.5" r="6.6"/>
+<circle class="sold" cx="551.3" cy="494.2" r="6.6"/>
+<circle class="free" cx="571.9" cy="487.2" r="6.6"/>
+<circle class="free" cx="592.2" cy="479.3" r="6.6"/>
+<circle class="free" cx="612.1" cy="470.7" r="6.6"/>
+<circle class="sold" cx="631.8" cy="461.3" r="6.6"/>
+<circle class="free" cx="651.0" cy="451.2" r="6.6"/>
+<text class="rl kf" x="71.2" y="432.3">F</text>
+<text class="rl kf" x="688.8" y="432.3">F</text>
+<path d="M157.4 316.2A420 420 0 0 0 602.6 316.2" fill="none" stroke="#1f1913" stroke-width="2.4" class="kf"/>
+<path d="M154.8 320.4A425 425 0 0 0 605.2 320.4" fill="none" stroke="#1f1913" stroke-width="1" class="kf"/>
+</g>
+        <text x="380" y="368" class="lab kf" style="font-size:14px">Main Hall</text>
+        <text x="380" y="580" class="lab kf">Floor level</text>
+        <g class="k" style="--i:5">
+          <rect x="34" y="130" width="64" height="66" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="66" y="170" class="lab" style="letter-spacing:0">One</text>
+          <rect x="34" y="202" width="64" height="66" fill="var(--ink)"/><text x="66" y="242" class="lab" style="letter-spacing:0;fill:var(--paper)">Two</text>
+          <rect x="34" y="274" width="64" height="66" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="66" y="314" class="lab" style="letter-spacing:0">Three</text>
+          <rect x="662" y="130" width="64" height="66" fill="var(--ink)"/><text x="694" y="170" class="lab" style="letter-spacing:0;fill:var(--paper)">Four</text>
+          <rect x="662" y="202" width="64" height="66" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="694" y="242" class="lab" style="letter-spacing:0">Five</text>
+          <rect x="662" y="274" width="64" height="66" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="694" y="314" class="lab" style="letter-spacing:0">Six</text>
+          <text x="66" y="118" class="lab" style="font-size:13px;letter-spacing:.2em">Room</text>
+          <text x="694" y="118" class="lab" style="font-size:13px;letter-spacing:.2em">Room</text>
+        </g>
+      </svg>
+      <div class="leg k" style="--i:6"><span><i></i>Select</span><span><i style="background:var(--ink)"></i>Sold</span><span><i style="background:var(--red);border-color:var(--red)"></i>Selected</span></div>
+      <div class="sum k" style="--i:7">
+        <div class="t">
+          <div class="L s7" style="font-size:16px;letter-spacing:.2em">Selected seats</div>
+          <div class="L s9" style="font-size:30px;margin:4px 0">Floor level E Platoon 10, 11 No. No</div>
+          <div class="L s4" style="font-size:16px">Total <span class="fat" style="font-size:30px">80</span> CNY</div>
+        </div>
+        <div class="btn r" style="--i:5">Confirm payment</div>
+      </div>
+      <div class="k" style="--i:8;display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px;font-size:15px;letter-spacing:.25em"><svg width="90" height="12" style="fill:var(--ink);color:var(--ink)"><use href="#orn2"/></svg>Stop selling tickets for half an hour before the show<svg width="90" height="12" style="fill:var(--ink);color:var(--ink)"><use href="#orn2"/></svg></div>
+    </div>
+  </div></div></div>
+
+  <!-- ===== phone: tonight's bill ===== -->
+  <div class="dev d-ph"><div class="scr"><div class="ui ph">
+    <div class="sb"><span>9:41</span><span>▮▮▮<i></i></span></div>
+    <div class="ab"><span>‹ This seasons show</span><span class="s9" style="letter-spacing:.3em">Longhua Grand Theater</span><span>☆</span></div>
+    <div class="pb">
+      <div class="frame"></div>
+      <svg class="cn" style="left:7px;top:7px"><use href="#cn"/></svg>
+      <svg class="cn" style="right:7px;top:7px;transform:scaleX(-1)"><use href="#cn"/></svg>
+      <div style="position:relative">
+        <div class="L J s4 k" style="--i:0;font-size:12px;margin-top:4px">Since the 21st of the month Every evening at 7:30 pm</div>
+        <div class="rule k" style="--i:1"></div>
+        <div class="L C r" style="--i:0;margin:6px 0 4px"><span class="inv-r xw" style="font-size:16px;letter-spacing:.5em;padding-left:calc(8px + .5em)">Im proud of you</span></div>
+        <div class="L J s9 shade k" style="--i:2;font-size:60px;line-height:1.12">Misty Case</div>
+        <div class="L k" style="--i:3;font-size:34px;margin-top:2px"><span class="cx J g9" style="--sx:.6">New drama series in four acts</span></div>
+        <svg class="orn k" style="--i:4;color:var(--ink)" width="180" height="18"><use href="#orn"/></svg>
+        <div class="L J s4 k" style="--i:4;font-size:13px">Actors co-starred</div>
+        <div class="L J qk k" style="--i:5;font-size:38px">Wen Manqing Cong Changsheng</div>
+        <div class="hair k" style="--i:5"></div>
+        <div class="L J s7 k" style="--i:6;font-size:14px">Master of Illusion Mr. Lu Comedy Sketches</div>
+        <div class="L J xw k" style="--i:6;font-size:16px">Longevity Band The whole play</div>
+        <div class="rule k" style="--i:7"></div>
+        <div class="ld k" style="--i:7;font-size:14px"><span>Room Each one</span><i></i><b class="fat" style="font-size:20px;font-weight:400">120</b></div>
+        <div class="ld k" style="--i:8;font-size:14px"><span>Main Hall</span><i></i><b class="fat" style="font-size:20px;font-weight:400">80</b></div>
+        <div class="ld k" style="--i:8;font-size:14px"><span>Floor level</span><i></i><b class="fat" style="font-size:20px;font-weight:400">40</b></div>
+        <div class="L J g9 shade-r r" style="--i:1;font-size:40px;margin-top:10px">Only for 12 nights</div>
+      </div>
+    </div>
+    <div class="buy k" style="--i:9">
+      <div class="p"><small>Floor level Each one</small><b>40</b> <span style="font-size:13px">Start Now</span></div>
+      <div class="go r" style="--i:2">Purchase ticket</div>
+    </div>
+  </div></div></div>
+
+  <!-- ===== watch: tonight's ticket ===== -->
+  <div class="strap t"></div><div class="strap b"></div><div class="crown"></div>
+  <div class="dev d-w"><div class="scr"><div class="ui wt">
+    <div class="frame"></div>
+    <div style="position:absolute;inset:24px 22px 0">
+      <div class="L J s4 k" style="--i:0;font-size:11px">Longhua Grand Theater Tonight</div>
+      <div class="L J s9 k" style="--i:1;font-size:30px;margin-top:4px">Misty Case</div>
+      <div class="L C fat red r" style="--i:0;font-size:60px;line-height:1">7:30</div>
+      <div class="hair k" style="--i:2;margin:4px 0"></div>
+      <div class="L J s7 k" style="--i:3;font-size:15px">Floor level E Platoon 11 No. No</div>
+      <div class="L J s4 k" style="--i:4;font-size:11px;margin-top:3px">Open at 7 AM Take your seats by ballot</div>
+    </div>
+  </div></div></div>
+
+  <button class="rp" id="rp">Replay</button>
+</div></div>
+<script>
+(function(){
+  var st=document.getElementById('stage');
+  function fit(){st.style.setProperty('--s',Math.min(innerWidth/1200,innerHeight/750));}
+  fit();addEventListener('resize',fit);
+  var c=document.querySelectorAll('.plan circle');
+  for(var j=0;j<c.length;j++){c[j].style.setProperty('--i',Math.round(j*4.2));c[j].style.transformOrigin=c[j].getAttribute('cx')+'px '+c[j].getAttribute('cy')+'px';}
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,t;
+  function play(){
+    if(reduce)return;
+    clearTimeout(t);document.body.classList.remove('play');void document.body.offsetWidth;
+    document.body.classList.add('play');
+    t=setTimeout(function(){document.body.classList.remove('play');},4300);
+  }
+  play();
+  document.getElementById('rp').addEventListener('click',play);
+})();
+</script>
+</body>
+</html>

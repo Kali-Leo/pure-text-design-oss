@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hold Cloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f4ef; --wall:#f3f1ec; --ink:#1d1c1a; --sub:#6f6c66; --faint:#a5a29b; --hair:#d9d6cf; --shu:#a8432d;
+  --serif:"Noto Serif SC","Noto Serif CJK SC",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#ece9e2}
+body{font-family:var(--serif);color:var(--ink);-webkit-font-smoothing:antialiased;font-weight:400}
+#stage{position:absolute;left:0;top:0;width:1200px;height:750px;transform-origin:0 0;overflow:hidden;
+  background:linear-gradient(180deg,#f4f2ed 0%,#f1efe9 80%)}
+.v{writing-mode:vertical-rl;text-orientation:upright}
+
+/* ---------- room: wall, light through shoji, floor ---------- */
+.floor{position:absolute;left:0;right:0;top:612px;bottom:0;background:linear-gradient(180deg,#e6e2d9,#ebe8e1)}
+.floor::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:#d2cec5}
+.light{position:absolute;left:520px;top:-60px;width:760px;height:640px;filter:blur(4px);transform:skewX(-14deg);transform-origin:0 0;
+  -webkit-mask:radial-gradient(70% 70% at 55% 45%,#000 40%,transparent 100%);mask:radial-gradient(64% 62% at 55% 42%,#000 35%,transparent 100%)}
+.light .pane{position:absolute;inset:0;background:
+   repeating-linear-gradient(90deg,transparent 0 58px,rgba(70,62,50,.085) 58px 63px),
+   repeating-linear-gradient(0deg,transparent 0 88px,rgba(70,62,50,.085) 88px 93px),
+   linear-gradient(180deg,rgba(255,252,242,.75),rgba(255,251,240,.4))}
+.branch{position:absolute;left:30px;top:-10px;width:420px;height:300px;filter:blur(2.2px);opacity:.16}
+.shadowline{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(40,35,28,.22),transparent);filter:blur(1px)}
+
+/* ---------- devices ---------- */
+.dev{position:absolute}
+.view{position:relative;overflow:hidden;background:var(--paper)}
+.scr{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}
+.mon{padding:6px;background:#1c1c1d;border-radius:6px}
+.neck{width:8px;height:64px;margin:0 auto;background:linear-gradient(90deg,#c9c8c4,#e6e5e1,#c4c3bf)}
+.base{width:140px;height:4px;margin:0 auto;background:#cfceca;border-radius:2px}
+.tab{padding:8px;background:#1c1c1d;border-radius:14px;box-shadow:0 0 0 1px #d5d3cf}
+.tab .view{border-radius:6px}
+.ph{padding:5px;background:#1c1c1d;border-radius:19px;box-shadow:0 0 0 1px #d5d3cf}
+.ph .view{border-radius:14px}
+.wrapW{width:113px;height:200px}
+.wb{position:absolute;left:28px;width:57px;background:linear-gradient(90deg,#e8e5df,#f3f1ec,#e5e2dc)}
+.wb.up{top:0;height:44px;border-radius:6px 6px 0 0}
+.wb.dn{top:150px;height:50px;border-radius:0 0 6px 6px}
+.wcase{position:absolute;left:0;top:34px;width:113px;height:134px;padding:9px;border-radius:30px;background:linear-gradient(150deg,#ecebe8,#bcbab5)}
+.wcase .view{border-radius:22px;background:#000}
+
+/* ---------- desktop: home ---------- */
+.d{width:1280px;height:800px;background:var(--paper);position:relative}
+.d .logo{position:absolute;left:84px;top:92px;font-size:40px;font-weight:500;letter-spacing:.55em;line-height:1}
+.d .logo span{display:inline-block}
+.d .sublogo{position:absolute;left:96px;top:300px;font-size:12px;letter-spacing:.5em;color:var(--sub)}
+.d nav{position:absolute;right:84px;top:46px;display:flex;gap:34px;font-size:12.5px;letter-spacing:.3em;color:#3a3936;align-items:center}
+.d nav .bk{padding:7px 16px 7px 20px;border:1px solid var(--ink);letter-spacing:.4em}
+.hero{position:absolute;left:236px;top:112px;width:850px;height:470px;overflow:hidden;background:#e7e6e1}
+.hero svg{position:absolute;inset:0}
+.mist{position:absolute;inset:0;background:linear-gradient(180deg,rgba(246,244,239,.0),rgba(246,244,239,0));pointer-events:none}
+.hcap{position:absolute;left:1118px;top:112px;font-size:12px;letter-spacing:.5em;color:var(--sub);line-height:1.9}
+.idx{position:absolute;left:1118px;top:530px;font-size:11px;letter-spacing:.2em;color:var(--faint)}
+.idx b{color:var(--ink);font-weight:400}
+.foot{position:absolute;left:236px;right:194px;top:624px}
+.foot .hl{height:1px;background:var(--hair);transform-origin:0 0}
+.foot .row{display:flex;gap:28px;margin-top:18px;font-size:12px;letter-spacing:.18em;color:#3a3936}
+.foot .row em{font-style:normal;color:var(--faint)}
+.scroll{position:absolute;left:1124px;top:620px;font-size:11px;letter-spacing:.4em;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll i{width:1px;height:70px;background:var(--ink);transform-origin:top}
+
+/* ---------- tablet: room ---------- */
+.t{width:820px;height:1180px;background:var(--paper);position:relative;font-size:14px}
+.t .top{position:absolute;left:48px;right:48px;top:44px;display:flex;justify-content:space-between;align-items:center;font-size:16px;letter-spacing:.5em;font-weight:500}
+.t .top i{width:26px;height:9px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.room{position:absolute;left:48px;top:118px;width:560px;height:620px;overflow:hidden;background:#e8e4db}
+.room svg{position:absolute;inset:0}
+.rtitle{position:absolute;left:680px;top:120px;font-size:46px;font-weight:400;letter-spacing:.4em;line-height:1}
+.rsub{position:absolute;left:642px;top:126px;font-size:13px;letter-spacing:.45em;color:var(--sub)}
+.facts{position:absolute;left:48px;top:790px;width:330px;font-size:13px}
+.facts div{display:flex;padding:12px 0;border-bottom:1px solid var(--hair);letter-spacing:.12em}
+.facts div:first-child{border-top:1px solid var(--hair)}
+.facts span{width:72px;color:var(--faint)}
+.cal{position:absolute;left:430px;top:790px;width:342px}
+.cal .mh{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px;border-bottom:1px solid var(--hair)}
+.cal .mh b{font-weight:400;font-size:17px;letter-spacing:.4em}
+.cal .mh span{font-size:11px;color:var(--faint);letter-spacing:.2em}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px;margin-top:12px;text-align:center;font-size:12.5px;position:relative}
+.cal .g .wd{font-size:10.5px;color:var(--faint)}
+.cal .g div{height:34px;line-height:30px;position:relative}
+.cal .g .na{color:#c9c6bf}
+.cal .g .av::after{content:"";position:absolute;left:50%;bottom:3px;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:var(--ink)}
+.cal .sel{position:absolute;pointer-events:none}
+.book{position:absolute;right:48px;top:1088px;display:flex;align-items:center;gap:16px;font-size:14px;letter-spacing:.5em}
+.book i{display:block;width:80px;height:1px;background:var(--ink);position:relative;transform-origin:0 0}
+.book i::after{content:"";position:absolute;right:1px;top:-4px;width:8px;height:8px;border-top:1px solid var(--ink);border-right:1px solid var(--ink);transform:rotate(45deg)}
+.pricebar{position:absolute;left:48px;top:1092px;font-size:12px;letter-spacing:.15em;color:var(--sub)}
+.pricebar b{font-weight:400;color:var(--ink);font-size:18px;letter-spacing:.06em;margin:0 4px}
+
+/* ---------- phone: stay ---------- */
+.p{width:360px;height:740px;background:var(--paper);position:relative;font-size:13px}
+.p .top{position:absolute;left:26px;right:26px;top:40px;display:flex;justify-content:space-between;font-size:14px;letter-spacing:.5em;font-weight:500}
+.p .top span{font-size:11px;font-weight:400;letter-spacing:.2em;color:var(--sub)}
+.garden{position:absolute;left:26px;top:86px;width:308px;height:150px;overflow:hidden;background:#dfdbd1}
+.garden svg{position:absolute;inset:0}
+.pdate{position:absolute;right:24px;top:274px;font-size:24px;letter-spacing:.35em;line-height:1}
+.pdsub{position:absolute;right:60px;top:278px;font-size:11px;letter-spacing:.4em;color:var(--sub)}
+.sched{position:absolute;left:26px;top:270px;width:224px}
+.sched div{display:flex;gap:18px;padding:13px 0;border-bottom:1px solid var(--hair);letter-spacing:.1em;font-size:13px}
+.sched div:first-child{border-top:1px solid var(--hair)}
+.sched time{width:42px;color:var(--sub);font-size:12px;letter-spacing:.05em}
+.sched .now{color:var(--ink)}
+.sched .now time{color:var(--shu)}
+.sched small{display:block;font-size:10.5px;color:var(--faint);letter-spacing:.15em;margin-top:2px}
+.p .bot{position:absolute;left:26px;right:26px;bottom:36px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.3em;color:var(--sub);padding-top:14px;border-top:1px solid var(--hair)}
+
+/* ---------- watch ---------- */
+.w{width:198px;height:242px;background:#000;color:#ece9e2;position:relative}
+.w .lb{position:absolute;left:22px;top:26px;font-size:15px;letter-spacing:.4em;display:flex;align-items:center;gap:8px}
+.w .lb i{width:6px;height:6px;border-radius:50%;background:#c4583f}
+.w .tm{position:absolute;left:20px;top:70px;font-size:56px;font-weight:300;letter-spacing:.02em;line-height:1}
+.w .rm{position:absolute;left:22px;top:146px;font-size:14px;letter-spacing:.3em;color:#bdb8ae}
+.w .ln{position:absolute;left:22px;right:22px;top:190px;height:1px;background:#3a3834}
+.w .ln b{position:absolute;left:0;top:0;height:1px;width:62%;background:#ece9e2;transform-origin:0 0}
+.w .lt{position:absolute;left:22px;right:22px;top:200px;display:flex;justify-content:space-between;font-size:11px;color:#8d887e;letter-spacing:.15em}
+
+#replay{position:absolute;right:20px;bottom:20px;width:26px;height:26px;border:0;background:none;color:rgba(29,28,26,.28);display:grid;place-items:center;cursor:pointer;z-index:10}
+#replay:hover{color:var(--ink)}
+#replay svg{width:14px;height:14px}
+
+/* ---------- motion: things emerge slowly, like mist lifting ---------- */
+@keyframes emerge{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
+@keyframes ink{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:blur(0)}}
+@keyframes lightIn{from{opacity:0;transform:skewX(-14deg) translateX(-50px)}to{opacity:1;transform:skewX(-14deg)}}
+@keyframes branchIn{from{opacity:0}to{opacity:.16}}
+@keyframes clear{from{opacity:1}to{opacity:0}}
+@keyframes settle{from{transform:scale(1.045)}to{transform:none}}
+@keyframes rule{from{transform:scaleX(0)}to{transform:none}}
+@keyframes ruleY{from{transform:scaleY(0)}to{transform:none}}
+@keyframes drawc{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.play .light{animation:lightIn 4.2s cubic-bezier(.4,0,.2,1) .2s both}
+.play .branch{animation:branchIn 3s ease .8s both}
+.play .dev{animation:emerge 1.8s cubic-bezier(.4,0,.2,1) var(--d) both}
+.play .ch{animation:ink 1.1s cubic-bezier(.4,0,.2,1) var(--d) both}
+.play .veil{animation:clear 3.2s cubic-bezier(.4,0,.2,1) var(--d,1s) both}
+.play .zoom{animation:settle 4.6s cubic-bezier(.25,.1,.25,1) .6s both}
+.play .foot .hl{animation:rule 1.6s cubic-bezier(.6,0,.2,1) 3.0s both}
+.play .scroll i{animation:ruleY 1.4s cubic-bezier(.6,0,.2,1) 3.4s both}
+.play .book i{animation:rule 1.2s cubic-bezier(.6,0,.2,1) 4.0s both}
+.play .sel circle,.play .sel path{animation:drawc 1.4s cubic-bezier(.6,0,.2,1) 3.6s both}
+.play .fd{animation:fade 1.4s ease var(--d) both}
+.play .w .ln b{animation:rule 1.6s cubic-bezier(.6,0,.2,1) 3.8s both}
+.veil{position:absolute;inset:0;background:var(--paper);opacity:0;pointer-events:none}
+.sel circle,.sel path{stroke-dasharray:1 1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<div id="stage" class="play">
+  <!-- wall light through a shoji, and a maple branch shadow -->
+  <div class="light"><div class="pane"></div></div>
+  <svg class="branch" viewBox="0 0 420 300" aria-hidden="true">
+    <g fill="#3b342b">
+      <path d="M0 40 C80 60 150 70 240 120 C290 148 330 190 360 240" stroke="#3b342b" stroke-width="5" fill="none"/>
+      <path d="M150 74 C170 40 200 24 236 18" stroke="#3b342b" stroke-width="3" fill="none"/>
+      <path d="M260 134 C290 120 320 122 350 130" stroke="#3b342b" stroke-width="2.5" fill="none"/>
+      <g id="leaf"><path d="M0 0 L6 -14 L10 -4 L20 -10 L14 2 L22 8 L10 8 L8 20 L2 8 L-8 14 L-4 2 L-16 -2 L-4 -4 Z"/></g>
+      <use href="#leaf" transform="translate(236 18) rotate(20) scale(1.6)"/>
+      <use href="#leaf" transform="translate(210 30) rotate(-30) scale(1.3)"/>
+      <use href="#leaf" transform="translate(350 130) rotate(40) scale(1.5)"/>
+      <use href="#leaf" transform="translate(322 122) rotate(-10) scale(1.2)"/>
+      <use href="#leaf" transform="translate(360 240) rotate(60) scale(1.7)"/>
+      <use href="#leaf" transform="translate(300 172) rotate(10) scale(1.3)"/>
+      <use href="#leaf" transform="translate(120 66) rotate(-50) scale(1.2)"/>
+      <use href="#leaf" transform="translate(80 54) rotate(30) scale(1.1)"/>
+    </g>
+  </svg>
+  <div class="floor"></div>
+
+  <!-- desktop -->
+  <div class="shadowline" style="left:250px;top:604px;width:220px;height:14px"></div>
+  <div class="dev" style="left:110px;top:226px;--d:.5s">
+    <div class="mon"><div class="view" style="width:486.4px;height:304px"><div class="scr d" style="transform:scale(.38)">
+      <div class="logo v"><span class="ch" style="--d:1.4s">Stop</span><span class="ch" style="--d:1.75s">Cloud</span></div>
+      <div class="sublogo v fd" style="--d:2.3s">Mountain Retreat Room 7</div>
+      <nav class="fd" style="--d:2.6s"><span>Passenger cabin</span><span>Cooking</span><span>Soup</span><span>Nearby</span><span>Transportation</span><span class="bk">Book appointment</span></nav>
+      <div class="hero">
+        <svg class="zoom" viewBox="0 0 850 470" width="850" height="470" style="transform-origin:50% 60%">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e8e3"/><stop offset="1" stop-color="#dcdcd6"/></linearGradient>
+            <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9cbc4"/><stop offset="1" stop-color="#dfe0da"/></linearGradient>
+            <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aeb3aa"/><stop offset="1" stop-color="#d6d8d1"/></linearGradient>
+            <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b938a"/><stop offset="1" stop-color="#c4c8c0"/></linearGradient>
+            <linearGradient id="m4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#626b63"/><stop offset="1" stop-color="#a2a99f"/></linearGradient>
+            <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecebe6" stop-opacity="0"/><stop offset=".55" stop-color="#ecebe6" stop-opacity=".75"/><stop offset="1" stop-color="#ecebe6" stop-opacity="0"/></linearGradient>
+            <linearGradient id="wa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd1cb"/><stop offset="1" stop-color="#b9bdb5"/></linearGradient>
+            <linearGradient id="dk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2925"/><stop offset="1" stop-color="#1e1c1a"/></linearGradient>
+            <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#e9e6dc" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          </defs>
+          <rect width="850" height="470" fill="url(#sky)"/>
+          <path d="M0 210 C90 170 160 150 250 160 C330 168 380 120 470 110 C560 100 640 150 720 140 C780 133 820 150 850 160 L850 330 L0 330Z" fill="url(#m1)"/>
+          <path d="M0 250 C70 230 140 200 220 214 C300 228 350 190 430 196 C520 203 590 240 680 226 C760 214 810 230 850 240 L850 330 L0 330Z" fill="url(#m2)"/>
+          <rect x="0" y="200" width="850" height="120" fill="url(#fog)"/>
+          <path d="M0 290 C60 268 130 262 200 274 C260 284 300 262 360 266 C430 270 470 292 540 290 C620 288 690 268 760 276 C800 280 830 288 850 292 L850 340 L0 340Z" fill="url(#m3)"/>
+          <path d="M520 330 C560 300 600 296 640 302 C690 310 740 296 800 300 C820 302 840 308 850 312 L850 340 L500 340Z" fill="url(#m4)"/>
+          <rect x="0" y="330" width="850" height="60" fill="url(#wa)"/>
+          <path d="M0 336 C60 334 120 337 200 335 M300 344 C380 342 460 345 560 343 M120 356 C200 354 260 357 340 355 M600 352 C680 350 740 353 820 351" stroke="#e3e3dd" stroke-width="1.5" fill="none" opacity=".8"/>
+          <!-- eave above, veranda below, one post -->
+          <rect x="0" y="0" width="850" height="38" fill="url(#dk)"/>
+          <g fill="#3a3631"><rect x="40" y="38" width="10" height="7"/><rect x="140" y="38" width="10" height="7"/><rect x="240" y="38" width="10" height="7"/><rect x="340" y="38" width="10" height="7"/><rect x="440" y="38" width="10" height="7"/><rect x="540" y="38" width="10" height="7"/><rect x="640" y="38" width="10" height="7"/><rect x="740" y="38" width="10" height="7"/><rect x="840" y="38" width="10" height="7"/></g>
+          <rect x="0" y="390" width="850" height="80" fill="url(#dk)"/>
+          <rect x="0" y="390" width="850" height="80" fill="url(#sheen)"/>
+          <g stroke="#34302b" stroke-width="1"><line x1="0" y1="414" x2="850" y2="414"/><line x1="0" y1="440" x2="850" y2="440"/></g>
+          <rect x="612" y="0" width="22" height="470" fill="#24211e"/>
+        </svg>
+        <div class="veil" style="--d:.9s"></div>
+      </div>
+      <div class="hcap v fd" style="--d:2.9s">Two026 Autumn Red leaves</div>
+      <div class="idx fd" style="--d:3.1s"><b>01</b> / 05</div>
+      <div class="foot"><div class="hl"></div>
+        <div class="row fd" style="--d:3.4s"><em>Latest</em><span>October 20th Autumn Leaves Dinner November menu</span><span style="margin-left:auto;color:var(--sub)">Overview</span></div></div>
+      <div class="scroll"><span class="v fd" style="--d:3.6s">Go down</span><i></i></div>
+    </div></div></div>
+    <div class="neck"></div><div class="base"></div>
+  </div>
+
+  <!-- tablet -->
+  <div class="shadowline" style="left:660px;top:606px;width:200px;height:12px"></div>
+  <div class="dev" style="left:654px;top:288px;--d:1.0s">
+    <div class="tab"><div class="view" style="width:205px;height:295px"><div class="scr t" style="transform:scale(.25)">
+      <div class="top fd" style="--d:2.0s">Hold Cloud<i></i></div>
+      <div class="room">
+        <svg viewBox="0 0 560 620" width="560" height="620">
+          <defs>
+            <linearGradient id="bam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa592"/><stop offset="1" stop-color="#c3c9b9"/></linearGradient>
+            <linearGradient id="bamFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2c8b9"/><stop offset="1" stop-color="#dcdfd3"/></linearGradient>
+            <linearGradient id="tat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7cfb4"/><stop offset="1" stop-color="#cbc2a5"/></linearGradient>
+          </defs>
+          <rect width="560" height="620" fill="#e9e5dc"/>
+          <!-- window opening onto bamboo -->
+          <rect x="80" y="70" width="400" height="330" fill="#e3e5dc"/>
+          <g fill="url(#bamFar)"><rect x="96" y="70" width="9" height="330"/><rect x="150" y="70" width="7" height="330"/><rect x="214" y="70" width="10" height="330"/><rect x="290" y="70" width="8" height="330"/><rect x="342" y="70" width="9" height="330"/><rect x="410" y="70" width="7" height="330"/><rect x="452" y="70" width="10" height="330"/></g>
+          <g fill="url(#bam)"><rect x="122" y="70" width="16" height="330"/><rect x="250" y="70" width="18" height="330"/><rect x="372" y="70" width="15" height="330"/><rect x="430" y="70" width="12" height="330"/><rect x="180" y="70" width="12" height="330"/></g>
+          <g stroke="#e3e5dc" stroke-width="2"><line x1="122" y1="150" x2="138" y2="150"/><line x1="122" y1="270" x2="138" y2="270"/><line x1="250" y1="120" x2="268" y2="120"/><line x1="250" y1="240" x2="268" y2="240"/><line x1="372" y1="190" x2="387" y2="190"/><line x1="372" y1="320" x2="387" y2="320"/><line x1="180" y1="210" x2="192" y2="210"/></g>
+          <rect x="80" y="70" width="400" height="330" fill="#f2f1ec" opacity=".28"/>
+          <rect x="72" y="62" width="416" height="346" fill="none" stroke="#3a3530" stroke-width="10"/>
+          <line x1="280" y1="62" x2="280" y2="408" stroke="#3a3530" stroke-width="6"/>
+          <!-- floor -->
+          <rect x="0" y="430" width="560" height="190" fill="url(#tat)"/>
+          <g stroke="#bfb497" stroke-width="2"><line x1="0" y1="500" x2="560" y2="500"/><line x1="280" y1="430" x2="280" y2="500"/><line x1="140" y1="500" x2="140" y2="620"/><line x1="420" y1="500" x2="420" y2="620"/></g>
+          <rect x="0" y="424" width="560" height="8" fill="#5a4e42"/>
+          <!-- low table + cushions -->
+          <rect x="180" y="486" width="200" height="14" fill="#2f2a25"/>
+          <rect x="196" y="500" width="10" height="34" fill="#2f2a25"/><rect x="354" y="500" width="10" height="34" fill="#2f2a25"/>
+          <ellipse cx="150" cy="552" rx="46" ry="10" fill="#7c7466"/><ellipse cx="410" cy="552" rx="46" ry="10" fill="#7c7466"/>
+          <rect x="268" y="478" width="16" height="8" fill="#e9e5dc"/>
+        </svg>
+        <div class="veil" style="--d:1.5s"></div>
+      </div>
+      <div class="rtitle v"><span class="ch" style="--d:2.2s">Bamboo</span><span class="ch" style="--d:2.5s">Its</span><span class="ch" style="--d:2.8s">Time</span></div>
+      <div class="rsub v fd" style="--d:3.1s">Exit house Two people</div>
+      <div class="facts fd" style="--d:3.2s">
+        <div><span>Area</span>Sixty-two square meters</div>
+        <div><span>Soup</span>The lumber room soup Outdoor bath</div>
+        <div><span>View</span>Cypress Grove Eastward</div>
+        <div><span>Catering</span>Breakfast and lunch</div>
+      </div>
+      <div class="cal fd" style="--d:3.3s">
+        <div class="mh"><b>November</b><span>· You can make an appointment</span></div>
+        <div class="g" id="calG"></div>
+      </div>
+      <div class="pricebar fd" style="--d:3.6s">Two men in one room Every night<b>¥6,800</b>Get up</div>
+      <div class="book fd" style="--d:3.8s">Book appointment<i></i></div>
+    </div></div></div>
+  </div>
+
+  <!-- phone -->
+  <div class="shadowline" style="left:908px;top:607px;width:110px;height:10px"></div>
+  <div class="dev" style="left:904px;top:378px;--d:1.4s">
+    <div class="ph"><div class="view" style="width:104.4px;height:214.6px"><div class="scr p" style="transform:scale(.29)">
+      <div class="top fd" style="--d:2.3s">Hold Cloud<span>November 7th — Day 8</span></div>
+      <div class="garden">
+        <svg viewBox="0 0 308 150" width="308" height="150">
+          <rect width="308" height="150" fill="#e4e0d6"/>
+          <g fill="none" stroke="#cfcabd" stroke-width="1.2">
+            <path d="M0 20 H308"/><path d="M0 32 H308"/><path d="M0 44 H308"/><path d="M0 56 H120 C140 56 150 70 150 82 C150 94 140 108 120 108 H0"/><path d="M0 68 H112 C126 68 136 74 136 82 C136 90 126 96 112 96 H0"/>
+            <path d="M0 120 H308"/><path d="M0 132 H308"/><path d="M0 144 H308"/><path d="M308 56 H190 C172 56 162 70 162 82 C162 94 172 108 190 108 H308"/><path d="M308 68 H198 C186 68 176 74 176 82 C176 90 186 96 198 96 H308"/>
+          </g>
+          <ellipse cx="96" cy="82" rx="22" ry="13" fill="#8a8781"/><ellipse cx="92" cy="78" rx="12" ry="6" fill="#a3a09a"/>
+          <ellipse cx="226" cy="84" rx="16" ry="10" fill="#7e7b75"/>
+          <path d="M240 0 C260 10 290 6 308 0 L308 12 C290 18 262 16 240 0Z" fill="#7d8a6c" opacity=".7"/>
+        </svg>
+        <div class="veil" style="--d:1.9s"></div>
+      </div>
+      <div class="pdate v"><span class="ch" style="--d:2.6s">Ten</span><span class="ch" style="--d:2.8s">One</span><span class="ch" style="--d:3.0s">month</span><span class="ch" style="--d:3.2s">Seven</span><span class="ch" style="--d:3.4s">day</span></div>
+      <div class="sched">
+        <div class="fd" style="--d:2.9s"><time>15:00</time><span>Arrive Welcome to Tea</span></div>
+        <div class="fd" style="--d:3.1s"><time>17:00</time><span>Soothe bath<small>Between bamboo</small></span></div>
+        <div class="now fd" style="--d:3.3s"><time>18:30</time><span>Dinner<small>Fall Cuisine Between trees</small></span></div>
+        <div class="fd" style="--d:3.5s"><time>21:00</time><span>Tea Talk</span></div>
+        <div class="fd" style="--d:3.7s"><time>07:30</time><span>Breakfast</span></div>
+        <div class="fd" style="--d:3.9s"><time>11:00</time><span>Check out</span></div>
+      </div>
+      <div class="bot fd" style="--d:4.1s"><span>Front Desk Main menu</span><span>Map</span></div>
+    </div></div></div>
+  </div>
+
+  <!-- watch -->
+  <div class="shadowline" style="left:1052px;top:607px;width:90px;height:10px"></div>
+  <div class="dev wrapW" style="left:1040px;top:412px;--d:1.8s">
+    <i class="wb up"></i><i class="wb dn"></i>
+    <div class="wcase"><div class="view" style="width:95px;height:116.2px"><div class="scr w" style="transform:scale(.48)">
+      <div class="lb fd" style="--d:2.8s"><i></i>Dinner</div>
+      <div class="tm fd" style="--d:3.1s">18:30</div>
+      <div class="rm fd" style="--d:3.4s">Between trees</div>
+      <div class="ln"><b></b></div>
+      <div class="lt fd" style="--d:3.6s"><span>andor</span><span>forty minutes</span></div>
+    </div></div></div>
+  </div>
+
+  <button id="replay" aria-label="Replay"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M12.4 1.6v3h-3"/></svg></button>
+</div>
+
+<script>
+/* calendar: November 2026 starts on a Sunday */
+const g=document.getElementById('calG');
+let h='';['day','One','Two','Three','Four','Five','Six'].forEach(d=>h+=`<div class="wd">${d}</div>`);
+const full=[1,2,3,14,15,21,22,28];
+for(let d=1;d<=30;d++){h+=`<div class="${full.includes(d)?'na':'av'}">${d}</div>`}
+g.innerHTML=h;
+/* selected stay 7 — 8: a thin hand-drawn-free arc from 7 to 8 */
+const c7=g.children[7+6],c8=g.children[7+7];
+const sel=document.createElementNS('http://www.w3.org/2000/svg','svg');
+sel.setAttribute('class','sel');sel.setAttribute('width','342');sel.setAttribute('height','260');sel.style.left='0';sel.style.top='0';
+g.appendChild(sel);
+requestAnimationFrame(()=>{});
+/* positions are deterministic: 7 columns of 342/7, rows of 34+6 */
+const cw=342/7, rh=40, top0=40;
+const x7=cw*6+cw/2, y7=top0+rh*0+15, x8=cw*0+cw/2, y8=top0+rh*1+15;
+sel.innerHTML=`<circle cx="${x7}" cy="${y7}" r="16" fill="none" stroke="#a8432d" stroke-width="1" pathLength="1" transform="rotate(-90 ${x7} ${y7})"/>
+<circle cx="${x8}" cy="${y8}" r="16" fill="none" stroke="#a8432d" stroke-width="1" pathLength="1" transform="rotate(-90 ${x8} ${y8})"/>`;
+
+const stage=document.getElementById('stage');
+function fit(){const s=Math.min(innerWidth/1200,innerHeight/750);stage.style.transform=`translate(${(innerWidth-1200*s)/2}px,${(innerHeight-750*s)/2}px) scale(${s})`}
+addEventListener('resize',fit);fit();
+/* the slowest piece ends at ~5.2s; then drop the class (end states equal static styles) */
+let endT=setTimeout(()=>stage.classList.remove('play'),6000);
+document.getElementById('replay').onclick=()=>{clearTimeout(endT);stage.classList.remove('play');void stage.offsetWidth;stage.classList.add('play');endT=setTimeout(()=>stage.classList.remove('play'),6000)};
+</script>
+</body>
+</html>

@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rainy weather</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="cjk" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;900&amp;family=Noto+Serif+SC:wght@500;700;900&amp;family=Long+Cang&amp;display=block" rel="stylesheet">
+<style>
+:root{--ink:#16130f;--paper:#ece2cb;--paper2:#efe7d3;--red:#c2361e;--pencil:#7a766c}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#d9cfb8;overflow:hidden}
+#fit{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1200px;height:750px;flex:none;background:var(--paper);overflow:hidden;color:var(--ink);font-family:'Noto Serif SC',serif}
+.pre{visibility:hidden}
+.a{position:absolute}
+svg{display:block;overflow:visible}
+.cv{font-family:'Noto Sans SC',sans-serif;font-weight:900;filter:url(#rgT);line-height:1}
+.cv span{display:inline-block}
+.sr{font-family:'Noto Serif SC',serif;font-weight:500}
+.sb{font-family:'Noto Serif SC',serif;font-weight:900}
+.pc{font-family:'Long Cang',cursive;color:var(--pencil)}
+
+/* devices */
+.dev{position:absolute;transform:rotate(var(--rot,0deg))}
+.frm{position:absolute;inset:0;background:var(--ink);filter:url(#rgF)}
+.vp{position:absolute;overflow:hidden;background:var(--paper2)}
+.scr{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:var(--paper2)}
+
+#desk{width:612px;height:390px}
+#desk .frm{border-radius:6px}
+#desk .vp{left:12px;top:12px;width:588px;height:367.5px}
+#desk .scr{width:1280px;height:800px;transform:scale(.459375)}
+#desk .stand{position:absolute;left:246px;top:388px;width:120px;height:40px;background:var(--ink);clip-path:polygon(30% 0,70% 0,78% 78%,100% 82%,100% 100%,0 100%,0 82%,22% 78%);filter:url(#rgF)}
+
+#tab{width:296px;height:416px}
+#tab .frm{border-radius:22px}
+#tab .vp{left:14px;top:14px;width:268px;height:385.6px;border-radius:4px}
+#tab .scr{width:820px;height:1180px;transform:scale(.32683)}
+
+#pho{width:180px;height:354px}
+#pho .frm{border-radius:24px}
+#pho .vp{left:8px;top:8px;width:164px;height:337.1px;border-radius:17px}
+#pho .scr{width:360px;height:740px;transform:scale(.45556)}
+
+#wat{width:140px;height:166px}
+#wat .frm{border-radius:38px}
+#wat .vp{left:10px;top:10px;width:120px;height:146.7px;border-radius:29px;background:var(--ink)}
+#wat .scr{width:198px;height:242px;transform:scale(.60606);background:var(--ink)}
+#wat .strap{position:absolute;left:26px;width:88px;height:56px;background:var(--ink);filter:url(#rgF)}
+#wat .strap.t{top:-46px;clip-path:polygon(6% 0,94% 0,100% 100%,0 100%)}
+#wat .strap.b{bottom:-46px;clip-path:polygon(0 0,100% 0,94% 100%,6% 100%)}
+#wat .strap i{position:absolute;left:10px;right:10px;height:2px;background:var(--paper);opacity:.5}
+
+/* screen pieces */
+.rule{position:absolute;background:var(--ink);filter:url(#rgF)}
+.blk{position:absolute;background:var(--ink);color:var(--paper2);filter:url(#rgF)}
+.redblk{position:absolute;background:var(--red);color:var(--paper2)}
+.tab{display:inline-block;padding:6px 16px;margin-right:6px;font-family:'Noto Serif SC';font-weight:700;font-size:17px}
+.tab.on{background:var(--ink);color:var(--paper2)}
+.cell{position:absolute}
+.cell b{display:block}
+
+#replay{position:absolute;right:30px;bottom:6px;z-index:50;font:18px 'Long Cang',cursive;color:var(--pencil);background:none;border:0;cursor:pointer;opacity:.75}
+#replay:hover{opacity:1;color:var(--ink)}
+
+/* motion */
+.play #world{animation:jolt 2.5s linear both}
+@keyframes jolt{
+  0%,53%{transform:none}54%{transform:translateY(2.5px)}57%{transform:none}
+  65%{transform:none}66%{transform:translateY(2px)}69%{transform:none}
+  75%{transform:none}76%{transform:translateY(1.5px)}79%{transform:none}
+  85%{transform:none}86%{transform:translateY(1px)}89%,100%{transform:none}
+}
+.play .inkin{animation:inkin .55s cubic-bezier(.45,0,.4,1) var(--dl,.2s) both}
+@keyframes inkin{from{clip-path:inset(0 100% 0 0)}}
+.play .cut{animation:cut .26s cubic-bezier(.55,.05,.85,.45) var(--dl) both}
+@keyframes cut{from{transform:scale(0)}}
+.play .stamp{animation:stamp .3s steps(2,end) var(--dl,1s) both}
+@keyframes stamp{from{opacity:0;transform:translate(5px,-4px)}}
+.play .dev{animation:thump .34s cubic-bezier(.6,0,.95,.5) var(--d) both}
+@keyframes thump{from{opacity:0;transform:translateY(-22px) rotate(var(--rot,0deg)) scale(1.045)}35%{opacity:1}}
+.play .write{animation:write .7s steps(7,end) var(--dl,3s) both}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}}
+.play .grow{animation:grow .45s cubic-bezier(.5,0,.8,.4) var(--dl,2s) both;transform-origin:50% 100%;transform-box:fill-box}
+@keyframes grow{from{transform:scaleY(0)}}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rgT" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="rgF" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="rgS" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .55" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 .93  0 0 0 0 .89  0 0 0 0 .8  2.4 0 0 0 -1.4"/></filter>
+    <filter id="fleck" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .42  0 0 0 -2.2 1.2"/></filter>
+
+    <!-- weather marks, carved -->
+    <symbol id="i-rain" viewBox="0 0 48 48"><g filter="url(#rgT)"><path d="M9 27c-5 0-7-7-1-9 0-7 9-10 13-5 3-6 13-5 14 2 6-1 9 7 3 11H9z" fill="#16130f"/><path d="M12 22c3-4 8-4 11-1M24 17c3-3 8-2 9 2" stroke="#efe7d3" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M14 32l-3 9M23 32l-3 11M32 32l-3 9" stroke="#16130f" stroke-width="3.4" stroke-linecap="round"/></g></symbol>
+    <symbol id="i-shower" viewBox="0 0 48 48"><g filter="url(#rgT)"><path d="M9 27c-5 0-7-7-1-9 0-7 9-10 13-5 3-6 13-5 14 2 6-1 9 7 3 11H9z" fill="#16130f"/><path d="M13 22c3-4 8-4 11-1" stroke="#efe7d3" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M18 32l-3 8M28 32l-3 8" stroke="#16130f" stroke-width="3.4" stroke-linecap="round"/></g></symbol>
+    <symbol id="i-cloud" viewBox="0 0 48 48"><g filter="url(#rgT)"><path d="M5 33c-4 0-5-8 1-9 0-8 10-11 14-5 3-7 15-6 16 2 7-1 10 9 3 12H5z" fill="#16130f"/><path d="M10 28c3-5 9-5 12-1M24 22c3-3 9-2 10 3" stroke="#efe7d3" stroke-width="2.2" fill="none" stroke-linecap="round"/></g></symbol>
+    <symbol id="i-sun" viewBox="0 0 48 48"><g filter="url(#rgT)"><circle cx="24" cy="24" r="10.5" fill="#c2361e"/><path d="M24 3v8M24 37v8M3 24h8M37 24h8M9 9l6 6M33 33l6 6M39 9l-6 6M9 39l6-6" stroke="#16130f" stroke-width="3.6" stroke-linecap="round"/><path d="M19 22c2-3 6-4 9-2" stroke="#16130f" stroke-width="2" fill="none"/></g></symbol>
+    <symbol id="i-part" viewBox="0 0 48 48"><g filter="url(#rgT)"><circle cx="30" cy="16" r="9" fill="#c2361e"/><path d="M30 2v4M42 6l-3 3M46 17h-4" stroke="#16130f" stroke-width="3" stroke-linecap="round"/><path d="M5 38c-4 0-5-7 1-8 0-7 9-9 12-4 3-6 13-5 14 2 6-1 8 8 2 10H5z" fill="#16130f"/><path d="M10 33c3-4 7-4 10-1" stroke="#efe7d3" stroke-width="2" fill="none" stroke-linecap="round"/></g></symbol>
+    <symbol id="i-drop" viewBox="0 0 48 48"><g filter="url(#rgT)"><path d="M24 3C18 15 10 22 10 31a14 14 0 0028 0c0-9-8-16-14-28z" fill="#c2361e"/><path d="M17 31c0 4 3 7 7 8" stroke="#16130f" stroke-width="3" fill="none" stroke-linecap="round"/></g></symbol>
+  </defs>
+</svg>
+
+<div id="fit"><div id="stage" class="pre"><div id="world" class="a" style="inset:0">
+
+<!-- ============ the print (background) ============ -->
+<svg id="bg" class="a inkin" style="left:0;top:0;--dl:.15s" width="1200" height="750" viewBox="0 0 1200 750" aria-hidden="true">
+  <clipPath id="printclip"><path d="M30 31 L400 27 L820 32 L1171 28 L1173 300 L1169 560 L1172 721 L760 724 L360 720 L28 723 L31 420z"/></clipPath>
+  <g clip-path="url(#printclip)">
+    <g id="bg-static" filter="url(#rgS)"></g>
+    <g id="bg-cuts"></g>
+    <rect x="0" y="0" width="1200" height="750" filter="url(#grain)" style="mix-blend-mode:lighten"/>
+  </g>
+</svg>
+<svg class="a" style="left:0;top:0;pointer-events:none;mix-blend-mode:multiply;opacity:.5" width="1200" height="750" aria-hidden="true"><rect width="1200" height="750" filter="url(#fleck)"/></svg>
+
+<!-- pencil marks in the margin -->
+<div class="a pc write" style="left:44px;top:722px;font-size:19px;--dl:3.0s">3/20</div>
+<div class="a pc write" style="left:560px;top:722px;font-size:19px;letter-spacing:.3em;--dl:3.15s">Rainstorm</div>
+<svg class="a write" style="left:930px;top:726px;--dl:3.3s" width="120" height="20" aria-hidden="true"><path d="M2 14c8-12 12-12 10 0s10-10 16-8-4 10 4 9 10-12 14-10 0 9 6 8 14-6 22-6 10 3 20 1" stroke="#7a766c" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+
+<!-- ============ DESKTOP ============ -->
+<div class="dev" id="desk" style="left:262px;top:84px;--d:1.0s">
+  <div class="frm"></div><div class="stand"></div>
+  <div class="vp"><div class="scr">
+    <!-- top bar -->
+    <div class="blk cv" style="left:28px;top:16px;padding:8px 12px;font-size:34px">Rainstorm</div>
+    <div class="a" style="left:150px;top:24px"><span class="tab on">Mount Bei Ling</span><span class="tab">South Creek</span><span class="tab">Stone Gate</span><span class="tab" style="font-weight:500">＋ Add</span></div>
+    <div class="a sr" style="right:30px;top:28px;font-size:17px">October 20th Tuesday · 16:40</div>
+    <div class="rule" style="left:24px;top:78px;width:1232px;height:5px"></div>
+
+    <!-- main woodcut -->
+    <div class="a" style="left:24px;top:98px;width:770px;height:508px;overflow:hidden">
+      <svg id="sc-desk" class="inkin" style="--dl:1.25s" width="770" height="536" viewBox="0 0 770 536" aria-hidden="true">
+        <g class="st" filter="url(#rgS)"></g><g class="cuts"></g>
+        <rect width="770" height="536" filter="url(#grain)" style="mix-blend-mode:lighten"/>
+      </svg>
+    </div>
+    <div class="a stamp" style="left:44px;top:118px;background:var(--paper2);padding:14px 22px 16px;--dl:1.85s;filter:url(#rgF)">
+      <div class="sr" style="font-size:15px;letter-spacing:.2em">Now · Yamaguchi Village</div>
+      <div class="cv jit" style="font-size:118px;margin-top:6px">14°</div>
+      <div class="cv jit" style="font-size:40px;margin-top:4px">Heavy rain</div>
+      <div class="sr" style="font-size:15px;margin-top:10px">Feel it 11° · Northeast wind 5 Level</div>
+    </div>
+
+    <!-- hourly -->
+    <div class="a sb" style="left:24px;top:662px;font-size:17px">Hourly</div>
+    <svg class="a" id="hourly" style="left:80px;top:650px" width="714" height="136" aria-hidden="true"></svg>
+
+    <!-- right column -->
+    <div class="redblk stamp" style="left:820px;top:98px;width:436px;padding:16px 20px;--dl:2.0s;filter:url(#rgF)">
+      <div class="cv" style="font-size:30px">Details</div>
+      <div class="sr" style="font-size:16px;margin-top:8px;line-height:1.6">17 Its now 21 h, Cumulative rainfall 30–45 millimeters. Path is slippery, Avoid the stream. </div>
+    </div>
+    <div id="cells" class="a" style="left:820px;top:236px;width:436px;height:230px"></div>
+    <div class="rule" style="left:820px;top:480px;width:436px;height:4px"></div>
+    <div class="a sb" style="left:820px;top:494px;font-size:17px">7 days</div>
+    <div id="week-d" class="a" style="left:820px;top:526px;width:436px"></div>
+  </div></div>
+</div>
+
+<!-- ============ TABLET ============ -->
+<div class="dev" id="tab" style="left:872px;top:200px;--rot:2deg;--d:1.3s">
+  <div class="frm"></div>
+  <div class="vp"><div class="scr">
+    <div class="cv jit" style="position:absolute;left:36px;top:34px;font-size:60px">Rainfall</div>
+    <div class="a sr" style="left:182px;top:52px;font-size:20px">North Ridge and beyond · Next two hours</div>
+    <div class="a sb" style="right:36px;top:46px;font-size:30px">16:40</div>
+    <div class="rule" style="left:30px;top:118px;width:760px;height:6px"></div>
+    <div class="a" style="left:30px;top:140px;width:760px;height:640px;overflow:hidden">
+      <svg id="sc-map" class="inkin" style="--dl:1.55s" width="760" height="640" viewBox="0 0 760 640" aria-hidden="true">
+        <g class="st" filter="url(#rgS)"></g><g class="cuts"></g>
+        <rect width="760" height="640" filter="url(#grain)" style="mix-blend-mode:lighten"/>
+        <g class="labels"></g>
+      </svg>
+    </div>
+    <!-- time slider -->
+    <svg class="a" id="slider" style="left:30px;top:806px" width="760" height="80" aria-hidden="true"></svg>
+    <div class="rule" style="left:30px;top:900px;width:760px;height:4px"></div>
+    <div id="week-t" class="a" style="left:30px;top:918px;width:760px;height:240px"></div>
+  </div></div>
+</div>
+
+<!-- ============ WATCH ============ -->
+<div class="dev" id="wat" style="left:648px;top:528px;--d:1.8s">
+  <i class="strap t"><i style="top:14px"></i><i style="top:26px"></i></i><i class="strap b"><i style="bottom:14px"></i><i style="bottom:26px"></i></i>
+  <div class="frm"></div>
+  <div class="vp"><div class="scr">
+    <svg id="sc-wat" class="a inkin" style="left:0;top:0;--dl:2.1s" width="198" height="242" viewBox="0 0 198 242" aria-hidden="true"><g class="st" filter="url(#rgS)"></g><g class="cuts"></g></svg>
+    <div class="a sr" style="left:30px;top:20px;font-size:15px;color:var(--paper2)">Mount Bei Ling · 16:40</div>
+    <div class="a cv stamp" style="left:24px;top:48px;font-size:96px;color:var(--paper2);--dl:2.35s"><span class="jit">14</span><span style="font-size:52px;vertical-align:top">°</span></div>
+    <svg class="a stamp" style="left:146px;top:12px;--dl:2.45s" width="30" height="30"><use href="#i-drop"/></svg>
+    <div class="a cv" style="left:30px;top:150px;font-size:28px;color:var(--paper2)">Heavy rain</div>
+    <div class="a sb" style="left:104px;top:154px;font-size:22px;color:var(--red)">85%</div>
+  </div></div>
+</div>
+
+<!-- ============ PHONE ============ -->
+<div class="dev" id="pho" style="left:92px;top:292px;--rot:-3deg;--d:1.55s">
+  <div class="frm"></div>
+  <div class="vp"><div class="scr">
+    <div class="a" style="left:0;top:0;width:360px;height:400px;overflow:hidden">
+      <svg id="sc-pho" class="inkin" style="--dl:1.8s" width="360" height="400" viewBox="0 0 360 400" aria-hidden="true">
+        <g class="st" filter="url(#rgS)"></g><g class="cuts"></g>
+        <rect width="360" height="400" filter="url(#grain)" style="mix-blend-mode:lighten"/>
+      </svg>
+    </div>
+    <div class="a sr" style="left:24px;top:12px;font-size:14px;color:var(--paper2)">16:40</div>
+    <div class="a sr" style="right:24px;top:12px;font-size:13px;color:var(--paper2)">▮▮▮ 78%</div>
+    <div class="a cv" style="left:22px;top:44px;font-size:26px;color:var(--paper2)">Mount Bei Ling · Yamaguchi Village</div>
+    <div class="cv a stamp" style="left:16px;top:414px;font-size:120px;--dl:2.3s"><span class="jit">14</span><span style="font-size:64px;vertical-align:top;margin-left:2px">°</span></div>
+    <div class="a stamp" style="left:226px;top:424px;--dl:2.4s">
+      <div class="cv jit" style="font-size:46px">Heavy rain</div>
+      <div class="sr" style="font-size:14px;margin-top:8px;line-height:1.6">Feel it 11°<br>Northeast wind 5 Level</div>
+    </div>
+    <div class="rule" style="left:18px;top:556px;width:324px;height:4px"></div>
+    <div id="hrs-p" class="a" style="left:18px;top:566px;width:324px;height:96px"></div>
+    <div class="redblk" style="left:18px;top:672px;width:324px;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;filter:url(#rgF)">
+      <span class="cv" style="font-size:20px">In the evening · carry umbrella</span><span class="sb" style="font-size:16px">17:20</span>
+    </div>
+  </div></div>
+</div>
+
+</div>
+<button id="replay" type="button">Replay</button>
+</div></div>
+
+<script>
+(function(){
+var stage=document.getElementById('stage');
+function fit(){var s=Math.min(innerWidth/1200,innerHeight/750);stage.style.transform='scale('+s+')';}
+fit();addEventListener('resize',fit);
+
+var INK='#16130f',PAPER='#ece2cb',PAPER2='#efe7d3',RED='#c2361e';
+var NS='http://www.w3.org/2000/svg';
+function E(tag,at,par){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e;}
+function rng(seed){return function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};}
+function f(n){return n.toFixed(1);}
+
+/* a V-gouge: pointed at both ends, widest near where the tool went in */
+function leaf(x1,y1,x2,y2,w){
+  var dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,t=.36,px=x1+dx*t,py=y1+dy*t;
+  return 'M'+f(x1)+','+f(y1)+'Q'+f(px+nx*w)+','+f(py+ny*w)+' '+f(x2)+','+f(y2)+'Q'+f(px-nx*w)+','+f(py-ny*w)+' '+f(x1)+','+f(y1)+'Z';
+}
+/* a curved gouge along an elliptic arc */
+function arcG(cx,cy,rx,ry,a0,a1,w,R){
+  var n=20,o=[],q=[];
+  for(var i=0;i<=n;i++){
+    var t=i/n,a=a0+(a1-a0)*t,wb=1+(R()-.5)*.05;
+    var x=cx+Math.cos(a)*rx*wb,y=cy+Math.sin(a)*ry*wb;
+    var nx=Math.cos(a)*ry,ny=Math.sin(a)*rx,nl=Math.hypot(nx,ny);nx/=nl;ny/=nl;
+    var hw=w*Math.pow(Math.sin(Math.PI*t),.75)/2;
+    o.push(f(x+nx*hw)+','+f(y+ny*hw));q.unshift(f(x-nx*hw)+','+f(y-ny*hw));
+  }
+  return {d:'M'+o.join('L')+'L'+q.join('L')+'Z',x:cx+Math.cos(a0)*rx,y:cy+Math.sin(a0)*ry};
+}
+function cut(par,d,ox,oy,col,dl){
+  var p=E('path',{d:d,fill:col},par);p.setAttribute('class','cut');
+  p.style.transformOrigin=f(ox)+'px '+f(oy)+'px';p.style.setProperty('--dl',dl.toFixed(3)+'s');return p;
+}
+function poly(par,pts,fill,extra){var a={points:pts.map(function(p){return p.join(',');}).join(' '),fill:fill};for(var k in extra)a[k]=extra[k];return E('polygon',a,par);}
+function inPoly(x,y,pts){var c=false;for(var i=0,j=pts.length-1;i<pts.length;j=i++){var xi=pts[i][0],yi=pts[i][1],xj=pts[j][0],yj=pts[j][1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;}
+
+/* ---------- one woodcut landscape: storm, setting sun, ridges, a house ---------- */
+function landscape(svg,o){
+  var st=svg.querySelector('.st'),cu=svg.querySelector('.cuts'),R=rng(o.seed);
+  var W=o.w,H=o.h,t0=o.t0,sp=o.spread;
+  function T(){return t0+R()*sp;}
+  E('rect',{x:-20,y:-20,width:W+40,height:H+40,fill:INK},st);
+  // sun, the second block
+  if(o.sun){
+    E('circle',{cx:o.sun[0],cy:o.sun[1],r:o.sun[2],fill:RED,'class':'stamp',style:'--dl:'+(t0+sp*.35)+'s'},st);
+    for(var k=0;k<5;k++){var yy=o.sun[1]-o.sun[2]*.55+k*o.sun[2]*.3,hw=o.sun[2]*(1.25-k*.08);
+      cut(cu,leaf(o.sun[0]-hw,yy+R()*4,o.sun[0]+hw,yy+R()*4-6,4+R()*3),o.sun[0]-hw,yy,INK,T());}
+  }
+  // clouds: billows of curved cuts
+  var clouds=[];
+  o.clouds.forEach(function(c){
+    clouds.push(c);
+    for(var r=1;r>=.3;r-=(o.cstep||.17)+R()*.05){
+      var g=arcG(c[0]+(R()-.5)*6,c[1]+(1-r)*c[3]*.35,c[2]*r,c[3]*r,Math.PI*(1.04+R()*.08),Math.PI*(1.92-R()*.1),o.cw*(0.7+r*.5),R);
+      cut(cu,g.d,g.x,g.y,PAPER,T());
+    }
+  });
+  // rain: falling to the left, a little wind
+  var ang=o.rainAng*Math.PI/180;
+  for(var i=0;i<o.rain;i++){
+    var x=R()*(W+80)-20,y=o.rainTop+R()*(o.rainBot-o.rainTop),skip=false;
+    clouds.forEach(function(c){var dx=(x-c[0])/(c[2]*1.05),dy=(y-c[1])/(c[3]*1.1);if(dx*dx+dy*dy<1&&y<c[1]+4)skip=true;});
+    if(o.sun){var sx=x-o.sun[0],sy=y-o.sun[1];if(sx*sx+sy*sy<o.sun[2]*o.sun[2]*1.3)skip=true;}
+    if(skip)continue;
+    var L=o.rainLen[0]+R()*(o.rainLen[1]-o.rainLen[0]);
+    cut(cu,leaf(x,y,x+Math.cos(ang)*L,y+Math.sin(ang)*L,o.rainW*(.7+R()*.6)),x,y,PAPER,T());
+  }
+  // ridges
+  o.ridges.forEach(function(rd,idx){
+    var pts=rd.pts.concat([[W+20,H+20],[-20,H+20]]);
+    poly(st,pts,rd.fill);
+    var ink=rd.fill===INK?PAPER:INK;
+    // ridge line cut
+    for(var s=0;s<rd.pts.length-1;s++){
+      var a=rd.pts[s],b=rd.pts[s+1];
+      cut(cu,leaf(a[0],a[1]+3,b[0],b[1]+3,rd.edge),a[0],a[1],ink,T());
+    }
+    // slope hatching radiating down from each peak
+    rd.pts.forEach(function(p,j){
+      if(j===0||j===rd.pts.length-1)return;
+      if(!(p[1]<rd.pts[j-1][1]&&p[1]<rd.pts[j+1][1]))return;
+      for(var h=0;h<rd.hatch;h++){
+        var ax=p[0]+(R()-.5)*10,ay=p[1]+8+R()*10;
+        var dir=(R()-.5)*2.4,len=rd.len*(.4+R()*.7);
+        var bx=ax+Math.sin(dir)*len,by=ay+Math.cos(dir)*len*.8;
+        if(!inPoly(bx,by,pts))continue;
+        cut(cu,leaf(ax,ay,bx,by,rd.hw*(.6+R()*.7)),ax,ay,ink,T());
+      }
+    });
+  });
+  // furrows on the near hill, converging on the house
+  if(o.furrows){var F=o.furrows;
+    for(var u=0;u<F.n;u++){
+      var bx2=-40+R()*(W+80),by2=H+10,fr=.18+R()*.5;
+      var ex=bx2+(F.vp[0]-bx2)*fr*1.5,ey=by2+(F.vp[1]-by2)*fr*1.5;
+      var sx2=bx2+(F.vp[0]-bx2)*.02,sy2=by2;
+      if(!inPoly(ex,ey,o.ridges[o.ridges.length-1].pts.concat([[W+20,H+20],[-20,H+20]])))continue;
+      cut(cu,leaf(sx2,sy2,ex,ey,F.w*(.7+R()*.6)),sx2,sy2,INK,T());
+    }
+  }
+  // house, leaning into the wind
+  if(o.house){var hx=o.house[0],hy=o.house[1],s=o.house[2];
+    var g=E('g',{'class':'stamp',style:'--dl:'+(t0+sp*.6)+'s'},st);
+    poly(g,[[hx,hy],[hx+3*s,hy-36*s],[hx+48*s,hy-40*s],[hx+52*s,hy-2*s]],PAPER,{stroke:INK,'stroke-width':3*s});
+    poly(g,[[hx-7*s,hy-34*s],[hx+25*s,hy-70*s],[hx+60*s,hy-36*s]],INK);
+    poly(g,[[hx+12*s,hy-28*s],[hx+25*s,hy-29*s],[hx+25*s,hy-16*s],[hx+12*s,hy-15*s]],RED);
+    poly(g,[[hx+34*s,hy-1*s],[hx+35*s,hy-22*s],[hx+44*s,hy-23*s],[hx+45*s,hy-2*s]],INK);
+  }
+  // trees: pale cypress flames against the dark, bent by the wind
+  (o.trees||[]).forEach(function(t){
+    var x=t[0],y=t[1],h=t[2],lean=t[3],L=[],Rt=[],n=14;
+    var g=E('g',{'class':'stamp',style:'--dl:'+(t0+sp*.55)+'s'},st);
+    E('rect',{x:x-3,y:y-h*.16,width:6,height:h*.18,fill:INK},g);
+    for(var k=0;k<=n;k++){
+      var u=k/n,cx=x+lean*h*u*u,cy=y-h*.12-h*.88*u;
+      var w=h*.15*Math.sin(Math.PI*Math.pow(u,.62))+1,jg=(k%2?1:-.4)*h*.03;
+      L.push([cx-w-jg,cy]);Rt.unshift([cx+w+jg,cy]);
+    }
+    poly(g,L.concat(Rt),PAPER,{stroke:INK,'stroke-width':1.6});
+    for(var v=1;v<n-1;v++){
+      var u2=v/n,cx2=x+lean*h*u2*u2,cy2=y-h*.12-h*.88*u2,w2=h*.15*Math.sin(Math.PI*Math.pow(u2,.62))*.8;
+      cut(cu,leaf(cx2-w2,cy2+h*.04,cx2,cy2-h*.02,1.8),cx2,cy2,INK,T());
+      cut(cu,leaf(cx2+w2,cy2+h*.04,cx2,cy2-h*.02,1.8),cx2,cy2,INK,T());
+    }
+  });
+}
+
+/* ---------- background print ---------- */
+(function(){
+  var svg=document.getElementById('bg');
+  var holder={querySelector:function(s){return s==='.st'?document.getElementById('bg-static'):document.getElementById('bg-cuts');}};
+  landscape(holder,{w:1200,h:750,seed:21,t0:.55,spread:1.3,
+    sun:[178,186,92],
+    clouds:[[480,104,230,76],[955,98,210,70],[1120,262,96,36]],cw:7.5,cstep:.11,
+    rain:420,rainTop:40,rainBot:520,rainAng:106,rainLen:[22,70],rainW:3.2,
+    ridges:[
+      {pts:[[-20,470],[70,402],[140,440],[230,372],[300,430],[380,394],[470,450],[560,404],[650,448],[760,396],[860,452],[960,410],[1060,446],[1220,402]],fill:INK,edge:4,hatch:16,len:70,hw:3},
+      {pts:[[-20,585],[110,540],[260,566],[420,520],[560,548],[700,515],[860,556],[1000,526],[1220,560]],fill:PAPER,edge:5,hatch:0,len:0,hw:0}
+    ],
+    furrows:{n:90,vp:[600,520],w:5},
+    house:[566,560,1.15],
+    trees:[[520,600,120,-.18],[488,610,86,-.22],[700,566,92,-.16]]
+  });
+})();
+
+/* ---------- screen scenes ---------- */
+landscape(document.getElementById('sc-desk'),{w:770,h:536,seed:5,t0:1.45,spread:.95,
+  sun:[548,300,70],clouds:[[250,80,120,50],[420,58,90,40],[640,90,120,48]],cw:6,
+  rain:210,rainTop:20,rainBot:370,rainAng:106,rainLen:[18,52],rainW:2.8,
+  ridges:[
+    {pts:[[-20,372],[60,320],[130,350],[220,284],[300,340],[380,306],[460,356],[540,318],[620,352],[700,300],[790,340]],fill:INK,edge:3.4,hatch:14,len:56,hw:2.6},
+    {pts:[[-20,462],[120,424],[260,446],[400,410],[540,434],[660,404],[790,430]],fill:PAPER,edge:4,hatch:0,len:0,hw:0}
+  ],furrows:{n:60,vp:[520,420],w:4.4},house:[488,432,1.05],trees:[[612,440,104,-.2],[650,446,74,-.24]]});
+
+landscape(document.getElementById('sc-pho'),{w:360,h:400,seed:9,t0:1.95,spread:.85,
+  sun:[262,250,48],clouds:[[100,150,88,36],[272,128,80,32]],cw:5.5,
+  rain:120,rainTop:70,rainBot:300,rainAng:106,rainLen:[14,40],rainW:2.6,
+  ridges:[
+    {pts:[[-20,300],[50,262],[110,284],[180,226],[240,276],[300,250],[380,282]],fill:INK,edge:3,hatch:12,len:44,hw:2.4},
+    {pts:[[-20,358],[90,330],[200,344],[300,322],[380,336]],fill:PAPER,edge:3.5,hatch:0,len:0,hw:0}
+  ],furrows:{n:34,vp:[200,334],w:3.8},house:[176,344,.82],trees:[[268,352,70,-.22]]});
+
+// watch: just the storm, carved
+(function(){
+  var svg=document.getElementById('sc-wat'),cu=svg.querySelector('.cuts'),R=rng(31);
+  E('rect',{x:-10,y:198,width:220,height:60,fill:PAPER2},svg.querySelector('.st'));
+  for(var i=0;i<16;i++){var x=-6+i*14+R()*5,y=200+R()*6;cut(cu,leaf(x,y,x-7,y+40,3.2),x,y,INK,2.25+R()*.4);}
+
+})();
+
+/* ---------- rain map ---------- */
+(function(){
+  var svg=document.getElementById('sc-map'),st=svg.querySelector('.st'),cu=svg.querySelector('.cuts'),lb=svg.querySelector('.labels'),R=rng(77);
+  E('rect',{x:-20,y:-20,width:800,height:680,fill:INK},st);
+  // rain cells, red block, with hatching cut through the black over them
+  var cells=[[230,250,150,110,.9],[470,180,110,80,.6],[560,430,170,120,.75],[120,500,90,60,.4]];
+  cells.forEach(function(c){
+    var pts=[];for(var a=0;a<Math.PI*2;a+=Math.PI/14){var r=1+.16*Math.sin(3*a+c[0])+.08*Math.sin(5*a+c[1]);pts.push([c[0]+Math.cos(a)*c[2]*r,c[1]+Math.sin(a)*c[3]*r]);}
+    poly(st,pts,RED,{'class':'stamp',style:'--dl:2.1s'});
+    var gap=Math.round(26-c[4]*16);
+    for(var x=c[0]-c[2]*1.3;x<c[0]+c[2]*1.3;x+=gap){
+      var y1=c[1]-c[3]*1.3,y2=c[1]+c[3]*1.3;
+      var xs=[],ys=[];for(var t=0;t<=1;t+=.05){var px=x+t*60-30,py=y1+(y2-y1)*t;if(inPoly(px,py,pts)){xs.push(px);ys.push(py);}}
+      if(xs.length>1)cut(cu,leaf(xs[0],ys[0],xs[xs.length-1],ys[ys.length-1],3.2),xs[0],ys[0],INK,1.9+R()*.6);
+    }
+  });
+  // contour lines: carved rings round two summits
+  [[330,330,10,26],[640,120,6,20]].forEach(function(m,mi){
+    for(var k=1;k<=m[2];k++){
+      var r0=m[3]*k,ph=R()*6;
+      for(var s=0;s<5;s++){var a0=s/5*Math.PI*2+ph+R()*.2,a1=a0+Math.PI*2/5-.18-R()*.25;
+        var g=arcG(m[0],m[1],r0*1.25*(1+.06*Math.sin(k+s)),r0*(1+.05*Math.cos(k*2+s)),a0,a1,2.6+k*.08,R);
+        cut(cu,g.d,g.x,g.y,PAPER,1.75+R()*.9);}
+    }
+  });
+  // river: a wide gouge
+  var rv='M-10 600 C 80 560 120 470 210 450 S 330 520 420 470 S 540 330 620 300 S 700 230 780 180';
+  E('path',{d:rv,stroke:PAPER,'stroke-width':14,fill:'none','stroke-linecap':'round','class':'stamp',style:'--dl:1.9s'},st);
+  E('path',{d:rv,stroke:INK,'stroke-width':3,fill:'none','stroke-dasharray':'18 22','class':'stamp',style:'--dl:1.95s'},st);
+  // places
+  var places=[[262,300,'Yamaguchi Village',1],[470,520,'North Hill Town',0],[600,250,'Stone Gate',0],[120,420,'South Creek',0],[410,120,'Eagles Cliffs',0]];
+  places.forEach(function(p){
+    if(p[3]){
+      E('circle',{cx:p[0],cy:p[1],r:17,fill:PAPER2,stroke:INK,'stroke-width':4},lb);
+      E('circle',{cx:p[0],cy:p[1],r:7,fill:RED},lb);
+      E('rect',{x:p[0]+24,y:p[1]-22,width:116,height:44,fill:PAPER2,filter:'url(#rgT)'},lb);
+      var t=E('text',{x:p[0]+34,y:p[1]+10,'font-family':'Noto Sans SC','font-weight':900,'font-size':28,fill:INK},lb);t.textContent=p[2];
+    }else{
+      E('rect',{x:p[0]-7,y:p[1]-7,width:14,height:14,fill:PAPER2},lb);
+      var t2=E('text',{x:p[0]+14,y:p[1]+8,'font-family':'Noto Serif SC','font-weight':700,'font-size':22,fill:PAPER2},lb);t2.textContent=p[2];
+    }
+  });
+  // wind: carved chevrons
+  for(var w=0;w<6;w++){var wx=60+w*120+R()*30,wy=60+R()*30;E('path',{d:'M'+wx+' '+wy+'l-16 10 16 10',stroke:PAPER,'stroke-width':4,fill:'none'},lb);}
+  var leg=E('g',{},lb);
+  E('rect',{x:560,y:580,width:180,height:44,fill:PAPER2,filter:'url(#rgT)'},leg);
+  [[574,.4],[624,.6],[674,.9]].forEach(function(z){E('rect',{x:z[0],y:592,width:22,height:22,fill:RED},leg);for(var q=0;q<4;q++)E('line',{x1:z[0]+q*(6-z[1]*3),y1:614,x2:z[0]+q*(6-z[1]*3)+8,y2:592,stroke:INK,'stroke-width':1.4+z[1]*1.2},leg);});
+  var lt=E('text',{x:704,y:611,'font-family':'Noto Serif SC','font-size':18,'font-weight':700,fill:INK},leg);lt.textContent='John';
+})();
+
+/* ---------- slider ---------- */
+(function(){
+  var s=document.getElementById('slider');
+  E('rect',{x:0,y:8,width:64,height:64,fill:INK,filter:'url(#rgT)'},s);
+  E('path',{d:'M24 24l22 16-22 16z',fill:PAPER2},s);
+  E('path',{d:'M90 40 L760 40',stroke:INK,'stroke-width':5,filter:'url(#rgT)'},s);
+  for(var i=0;i<=24;i++){var x=90+i*(670/24),big=i%6===0;E('rect',{x:x-1.5,y:big?24:32,width:3,height:big?32:16,fill:INK},s);}
+  ['16:00','16:30','17:00','17:30','18:00'].forEach(function(t,i){var tx=E('text',{x:90+i*167.5,y:76,'text-anchor':i===0?'start':i===4?'end':'middle','font-family':'Noto Serif SC','font-size':17,fill:INK},s);tx.textContent=t;});
+  E('rect',{x:90+670*(40/120)-9,y:14,width:18,height:52,fill:RED,'class':'stamp',style:'--dl:2.3s'},s);
+})();
+
+/* ---------- weekly + hourly data ---------- */
+var week=[['Today','i-rain','Heavy rain',10,14,85],['Wednesday','i-shower','Rain shower',9,13,70],['Thursday','i-cloud','Ugly',8,15,20],['Friday','i-sun','Clear',7,17,0],['Saturday','i-part','Cloudy',9,18,10],['Sunday','i-shower','Rainy',10,16,55],['Monday','i-cloud','Ugly',9,14,30]];
+(function(){
+  var box=document.getElementById('week-d'),h='';
+  week.forEach(function(d,i){
+    var y=i*38,l=(d[3]-6)/13*150,r=(d[4]-6)/13*150;
+    h+='<div class="a" style="left:0;top:'+y+'px;width:436px;height:38px;border-bottom:2px solid var(--ink);display:flex;align-items:center;font-size:17px">'+
+      '<span class="sb" style="width:58px">'+d[0]+'</span><svg width="30" height="30"><use href="#'+d[1]+'"/></svg><span class="sr" style="width:52px;margin-left:8px">'+d[2]+'</span>'+
+      '<span class="sr" style="width:30px;text-align:right">'+d[3]+'°</span><span style="position:relative;width:170px;height:14px;margin:0 10px"><i class="a" style="left:'+l+'px;width:'+(r-l)+'px;top:2px;height:10px;background:var(--ink);filter:url(#rgT)"></i></span>'+
+      '<span class="sr" style="width:30px">'+d[4]+'°</span><span class="sb" style="margin-left:auto;color:'+(d[5]>=50?'var(--red)':'var(--ink)')+'">'+d[5]+'%</span></div>';
+  });
+  box.innerHTML=h;
+  // tablet week: columns with carved rain blocks
+  var tb=document.getElementById('week-t'),t='';
+  week.forEach(function(d,i){
+    var x=i*(760/7);
+    t+='<div class="a" style="left:'+x+'px;top:0;width:'+(760/7)+'px;height:240px;text-align:center;'+(i?'border-left:3px solid var(--ink)':'')+'">'+
+       '<div class="sb" style="font-size:22px;margin-top:6px">'+d[0]+'</div><svg style="margin:8px auto 0" width="56" height="56"><use href="#'+d[1]+'"/></svg>'+
+       '<div class="sb" style="font-size:24px;margin-top:4px">'+d[4]+'°</div><div class="sr" style="font-size:18px">'+d[3]+'°</div>'+
+       '<svg style="margin:8px auto 0" width="60" height="60"><rect class="grow" style="--dl:'+(2.2+i*.05)+'s" x="14" y="'+(60-d[5]*.56)+'" width="32" height="'+(d[5]*.56+.01)+'" fill="'+(d[5]>=50?RED:INK)+'" filter="url(#rgT)"/></svg>'+
+       '</div>';
+  });
+  tb.innerHTML=t;
+  // desktop detail cells
+  var cells=[['Details','85%'],['Northeast wind','5 Level'],['Humidity','92%'],['Pressure','1006'],['Visibility','4 kilometer'],['Sunset','17:41']],c='';
+  cells.forEach(function(v,i){var x=(i%3)*146,y=Math.floor(i/3)*112;
+    c+='<div class="cell" style="left:'+x+'px;top:'+y+'px;width:146px;height:112px;padding:14px 0 0 '+(i%3?16:0)+'px;'+(i%3?'border-left:3px solid var(--ink);':'')+(i>2?'border-top:3px solid var(--ink);':'')+'"><span class="sr" style="font-size:15px">'+v[0]+'</span><b class="cv" style="font-size:40px;margin-top:10px">'+v[1]+'</b></div>';});
+  document.getElementById('cells').innerHTML=c;
+  // phone hours
+  var hp=[['Now','i-rain','14°'],['17 h','i-rain','13°'],['18 h','i-rain','13°'],['19 h','i-shower','12°'],['20 h','i-shower','12°']],p='';
+  hp.forEach(function(v,i){p+='<div class="a" style="left:'+(i*64.8)+'px;top:0;width:64.8px;text-align:center"><div class="sr" style="font-size:13px;margin-top:6px">'+v[0]+'</div><svg style="margin:2px auto" width="40" height="40"><use href="#'+v[1]+'"/></svg><div class="sb" style="font-size:17px">'+v[2]+'</div></div>';});
+  document.getElementById('hrs-p').innerHTML=p;
+  // desktop hourly chart
+  var s=document.getElementById('hourly'),temps=[14,14,13,13,12,12,12,11,11,11,10,10],rain=[3.2,5.8,8.4,9.1,7.6,5.0,3.1,2.0,1.2,.6,.3,.1];
+  var cw=714/12,pts=[];
+  temps.forEach(function(tv,i){
+    var x=i*cw+cw/2,bh=rain[i]/9.1*58;
+    var r=E('rect',{x:f(x-cw*.32),y:f(130-bh),width:f(cw*.64),height:f(bh+.01),fill:rain[i]>=5?RED:INK,filter:'url(#rgT)','class':'grow'},s);r.style.setProperty('--dl',(2.1+i*.04)+'s');
+    pts.push([x,34+(14-tv)*9]);
+    var lab=E('text',{x:f(x),y:f(130-bh-6),'text-anchor':'middle','font-family':'Noto Serif SC','font-size':12,fill:INK},s);lab.textContent=rain[i].toFixed(1);
+  });
+  E('polyline',{points:pts.map(function(p){return f(p[0])+','+f(p[1]);}).join(' '),fill:'none',stroke:INK,'stroke-width':4,'stroke-linejoin':'bevel',filter:'url(#rgT)'},s);
+  pts.forEach(function(p,i){
+    E('rect',{x:f(p[0]-5),y:f(p[1]-5),width:10,height:10,fill:PAPER2,stroke:INK,'stroke-width':2.5},s);
+    var t1=E('text',{x:f(p[0]),y:f(p[1]-11),'text-anchor':'middle','font-family':'Noto Sans SC','font-weight':900,'font-size':15,fill:INK},s);t1.textContent=temps[i]+'°';
+    var hr=(16+i)%24;var t2=E('text',{x:f(p[0]),y:f(-4),'text-anchor':'middle','font-family':'Noto Serif SC','font-size':12,fill:INK},s);t2.textContent=(i===0?'Now':hr+'h');
+  });
+})();
+
+/* carved letters: each glyph sits a little off its neighbours */
+(function(){
+  var R=rng(13);
+  [].forEach.call(document.querySelectorAll('.jit'),function(el){
+    var t=el.textContent;el.textContent='';
+    for(var i=0;i<t.length;i++){var sp=document.createElement('span');sp.textContent=t[i];
+      sp.style.transform='rotate('+((R()-.5)*6).toFixed(1)+'deg) translateY('+((R()-.5)*4).toFixed(1)+'px)';el.appendChild(sp);}
+  });
+})();
+
+/* play */
+var endT;
+function play(){
+  clearTimeout(endT);endT=setTimeout(function(){stage.classList.remove('play');},4600);
+  stage.classList.remove('play','pre');void stage.offsetWidth;stage.classList.add('play');
+  var m=location.hash.match(/t=(\d+)/);
+  if(m){clearTimeout(endT);var t=+m[1];document.getAnimations().forEach(function(a){a.pause();a.currentTime=t;});}
+}
+document.getElementById('replay').addEventListener('click',play);
+var started=false;function go(){if(!started){started=true;play();}}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go);setTimeout(go,3000);
+})();
+</script>
+</body>
+</html>

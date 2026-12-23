@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colorful walls</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="cjk" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900&family=ZCOOL+QingKe+HuangYou&display=block">
+<style>
+:root{
+  --y:#F2C12E; --r:#D3302A; --b:#1F5DB3; --g:#2E8A4A; --p:#E9809F; --k:#151515; --w:#FAF7EF; --earth:#B9773F;
+  --by:1.15s; --br:1.5s; --bb:1.85s; --bg:2.2s; --bp:2.5s;
+  --strip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='20'%3E%3Crect width='96' height='20' fill='%23FAF7EF'/%3E%3Cg stroke='%23151515' stroke-width='2.4' stroke-linejoin='miter'%3E%3Cpath d='M0 20 12 3 24 20Z' fill='%23F2C12E'/%3E%3Cpath d='M24 20 36 3 48 20Z' fill='%23D3302A'/%3E%3Cpath d='M48 20 60 3 72 20Z' fill='%231F5DB3'/%3E%3Cpath d='M72 20 84 3 96 20Z' fill='%232E8A4A'/%3E%3C/g%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#7E4524}
+body{font-family:"Noto Sans SC",sans-serif;color:var(--k);-webkit-font-smoothing:antialiased}
+#scene{position:absolute;left:50%;top:50%;width:1200px;height:750px;transform:translate(-50%,-50%);transform-origin:50% 50%;overflow:hidden;background:var(--earth)}
+.zc{font-family:"ZCOOL QingKe HuangYou",sans-serif;font-weight:400}
+
+svg.wall{position:absolute;left:0;top:0;width:1200px;height:750px}
+.fy{fill:var(--y)}.fr{fill:var(--r)}.fb{fill:var(--b)}.fg{fill:var(--g)}.fp{fill:var(--p)}.fk{fill:var(--k)}
+.ol,.ol0{fill:none;stroke:var(--k);stroke-width:5;stroke-linejoin:miter}
+.wallfill{fill:var(--w)}
+
+.dev{position:absolute;transform-origin:0 0}
+.bez{position:relative;background:var(--k);box-shadow:0 18px 30px -16px rgba(60,30,10,.55)}
+.scr{position:relative;overflow:hidden;background:var(--w)}
+.mon{left:352px;top:222px;scale:.38}
+.mon .bez{padding:14px;border-radius:12px}
+.mon .scr{width:1280px;height:800px;border-radius:2px}
+.neck{position:absolute;left:588px;top:534px;width:24px;height:64px;background:var(--k)}
+.base{position:absolute;left:546px;top:594px;width:108px;height:7px;background:var(--k)}
+.tab{left:92px;top:288px;scale:.255}
+.tab .bez{padding:22px;border-radius:44px}
+.tab .scr{width:820px;height:1180px;border-radius:24px}
+.pho{left:884px;top:317px;scale:.37}
+.pho .bez{padding:12px;border-radius:50px}
+.pho .scr{width:360px;height:740px;border-radius:40px}
+.wat{left:1062px;top:476px;scale:.4}
+.wat .bez{padding:11px;border-radius:54px;box-shadow:0 0 0 4px var(--y),0 0 0 7px var(--k),0 14px 22px -12px rgba(60,30,10,.5)}
+.wat .scr{width:198px;height:242px;border-radius:42px}
+.band{position:absolute;left:1083px;width:46px;background:repeating-linear-gradient(180deg,var(--r) 0 8px,var(--k) 8px 10px,var(--y) 10px 18px,var(--k) 18px 20px,var(--b) 20px 28px,var(--k) 28px 30px);box-shadow:inset 0 0 0 2px var(--k)}
+.band.t{top:446px;height:34px}
+.band.b{top:578px;height:22px}
+
+.box{border:3px solid var(--k);box-shadow:inset 0 0 0 3px var(--w)}
+.sw{border:3px solid var(--k);box-shadow:inset 0 0 0 3px var(--w)}
+.sy{background:var(--y)}.sr{background:var(--r)}.sb{background:var(--b)}.sg{background:var(--g)}.sp{background:var(--p)}.sk{background:var(--k)}.sw0{background:var(--w)}
+.strip{height:20px;background:var(--strip);background-size:96px 20px;border-top:3px solid var(--k);border-bottom:3px solid var(--k);box-sizing:content-box}
+.btn{display:flex;align-items:center;justify-content:center;border:3px solid var(--k);font-weight:900;letter-spacing:.1em}
+.btn.k{background:var(--k);color:var(--w)}
+.btn.y{background:var(--y)}
+svg.fac{display:block;width:100%;height:auto}
+.sbar{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+
+.p-sb{position:absolute;left:26px;right:26px;top:14px;font-size:13px}
+.p-hd{position:absolute;left:22px;right:22px;top:44px;display:flex;align-items:center;justify-content:space-between}
+.p-hd .logo{font-size:36px;line-height:1;letter-spacing:.04em}
+.av{width:36px;height:36px;border:3px solid var(--k);background:conic-gradient(var(--r) 0 25%,var(--y) 0 50%,var(--b) 0 75%,var(--g) 0)}
+.p-strip{position:absolute;left:0;right:0;top:98px}
+.p-card{position:absolute;left:20px;right:20px;top:142px;padding:5px;border:3px solid var(--k);background:var(--w)}
+.p-tt{position:absolute;left:22px;right:22px;top:300px;display:flex;align-items:baseline;justify-content:space-between}
+.p-tt b{font-size:19px;font-weight:900}
+.p-tt span{font-size:13px;font-weight:700;color:#555}
+.steps{position:absolute;left:22px;right:22px;top:338px;display:flex;gap:6px}
+.steps i{flex:1;height:30px;border:3px solid var(--k);position:relative}
+.steps i.now{background:repeating-linear-gradient(135deg,var(--r) 0 6px,var(--w) 6px 10px)}
+.steps i.now::after{content:"";position:absolute;left:50%;top:-14px;margin-left:-7px;border:7px solid transparent;border-top-color:var(--k)}
+.p-step{position:absolute;left:22px;top:378px;font-size:13px;font-weight:700}
+.p-step b{font-weight:900}
+.dry{position:absolute;left:20px;right:20px;top:414px;height:150px;border:3px solid var(--k);background:var(--y);display:flex;align-items:center;padding:0 0 0 18px;gap:14px;overflow:hidden}
+.dry .n{font-size:96px;line-height:1;width:112px;text-align:center;background:var(--w);border:3px solid var(--k);padding:6px 0 0;height:110px}
+.dry .t{font-size:15px;font-weight:900;line-height:1.5}
+.dry .t small{display:block;font-size:12px;font-weight:700;margin-top:4px}
+.dry .edge{position:absolute;right:0;top:0;bottom:0;width:26px;border-left:3px solid var(--k);background:repeating-linear-gradient(180deg,var(--r) 0 18px,var(--k) 18px 21px,var(--w) 21px 30px,var(--k) 30px 33px)}
+.p-btn{position:absolute;left:20px;right:20px;top:582px;height:54px;font-size:17px}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:72px;border-top:3px solid var(--k);display:flex;background:var(--w)}
+.tabs div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:700}
+.tabs div+div{border-left:3px solid var(--k)}
+.tabs i{width:20px;height:20px;border:3px solid var(--k)}
+.tabs .on{background:var(--k);color:var(--w)}
+.tabs .on i{border-color:var(--w)}
+
+.t-sb{position:absolute;left:30px;right:30px;top:12px;font-size:14px}
+.t-hd{position:absolute;left:36px;right:36px;top:46px;display:flex;align-items:center;gap:18px}
+.t-hd .ti{font-size:48px;line-height:1}
+.t-hd .sub{font-size:17px;font-weight:700;margin-top:10px}
+.t-hd .sp{flex:1}
+.ib{width:56px;height:56px;border:3px solid var(--k);display:flex;align-items:center;justify-content:center}
+.ib svg{width:26px;height:26px;fill:none;stroke:var(--k);stroke-width:3}
+.t-hd .btn{height:56px;padding:0 26px;font-size:18px}
+.t-strip{position:absolute;left:0;right:0;top:124px}
+.t-can{position:absolute;left:36px;right:36px;top:194px;height:452px;border:3px solid var(--k);background:#EFE8D8;background-image:radial-gradient(#cfc4ad 1.2px,transparent 1.3px);background-size:24px 24px}
+.t-can .fw{position:absolute;left:50px;top:84px;width:644px}
+.dim{position:absolute;font-size:15px;font-weight:900;display:flex;align-items:center;gap:8px}
+.dim::before,.dim::after{content:"";flex:1;height:3px;background:var(--k)}
+.dim.h{left:50px;width:644px;top:40px}
+.dim.v{left:6px;top:84px;height:282px;width:40px;writing-mode:vertical-rl}
+.dim.v::before,.dim.v::after{width:3px;height:auto}
+.sel{position:absolute;border:3px dashed var(--k)}
+.sel i{position:absolute;width:16px;height:16px;background:var(--w);border:3px solid var(--k)}
+.tools{position:absolute;left:36px;right:36px;top:676px;display:flex;gap:14px}
+.tool{flex:1;height:94px;border:3px solid var(--k);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:900}
+.tool svg{width:34px;height:34px}
+.tool.on{background:var(--y)}
+.pal{position:absolute;left:36px;right:36px;top:806px;display:flex;gap:14px;align-items:flex-end}
+.pal .c{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:15px;font-weight:900}
+.pal .c .sw{width:100%;height:110px}
+.pal .c.on .sw{height:150px;border-width:6px;box-shadow:inset 0 0 0 4px var(--w)}
+.pal .c.on{position:relative}
+.pal .c.on::after{content:"";position:absolute;left:50%;bottom:-26px;margin-left:-11px;border:11px solid transparent;border-bottom-color:var(--k)}
+.t-info{position:absolute;left:36px;right:36px;top:1018px;height:118px;border:3px solid var(--k);display:flex;align-items:center;padding:0 0 0 24px;gap:22px}
+.t-info .sw{width:62px;height:62px}
+.t-info .tx{font-size:16px;font-weight:700;line-height:1.6}
+.t-info .tx b{font-size:24px;font-weight:900;display:block}
+.t-info .btn{margin-left:auto;height:100%;padding:0 34px;font-size:19px;border-width:0 0 0 3px}
+
+.side{position:absolute;left:0;top:0;bottom:0;width:236px;background:var(--k);color:var(--w);padding:28px 22px}
+.side .logo{font-size:44px;color:var(--y);line-height:1}
+.side .tri{height:16px;margin:16px -22px 22px;background:var(--strip);background-size:77px 16px}
+.side h6{font-size:12px;letter-spacing:.2em;color:#9a958a;margin:0 0 10px;font-weight:700}
+.prj{display:flex;align-items:center;gap:10px;height:44px;font-size:14px;font-weight:700;margin:0 -10px;padding:0 10px}
+.prj i{width:18px;height:18px;border:2px solid var(--w)}
+.prj.on{background:var(--w);color:var(--k)}
+.prj.on i{border-color:var(--k)}
+.side .nav{position:absolute;left:22px;right:22px;bottom:26px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.side .nav span{height:40px;border:2px solid var(--w);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.side .nav .on{background:var(--y);color:var(--k);border-color:var(--y)}
+.top{position:absolute;left:236px;right:0;top:0;height:76px;display:flex;align-items:center;padding:0 28px;gap:18px;border-bottom:3px solid var(--k)}
+.top .ti{font-size:24px;font-weight:900}
+.top .meta{font-size:14px;font-weight:700;color:#555}
+.top .tb{margin-left:auto;display:flex}
+.top .tb span{height:42px;padding:0 20px;border:3px solid var(--k);display:flex;align-items:center;font-size:14px;font-weight:900}
+.top .tb span+span{border-left:0}
+.top .tb .on{background:var(--k);color:var(--w)}
+.d-can{position:absolute;left:262px;top:100px;width:620px;height:360px;border:3px solid var(--k);background:#EFE8D8;background-image:radial-gradient(#cfc4ad 1.1px,transparent 1.2px);background-size:20px 20px}
+.d-can .fw{position:absolute;left:44px;top:58px;width:550px}
+.d-can .dim.h{left:44px;width:550px;top:22px;font-size:13px}
+.d-can .dim.v{left:4px;top:58px;height:241px;width:34px;font-size:13px}
+.usage{position:absolute;left:262px;top:478px;width:620px}
+.usage h5,.proc h5,.list h5{font-size:13px;font-weight:900;letter-spacing:.16em;margin-bottom:10px}
+.bar{display:flex;height:34px;border:3px solid var(--k)}
+.bar i{height:100%}
+.bar i+i{border-left:3px solid var(--k)}
+.proc{position:absolute;left:262px;top:562px;width:620px}
+.pr{display:flex;gap:8px}
+.pr div{flex:1;border:3px solid var(--k);height:112px;padding:10px 8px;font-size:12px;font-weight:700;position:relative;display:flex;flex-direction:column;justify-content:space-between}
+.pr div b{font-size:22px;font-weight:900;line-height:1}
+.pr .dn{background:var(--w)}
+.pr .now{background:var(--r);color:var(--w);flex:1.6}
+.pr .now .tm{font-size:12px}
+.pr .now .tm b{font-size:30px}
+.pr .sw-mini{width:22px;height:22px;border:3px solid var(--k)}
+.list{position:absolute;left:906px;right:24px;top:100px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{font-size:11px;text-align:left;padding:0 0 8px;color:#555;font-weight:700}
+.tbl td{height:46px;border-top:3px solid var(--k);font-weight:700}
+.tbl td.n{font-weight:900;text-align:right}
+.tbl .sw{display:inline-block;width:26px;height:26px;vertical-align:middle;border-width:3px;box-shadow:inset 0 0 0 2px var(--w)}
+.tbl .lack{color:var(--r);font-weight:900}
+.tbl tr.sum td{border-top:6px solid var(--k);font-size:15px;font-weight:900}
+.list .btn{height:52px;margin-top:20px;font-size:15px}
+.list .note{font-size:12px;font-weight:700;margin-top:12px;line-height:1.6;color:#555}
+
+.w-strip{position:absolute;left:0;right:0;top:0;height:46px;background:var(--strip);background-size:72px 15px;background-position:0 28px;background-repeat:repeat-x;border-bottom:3px solid var(--k)}
+.w-clk{position:absolute;left:0;right:0;top:8px;text-align:center;font-size:13px;font-weight:900}
+.w-n{position:absolute;left:0;right:0;top:56px;text-align:center;font-size:86px;line-height:1}
+.w-u{position:absolute;left:0;right:0;top:142px;text-align:center;font-size:13px;font-weight:900}
+.w-bl{position:absolute;left:26px;right:26px;top:174px;display:flex;gap:4px}
+.w-bl i{flex:1;height:22px;border:3px solid var(--k)}
+.w-t{position:absolute;left:0;right:0;top:204px;text-align:center;font-size:11px;font-weight:700}
+
+.replay{position:absolute;right:10px;bottom:10px;width:30px;height:30px;border:3px solid var(--k);background:var(--w);color:var(--k);cursor:pointer;opacity:.55}
+.replay:hover{opacity:1;background:var(--y)}
+.replay svg{width:14px;height:14px;display:block;margin:auto}
+
+.run .ol,.run .ol0{stroke-dasharray:1;animation:draw .5s calc(.3s + var(--i,0)*.75s) cubic-bezier(.45,0,.4,1) both}
+.run .fk{animation:paint .25s calc(.3s + var(--i,0)*.75s) ease-out both}
+.run .fy{animation:paint .3s calc(var(--by) + var(--i,0)*.3s) ease-out both}
+.run .fr{animation:paint .3s calc(var(--br) + var(--i,0)*.3s) ease-out both}
+.run .fb{animation:paint .3s calc(var(--bb) + var(--i,0)*.3s) ease-out both}
+.run .fg{animation:paint .3s calc(var(--bg) + var(--i,0)*.3s) ease-out both}
+.run .fp{animation:paint .3s calc(var(--bp) + var(--i,0)*.3s) ease-out both}
+.run .uy{animation:paint .3s calc(var(--by) + var(--i,0)*.3s) ease-out both}
+.run .ur{animation:paint .3s calc(var(--br) + var(--i,0)*.3s) ease-out both}
+.run .ub{animation:paint .3s calc(var(--bb) + var(--i,0)*.3s) ease-out both}
+.run .ug{animation:paint .3s calc(var(--bg) + var(--i,0)*.3s) ease-out both}
+.run .up{animation:paint .3s calc(var(--bp) + var(--i,0)*.3s) ease-out both}
+.run .dv{animation:drop .5s var(--t) cubic-bezier(.3,1.45,.55,1) both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes paint{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes drop{from{opacity:0;translate:0 -18px}}
+@media (prefers-reduced-motion:reduce){#scene *{animation:none!important}}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<div id="scene">
+  <svg class="wall" viewBox="0 0 1200 750" aria-hidden="true">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FC1EA"/><stop offset="1" stop-color="#CBE7F5"/></linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9C5C30"/><stop offset="1" stop-color="#7E4524"/></linearGradient></defs>
+    <rect width="1200" height="70" fill="url(#sky)"/>
+    <rect y="600" width="1200" height="76" fill="#D39556"/>
+    <rect y="676" width="1200" height="74" fill="url(#soil)"/>
+    <rect y="676" width="1200" height="14" fill="#6E3E1E" opacity=".35"/>
+    <path d="M0 690h1200" stroke="#A0602F" stroke-width="2" opacity=".5"/>
+    <polygon class="wallfill" points="0,56 0,30 110,30 110,44 520,44 520,30 560,30 560,16 640,16 640,30 680,30 680,44 1090,44 1090,30 1200,30 1200,56 1200,600 0,600"/>
+    <g id="fills">
+<polygon class="fk" points="0,60 1200,60 1200,67 0,67"/>
+<polygon class="fy" points="0,128 32,74 64,128"/>
+<polygon class="fr" points="64,128 96,74 128,128"/>
+<polygon class="fb" points="128,128 160,74 192,128"/>
+<polygon class="fg" points="192,128 224,74 256,128"/>
+<polygon class="fy" points="256,128 288,74 320,128"/>
+<polygon class="fr" points="320,128 352,74 384,128"/>
+<polygon class="fb" points="384,128 416,74 448,128"/>
+<polygon class="fg" points="448,128 480,74 512,128"/>
+<polygon class="fy" points="512,128 544,74 576,128"/>
+<polygon class="fr" points="576,128 608,74 640,128"/>
+<polygon class="fb" points="640,128 672,74 704,128"/>
+<polygon class="fg" points="704,128 736,74 768,128"/>
+<polygon class="fy" points="768,128 800,74 832,128"/>
+<polygon class="fr" points="832,128 864,74 896,128"/>
+<polygon class="fb" points="896,128 928,74 960,128"/>
+<polygon class="fg" points="960,128 992,74 1024,128"/>
+<polygon class="fy" points="1024,128 1056,74 1088,128"/>
+<polygon class="fr" points="1088,128 1120,74 1152,128"/>
+<polygon class="fb" points="1152,128 1184,74 1216,128"/>
+<polygon class="fk" points="0,132 1200,132 1200,139 0,139"/>
+<polygon class="fb" points="30,300 30,265 64,265 64,230 98,230 98,195 132,195 132,160 224,160 224,195 258,195 258,230 292,230 292,265 326,265 326,300"/>
+<polygon class="fr" points="58,300 58,263.333 92,263.333 92,226.667 126,226.667 126,190 230,190 230,226.667 264,226.667 264,263.333 298,263.333 298,300"/>
+<polygon class="fy" points="98,300 98,261 132,261 132,222 224,222 224,261 258,261 258,300"/>
+<polygon class="fg" points="174,238 182,238 182,246 190,246 190,254 198,254 198,262 198,270 190,270 190,278 182,278 182,286 174,286 174,286 174,278 166,278 166,270 158,270 158,262 158,254 166,254 166,246 174,246 174,238"/>
+<polygon class="fp" points="20,312 76,312 76,346 20,346"/>
+<polygon class="fb" points="20,352 76,352 76,386 20,386"/>
+<polygon class="fk" points="36,360 48,378 60,360"/>
+<polygon class="fy" points="20,392 76,392 76,426 20,426"/>
+<polygon class="fr" points="20,432 76,432 76,466 20,466"/>
+<polygon class="fk" points="36,440 48,458 60,440"/>
+<polygon class="fg" points="20,472 76,472 76,506 20,506"/>
+<polygon class="fb" points="20,512 76,512 76,546 20,546"/>
+<polygon class="fk" points="36,520 48,538 60,520"/>
+<polygon class="fy" points="20,552 76,552 76,586 20,586"/>
+<polygon class="fr" points="362,220 398,152 434,220"/>
+<polygon class="fy" points="378,220 398,182 418,220"/>
+<polygon class="fb" points="444,152 516,152 516,166 480,214 444,166"/>
+<polygon class="fy" points="462,152 498,152 480,176"/>
+<polygon class="fg" points="526,220 562,152 598,220"/>
+<polygon class="fr" points="542,220 562,182 582,220"/>
+<polygon class="fy" points="608,152 680,152 680,166 644,214 608,166"/>
+<polygon class="fb" points="626,152 662,152 644,176"/>
+<polygon class="fp" points="690,220 726,152 762,220"/>
+<polygon class="fg" points="706,220 726,182 746,220"/>
+<polygon class="fr" points="772,152 844,152 844,166 808,214 772,166"/>
+<polygon class="fb" points="790,152 826,152 808,176"/>
+<polygon class="fy" points="872,150 1028,212 1184,150 1184,172 1028,234 872,172"/>
+<polygon class="fr" points="872,186 1028,248 1184,186 1184,208 1028,270 872,208"/>
+<polygon class="fb" points="872,222 1028,284 1184,222 1184,244 1028,306 872,244"/>
+<polygon class="fg" points="872,258 1028,320 1184,258 1184,280 1028,342 872,280"/>
+<polygon class="fp" points="1046,384 1076,346 1106,384"/>
+<polygon class="fb" points="1114,384 1144,346 1174,384"/>
+<polygon class="fg" points="1046,430 1076,392 1106,430"/>
+<polygon class="fy" points="1114,430 1144,392 1174,430"/>
+<polygon class="fr" points="858,312 880,312 880,344 858,344"/>
+<polygon class="fy" points="858,352 880,352 880,384 858,384"/>
+<polygon class="fb" points="858,392 880,392 880,424 858,424"/>
+<polygon class="fr" points="858,432 880,432 880,464 858,464"/>
+<polygon class="fy" points="858,472 880,472 880,504 858,504"/>
+<polygon class="fb" points="858,512 880,512 880,544 858,544"/>
+<polygon class="fr" points="858,552 880,552 880,584 858,584"/>
+<polygon class="fk" points="0,600 1200,600 1200,606 0,606"/>
+<polygon class="fy" points="24,612 44,638 24,664 4,638"/>
+<polygon class="fr" points="72,612 92,638 72,664 52,638"/>
+<polygon class="fb" points="120,612 140,638 120,664 100,638"/>
+<polygon class="fg" points="168,612 188,638 168,664 148,638"/>
+<polygon class="fp" points="216,612 236,638 216,664 196,638"/>
+<polygon class="fy" points="264,612 284,638 264,664 244,638"/>
+<polygon class="fr" points="312,612 332,638 312,664 292,638"/>
+<polygon class="fb" points="360,612 380,638 360,664 340,638"/>
+<polygon class="fg" points="408,612 428,638 408,664 388,638"/>
+<polygon class="fp" points="456,612 476,638 456,664 436,638"/>
+<polygon class="fy" points="504,612 524,638 504,664 484,638"/>
+<polygon class="fr" points="552,612 572,638 552,664 532,638"/>
+<polygon class="fb" points="600,612 620,638 600,664 580,638"/>
+<polygon class="fg" points="648,612 668,638 648,664 628,638"/>
+<polygon class="fp" points="696,612 716,638 696,664 676,638"/>
+<polygon class="fy" points="744,612 764,638 744,664 724,638"/>
+<polygon class="fr" points="792,612 812,638 792,664 772,638"/>
+<polygon class="fb" points="840,612 860,638 840,664 820,638"/>
+<polygon class="fg" points="888,612 908,638 888,664 868,638"/>
+<polygon class="fp" points="936,612 956,638 936,664 916,638"/>
+<polygon class="fy" points="984,612 1004,638 984,664 964,638"/>
+<polygon class="fr" points="1032,612 1052,638 1032,664 1012,638"/>
+<polygon class="fb" points="1080,612 1100,638 1080,664 1060,638"/>
+<polygon class="fg" points="1128,612 1148,638 1128,664 1108,638"/>
+<polygon class="fp" points="1176,612 1196,638 1176,664 1156,638"/>
+<polygon class="fk" points="0,670 1200,670 1200,676 0,676"/>
+    </g>
+    <g id="outl"><polyline class="ol0" pathLength="1" points="0,30 110,30 110,44 520,44 520,30 560,30 560,16 640,16 640,30 680,30 680,44 1090,44 1090,30 1200,30"/></g>
+  </svg>
+
+  <div class="dv" style="--t:.1s">
+  <div class="dev tab"><div class="bez"><div class="scr">
+    <div class="t-sb sbar"><span>09:42</span><span>Tuesday 10 month 20 day</span></div>
+    <div class="t-hd">
+      <div><div class="ti zc">Draw pattern</div><div class="sub">Wall Street · Details</div></div>
+      <div class="sp"></div>
+      <div class="ib"><svg viewBox="0 0 26 26"><path d="M9 6 3 12l6 6M3 12h13a6 6 0 0 1 0 12h-4"/></svg></div>
+      <div class="ib"><svg viewBox="0 0 26 26"><path d="M17 6l6 6-6 6M23 12H10a6 6 0 0 0 0 12h4"/></svg></div>
+      <div class="btn k">Export</div>
+    </div>
+    <div class="t-strip strip"></div>
+    <div class="t-can">
+      <div class="dim h">6.4 Mee</div>
+      <div class="dim v">2.8 Mee</div>
+      <div class="fw"><svg class="fac" viewBox="0 0 640 280"><g stroke="#151515" stroke-width="3.2" stroke-linejoin="miter"><polygon fill="#FAF7EF" points="0,0 640,0 640,280 0,280"/>
+<polygon fill="#151515" points="0,0 640,0 640,5 0,5"/>
+<polygon fill="#F2C12E" points="0,36 20,8 40,36" class="uy" style="--i:0.025"/>
+<polygon fill="#D3302A" points="40,36 60,8 80,36" class="ur" style="--i:0.075"/>
+<polygon fill="#1F5DB3" points="80,36 100,8 120,36" class="ub" style="--i:0.125"/>
+<polygon fill="#2E8A4A" points="120,36 140,8 160,36" class="ug" style="--i:0.175"/>
+<polygon fill="#F2C12E" points="160,36 180,8 200,36" class="uy" style="--i:0.225"/>
+<polygon fill="#D3302A" points="200,36 220,8 240,36" class="ur" style="--i:0.275"/>
+<polygon fill="#1F5DB3" points="240,36 260,8 280,36" class="ub" style="--i:0.325"/>
+<polygon fill="#2E8A4A" points="280,36 300,8 320,36" class="ug" style="--i:0.375"/>
+<polygon fill="#F2C12E" points="320,36 340,8 360,36" class="uy" style="--i:0.425"/>
+<polygon fill="#D3302A" points="360,36 380,8 400,36" class="ur" style="--i:0.475"/>
+<polygon fill="#1F5DB3" points="400,36 420,8 440,36" class="ub" style="--i:0.525"/>
+<polygon fill="#2E8A4A" points="440,36 460,8 480,36" class="ug" style="--i:0.575"/>
+<polygon fill="#F2C12E" points="480,36 500,8 520,36" class="uy" style="--i:0.625"/>
+<polygon fill="#D3302A" points="520,36 540,8 560,36" class="ur" style="--i:0.675"/>
+<polygon fill="#1F5DB3" points="560,36 580,8 600,36" class="ub" style="--i:0.725"/>
+<polygon fill="#2E8A4A" points="600,36 620,8 640,36" class="ug" style="--i:0.775"/>
+<polygon fill="#151515" points="0,38 640,38 640,43 0,43"/>
+<polygon fill="#1F5DB3" points="232,250 232,100 250,100 250,82 268,82 268,64 372,64 372,82 390,82 390,100 408,100 408,250" class="ub" style="--i:0.400"/>
+<polygon fill="#F2C12E" points="250,250 250,116 268,116 268,98 372,98 372,116 390,116 390,250" class="uy" style="--i:0.400"/>
+<polygon fill="#D3302A" points="268,250 268,128 372,128 372,250" class="ur" style="--i:0.400"/>
+<polygon fill="#6B4529" points="282,250 282,142 358,142 358,250"/>
+<path d="M301 146v104M320 146v104M339 146v104" stroke="#3E2615" stroke-width="2"/>
+<circle cx="350" cy="200" r="3" fill="#F2C12E"/>
+<polygon fill="#2E8A4A" points="86,92 166,92 166,176 86,176" class="ug" style="--i:0.158"/>
+<polygon fill="#E9809F" points="96,102 156,102 156,166 96,166" class="up" style="--i:0.158"/>
+<polygon fill="#BFD8EA" points="104,110 148,110 148,158 104,158"/>
+<path d="M126 110v48M104 134h44" stroke="#151515" stroke-width="3"/>
+<polygon fill="#2E8A4A" points="474,92 554,92 554,176 474,176" class="ug" style="--i:0.643"/>
+<polygon fill="#E9809F" points="484,102 544,102 544,166 484,166" class="up" style="--i:0.643"/>
+<polygon fill="#BFD8EA" points="492,110 536,110 536,158 492,158"/>
+<path d="M514 110v48M492 134h44" stroke="#151515" stroke-width="3"/>
+<polygon fill="#F2C12E" points="86,214 96,192 106,214" class="uy" style="--i:0.120"/>
+<polygon fill="#1F5DB3" points="106,214 116,192 126,214" class="ub" style="--i:0.145"/>
+<polygon fill="#D3302A" points="126,214 136,192 146,214" class="ur" style="--i:0.170"/>
+<polygon fill="#2E8A4A" points="146,214 156,192 166,214" class="ug" style="--i:0.195"/>
+<polygon fill="#F2C12E" points="474,214 484,192 494,214" class="uy" style="--i:0.605"/>
+<polygon fill="#1F5DB3" points="494,214 504,192 514,214" class="ub" style="--i:0.630"/>
+<polygon fill="#D3302A" points="514,214 524,192 534,214" class="ur" style="--i:0.655"/>
+<polygon fill="#2E8A4A" points="534,214 544,192 554,214" class="ug" style="--i:0.680"/>
+<polygon fill="#D3302A" points="190,60 218,60 218,90 190,90" class="ur" style="--i:0.255"/>
+<polygon fill="#1F5DB3" points="190,98 218,98 218,128 190,128" class="ub" style="--i:0.255"/>
+<polygon fill="#F2C12E" points="190,136 218,136 218,166 190,166" class="uy" style="--i:0.255"/>
+<polygon fill="#E9809F" points="190,174 218,174 218,204 190,204" class="up" style="--i:0.255"/>
+<polygon fill="#2E8A4A" points="190,212 218,212 218,242 190,242" class="ug" style="--i:0.255"/>
+<polygon fill="#2E8A4A" points="422,60 450,60 450,90 422,90" class="ug" style="--i:0.545"/>
+<polygon fill="#E9809F" points="422,98 450,98 450,128 422,128" class="up" style="--i:0.545"/>
+<polygon fill="#F2C12E" points="422,136 450,136 450,166 422,166" class="uy" style="--i:0.545"/>
+<polygon fill="#1F5DB3" points="422,174 450,174 450,204 422,204" class="ub" style="--i:0.545"/>
+<polygon fill="#D3302A" points="422,212 450,212 450,242 422,242" class="ur" style="--i:0.545"/>
+<polygon fill="#F2C12E" points="8,58 44,82 80,58 80,72 44,96 8,72" class="uy" style="--i:0.055"/>
+<polygon fill="#D3302A" points="8,102 44,126 80,102 80,116 44,140 8,116" class="ur" style="--i:0.055"/>
+<polygon fill="#1F5DB3" points="8,146 44,170 80,146 80,160 44,184 8,160" class="ub" style="--i:0.055"/>
+<polygon fill="#2E8A4A" points="8,190 44,214 80,190 80,204 44,228 8,204" class="ug" style="--i:0.055"/>
+<polygon fill="#F2C12E" points="560,58 596,82 632,58 632,72 596,96 560,72" class="uy" style="--i:0.745"/>
+<polygon fill="#D3302A" points="560,102 596,126 632,102 632,116 596,140 560,116" class="ur" style="--i:0.745"/>
+<polygon fill="#1F5DB3" points="560,146 596,170 632,146 632,160 596,184 560,160" class="ub" style="--i:0.745"/>
+<polygon fill="#2E8A4A" points="560,190 596,214 632,190 632,204 596,228 560,204" class="ug" style="--i:0.745"/>
+<polygon fill="#151515" points="0,250 640,250 640,280 0,280"/>
+<polygon fill="#FAF7EF" points="20,254 30,265 20,276 10,265"/>
+<polygon fill="#FAF7EF" points="60,254 70,265 60,276 50,265"/>
+<polygon fill="#FAF7EF" points="100,254 110,265 100,276 90,265"/>
+<polygon fill="#FAF7EF" points="140,254 150,265 140,276 130,265"/>
+<polygon fill="#FAF7EF" points="180,254 190,265 180,276 170,265"/>
+<polygon fill="#FAF7EF" points="220,254 230,265 220,276 210,265"/>
+<polygon fill="#FAF7EF" points="260,254 270,265 260,276 250,265"/>
+<polygon fill="#FAF7EF" points="300,254 310,265 300,276 290,265"/>
+<polygon fill="#FAF7EF" points="340,254 350,265 340,276 330,265"/>
+<polygon fill="#FAF7EF" points="380,254 390,265 380,276 370,265"/>
+<polygon fill="#FAF7EF" points="420,254 430,265 420,276 410,265"/>
+<polygon fill="#FAF7EF" points="460,254 470,265 460,276 450,265"/>
+<polygon fill="#FAF7EF" points="500,254 510,265 500,276 490,265"/>
+<polygon fill="#FAF7EF" points="540,254 550,265 540,276 530,265"/>
+<polygon fill="#FAF7EF" points="580,254 590,265 580,276 570,265"/>
+<polygon fill="#FAF7EF" points="620,254 630,265 620,276 610,265"/></g></svg></div>
+      <div class="sel" style="left:310px;top:142px;width:124px;height:226px"><i style="left:-10px;top:-10px"></i><i style="right:-10px;top:-10px"></i><i style="left:-10px;bottom:-10px"></i><i style="right:-10px;bottom:-10px"></i></div>
+    </div>
+    <div class="tools">
+      <div class="tool"><svg viewBox="0 0 34 34"><path d="M5 29 29 5" stroke="#151515" stroke-width="4"/></svg>Straight line</div>
+      <div class="tool"><svg viewBox="0 0 34 34"><path d="M4 30V22h8v-8h8V6h10v24z" fill="none" stroke="#151515" stroke-width="3.5"/></svg>steps</div>
+      <div class="tool"><svg viewBox="0 0 34 34"><path d="M3 30 17 5l14 25z" fill="none" stroke="#151515" stroke-width="3.5"/></svg>Triangle</div>
+      <div class="tool"><svg viewBox="0 0 34 34"><path d="M17 3 31 17 17 31 3 17z" fill="none" stroke="#151515" stroke-width="3.5"/></svg>Rhombus</div>
+      <div class="tool on"><svg viewBox="0 0 34 34"><path d="M6 16 16 6l12 12-10 10z" fill="#D3302A" stroke="#151515" stroke-width="3.5"/><path d="M27 24c2 3 3 5 3 6a3 3 0 0 1-6 0c0-1 1-3 3-6z" fill="#151515"/></svg>Color in</div>
+    </div>
+    <div class="pal">
+      <div class="c"><div class="sw sw0"></div>White</div>
+      <div class="c"><div class="sw sk"></div>Black</div>
+      <div class="c on"><div class="sw sr ur" style="--i:.1"></div>Reddish-brown</div>
+      <div class="c"><div class="sw sy uy" style="--i:.1"></div>Ming-yeon</div>
+      <div class="c"><div class="sw sb ub" style="--i:.1"></div>cobalt blue</div>
+      <div class="c"><div class="sw sg ug" style="--i:.1"></div>Green grass</div>
+      <div class="c"><div class="sw sp up" style="--i:.1"></div>Peach pink</div>
+    </div>
+    <div class="t-info">
+      <div class="sw sr"></div>
+      <div class="tx"><b>Reddish-brown · Details</b>3.2 square meters · Two floors, please 0.9 IL</div>
+      <div class="btn y">Fill this one</div>
+    </div>
+  </div></div></div>
+  </div>
+
+  <div class="dv" style="--t:.22s">
+  <div class="neck"></div><div class="base"></div>
+  <div class="dev mon"><div class="bez"><div class="scr">
+    <aside class="side">
+      <div class="logo zc">Colorful walls</div>
+      <div class="tri"></div>
+      <h6>My wall</h6>
+      <div class="prj on"><i class="sr"></i>Wall Street · Details</div>
+      <div class="prj"><i class="sb"></i>East wall · Window view</div>
+      <div class="prj"><i class="sg"></i>wall · Side</div>
+      <div class="prj"><i class="sy"></i>Kitchen · Door jamb</div>
+      <div class="nav"><span>Draw pattern</span><span>Color selection</span><span class="on">Use amount</span><span>steps</span></div>
+    </aside>
+    <header class="top"><span class="ti">Wall Street · Details</span><span class="meta">6.4 × 2.8 Mee · 7 Colour</span>
+      <div class="tb"><span>Draw pattern</span><span>Color selection</span><span class="on">Use amount</span><span>steps</span></div></header>
+    <div class="d-can">
+      <div class="dim h">6.4 Mee</div>
+      <div class="dim v">2.8 Mee</div>
+      <div class="fw"><svg class="fac" viewBox="0 0 640 280"><g stroke="#151515" stroke-width="3.2" stroke-linejoin="miter"><polygon fill="#FAF7EF" points="0,0 640,0 640,280 0,280"/>
+<polygon fill="#151515" points="0,0 640,0 640,5 0,5"/>
+<polygon fill="#F2C12E" points="0,36 20,8 40,36" class="uy" style="--i:0.025"/>
+<polygon fill="#D3302A" points="40,36 60,8 80,36" class="ur" style="--i:0.075"/>
+<polygon fill="#1F5DB3" points="80,36 100,8 120,36" class="ub" style="--i:0.125"/>
+<polygon fill="#2E8A4A" points="120,36 140,8 160,36" class="ug" style="--i:0.175"/>
+<polygon fill="#F2C12E" points="160,36 180,8 200,36" class="uy" style="--i:0.225"/>
+<polygon fill="#D3302A" points="200,36 220,8 240,36" class="ur" style="--i:0.275"/>
+<polygon fill="#1F5DB3" points="240,36 260,8 280,36" class="ub" style="--i:0.325"/>
+<polygon fill="#2E8A4A" points="280,36 300,8 320,36" class="ug" style="--i:0.375"/>
+<polygon fill="#F2C12E" points="320,36 340,8 360,36" class="uy" style="--i:0.425"/>
+<polygon fill="#D3302A" points="360,36 380,8 400,36" class="ur" style="--i:0.475"/>
+<polygon fill="#1F5DB3" points="400,36 420,8 440,36" class="ub" style="--i:0.525"/>
+<polygon fill="#2E8A4A" points="440,36 460,8 480,36" class="ug" style="--i:0.575"/>
+<polygon fill="#F2C12E" points="480,36 500,8 520,36" class="uy" style="--i:0.625"/>
+<polygon fill="#D3302A" points="520,36 540,8 560,36" class="ur" style="--i:0.675"/>
+<polygon fill="#1F5DB3" points="560,36 580,8 600,36" class="ub" style="--i:0.725"/>
+<polygon fill="#2E8A4A" points="600,36 620,8 640,36" class="ug" style="--i:0.775"/>
+<polygon fill="#151515" points="0,38 640,38 640,43 0,43"/>
+<polygon fill="#1F5DB3" points="232,250 232,100 250,100 250,82 268,82 268,64 372,64 372,82 390,82 390,100 408,100 408,250" class="ub" style="--i:0.400"/>
+<polygon fill="#F2C12E" points="250,250 250,116 268,116 268,98 372,98 372,116 390,116 390,250" class="uy" style="--i:0.400"/>
+<polygon fill="#D3302A" points="268,250 268,128 372,128 372,250" class="ur" style="--i:0.400"/>
+<polygon fill="#6B4529" points="282,250 282,142 358,142 358,250"/>
+<path d="M301 146v104M320 146v104M339 146v104" stroke="#3E2615" stroke-width="2"/>
+<circle cx="350" cy="200" r="3" fill="#F2C12E"/>
+<polygon fill="#2E8A4A" points="86,92 166,92 166,176 86,176" class="ug" style="--i:0.158"/>
+<polygon fill="#E9809F" points="96,102 156,102 156,166 96,166" class="up" style="--i:0.158"/>
+<polygon fill="#BFD8EA" points="104,110 148,110 148,158 104,158"/>
+<path d="M126 110v48M104 134h44" stroke="#151515" stroke-width="3"/>
+<polygon fill="#2E8A4A" points="474,92 554,92 554,176 474,176" class="ug" style="--i:0.643"/>
+<polygon fill="#E9809F" points="484,102 544,102 544,166 484,166" class="up" style="--i:0.643"/>
+<polygon fill="#BFD8EA" points="492,110 536,110 536,158 492,158"/>
+<path d="M514 110v48M492 134h44" stroke="#151515" stroke-width="3"/>
+<polygon fill="#F2C12E" points="86,214 96,192 106,214" class="uy" style="--i:0.120"/>
+<polygon fill="#1F5DB3" points="106,214 116,192 126,214" class="ub" style="--i:0.145"/>
+<polygon fill="#D3302A" points="126,214 136,192 146,214" class="ur" style="--i:0.170"/>
+<polygon fill="#2E8A4A" points="146,214 156,192 166,214" class="ug" style="--i:0.195"/>
+<polygon fill="#F2C12E" points="474,214 484,192 494,214" class="uy" style="--i:0.605"/>
+<polygon fill="#1F5DB3" points="494,214 504,192 514,214" class="ub" style="--i:0.630"/>
+<polygon fill="#D3302A" points="514,214 524,192 534,214" class="ur" style="--i:0.655"/>
+<polygon fill="#2E8A4A" points="534,214 544,192 554,214" class="ug" style="--i:0.680"/>
+<polygon fill="#D3302A" points="190,60 218,60 218,90 190,90" class="ur" style="--i:0.255"/>
+<polygon fill="#1F5DB3" points="190,98 218,98 218,128 190,128" class="ub" style="--i:0.255"/>
+<polygon fill="#F2C12E" points="190,136 218,136 218,166 190,166" class="uy" style="--i:0.255"/>
+<polygon fill="#E9809F" points="190,174 218,174 218,204 190,204" class="up" style="--i:0.255"/>
+<polygon fill="#2E8A4A" points="190,212 218,212 218,242 190,242" class="ug" style="--i:0.255"/>
+<polygon fill="#2E8A4A" points="422,60 450,60 450,90 422,90" class="ug" style="--i:0.545"/>
+<polygon fill="#E9809F" points="422,98 450,98 450,128 422,128" class="up" style="--i:0.545"/>
+<polygon fill="#F2C12E" points="422,136 450,136 450,166 422,166" class="uy" style="--i:0.545"/>
+<polygon fill="#1F5DB3" points="422,174 450,174 450,204 422,204" class="ub" style="--i:0.545"/>
+<polygon fill="#D3302A" points="422,212 450,212 450,242 422,242" class="ur" style="--i:0.545"/>
+<polygon fill="#F2C12E" points="8,58 44,82 80,58 80,72 44,96 8,72" class="uy" style="--i:0.055"/>
+<polygon fill="#D3302A" points="8,102 44,126 80,102 80,116 44,140 8,116" class="ur" style="--i:0.055"/>
+<polygon fill="#1F5DB3" points="8,146 44,170 80,146 80,160 44,184 8,160" class="ub" style="--i:0.055"/>
+<polygon fill="#2E8A4A" points="8,190 44,214 80,190 80,204 44,228 8,204" class="ug" style="--i:0.055"/>
+<polygon fill="#F2C12E" points="560,58 596,82 632,58 632,72 596,96 560,72" class="uy" style="--i:0.745"/>
+<polygon fill="#D3302A" points="560,102 596,126 632,102 632,116 596,140 560,116" class="ur" style="--i:0.745"/>
+<polygon fill="#1F5DB3" points="560,146 596,170 632,146 632,160 596,184 560,160" class="ub" style="--i:0.745"/>
+<polygon fill="#2E8A4A" points="560,190 596,214 632,190 632,204 596,228 560,204" class="ug" style="--i:0.745"/>
+<polygon fill="#151515" points="0,250 640,250 640,280 0,280"/>
+<polygon fill="#FAF7EF" points="20,254 30,265 20,276 10,265"/>
+<polygon fill="#FAF7EF" points="60,254 70,265 60,276 50,265"/>
+<polygon fill="#FAF7EF" points="100,254 110,265 100,276 90,265"/>
+<polygon fill="#FAF7EF" points="140,254 150,265 140,276 130,265"/>
+<polygon fill="#FAF7EF" points="180,254 190,265 180,276 170,265"/>
+<polygon fill="#FAF7EF" points="220,254 230,265 220,276 210,265"/>
+<polygon fill="#FAF7EF" points="260,254 270,265 260,276 250,265"/>
+<polygon fill="#FAF7EF" points="300,254 310,265 300,276 290,265"/>
+<polygon fill="#FAF7EF" points="340,254 350,265 340,276 330,265"/>
+<polygon fill="#FAF7EF" points="380,254 390,265 380,276 370,265"/>
+<polygon fill="#FAF7EF" points="420,254 430,265 420,276 410,265"/>
+<polygon fill="#FAF7EF" points="460,254 470,265 460,276 450,265"/>
+<polygon fill="#FAF7EF" points="500,254 510,265 500,276 490,265"/>
+<polygon fill="#FAF7EF" points="540,254 550,265 540,276 530,265"/>
+<polygon fill="#FAF7EF" points="580,254 590,265 580,276 570,265"/>
+<polygon fill="#FAF7EF" points="620,254 630,265 620,276 610,265"/></g></svg></div>
+    </div>
+    <div class="usage"><h5>Various sizes</h5>
+      <div class="bar"><i class="sw0" style="flex:9.6"></i><i class="sk" style="flex:2.1"></i><i class="sy uy" style="flex:2.6;--i:.3"></i><i class="sr ur" style="flex:3.2;--i:.3"></i><i class="sb ub" style="flex:2.4;--i:.3"></i><i class="sg ug" style="flex:1.3;--i:.3"></i><i class="sp up" style="flex:.9;--i:.3"></i></div>
+    </div>
+    <div class="proc"><h5>steps</h5>
+      <div class="pr">
+        <div class="dn"><span>1 Brush the white bottom</span><b>✓</b></div>
+        <div class="dn"><span>2 Black line</span><b>✓</b></div>
+        <div class="dn"><span>3 Enter yellow</span><b>✓</b></div>
+        <div class="now ur" style="--i:.4"><span>4 Enter red · Layer 1</span><span class="tm"><b class="zc">18</b> After 1 minute, you can start layer 2</span></div>
+        <div><span>5 Enter blue</span><i class="sw-mini sb ub" style="--i:.4"></i></div>
+        <div><span>6 Enter Green</span><i class="sw-mini sg ug" style="--i:.4"></i></div>
+        <div><span>7 Edge trim</span><i class="sw-mini sp up" style="--i:.4"></i></div>
+      </div>
+    </div>
+    <section class="list"><h5>Use amount</h5>
+      <table class="tbl">
+        <tr><th></th><th>Color</th><th>Area</th><th style="text-align:right">Use amount</th><th style="text-align:right">Ready</th></tr>
+        <tr><td><span class="sw sw0"></span></td><td>White</td><td>9.6 m²</td><td class="n">6.0 L</td><td class="n">✓</td></tr>
+        <tr><td><span class="sw sk"></span></td><td>Black</td><td>2.1 m²</td><td class="n">1.2 L</td><td class="n">✓</td></tr>
+        <tr><td><span class="sw sy uy" style="--i:.6"></span></td><td>Ming-yeon</td><td>2.6 m²</td><td class="n">1.5 L</td><td class="n">✓</td></tr>
+        <tr><td><span class="sw sr ur" style="--i:.6"></span></td><td>Reddish-brown</td><td>3.2 m²</td><td class="n">1.8 L</td><td class="n">✓</td></tr>
+        <tr><td><span class="sw sb ub" style="--i:.6"></span></td><td>cobalt blue</td><td>2.4 m²</td><td class="n">1.4 L</td><td class="n lack">Not available 0.4</td></tr>
+        <tr><td><span class="sw sg ug" style="--i:.6"></span></td><td>Green grass</td><td>1.3 m²</td><td class="n">0.8 L</td><td class="n">✓</td></tr>
+        <tr><td><span class="sw sp up" style="--i:.6"></span></td><td>Peach pink</td><td>0.9 m²</td><td class="n">0.5 L</td><td class="n lack">Not available 0.5</td></tr>
+        <tr class="sum"><td></td><td>Total</td><td>22.1 m²</td><td class="n">13.2 L</td><td class="n"></td></tr>
+      </table>
+      <div class="btn k">Generate Purchase Order</div>
+      <div class="note">Two floors, Keep one percent reserve. </div>
+    </section>
+  </div></div></div>
+  </div>
+
+  <div class="dv" style="--t:.34s">
+  <div class="dev pho"><div class="bez"><div class="scr">
+    <div class="p-sb sbar"><span>09:42</span><svg width="44" height="14" viewBox="0 0 44 14"><rect x="0" y="8" width="4" height="6" fill="#151515"/><rect x="6" y="5" width="4" height="9" fill="#151515"/><rect x="12" y="2" width="4" height="12" fill="#151515"/><rect x="22" y="1.5" width="19" height="11" fill="none" stroke="#151515" stroke-width="2.4"/><rect x="25" y="4" width="10" height="6" fill="#151515"/></svg></div>
+    <div class="p-hd"><span class="logo zc">Colorful walls</span><span class="av"></span></div>
+    <div class="p-strip strip"></div>
+    <div class="p-card"><svg class="fac" viewBox="0 0 640 280"><g stroke="#151515" stroke-width="3.2" stroke-linejoin="miter"><polygon fill="#FAF7EF" points="0,0 640,0 640,280 0,280"/>
+<polygon fill="#151515" points="0,0 640,0 640,5 0,5"/>
+<polygon fill="#F2C12E" points="0,36 20,8 40,36" class="uy" style="--i:0.025"/>
+<polygon fill="#D3302A" points="40,36 60,8 80,36" class="ur" style="--i:0.075"/>
+<polygon fill="#1F5DB3" points="80,36 100,8 120,36" class="ub" style="--i:0.125"/>
+<polygon fill="#2E8A4A" points="120,36 140,8 160,36" class="ug" style="--i:0.175"/>
+<polygon fill="#F2C12E" points="160,36 180,8 200,36" class="uy" style="--i:0.225"/>
+<polygon fill="#D3302A" points="200,36 220,8 240,36" class="ur" style="--i:0.275"/>
+<polygon fill="#1F5DB3" points="240,36 260,8 280,36" class="ub" style="--i:0.325"/>
+<polygon fill="#2E8A4A" points="280,36 300,8 320,36" class="ug" style="--i:0.375"/>
+<polygon fill="#F2C12E" points="320,36 340,8 360,36" class="uy" style="--i:0.425"/>
+<polygon fill="#D3302A" points="360,36 380,8 400,36" class="ur" style="--i:0.475"/>
+<polygon fill="#1F5DB3" points="400,36 420,8 440,36" class="ub" style="--i:0.525"/>
+<polygon fill="#2E8A4A" points="440,36 460,8 480,36" class="ug" style="--i:0.575"/>
+<polygon fill="#F2C12E" points="480,36 500,8 520,36" class="uy" style="--i:0.625"/>
+<polygon fill="#D3302A" points="520,36 540,8 560,36" class="ur" style="--i:0.675"/>
+<polygon fill="#1F5DB3" points="560,36 580,8 600,36" class="ub" style="--i:0.725"/>
+<polygon fill="#2E8A4A" points="600,36 620,8 640,36" class="ug" style="--i:0.775"/>
+<polygon fill="#151515" points="0,38 640,38 640,43 0,43"/>
+<polygon fill="#1F5DB3" points="232,250 232,100 250,100 250,82 268,82 268,64 372,64 372,82 390,82 390,100 408,100 408,250" class="ub" style="--i:0.400"/>
+<polygon fill="#F2C12E" points="250,250 250,116 268,116 268,98 372,98 372,116 390,116 390,250" class="uy" style="--i:0.400"/>
+<polygon fill="#D3302A" points="268,250 268,128 372,128 372,250" class="ur" style="--i:0.400"/>
+<polygon fill="#6B4529" points="282,250 282,142 358,142 358,250"/>
+<path d="M301 146v104M320 146v104M339 146v104" stroke="#3E2615" stroke-width="2"/>
+<circle cx="350" cy="200" r="3" fill="#F2C12E"/>
+<polygon fill="#2E8A4A" points="86,92 166,92 166,176 86,176" class="ug" style="--i:0.158"/>
+<polygon fill="#E9809F" points="96,102 156,102 156,166 96,166" class="up" style="--i:0.158"/>
+<polygon fill="#BFD8EA" points="104,110 148,110 148,158 104,158"/>
+<path d="M126 110v48M104 134h44" stroke="#151515" stroke-width="3"/>
+<polygon fill="#2E8A4A" points="474,92 554,92 554,176 474,176" class="ug" style="--i:0.643"/>
+<polygon fill="#E9809F" points="484,102 544,102 544,166 484,166" class="up" style="--i:0.643"/>
+<polygon fill="#BFD8EA" points="492,110 536,110 536,158 492,158"/>
+<path d="M514 110v48M492 134h44" stroke="#151515" stroke-width="3"/>
+<polygon fill="#F2C12E" points="86,214 96,192 106,214" class="uy" style="--i:0.120"/>
+<polygon fill="#1F5DB3" points="106,214 116,192 126,214" class="ub" style="--i:0.145"/>
+<polygon fill="#D3302A" points="126,214 136,192 146,214" class="ur" style="--i:0.170"/>
+<polygon fill="#2E8A4A" points="146,214 156,192 166,214" class="ug" style="--i:0.195"/>
+<polygon fill="#F2C12E" points="474,214 484,192 494,214" class="uy" style="--i:0.605"/>
+<polygon fill="#1F5DB3" points="494,214 504,192 514,214" class="ub" style="--i:0.630"/>
+<polygon fill="#D3302A" points="514,214 524,192 534,214" class="ur" style="--i:0.655"/>
+<polygon fill="#2E8A4A" points="534,214 544,192 554,214" class="ug" style="--i:0.680"/>
+<polygon fill="#D3302A" points="190,60 218,60 218,90 190,90" class="ur" style="--i:0.255"/>
+<polygon fill="#1F5DB3" points="190,98 218,98 218,128 190,128" class="ub" style="--i:0.255"/>
+<polygon fill="#F2C12E" points="190,136 218,136 218,166 190,166" class="uy" style="--i:0.255"/>
+<polygon fill="#E9809F" points="190,174 218,174 218,204 190,204" class="up" style="--i:0.255"/>
+<polygon fill="#2E8A4A" points="190,212 218,212 218,242 190,242" class="ug" style="--i:0.255"/>
+<polygon fill="#2E8A4A" points="422,60 450,60 450,90 422,90" class="ug" style="--i:0.545"/>
+<polygon fill="#E9809F" points="422,98 450,98 450,128 422,128" class="up" style="--i:0.545"/>
+<polygon fill="#F2C12E" points="422,136 450,136 450,166 422,166" class="uy" style="--i:0.545"/>
+<polygon fill="#1F5DB3" points="422,174 450,174 450,204 422,204" class="ub" style="--i:0.545"/>
+<polygon fill="#D3302A" points="422,212 450,212 450,242 422,242" class="ur" style="--i:0.545"/>
+<polygon fill="#F2C12E" points="8,58 44,82 80,58 80,72 44,96 8,72" class="uy" style="--i:0.055"/>
+<polygon fill="#D3302A" points="8,102 44,126 80,102 80,116 44,140 8,116" class="ur" style="--i:0.055"/>
+<polygon fill="#1F5DB3" points="8,146 44,170 80,146 80,160 44,184 8,160" class="ub" style="--i:0.055"/>
+<polygon fill="#2E8A4A" points="8,190 44,214 80,190 80,204 44,228 8,204" class="ug" style="--i:0.055"/>
+<polygon fill="#F2C12E" points="560,58 596,82 632,58 632,72 596,96 560,72" class="uy" style="--i:0.745"/>
+<polygon fill="#D3302A" points="560,102 596,126 632,102 632,116 596,140 560,116" class="ur" style="--i:0.745"/>
+<polygon fill="#1F5DB3" points="560,146 596,170 632,146 632,160 596,184 560,160" class="ub" style="--i:0.745"/>
+<polygon fill="#2E8A4A" points="560,190 596,214 632,190 632,204 596,228 560,204" class="ug" style="--i:0.745"/>
+<polygon fill="#151515" points="0,250 640,250 640,280 0,280"/>
+<polygon fill="#FAF7EF" points="20,254 30,265 20,276 10,265"/>
+<polygon fill="#FAF7EF" points="60,254 70,265 60,276 50,265"/>
+<polygon fill="#FAF7EF" points="100,254 110,265 100,276 90,265"/>
+<polygon fill="#FAF7EF" points="140,254 150,265 140,276 130,265"/>
+<polygon fill="#FAF7EF" points="180,254 190,265 180,276 170,265"/>
+<polygon fill="#FAF7EF" points="220,254 230,265 220,276 210,265"/>
+<polygon fill="#FAF7EF" points="260,254 270,265 260,276 250,265"/>
+<polygon fill="#FAF7EF" points="300,254 310,265 300,276 290,265"/>
+<polygon fill="#FAF7EF" points="340,254 350,265 340,276 330,265"/>
+<polygon fill="#FAF7EF" points="380,254 390,265 380,276 370,265"/>
+<polygon fill="#FAF7EF" points="420,254 430,265 420,276 410,265"/>
+<polygon fill="#FAF7EF" points="460,254 470,265 460,276 450,265"/>
+<polygon fill="#FAF7EF" points="500,254 510,265 500,276 490,265"/>
+<polygon fill="#FAF7EF" points="540,254 550,265 540,276 530,265"/>
+<polygon fill="#FAF7EF" points="580,254 590,265 580,276 570,265"/>
+<polygon fill="#FAF7EF" points="620,254 630,265 620,276 610,265"/></g></svg></div>
+    <div class="p-tt"><b>Wall Street · Details</b><span>6.4 × 2.8 Mee</span></div>
+    <div class="steps"><i class="sw0"></i><i class="sk"></i><i class="sy uy" style="--i:.8"></i><i class="now"></i><i></i><i></i><i></i></div>
+    <div class="p-step">Rule 4 Step <b>Enter red · Layer 1</b></div>
+    <div class="dry uy" style="--i:.85"><div class="n zc">18</div><div class="t">After a minute<br>Tap second layer red<small>Today 10:00 Dry before use</small></div><div class="edge"></div></div>
+    <div class="p-btn btn k">Remind me to finish it</div>
+    <div class="tabs"><div class="on"><i></i>wall</div><div><i class="sr"></i>Color selection</div><div><i></i>Use amount</div><div><i></i>Profile</div></div>
+  </div></div></div>
+  </div>
+
+  <div class="dv" style="--t:.46s">
+  <div class="band t"></div><div class="band b"></div>
+  <div class="dev wat"><div class="bez"><div class="scr">
+    <div class="w-strip"></div>
+    <div class="w-clk">09:42</div>
+    <div class="w-n zc">18</div>
+    <div class="w-u">min · Red first layer</div>
+    <div class="w-bl"><i class="sw0"></i><i class="sk"></i><i class="sy uy" style="--i:.95"></i><i class="sr ur" style="--i:.95"></i><i></i><i></i><i></i></div>
+    <div class="w-t">Rule 4 / 7 Step</div>
+  </div></div></div>
+  </div>
+
+  <button class="replay" type="button" title="Replay" aria-label="Replay"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M13 8a5 5 0 1 1-1.6-3.7"/><path d="M11.6 1.2v3.4H8.2"/></svg></button>
+</div>
+<script>
+(function(){
+
+  var fills=document.getElementById('fills'),outl=document.getElementById('outl');
+  var NS='http://www.w3.org/2000/svg';
+  Array.prototype.forEach.call(fills.children,function(el){
+    var pts=el.getAttribute('points').trim().split(/\s+/).map(function(p){return p.split(',').map(Number)});
+    var mx=pts.reduce(function(a,p){return a+p[0]},0)/pts.length;
+    var i=(mx/1200).toFixed(3);
+    el.style.setProperty('--i',i);
+    if(el.getAttribute('class')==='fk')return;
+    var o=document.createElementNS(NS,'polygon');
+    o.setAttribute('points',el.getAttribute('points'));
+    o.setAttribute('class','ol');o.setAttribute('pathLength','1');
+    o.style.setProperty('--i',i);
+    outl.appendChild(o);
+  });
+  var sc=document.getElementById('scene'),timer;
+  function fit(){var s=Math.min(innerWidth/1200,innerHeight/750);sc.style.transform='translate(-50%,-50%) scale('+s+')';}
+  fit();addEventListener('resize',fit);
+  function play(){
+    sc.classList.remove('run');
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    void sc.offsetWidth;sc.classList.add('run');
+    clearTimeout(timer);timer=setTimeout(function(){sc.classList.remove('run');},3800);
+  }
+  document.querySelector('.replay').addEventListener('click',play);
+  play();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Low frequency radio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link id="zhfont" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@900&family=Noto+Serif+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#000;--paper:#fff;--blue:#0000ee;--visited:#551a8b;--red:#ff0000;--mark:#ffff00;
+  --serif:'Noto Serif SC','Times New Roman',serif;
+  --sans:'Noto Sans SC','Helvetica Neue',Arial,sans-serif;
+  --mono:'Courier Prime','Courier New','Noto Serif SC',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#fff}
+body{font-family:var(--serif);color:var(--ink)}
+a{color:var(--blue);text-decoration:underline;text-underline-offset:.12em}
+a.v{color:var(--visited)}
+#stage{position:absolute;left:50%;top:50%;width:1200px;height:750px;margin:-375px 0 0 -600px;
+  transform:scale(var(--k,1));overflow:hidden;background:#fff}
+
+.bg-grid{position:absolute;inset:0;
+  background-image:linear-gradient(90deg,#000 1px,transparent 1px);background-size:100px 100%;opacity:.12}
+.bg-big{position:absolute;left:14px;top:540px;font:900 214px/0.86 var(--sans);letter-spacing:-18px;color:var(--blue);white-space:nowrap}
+.bg-tick{position:absolute;left:0;right:0;top:0;height:40px;background:#000;color:#fff;overflow:hidden;
+  font:700 15px/40px var(--mono);white-space:nowrap}
+.bg-tick span{display:inline-block;padding-left:24px}
+.bg-tick b{color:var(--red)}
+.bg-tick .mk{background:var(--mark);color:#000;padding:0 6px}
+.bg-src{position:absolute;left:770px;top:64px;width:220px;font:400 11px/1.55 var(--mono);color:#000;white-space:pre}
+.bg-rule{position:absolute;left:0;right:0;height:6px;background:#000}
+
+.dev{position:absolute;background:#000;box-shadow:12px 12px 0 #000}
+.dev .scr{position:absolute;transform-origin:0 0;overflow:hidden;background:#fff}
+.laptop{left:28px;top:70px;width:694px;height:440px;padding:8px}
+.laptop .scr{width:1280px;height:800px;transform:scale(.528);left:8px;top:8px}
+.laptop-base{position:absolute;left:4px;top:516px;width:742px;height:16px;background:#000;box-shadow:12px 12px 0 #000}
+.laptop-base:after{content:"";position:absolute;left:330px;top:0;width:82px;height:5px;background:#fff}
+.tablet{left:838px;top:282px;width:324px;height:456px;padding:10px}
+.tablet .scr{width:820px;height:1180px;transform:scale(.371);left:10px;top:10px}
+.phone{left:592px;top:330px;width:184px;height:372px;padding:8px}
+.phone .scr{width:360px;height:740px;transform:scale(.467);left:8px;top:8px}
+.watch{left:1012px;top:78px;width:136px;height:162px;padding:9px;box-shadow:8px 8px 0 #000}
+.watch .scr{width:198px;height:242px;transform:scale(.596);left:9px;top:9px}
+.strap{position:absolute;left:1036px;width:88px;background:#000}
+.strap.b:after{content:"";position:absolute;left:38px;top:10px;width:12px;height:8px;background:#fff}
+.strap.t{top:50px;height:32px}
+.strap.b{top:236px;height:30px}
+
+.mono{font-family:var(--mono)}
+.live{display:inline-block;background:var(--red);color:#fff;font:700 1em/1 var(--mono);padding:.2em .4em}
+.btn{display:inline-block;border:3px solid #000;background:#fff;color:#000;font:700 18px/1 var(--mono);padding:10px 14px;text-decoration:none}
+.btn.on{background:#000;color:#fff}
+.bar{font-family:var(--mono);letter-spacing:-1px;white-space:nowrap}
+
+.ui-d{width:1280px;height:800px;display:flex;flex-direction:column}
+.d-top{display:flex;align-items:flex-end;justify-content:space-between;padding:22px 28px 10px}
+.d-logo{font:900 104px/.82 var(--sans);letter-spacing:-6px}
+.d-meta{text-align:right;font:400 19px/1.35 var(--mono)}
+.d-meta b{font-size:30px}
+.d-nav{display:flex;gap:26px;align-items:center;padding:10px 28px 14px;font-size:21px;border-bottom:6px solid #000}
+.d-nav .sp{flex:1}
+.d-nav input{font:16px var(--mono);border:2px solid #000;padding:5px 8px;width:220px;background:#fff}
+.d-nav .btn{font-size:15px;padding:6px 10px;border-width:2px}
+.d-main{flex:1;display:grid;grid-template-columns:1fr 430px;min-height:0}
+.d-left{border-right:6px solid #000;display:flex;flex-direction:column;min-height:0}
+.d-ch{display:grid;grid-template-columns:1.25fr 1fr;border-bottom:6px solid #000}
+.d-ch>div{padding:16px 24px 16px}
+.d-ch>div+div{border-left:3px solid #000}
+.d-ch .lab{font:700 17px var(--mono);display:flex;gap:12px;align-items:center}
+.d-ch h3{font:900 42px/1.02 var(--serif);margin:10px 0 6px;letter-spacing:-1px}
+.d-ch .sub h3{font-size:34px}
+.d-ch p{font-size:18px;margin-bottom:14px}
+.d-ch .bar{font-size:17px;margin-top:12px}
+.d-sched{padding:12px 24px 0}
+.d-sched h2{font:900 26px var(--serif);margin-bottom:8px}
+.d-sched table{width:100%;border-collapse:collapse;font-size:19px}
+.d-sched td{border-top:2px solid #000;padding:5px 8px 5px 0;vertical-align:baseline}
+.d-sched td:first-child{font:700 18px var(--mono);width:90px}
+.d-sched td.g{font:400 15px var(--mono);text-align:right}
+.d-sched tr.now td{background:var(--mark)}
+.d-sched tr.now td:first-child{padding-left:6px}
+.d-sched tr.now .arrow{font:700 15px var(--mono);margin-left:10px}
+.d-right{padding:16px 22px;display:flex;flex-direction:column;min-height:0}
+.d-right>*,.d-left>*{flex-shrink:0}
+.d-right h2{font:900 26px var(--serif);display:flex;justify-content:space-between;align-items:baseline}
+.d-right h2 span{font:400 16px var(--mono)}
+.cover{position:relative;overflow:hidden;border:3px solid #000}
+.d-right .cover{height:150px;margin:10px 0 10px}
+.cv-a{background:repeating-linear-gradient(90deg,#000 0 3px,#fff 3px 7px,#000 7px 14px,#fff 14px 16px,#000 16px 30px,#fff 30px 34px)}
+.cv-b{background:radial-gradient(circle,var(--blue) 38%,transparent 40%) 0 0/12px 12px,#fff}
+.cv-c{background:conic-gradient(#000 25%,#fff 0 50%,#000 0 75%,#fff 0) 0 0/40px 40px}
+.cv-d{background:var(--red)}
+.cv-e{background:repeating-linear-gradient(45deg,#000 0 2px,#fff 2px 10px)}
+.cv-f{background:repeating-radial-gradient(circle at 30% 70%,#000 0 6px,#fff 6px 14px)}
+.cover .no{position:absolute;left:0;bottom:0;background:#000;color:#fff;font:700 22px/1 var(--mono);padding:8px 10px}
+.cover .big{position:absolute;right:-6px;top:-18px;font:900 150px/1 var(--sans);letter-spacing:-8px;color:#000}
+.d-arch{list-style:none;font-size:18px}
+.d-arch li{display:flex;gap:10px;border-top:2px solid #000;padding:5px 0;align-items:baseline}
+.d-arch li .an{font:700 15px var(--mono);width:46px}
+.d-arch li .at{flex:1}
+.d-arch li .al{font:400 15px var(--mono)}
+.d-foot{border-top:6px solid #000;font:400 15px/34px var(--mono);padding:0 28px;display:flex;justify-content:space-between}
+
+.ui-p{width:360px;height:740px;display:flex;flex-direction:column}
+.p-top{background:#000;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.p-top b{font:900 30px/1 var(--sans);letter-spacing:-2px}
+.p-top a{color:#fff;font:700 16px var(--mono)}
+.p-live{background:var(--red);color:#fff;font:700 17px/1 var(--mono);padding:11px 16px;display:flex;justify-content:space-between}
+.p-body{padding:16px 16px 0;flex:1}
+.p-time{font:700 17px var(--mono)}
+.p-title{font:900 56px/1.0 var(--serif);letter-spacing:-3px;margin:10px 0 12px}
+.p-host{font-size:18px}
+.p-play{display:block;margin:18px 0 12px;background:#000;color:#fff;text-align:left;font:900 46px/1 var(--sans);padding:20px 16px;letter-spacing:-1px;text-decoration:none}
+.p-play small{display:block;font:700 15px var(--mono);margin-top:8px;letter-spacing:0}
+.ui-p .bar{font-size:15px}
+.p-next{margin-top:18px;border-top:6px solid #000}
+.p-next div{display:flex;gap:12px;border-bottom:2px solid #000;padding:8px 0;font-size:18px}
+.p-next div span{font:700 16px var(--mono)}
+.p-tabs{display:flex;border-top:6px solid #000}
+.p-tabs a{flex:1;text-align:center;font:700 16px/46px var(--mono);border-left:2px solid #000}
+.p-tabs a:first-child{border:0;background:#000;color:#fff;text-decoration:none}
+
+.ui-t{width:820px;height:1180px;display:flex;flex-direction:column}
+.t-top{display:flex;justify-content:space-between;align-items:center;padding:18px 26px;border-bottom:6px solid #000}
+.t-top b{font:900 46px/1 var(--sans);letter-spacing:-3px}
+.t-top nav{display:flex;gap:18px;font-size:20px}
+.t-head{display:flex;align-items:flex-end;justify-content:space-between;padding:6px 26px 14px}
+.t-head h1{font:900 236px/.78 var(--sans);letter-spacing:-18px;margin-left:-10px}
+.t-head .c{font:700 22px/1.3 var(--mono);text-align:right}
+.t-head .c b{font-size:64px;display:block;letter-spacing:-3px}
+.t-filt{display:flex;flex-wrap:wrap;gap:8px;padding:0 26px 14px}
+.t-filt .btn{font-size:17px;padding:8px 12px}
+.t-search{display:flex;gap:8px;padding:0 26px 18px}
+.t-search input{flex:1;border:3px solid #000;font:18px var(--mono);padding:9px 12px;background:#fff}
+.t-grid{display:grid;grid-template-columns:1fr 1fr;border-top:6px solid #000}
+.t-grid article{border-bottom:3px solid #000;padding:16px 22px 18px}
+.t-grid article:nth-child(odd){border-right:3px solid #000}
+.t-grid .cover{height:214px;margin-bottom:12px}
+.t-grid h4{font:900 29px/1.1 var(--serif);letter-spacing:-1px;margin:4px 0 6px}
+.t-grid .m{font:400 16px var(--mono);margin-bottom:10px}
+.t-grid .acts{display:flex;gap:16px;font-size:18px;align-items:center}
+.t-grid .acts .btn{font-size:15px;padding:6px 10px}
+
+.ui-w{width:198px;height:242px;background:#000;color:#fff;padding:12px 12px 0;display:flex;flex-direction:column}
+.w-row{display:flex;justify-content:space-between;font:700 14px var(--mono)}
+.w-title{font:900 29px/1.0 var(--serif);margin:8px 0 6px;letter-spacing:-1px}
+.ui-w .bar{font-size:13px;color:#fff}
+.w-btn{margin:auto -12px 0;background:#fff;color:#000;font:900 26px/52px var(--sans);text-align:center;letter-spacing:-1px}
+
+#replay{position:absolute;right:14px;bottom:8px;font:400 12px var(--mono);color:var(--blue);background:#fff;padding:0 3px;cursor:pointer;z-index:9}
+
+@keyframes cut{from{visibility:hidden}}
+@keyframes slam{0%{transform:translate(-18px,-18px);box-shadow:0 0 0 #000}100%{transform:none}}
+@keyframes paint{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes tick{from{transform:translateX(1200px)}}
+@keyframes flash{0%,100%{background:var(--mark)}25%,75%{background:#fff}50%{background:#000;color:#fff}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes drop{from{transform:translateY(-140px)}}
+
+.run .bg-tick span{animation:tick 1.1s steps(11) .15s backwards}
+.run .bg-big{animation:cut .01s steps(1) .55s backwards, drop .36s steps(3) .55s backwards}
+.run .bg-src{animation:paint .9s steps(9) .3s backwards}
+.run .dev,.run .laptop-base,.run .strap{animation:cut .01s steps(1) var(--d) backwards, slam .14s steps(2) var(--d) backwards}
+.run .laptop,.run .laptop-base{--d:.9s}
+.run .phone{--d:1.25s}
+.run .tablet{--d:1.5s}
+.run .watch,.run .strap{--d:1.75s}
+.run .paint{animation:paint var(--pd,.6s) steps(var(--ps,6)) var(--d2) backwards}
+.run .tw i{animation:cut .01s steps(1) calc(var(--t0) + var(--i) * 70ms) backwards}
+.run .flash{animation:flash .5s steps(1) 3.1s backwards}
+.run .blinkx{animation:blink .25s steps(1) 3.1s 4 backwards}
+.tw i{font-style:normal}
+
+@media (prefers-reduced-motion:reduce){#stage *{animation:none!important}}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<div id="stage" class="run">
+
+  <div class="bg-grid"></div>
+  <div class="bg-big">Frequency</div>
+  <div class="bg-tick"><span><b>●</b> Channel 1 Live stream 3 AM Synthesizer ——— <b>●</b> Channel 2 Live stream Urban village recordings #13 ——— <span class="mk">Next level 16:00 Site sampling</span> ——— This channel has no ads · Listening donor operations ——— Channel 1 Live stream 3 AM Synthesizer ———</span></div>
+  <div class="bg-src">&lt;table border=1&gt;
+&lt;tr&gt;&lt;td&gt;14:00&lt;td&gt;3 AM Synthesizer
+&lt;tr&gt;&lt;td&gt;16:00&lt;td&gt;Site sampling
+&lt;tr&gt;&lt;td&gt;18:00&lt;td&gt;Basement B2
+&lt;tr&gt;&lt;td&gt;20:00&lt;td&gt;Sleep Help Line
+&lt;/table&gt;</div>
+
+  <div class="laptop-base"></div>
+  <div class="dev laptop"><div class="scr">
+    <div class="ui-d">
+      <div class="d-top paint" style="--d2:1.0s;--pd:.2s;--ps:2">
+        <div class="d-logo">Low frequency radio</div>
+        <div class="d-meta"><b>14:27</b> Beijing<br>2026.10.20 Tuesday · Online 2,318 people</div>
+      </div>
+      <nav class="d-nav paint" style="--d2:1.15s;--pd:.1s;--ps:1">
+        <a>Live stream</a><a>Schedule</a><a class="v">Records</a><a>Host</a><a>Submit</a><a>Donate</a>
+        <span class="sp"></span><input value="Search for programs, Host…"><span class="btn">Submit</span>
+      </nav>
+      <div class="d-main">
+        <div class="d-left">
+          <div class="d-ch paint" style="--d2:1.3s;--pd:.3s;--ps:3">
+            <div>
+              <div class="lab"><span>Channel 1</span><span class="live blinkx">● Live stream</span></div>
+              <h3>3 AM Synthesizer</h3>
+              <p>Host <a>Arlo</a> · Experimental / Module Synthesizer</p>
+              <span class="btn on">▶ Listen to channels 1</span>
+              <div class="bar">14:00 ███████████░░░░░░░░ 16:00</div>
+            </div>
+            <div class="sub">
+              <div class="lab"><span>Channel 2</span><span class="live">● Live stream</span></div>
+              <h3>Urban village recordings #13</h3>
+              <p>Host <a>Aman</a> · Field recordings</p>
+              <span class="btn">▶ Listen to channels 2</span>
+              <div class="bar">13:30 ██████████████░░ 15:00</div>
+            </div>
+          </div>
+          <div class="d-sched paint" style="--d2:1.6s;--pd:.6s;--ps:6">
+            <h2>Todays schedule ↓</h2>
+            <table>
+              <tr><td>10:00</td><td>Noise Report · Rule 42 weeks</td><td><a class="v">Edit section</a></td><td class="g">Interview</td></tr>
+              <tr><td>12:00</td><td>No sleep for lunch</td><td><a>Mist</a></td><td class="g">Environment</td></tr>
+              <tr class="now"><td class="flash">14:00</td><td class="flash">3 AM Synthesizer<span class="arrow">← Now</span></td><td class="flash"><a>Arlo</a></td><td class="g flash">Experimental</td></tr>
+              <tr><td>16:00</td><td>Site sampling</td><td><a>Steel bars</a></td><td class="g">Field recordings</td></tr>
+              <tr><td>18:00</td><td>Basement B2</td><td><a>Old K</a></td><td class="g">Electronic</td></tr>
+              <tr><td>20:00</td><td>Sleep Help Line</td><td><a>The audience is calling</a></td><td class="g">chat</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="d-right paint" style="--d2:1.45s;--pd:.7s;--ps:7">
+          <h2>Records <span>Total 1,204 Period</span></h2>
+          <div class="cover cv-a"><span class="no">No.1204 Urban village recordings #12</span></div>
+          <ul class="d-arch">
+            <li><span class="an">1204</span><span class="at"><a class="v">Urban village recordings #12</a></span><span class="al">58:12</span></li>
+            <li><span class="an">1203</span><span class="at"><a>Noise Report · Rule 41 weeks</a></span><span class="al">47:30</span></li>
+            <li><span class="an">1202</span><span class="at"><a>3 AM Synthesizer</a></span><span class="al">2:00:00</span></li>
+            <li><span class="an">1201</span><span class="at"><a class="v">Sleep Help Line</a></span><span class="al">1:12:44</span></li>
+            <li><span class="an">1200</span><span class="at"><a>Basement B2</a></span><span class="al">1:58:03</span></li>
+          </ul>
+          <p style="margin-top:8px;font-size:18px"><a>More archives →</a></p>
+        </div>
+      </div>
+      <div class="d-foot"><span>© Low frequency radio 2014–2026 · No ads here</span><span><a>RSS</a> · <a>Synchronising folder</a> · Last updated 14:27:03</span></div>
+    </div>
+  </div></div>
+
+  <div class="dev phone"><div class="scr">
+    <div class="ui-p">
+      <div class="p-top"><b>Frequency</b><a>Menu</a></div>
+      <div class="p-live"><span class="blinkx">● Were live</span><span>Channel 1</span></div>
+      <div class="p-body">
+        <div class="p-time paint" style="--d2:1.35s;--pd:.1s;--ps:1">14:00 — 16:00</div>
+        <div class="p-title tw" data-t0="1.4">3:00 AM|Synthesizer</div>
+        <div class="p-host paint" style="--d2:2.05s;--pd:.1s;--ps:1">Host <a>Arlo</a> · Experimental</div>
+        <a class="p-play paint" style="--d2:2.15s;--pd:.1s;--ps:1">▶ Listen<small>128kbps · Existing 1,406 Listen to people</small></a>
+        <div class="bar paint" style="--d2:2.25s;--pd:.4s;--ps:4">██████████░░░░░░░ 58%</div>
+        <div class="p-next paint" style="--d2:2.35s;--pd:.4s;--ps:4">
+          <div><span>16:00</span>Site sampling</div>
+          <div><span>18:00</span>Basement B2</div>
+          <div><span>20:00</span>Sleep Help Line</div>
+        </div>
+      </div>
+      <div class="p-tabs"><a>Live stream</a><a>Schedule</a><a>Records</a><a>Profile</a></div>
+    </div>
+  </div></div>
+
+  <div class="dev tablet"><div class="scr">
+    <div class="ui-t">
+      <div class="t-top paint" style="--d2:1.55s;--pd:.1s;--ps:1"><b>Low frequency radio</b><nav><a>Live stream</a><a>Schedule</a><a class="v">Records</a><a>Donate</a></nav></div>
+      <div class="t-head paint" style="--d2:1.65s;--pd:.2s;--ps:2"><h1>Records</h1><div class="c"><b>1,204</b>Period · 2014 to this day</div></div>
+      <div class="t-filt paint" style="--d2:1.85s;--pd:.1s;--ps:1"><span class="btn on">All</span><span class="btn">Experimental</span><span class="btn">DUB</span><span class="btn">Environment</span><span class="btn">Field recordings</span><span class="btn">Interview</span><span class="btn">chat</span></div>
+      <div class="t-search paint" style="--d2:1.9s;--pd:.1s;--ps:1"><input value="Search archives……"><span class="btn">Submit</span></div>
+      <div class="t-grid paint" style="--d2:2.0s;--pd:.8s;--ps:4">
+        <article><div class="cover cv-a"><span class="no">No.1204</span></div><h4>Urban village recordings #12</h4><div class="m">2026.10.19 · 58:12 · Field recordings</div><div class="acts"><span class="btn on">▶ Play</span><a>Download</a></div></article>
+        <article><div class="cover cv-b"><span class="no">No.1203</span></div><h4>Noise Report · Rule 41 weeks</h4><div class="m">2026.10.13 · 47:30 · Interview</div><div class="acts"><span class="btn">▶ Play</span><a>Download</a></div></article>
+        <article><div class="cover cv-d"><span class="big">B2</span><span class="no">No.1202</span></div><h4>Basement B2 · Old K Goodbye Lobby</h4><div class="m">2026.10.12 · 1:58:03 · Electronic</div><div class="acts"><span class="btn">▶ Play</span><a class="v">Download</a></div></article>
+        <article><div class="cover cv-c"><span class="no">No.1201</span></div><h4>Sleep Help Line</h4><div class="m">2026.10.11 · 1:12:44 · chat</div><div class="acts"><span class="btn">▶ Play</span><a>Download</a></div></article>
+        <article><div class="cover cv-f"><span class="no">No.1200</span></div><h4>3 AM Synthesizer</h4><div class="m">2026.10.10 · 2:00:00 · Experimental</div><div class="acts"><span class="btn">▶ Play</span><a>Download</a></div></article>
+        <article><div class="cover cv-e"><span class="no">No.1199</span></div><h4>Early morning bus Dub</h4><div class="m">2026.10.09 · 1:30:00 · DUB</div><div class="acts"><span class="btn">▶ Play</span><a>Download</a></div></article>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="strap t"></div>
+  <div class="strap b"></div>
+  <div class="dev watch"><div class="scr">
+    <div class="ui-w">
+      <div class="w-row"><span style="color:var(--red)" class="blinkx">● Live stream</span><span>Channel 1</span></div>
+      <div class="w-title paint" style="--d2:1.85s;--pd:.2s;--ps:2">3:00 AM<br>Synthesizer</div>
+      <div class="w-row" style="font-weight:400">14:00—16:00</div>
+      <div class="bar paint" style="--d2:2.05s;--pd:.2s;--ps:2">██████░░░░ 58%</div>
+      <div class="w-btn">▶ Listen</div>
+    </div>
+  </div></div>
+
+  <a id="replay" title="Replay">[Replay]</a>
+</div>
+<script>
+(function(){
+  var st=document.getElementById('stage');
+  function fit(){st.style.setProperty('--k',Math.min(innerWidth/1200,innerHeight/750))}
+  addEventListener('resize',fit);fit();
+  document.querySelectorAll('.tw').forEach(function(el){
+    var t0=el.dataset.t0+'s';el.style.setProperty('--t0',t0);
+    el.innerHTML=Array.from(el.textContent).map(function(c,i){return c==='|'?'<br>':'<i style="--i:'+i+'">'+c+'</i>'}).join('');
+  });
+
+  var END=4600,tid=setTimeout(function(){st.classList.remove('run')},END);
+  document.getElementById('replay').addEventListener('click',function(e){
+    e.preventDefault();clearTimeout(tid);st.classList.remove('run');void st.offsetWidth;st.classList.add('run');
+    tid=setTimeout(function(){st.classList.remove('run')},END);
+  });
+})();
+</script>
+</body>
+</html>

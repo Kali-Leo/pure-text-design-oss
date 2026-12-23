@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collapse furniture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=block">
+<link data-cjk rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=ZCOOL+QingKe+HuangYou&display=block">
+<style>
+:root{
+  --red:#ee3b2f; --yel:#ffd02a; --blu:#1d44d6; --mnt:#4fd1b5; --pnk:#ff8db3; --lil:#b8a4ff;
+  --blk:#151515; --crm:#fff7ea; --wall:#f8cddd;
+  --bact:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' fill='none' stroke='%23151515' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 8q3-4 6 0t6 0M30 6q-2 4 2 6t2 6M44 14q4 2 6-2M10 30q2 4 6 3t5 4M26 28q4-3 7 0M40 34q-3 3 0 6t0 6M8 50q4-2 7 1M24 46q2 4 6 4t6 1M48 50q3-4 7-1'/%3E%3C/svg%3E");
+  --terr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath fill='%23ee3b2f' d='M8 10l7-3 3 6-6 3zM60 52l6 1-1 5-6-2z'/%3E%3Cpath fill='%231d44d6' d='M40 20l5 2-2 5-5-3zM12 64l8 1-2 6-6-2zM76 12l4 3-3 3-3-3z'/%3E%3Cpath fill='%23151515' d='M30 44l3 1-1 3-3-1zM70 78l4 0 0 3-4 1zM52 6l3 2-2 2zM22 84l3-1 1 3-3 1z'/%3E%3Cpath fill='%23ffd02a' d='M64 30l6-2 2 5-5 2zM36 70l5 1-1 4-5-1z'/%3E%3Cpath fill='%234fd1b5' d='M4 38l5-1 1 4-5 1zM84 46l4 2-2 4-3-3zM46 86l4-2 2 3z'/%3E%3C/svg%3E");
+  --grid:linear-gradient(var(--blk) 1.5px,transparent 1.5px) 0 0/18px 18px, linear-gradient(90deg,var(--blk) 1.5px,transparent 1.5px) 0 0/18px 18px;
+  --stripe:repeating-linear-gradient(90deg,var(--blk) 0 6px,#fff 6px 12px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#f3c3d6}
+body{font-family:"Archivo","Noto Sans SC",sans-serif;color:var(--blk)}
+#stage{position:absolute;left:50%;top:50%;width:1200px;height:750px;margin:-375px 0 0 -600px;transform:scale(var(--k,1));overflow:hidden;background:var(--wall)}
+.abs{position:absolute}
+.zc{font-family:"ZCOOL QingKe HuangYou","Noto Sans SC",sans-serif;font-weight:400}
+.ab{font-family:"Archivo Black","Noto Sans SC",sans-serif}
+
+.floor{left:0;right:0;top:572px;bottom:0;background:var(--terr) #ece6dc;background-size:90px 90px}
+.skirt{left:0;right:0;top:564px;height:10px;background:var(--blk)}
+.gridpanel{left:-10px;top:-10px;width:300px;height:440px;background:var(--grid) #fff;border-right:10px solid var(--blk)}
+.sun{left:960px;top:-120px;width:330px;height:330px;border-radius:50%;background:var(--blu)}
+.ypanel{left:296px;top:50px;width:540px;height:440px;background:var(--bact) var(--yel);background-size:60px 60px}
+.mintstep{left:880px;top:380px;width:340px;height:190px;background:var(--mnt)}
+.stripeband{left:880px;top:360px;width:340px;height:20px;background:var(--stripe)}
+.cone{left:1100px;top:250px;width:0;height:0;border-left:56px solid transparent;border-right:56px solid transparent;border-bottom:130px solid var(--pnk)}
+.halfdisc{left:24px;top:612px;width:200px;height:100px;border-radius:100px 100px 0 0;background:var(--red);overflow:hidden}
+.halfdisc::after{content:"";position:absolute;left:50px;top:50px;width:100px;height:50px;border-radius:50px 50px 0 0;background:var(--crm)}
+.ball{left:258px;top:640px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#5b7cff,var(--blu) 60%)}
+.shadow{position:absolute;border-radius:50%;background:rgba(20,10,30,.18);filter:blur(5px)}
+svg.sq{position:absolute;overflow:visible}
+svg.sq path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tri{position:absolute;width:0;height:0}
+.dot{position:absolute;border-radius:50%}
+
+.dev{position:absolute}
+.scr{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:var(--crm)}
+
+.desk{left:338px;top:88px;width:598px;height:382px;background:var(--blk);border-radius:6px;padding:11px}
+.desk .scr{left:11px;top:11px;width:1280px;height:800px;transform:scale(.45)}
+.neck{left:612px;top:478px;width:50px;height:80px;background:var(--red)}
+.neckcap{left:598px;top:466px;width:78px;height:20px;background:var(--blk);border-radius:3px}
+.foot{left:552px;top:556px;width:170px;height:40px;background:var(--yel);clip-path:polygon(0 100%,50% 0,100% 100%)}
+.footbar{left:542px;top:592px;width:190px;height:12px;background:var(--blk)}
+
+.tab{left:52px;top:290px;width:254px;height:360px;background:var(--mnt);border-radius:18px;padding:10px;transform:rotate(-5deg)}
+.tab .scr{left:10px;top:10px;width:820px;height:1180px;transform:scale(.285);border-radius:10px}
+
+.phone{left:968px;top:244px;width:156px;height:312px;background:var(--red);border-radius:22px;padding:8px}
+.phone .scr{left:8px;top:8px;width:360px;height:740px;transform:scale(.3889);border-radius:15px}
+
+.watch{left:1052px;top:584px;width:120px;height:140px}
+.watch .band{position:absolute;left:30px;width:60px;height:40px;background:var(--stripe);background-size:12px 100%}
+.watch .case{position:absolute;left:0;top:14px;width:120px;height:132px;border-radius:28px;background:var(--blu);padding:10px}
+.watch .scr{left:10px;top:10px;width:198px;height:242px;transform:scale(.505);border-radius:36px;background:var(--blk)}
+.watch .crown{position:absolute;right:-7px;top:50px;width:10px;height:22px;border-radius:3px;background:var(--yel)}
+
+.D{font-size:15px}
+.D .top{height:72px;display:flex;align-items:center;padding:0 28px;gap:34px;border-bottom:3px solid var(--blk);background:#fff}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .mk{position:relative;width:38px;height:38px}
+.logo .mk i{position:absolute;display:block}
+.logo b{font-size:30px;letter-spacing:2px}
+.D .nav{display:flex;gap:26px;font-weight:700;font-size:16px}
+.D .nav span.on{padding:4px 12px;background:var(--blk);color:var(--yel);border-radius:999px}
+.D .search{margin-left:auto;width:260px;height:40px;border:2.5px solid var(--blk);border-radius:999px;display:flex;align-items:center;padding:0 16px;gap:8px;color:#6a6258;font-size:14px}
+.D .cart{position:relative;width:44px;height:44px;border-radius:50%;background:var(--yel);border:2.5px solid var(--blk);display:grid;place-items:center}
+.D .cart em{position:absolute;right:-6px;top:-6px;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-size:12px;font-weight:800;display:grid;place-items:center}
+.D .body{display:flex;height:728px}
+.D .canvas{position:relative;width:820px;border-right:3px solid var(--blk);overflow:hidden}
+.D .backdrop{position:absolute;inset:0 0 150px 0;background:var(--lil)}
+.D .backdrop::before{content:"";position:absolute;left:40px;top:40px;width:180px;height:180px;border-radius:50%;background:var(--pnk)}
+.D .floorc{position:absolute;left:0;right:0;bottom:150px;height:120px;background:var(--terr) #f1ebe2;background-size:90px 90px;border-top:4px solid var(--blk)}
+.D .bigshelf{position:absolute;left:250px;top:40px;width:320px;height:520px}
+.D .dim{position:absolute;font-weight:800;font-size:13px;display:flex;align-items:center;gap:6px}
+.D .dim.h{left:610px;top:40px;height:500px;flex-direction:column;justify-content:center}
+.D .dim.h::before,.D .dim.h::after{content:"";flex:1;width:2px;background:var(--blk)}
+.D .dim.w{left:250px;top:574px;width:320px}
+.D .dim.w::before,.D .dim.w::after{content:"";flex:1;height:2px;background:var(--blk)}
+.D .tools{position:absolute;left:24px;top:24px;display:flex;flex-direction:column;gap:10px}
+.D .tools span{width:44px;height:44px;border-radius:50%;background:#fff;border:2.5px solid var(--blk);display:grid;place-items:center}
+.D .variants{position:absolute;left:0;right:0;bottom:0;height:150px;background:#fff;border-top:3px solid var(--blk);display:flex;align-items:center;gap:18px;padding:0 28px}
+.D .variants .lbl{font-weight:800;font-size:15px;width:72px;line-height:1.4}
+.D .vt{width:118px;height:104px;border:2.5px solid var(--blk);border-radius:10px;position:relative;overflow:hidden;background:var(--crm)}
+.D .vt.on{box-shadow:6px 6px 0 var(--blk)}
+.D .vt svg{position:absolute;left:30px;top:6px;width:58px;height:92px}
+.D .vt.add{display:grid;place-items:center;border-style:dashed;font-size:30px;font-weight:400;color:#6a6258}
+.D .panel{flex:1;padding:26px 30px;display:flex;flex-direction:column;gap:20px;background:#fff}
+.D .ttl{display:flex;justify-content:space-between;align-items:flex-end}
+.D .ttl h2{font-size:34px;line-height:1}
+.D .ttl small{display:block;margin-top:8px;font-size:14px;color:#5d554c;font-weight:500}
+.D .price{font-size:30px}
+.D h4{font-size:14px;font-weight:900;letter-spacing:1px;margin-bottom:10px;display:flex;justify-content:space-between}
+.D h4 span{font-weight:500;color:#5d554c;letter-spacing:0}
+.D .sw{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.D .sw div{height:62px;border:2.5px solid var(--blk);border-radius:8px;position:relative}
+.D .sw div.on{outline:3px solid var(--blk);outline-offset:3px}
+.D .sw div b{position:absolute;left:6px;bottom:5px;font-size:12px;background:#fff;padding:1px 6px;border-radius:4px;border:1.5px solid var(--blk)}
+.D .colors{display:flex;gap:14px}
+.D .colors i{width:36px;height:36px;border-radius:50%;border:2.5px solid var(--blk);display:block}
+.D .colors i.on{outline:3px solid var(--blk);outline-offset:3px}
+.D .seg{display:flex;border:2.5px solid var(--blk);border-radius:999px;overflow:hidden;font-weight:800}
+.D .seg span{flex:1;text-align:center;padding:9px 0}
+.D .seg span+span{border-left:2.5px solid var(--blk)}
+.D .seg span.on{background:var(--mnt)}
+.D .pair{display:flex;align-items:center;gap:14px;padding:12px 16px;border:2.5px solid var(--blk);border-radius:12px;background:var(--grid) #fff;background-size:12px 12px}
+.D .pair svg{width:78px;height:62px;background:#fff;border:2px solid var(--blk);border-radius:8px;padding:4px}
+.D .pair div{flex:1;background:#fff;padding:4px 8px;border-radius:6px}
+.D .pair b{display:block;font-size:16px}
+.D .pair small{font-size:12px;color:#5d554c}
+.D .pair span{background:var(--yel);border:2px solid var(--blk);border-radius:999px;padding:6px 12px;font-size:14px}
+.D .note{font-size:13px;color:#5d554c;display:flex;gap:16px}
+.D .note i{display:inline-block;width:10px;height:10px;background:var(--red);margin-right:6px;vertical-align:0}
+.D .cta{display:flex;gap:12px;margin-top:auto}
+.D .btn{flex:1;height:58px;border-radius:12px;border:2.5px solid var(--blk);display:grid;place-items:center;font-weight:900;font-size:18px}
+.D .btn.pri{background:var(--blk);color:var(--yel);box-shadow:5px 5px 0 var(--red)}
+.D .btn.sec{flex:0 0 58px;background:#fff}
+
+.T{font-size:22px}
+.T .top{height:100px;display:flex;align-items:center;padding:0 40px;gap:20px;background:#fff;border-bottom:4px solid var(--blk)}
+.T .logo b{font-size:40px}
+.T .logo .mk{width:48px;height:48px}
+.T .ico{margin-left:auto;display:flex;gap:16px}
+.T .ico span{width:58px;height:58px;border-radius:50%;border:3px solid var(--blk);display:grid;place-items:center;background:#fff}
+.T .ico span.y{background:var(--yel)}
+.T .hero{position:relative;margin:34px 40px 0;height:470px;border:4px solid var(--blk);border-radius:20px;overflow:hidden;background:var(--bact) var(--pnk);background-size:60px 60px}
+.T .hero .blk{position:absolute;right:0;top:0;width:330px;height:100%;background:var(--blu)}
+.T .hero .lampbig{position:absolute;left:250px;top:150px;width:440px;height:300px}
+.T .hero .tag{position:absolute;left:34px;top:34px}
+.T .hero .tag em{display:inline-block;font-style:normal;background:var(--yel);border:3px solid var(--blk);padding:4px 16px;border-radius:999px;font-weight:900;font-size:20px}
+.T .hero .tag h1{font-size:72px;line-height:1;margin-top:18px;background:#fff;display:inline-block;padding:6px 14px;border:4px solid var(--blk)}
+.T .hero .tag p{margin-top:12px;font-size:30px;background:var(--blk);color:#fff;display:inline-block;padding:4px 14px}
+.T .chips{display:flex;gap:14px;margin:30px 40px 0}
+.T .chips span{padding:10px 26px;border:3px solid var(--blk);border-radius:999px;font-weight:700;background:#fff}
+.T .chips span.on{background:var(--blk);color:var(--yel)}
+.T .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:28px 40px 0}
+.T .card{border:4px solid var(--blk);border-radius:18px;overflow:hidden;background:#fff}
+.T .card .pic{height:200px;position:relative;border-bottom:4px solid var(--blk)}
+.T .card .pic svg{position:absolute;left:50%;top:14px;height:172px;width:200px;transform:translateX(-50%)}
+.T .card .meta{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;font-weight:700}
+.T .card .meta b{font-family:"Archivo Black";font-size:24px}
+
+.P{font-size:14px;height:100%;display:flex;flex-direction:column}
+.P .bar{height:30px;display:flex;justify-content:space-between;align-items:center;padding:0 20px;font-weight:800;font-size:13px}
+.P .nav{display:flex;justify-content:space-between;padding:6px 16px 0}
+.P .nav span{width:40px;height:40px;border-radius:50%;border:2.5px solid var(--blk);display:grid;place-items:center;background:#fff}
+.P .pic{position:relative;margin:12px 16px 0;height:280px;border:3px solid var(--blk);border-radius:16px;overflow:hidden;background:var(--grid) #fff}
+.P .pic .lamp{position:absolute;left:30px;top:70px;width:262px;height:190px}
+.P .pic .sticker{position:absolute;right:14px;top:14px;width:70px;height:70px;border-radius:50%;background:var(--yel);border:3px solid var(--blk);display:grid;place-items:center;font-weight:900;font-size:15px;transform:rotate(12deg);line-height:1.1;text-align:center}
+.P .pic .pg{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px}
+.P .pic .pg i{width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid var(--blk)}
+.P .pic .pg i.on{background:var(--blk);width:22px;border-radius:5px}
+.P .info{padding:16px 18px 0}
+.P .info h2{font-size:30px;line-height:1}
+.P .info .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.P .info small{color:#5d554c;font-weight:500}
+.P .info .pr{font-size:26px}
+.P .opts{display:flex;gap:12px;padding:16px 18px 0;align-items:center}
+.P .opts i{width:40px;height:40px;border-radius:50%;border:2.5px solid var(--blk);display:block;overflow:hidden;position:relative}
+.P .opts i.on{outline:3px solid var(--blk);outline-offset:3px}
+.P .opts span{margin-left:auto;font-size:13px;font-weight:700}
+.P .specs{display:flex;gap:8px;padding:16px 18px 0;flex-wrap:wrap}
+.P .specs span{padding:6px 12px;border:2px solid var(--blk);border-radius:999px;font-weight:700;font-size:13px;background:#fff}
+.P .specs span:nth-child(1){background:var(--mnt)}
+.P .specs span:nth-child(2){background:var(--pnk)}
+.P .ship{display:flex;gap:10px;margin:16px 18px 0}
+.P .ship div{flex:1;border:2px solid var(--blk);border-radius:12px;padding:8px 10px;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;background:#fff}
+.P .ship i{grid-row:span 2;width:16px;height:16px;border:2px solid var(--blk)}
+.P .ship b{font-size:15px;line-height:1.1}
+.P .ship small{font-size:11px;color:#5d554c}
+.play .P .ship{animation:snapU .45s var(--d) cubic-bezier(.3,1.3,.5,1) both}
+.P .buy{margin:auto 16px 22px;height:56px;border-radius:14px;background:var(--blk);color:var(--yel);display:flex;align-items:center;justify-content:center;gap:10px;font-weight:900;font-size:18px;box-shadow:5px 5px 0 var(--blu)}
+
+.W{color:#fff;height:100%;padding:22px 18px 0;position:relative}
+.W .t{font-family:"Archivo Black";font-size:15px;color:var(--yel);display:flex;justify-content:space-between}
+.W .t span{color:#fff;font-family:"Archivo";font-weight:600}
+.W h3{font-size:22px;margin-top:12px;line-height:1.1}
+.W .when{font-family:"Archivo Black","Noto Sans SC";font-weight:900;font-size:40px;line-height:1;margin-top:8px;color:var(--mnt)}
+.W .when small{font-family:"Noto Sans SC";font-size:16px;font-weight:700;color:#fff;margin-left:4px}
+.W .steps{display:flex;gap:10px;margin-top:16px;align-items:center}
+.W .steps i{display:block;width:30px;height:30px}
+.W .lbl{margin-top:12px;font-size:14px;font-weight:700;color:#d8d0c6}
+
+#replay{position:absolute;left:14px;bottom:10px;z-index:50;display:flex;align-items:center;gap:6px;padding:5px 10px 5px 8px;border-radius:999px;border:2px solid var(--blk);background:rgba(255,255,255,.55);font:700 12px "Noto Sans SC",sans-serif;color:var(--blk);cursor:pointer;opacity:.55;transition:opacity .2s}
+#replay:hover{opacity:1}
+@media (prefers-reduced-motion:reduce){#replay{display:none}}
+
+@keyframes slideL{from{translate:-110% 0}to{translate:0 0}}
+@keyframes grow{0%{scale:0}70%{scale:1.08}100%{scale:1}}
+@keyframes wipeUp{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes wipeR{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes drop{0%{translate:0 -820px;animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  55%{translate:0 0;animation-timing-function:cubic-bezier(0,.55,.45,1)}
+  72%{translate:0 -38px;animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  86%{translate:0 0;animation-timing-function:cubic-bezier(0,.55,.45,1)}
+  93%{translate:0 -9px;animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  100%{translate:0 0}}
+@keyframes pop{0%{scale:0;rotate:-14deg}60%{scale:1.1;rotate:5deg}80%{scale:.97;rotate:-2deg}100%{scale:1;rotate:0deg}}
+@keyframes popIn{0%{scale:.4;opacity:0}60%{scale:1.08;opacity:1}100%{scale:1;opacity:1}}
+@keyframes snapL{0%{translate:-60px 0;opacity:0}70%{translate:6px 0;opacity:1}100%{translate:0 0;opacity:1}}
+@keyframes snapU{0%{translate:0 40px;opacity:0}70%{translate:0 -4px;opacity:1}100%{translate:0 0;opacity:1}}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@keyframes spinIn{0%{scale:0;rotate:-200deg}70%{scale:1.15}100%{scale:1;rotate:0deg}}
+@keyframes shadowIn{0%,40%{opacity:0;scale:.3}100%{opacity:1;scale:1}}
+
+.play .gridpanel{animation:slideL .55s cubic-bezier(.2,.9,.3,1.2) both}
+.play .sun{animation:grow .7s .1s cubic-bezier(.3,1.4,.5,1) both}
+.play .ypanel{animation:wipeUp .5s .2s cubic-bezier(.7,0,.2,1) both}
+.play .mintstep,.play .stripeband{animation:wipeR .45s .3s cubic-bezier(.7,0,.2,1) both}
+.play .cone{animation:drop 1s .45s both}
+.play .halfdisc{animation:drop 1s .55s both}
+.play .ball{animation:drop 1s .7s both}
+.play .foot,.play .footbar{animation:drop .9s .5s both}
+.play .neck,.play .neckcap{animation:drop .9s .62s both}
+.play .desk{animation:pop .75s 1.05s both}
+.play .tab{animation:pop .75s 1.25s both}
+.play .phone{animation:pop .75s 1.4s both}
+.play .watch{animation:pop .75s 1.55s both}
+.play .shadow{animation:shadowIn 1s .5s both}
+.play .sq path{stroke-dasharray:var(--len);animation:draw .7s var(--d,2.6s) cubic-bezier(.6,0,.3,1) both}
+.play .tri,.play .dot{animation:spinIn .6s var(--d,2.8s) cubic-bezier(.3,1.5,.5,1) both}
+
+.play .shelfpart{animation:drop .8s var(--d) both}
+.play .D .sw div,.play .D .colors i{animation:popIn .4s var(--d) cubic-bezier(.3,1.5,.5,1) both}
+.play .D .panel>*{animation:snapL .45s var(--d) cubic-bezier(.3,1.3,.5,1) both}
+.play .D .vt{animation:snapU .45s var(--d) cubic-bezier(.3,1.3,.5,1) both}
+.play .T .card,.play .T .chips span{animation:snapU .5s var(--d) cubic-bezier(.3,1.3,.5,1) both}
+.play .T .hero .blk{animation:wipeUp .5s 1.75s cubic-bezier(.7,0,.2,1) both}
+.play .T .hero .lampbig{animation:pop .7s 2s both}
+.play .T .hero .tag>*{animation:snapL .45s var(--d) cubic-bezier(.3,1.3,.5,1) both}
+.play .P .lamp{animation:pop .7s 2.05s both}
+.play .P .sticker{animation:spinIn .6s 2.4s cubic-bezier(.3,1.5,.5,1) both}
+.play .P .info,.play .P .opts,.play .P .specs,.play .P .buy{animation:snapU .45s var(--d) cubic-bezier(.3,1.3,.5,1) both}
+.play .W .steps i{animation:popIn .4s var(--d) cubic-bezier(.3,1.5,.5,1) both}
+.play .W h3,.play .W .when{animation:snapU .45s var(--d) cubic-bezier(.3,1.3,.5,1) both}
+</style>
+<style>body{overflow-wrap:break-word}button{font-family:inherit}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="pBact" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M3 4q1.5-2 3 0t3 0M15 3q-1 2 1 3t1 3M22 7q2 1 3-1M5 15q1 2 3 1.5t2.5 2M13 14q2-1.5 3.5 0M20 17q-1.5 1.5 0 3t0 3M4 25q2-1 3.5.5M12 23q1 2 3 2t3 .5M24 25q1.5-2 3.5-.5" fill="none" stroke="#151515" stroke-width="1.3" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="pStripe" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fff"/><rect width="5" height="10" fill="#151515"/>
+    </pattern>
+    <pattern id="pDots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="var(--c,#ffd02a)"/><circle cx="6" cy="6" r="2.4" fill="#151515"/>
+    </pattern>
+    <pattern id="pTerr" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="#efe9df"/>
+      <path fill="#ee3b2f" d="M4 5l4-1 1 3-3 2zM28 24l3 1-1 3-3-1z"/><path fill="#1d44d6" d="M18 10l3 1-1 3-3-2zM6 28l4 1-1 3-3-1z"/>
+      <path fill="#151515" d="M14 20l2 0 0 2-2 0zM34 6l2 1-1 2-2-1zM22 34l2 0 0 2z"/><path fill="#4fd1b5" d="M32 14l3-1 1 3-3 1zM12 36l3-1 1 2z"/>
+    </pattern>
+
+    <symbol id="lamp" viewBox="0 0 200 160">
+      <path d="M18 116A82 82 0 0 1 182 116Z" fill="var(--l1,#1d44d6)"/>
+      <path d="M56 116A44 44 0 0 1 144 116Z" fill="var(--l2,#ff8db3)"/>
+      <path d="M56 116A44 44 0 0 1 144 116Z" fill="url(#pBact)"/>
+      <circle cx="100" cy="116" r="12" fill="#ffd02a"/>
+      <g fill="#fff"><circle cx="34" cy="98" r="5"/><circle cx="48" cy="72" r="5"/><circle cx="70" cy="51" r="5"/><circle cx="100" cy="42" r="5"/><circle cx="130" cy="51" r="5"/><circle cx="152" cy="72" r="5"/><circle cx="166" cy="98" r="5"/></g>
+      <rect x="10" y="116" width="180" height="16" fill="var(--l3,#ffd02a)"/>
+      <rect x="10" y="132" width="180" height="5" fill="#151515"/>
+      <circle cx="38" cy="146" r="10" fill="#151515"/><circle cx="162" cy="146" r="10" fill="#151515"/>
+      <circle cx="38" cy="146" r="3" fill="#fff"/><circle cx="162" cy="146" r="3" fill="#fff"/>
+    </symbol>
+
+    <symbol id="shelfS" viewBox="0 0 200 320">
+      <rect x="62" y="270" width="76" height="44" fill="url(#pStripe)"/>
+      <rect x="92" y="60" width="16" height="212" fill="var(--s1,#ee3b2f)"/>
+      <rect x="26" y="198" width="148" height="12" fill="var(--s2,#ffd02a)"/>
+      <path d="M100 200L40 142 50 134 100 182Z M100 200L160 142 150 134 100 182Z" fill="var(--s3,#1d44d6)"/>
+      <rect x="42" y="120" width="116" height="12" fill="var(--s4,#4fd1b5)"/>
+      <rect x="30" y="100" width="22" height="20" fill="#151515"/>
+      <circle cx="140" cy="108" r="12" fill="var(--s5,#ff8db3)"/>
+      <path d="M78 60L100 22 122 60Z" fill="#151515"/>
+      <circle cx="100" cy="14" r="10" fill="var(--s2,#ffd02a)"/>
+    </symbol>
+
+    <symbol id="chair" viewBox="0 0 160 200">
+      <path d="M52 112L46 192M108 112L114 192M80 92L80 112" stroke="#151515" stroke-width="5"/>
+      <circle cx="80" cy="54" r="40" fill="#ee3b2f"/>
+      <circle cx="80" cy="54" r="14" fill="#fff7ea"/>
+      <rect x="34" y="106" width="92" height="14" rx="3" fill="#151515"/>
+      <circle cx="30" cy="104" r="11" fill="#1d44d6"/><circle cx="130" cy="104" r="11" fill="#1d44d6"/>
+    </symbol>
+
+    <symbol id="vase" viewBox="0 0 160 200">
+      <path d="M80 8q12 10 0 20t0 22" fill="none" stroke="#151515" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="80" cy="66" r="18" fill="#1d44d6"/>
+      <path d="M50 120L80 80 110 120Z" fill="#ff8db3"/>
+      <rect x="46" y="120" width="68" height="66" fill="#ffd02a"/>
+      <rect x="46" y="120" width="68" height="66" fill="url(#pBact)"/>
+      <rect x="40" y="184" width="80" height="8" fill="#151515"/>
+    </symbol>
+
+    <symbol id="rug" viewBox="0 0 200 160">
+      <rect x="14" y="30" width="172" height="110" rx="55" fill="#151515"/>
+      <rect x="22" y="38" width="156" height="94" rx="47" fill="#fff"/>
+      <rect x="22" y="38" width="156" height="94" rx="47" fill="url(#pBact)"/>
+      <circle cx="100" cy="85" r="22" fill="#4fd1b5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="stage">
+
+  <div class="abs gridpanel"></div>
+  <div class="abs sun"></div>
+  <div class="abs ypanel"></div>
+  <div class="abs stripeband"></div>
+  <div class="abs mintstep"></div>
+  <div class="abs cone"></div>
+  <div class="abs skirt"></div>
+  <div class="abs floor"></div>
+
+  <svg class="sq" style="left:300px;top:470px" width="80" height="40"><path d="M4 20q9-16 18 0t18 0 18 0 18 0" stroke="#151515" stroke-width="6" style="--len:110;--d:2.7s"/></svg>
+  <svg class="sq" style="left:250px;top:40px" width="90" height="40"><path d="M4 24q10-18 20 0t20 0 20 0 20 0" stroke="#ee3b2f" stroke-width="7" style="--len:120;--d:2.85s"/></svg>
+  <svg class="sq" style="left:1050px;top:226px" width="120" height="30"><path d="M4 14q12-12 24 0t24 0 24 0 24 0 24 0" stroke="#fff7ea" stroke-width="6" style="--len:150;--d:3s"/></svg>
+  <div class="tri" style="left:920px;top:44px;border-left:22px solid transparent;border-right:22px solid transparent;border-bottom:38px solid var(--yel);--d:2.9s"></div>
+  <div class="tri" style="left:312px;top:366px;border-left:16px solid transparent;border-right:16px solid transparent;border-bottom:28px solid var(--blu);--d:3.05s;transform:rotate(20deg)"></div>
+  <div class="dot" style="left:1000px;top:200px;width:22px;height:22px;background:var(--yel);--d:3.1s"></div>
+  <div class="dot" style="left:340px;top:420px;width:16px;height:16px;background:var(--red);--d:3.15s"></div>
+  <div class="dot" style="left:860px;top:518px;width:18px;height:18px;background:var(--blk);--d:3.2s"></div>
+
+  <div class="shadow" style="left:512px;top:592px;width:250px;height:22px"></div>
+  <div class="shadow" style="left:70px;top:640px;width:300px;height:26px"></div>
+  <div class="shadow" style="left:1030px;top:722px;width:150px;height:18px"></div>
+  <div class="shadow" style="left:250px;top:698px;width:80px;height:12px"></div>
+  <div class="abs halfdisc"></div>
+  <div class="abs ball"></div>
+  <div class="abs foot"></div>
+  <div class="abs footbar"></div>
+  <div class="abs neck"></div>
+  <div class="abs neckcap"></div>
+
+  <div class="dev desk">
+    <div class="scr D">
+      <div class="top">
+        <div class="logo"><div class="mk"><i style="left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--red)"></i><i style="left:14px;top:14px;width:24px;height:24px;background:var(--blu)"></i><i style="left:2px;top:20px;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:16px solid var(--yel)"></i></div><b class="zc">Stacked Grid</b></div>
+        <div class="nav"><span class="on">Library</span><span>Light fixtures</span><span>chair and stool</span><span>Flower</span><span>Flooring</span></div>
+        <div class="search"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="7" cy="7" r="5" fill="none" stroke="#151515" stroke-width="2.2"/><path d="M11 11l4 4" stroke="#151515" stroke-width="2.4" stroke-linecap="round"/></svg>Search for items</div>
+        <div class="cart"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M2 3h3l2 10h9l2-7H6" fill="none" stroke="#151515" stroke-width="2.2" stroke-linejoin="round"/><circle cx="8" cy="17" r="1.6"/><circle cx="15" cy="17" r="1.6"/></svg><em>2</em></div>
+      </div>
+      <div class="body">
+        <div class="canvas">
+          <div class="backdrop"></div>
+          <div class="floorc"></div>
+          <div class="tools"><span><svg width="18" height="18" viewBox="0 0 18 18"><path d="M15 9a6 6 0 1 1-2-4.5M15 2v4h-4" fill="none" stroke="#151515" stroke-width="2.2" stroke-linecap="round"/></svg></span><span><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 3v12M3 9h12" stroke="#151515" stroke-width="2.4" stroke-linecap="round"/></svg></span><span><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 9h12" stroke="#151515" stroke-width="2.4" stroke-linecap="round"/></svg></span></div>
+          <svg class="bigshelf" viewBox="0 0 200 320">
+            <g class="shelfpart" style="--d:1.95s"><rect x="62" y="270" width="76" height="44" fill="url(#pStripe)"/></g>
+            <g class="shelfpart" style="--d:2.05s"><rect x="92" y="60" width="16" height="212" fill="#ee3b2f"/></g>
+            <g class="shelfpart" style="--d:2.15s"><rect x="26" y="198" width="148" height="12" fill="#ffd02a"/><rect x="26" y="198" width="148" height="12" fill="url(#pBact)"/></g>
+            <g class="shelfpart" style="--d:2.25s"><path d="M100 200L40 142 50 134 100 182Z M100 200L160 142 150 134 100 182Z" fill="#1d44d6"/></g>
+            <g class="shelfpart" style="--d:2.35s"><rect x="42" y="120" width="116" height="12" fill="#4fd1b5"/></g>
+            <g class="shelfpart" style="--d:2.45s"><rect x="30" y="100" width="22" height="20" fill="#151515"/><circle cx="140" cy="108" r="12" fill="#ff8db3"/></g>
+            <g class="shelfpart" style="--d:2.55s"><path d="M78 60L100 22 122 60Z" fill="#151515"/></g>
+            <g class="shelfpart" style="--d:2.65s"><circle cx="100" cy="14" r="10" fill="#ffd02a"/></g>
+          </svg>
+          <div class="dim h">190 cm</div>
+          <div class="dim w">160 cm</div>
+          <div class="variants">
+            <div class="lbl">Profile<br>Combine</div>
+            <div class="vt on" style="--d:2.3s"><svg viewBox="0 0 200 320"><use href="#shelfS"/></svg></div>
+            <div class="vt" style="--d:2.38s;background:var(--pnk)"><svg viewBox="0 0 200 320" style="--s1:#1d44d6;--s2:#151515;--s3:#ffd02a;--s4:#fff7ea;--s5:#4fd1b5"><use href="#shelfS"/></svg></div>
+            <div class="vt" style="--d:2.46s;background:var(--mnt)"><svg viewBox="0 0 200 320" style="--s1:#151515;--s2:#ff8db3;--s3:#ee3b2f;--s4:#ffd02a;--s5:#1d44d6"><use href="#shelfS"/></svg></div>
+            <div class="vt" style="--d:2.54s;background:var(--yel)"><svg viewBox="0 0 200 320" style="--s1:#4fd1b5;--s2:#1d44d6;--s3:#151515;--s4:#ee3b2f;--s5:#fff7ea"><use href="#shelfS"/></svg></div>
+            <div class="vt add" style="--d:2.62s">+</div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="ttl" style="--d:1.9s"><div><h2 class="zc">Bookshelf Icon</h2><small>Customizable · Sixth floor · Solid core laminated board</small></div><div class="price ab">¥12,800</div></div>
+          <div style="--d:2s">
+            <h4>Surface <span>Bacterial design</span></h4>
+            <div class="sw">
+              <div class="on" style="--d:2.1s;background:var(--bact) var(--yel);background-size:40px 40px"><b>Bacterial design</b></div>
+              <div style="--d:2.16s;background:var(--terr) #ece6dc;background-size:60px 60px"><b>Waterstone</b></div>
+              <div style="--d:2.22s;background:var(--grid) #fff;background-size:12px 12px"><b>Square</b></div>
+              <div style="--d:2.28s;background:var(--stripe)"><b>Stripes</b></div>
+              <div style="--d:2.34s;background:radial-gradient(circle,#151515 3px,transparent 3.5px) 0 0/14px 14px var(--pnk)"><b>dots</b></div>
+              <div style="--d:2.4s;background:var(--blu)"><b>Suo se</b></div>
+            </div>
+          </div>
+          <div style="--d:2.1s">
+            <h4>Primary color <span>Red Zhu</span></h4>
+            <div class="colors"><i class="on" style="--d:2.5s;background:var(--red)"></i><i style="--d:2.55s;background:var(--yel)"></i><i style="--d:2.6s;background:var(--blu)"></i><i style="--d:2.65s;background:var(--mnt)"></i><i style="--d:2.7s;background:var(--pnk)"></i><i style="--d:2.75s;background:var(--blk)"></i></div>
+          </div>
+          <div style="--d:2.2s">
+            <h4>Width</h4>
+            <div class="seg"><span>120</span><span class="on">160</span><span>200</span></div>
+          </div>
+          <div class="pair" style="--d:2.25s"><svg viewBox="0 0 200 160"><use href="#lamp"/></svg><div><b>pair · Half-moon platform light</b><small>Series · cobalt blue / Pink</small></div><span class="ab">+¥2,380</span></div>
+          <div class="note" style="--d:2.3s"><span><i></i>NYO 3 Weekly delivery</span><span><i style="background:var(--blu);border-radius:50%"></i>Free on-site installation</span></div>
+          <div class="cta" style="--d:2.4s"><div class="btn pri">Add to Cart</div><div class="btn sec"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 19S3 14 3 8.5A4 4 0 0 1 11 6a4 4 0 0 1 8 2.5C19 14 11 19 11 19z" fill="none" stroke="#151515" stroke-width="2.4" stroke-linejoin="round"/></svg></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dev tab">
+    <div class="scr T">
+      <div class="top">
+        <div class="logo"><div class="mk"><i style="left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--red)"></i><i style="left:18px;top:18px;width:30px;height:30px;background:var(--blu)"></i><i style="left:2px;top:26px;width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:20px solid var(--yel)"></i></div><b class="zc">Stacked Grid</b></div>
+        <div class="ico"><span><svg width="24" height="24" viewBox="0 0 16 16"><circle cx="7" cy="7" r="5" fill="none" stroke="#151515" stroke-width="2"/><path d="M11 11l4 4" stroke="#151515" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="y"><svg width="26" height="26" viewBox="0 0 20 20"><path d="M2 3h3l2 10h9l2-7H6" fill="none" stroke="#151515" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="17" r="1.6"/><circle cx="15" cy="17" r="1.6"/></svg></span></div>
+      </div>
+      <div class="hero">
+        <div class="blk"></div>
+        <svg class="lampbig" viewBox="0 0 200 160" style="--l1:#ffd02a;--l2:#4fd1b5;--l3:#ee3b2f"><use href="#lamp"/></svg>
+        <div class="tag"><em style="--d:2.1s">Were new this week</em><br><h1 class="zc" style="--d:2.2s">Half-moon platform light</h1><br><p class="ab" style="--d:2.3s">¥2,380</p></div>
+      </div>
+      <div class="chips"><span class="on" style="--d:2.3s">All</span><span style="--d:2.35s">Library</span><span style="--d:2.4s">Light fixtures</span><span style="--d:2.45s">chair and stool</span><span style="--d:2.5s">Flower</span></div>
+      <div class="grid">
+        <div class="card" style="--d:2.45s"><div class="pic" style="background:var(--mnt)"><svg viewBox="0 0 200 320" style="width:120px"><use href="#shelfS"/></svg></div><div class="meta"><span>Bookshelf Icon</span><b>¥12,800</b></div></div>
+        <div class="card" style="--d:2.55s"><div class="pic" style="background:var(--grid) #fff"><svg viewBox="0 0 160 200" style="width:140px"><use href="#chair"/></svg></div><div class="meta"><span>Round-back chair</span><b>¥3,600</b></div></div>
+        <div class="card" style="--d:2.65s"><div class="pic" style="background:var(--lil)"><svg viewBox="0 0 160 200" style="width:140px"><use href="#vase"/></svg></div><div class="meta"><span>Flower Pot Stack</span><b>¥680</b></div></div>
+        <div class="card" style="--d:2.75s"><div class="pic" style="background:var(--red)"><svg viewBox="0 0 200 160" style="width:210px"><use href="#rug"/></svg></div><div class="meta"><span>Bacteria carpets</span><b>¥4,200</b></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dev phone">
+    <div class="scr P">
+      <div class="bar"><span>9:41</span><span>●●● 5G</span></div>
+      <div class="nav"><span><svg width="16" height="16" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="#151515" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="background:var(--pnk)"><svg width="18" height="18" viewBox="0 0 22 22"><path d="M11 19S3 14 3 8.5A4 4 0 0 1 11 6a4 4 0 0 1 8 2.5C19 14 11 19 11 19z" fill="#151515"/></svg></span></div>
+      <div class="pic">
+        <svg class="lamp" viewBox="0 0 200 160"><use href="#lamp"/></svg>
+        <div class="sticker">Limited Edition<br>200</div>
+        <div class="pg"><i class="on"></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="info" style="--d:2.2s"><h2 class="zc">Half-moon platform light</h2><div class="row"><small>cobalt blue · Pink · Lemon Yellow</small><b class="pr ab">¥2,380</b></div></div>
+      <div class="opts" style="--d:2.3s">
+        <i class="on" style="background:linear-gradient(90deg,var(--blu) 50%,var(--pnk) 50%)"></i>
+        <i style="background:linear-gradient(90deg,var(--yel) 50%,var(--mnt) 50%)"></i>
+        <i style="background:linear-gradient(90deg,var(--red) 50%,var(--blk) 50%)"></i>
+        <span>3 Choose colors</span>
+      </div>
+      <div class="specs" style="--d:2.4s"><span>Height 42 cm</span><span>Three-way light</span><span>Roller</span></div>
+      <div class="ship" style="--d:2.45s"><div><i style="background:var(--mnt)"></i><b>Free shipping</b><small>Expected 3 Instant Delivery</small></div><div><i style="background:var(--yel);border-radius:50%"></i><b>4.9</b><small>326 Review</small></div></div>
+      <div class="buy" style="--d:2.5s">Add to Cart</div>
+    </div>
+  </div>
+
+  <div class="dev watch">
+    <div class="band" style="top:-6px"></div>
+    <div class="band" style="top:128px"></div>
+    <div class="case">
+      <div class="scr W">
+        <div class="t">10:08<span>Delivery</span></div>
+        <h3 style="--d:2.3s">Half-moon platform light</h3>
+        <div class="when" style="--d:2.4s">Tomorrow<small>14 Points</small></div>
+        <div class="steps">
+          <i style="--d:2.55s;border-radius:50%;background:var(--pnk)"></i>
+          <i style="--d:2.65s;width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-bottom:28px solid var(--yel)"></i>
+          <i style="--d:2.75s;background:var(--mnt)"></i>
+          <i style="--d:2.85s;border:3px dashed #8d857c;border-radius:50%"></i>
+        </div>
+        <div class="lbl">Out of Stock · On the way</div>
+      </div>
+      <div class="crown"></div>
+    </div>
+  </div>
+
+  <button id="replay" type="button" aria-label="Replay"><svg width="12" height="12" viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2v3.5H9.5" fill="none" stroke="#151515" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Replay</button>
+</div>
+
+<script>
+(function(){
+  var st=document.getElementById('stage');
+  function fit(){var k=Math.min(innerWidth/1200,innerHeight/750);st.style.setProperty('--k',k)}
+  fit();addEventListener('resize',fit);
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, timer;
+  function play(){
+    if(reduce)return;
+    st.classList.remove('play');void st.offsetWidth;st.classList.add('play');
+    clearTimeout(timer);timer=setTimeout(function(){st.classList.remove('play')},4300);
+  }
+  document.getElementById('replay').addEventListener('click',play);
+  play();
+  var m=location.hash.match(/t=(\d+)/);
+  if(m&&!reduce){clearTimeout(timer);document.getAnimations().forEach(function(a){a.pause();a.currentTime=+m[1]})}
+})();
+</script>
+</body>
+</html>
